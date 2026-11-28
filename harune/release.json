@@ -1,14 +1,14 @@
 {
-  "version": "1.2.19",
+  "version": "1.2.20",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.19 — Percussive Beat Engine, Precision Lyrics & Lock-Solid AutoMix",
+  "title": "Harune v1.2.20 — Cancel Create Playlist & Interactive Image Cropper",
   "notes": [
-    "Nang cap do nhip beat theo xung kick/808 (nhac manh dap cang, nhac chill tieng to van em diu), bo chu Nhac dao & giu nguyen cau hat hien tai, sua lech nhip loi hat (chong lech tempoScale & giu LRC khop thoi luong), va sua loi mix xong nhay coc qua bai khac."
+    "Them nut Huy khi bam tao Playlist moi va bo cong cu Cat/Zoom (Crop) anh tuong tac cho Avatar Playlist, Avatar nguoi dung, Anh bia Profile va Hinh nen Harune."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.19/Harune-Setup-1.2.19.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.19/Harune-Portable-1.2.19.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.20/Harune-Setup-1.2.20.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.20/Harune-Portable-1.2.20.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }
