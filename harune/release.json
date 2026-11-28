@@ -1,14 +1,14 @@
 {
-  "version": "1.2.21",
+  "version": "1.2.24",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.21 — Widescreen Split Lyrics Stage",
+  "title": "Harune v1.2.24 (Moved to Haruki070909/harune)",
   "notes": [
-    "Tu dong chuyen san khau Fullscreen màn hình rộng (PC / Tablet / ngang) sang bo cuc 2 cot: Bìa nhac + song ben trai va Lyric cuon muot ben phai giong iPhone landscape."
+    "Harune da chuyen sang repo doc lap Haruki070909/harune"
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.21/Harune-Setup-1.2.21.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.21/Harune-Portable-1.2.21.exe",
-    "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
+    "windows_installer": "https://github.com/Haruki070909/harune/releases/download/v1.2.24/Harune-Setup-1.2.24.exe",
+    "windows_portable": "https://github.com/Haruki070909/harune/releases/download/v1.2.24/Harune-Portable-1.2.24.exe",
+    "web_app": "https://haruki070909.github.io/harune/"
   }
 }
