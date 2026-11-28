@@ -1,14 +1,14 @@
 {
-  "version": "1.2.13",
+  "version": "1.2.14",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.13 - Soft Chill Vibe, Fast Rap Lyrics, iPhone Bass Flash & Mobile AutoMix Fix",
+  "title": "Harune v1.2.14 - Desktop Controls Fix, Studio AutoMix & Zero 00s Stall",
   "notes": [
-    "Nang cap Chill beat nhe nhang hon, hien chu sang ngay khi rap nhanh khong bi giat, them Den Flash theo Bass danh rieng cho iPhone, va sua triet de loi dien thoai khong hien hieu ung AutoMix ngang hoac bi dung khi qua bai."
+    "Sua mat nut dong/thu nho PC App, an thanh cuon thua goc phai, sua nut khong bam duoc & cua so tran man hinh, nang cap AutoMix em muot giu nguyen cao do goc va sua triet de loi dung o 00s khi qua bai."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.13/Harune-Setup-1.2.13.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.13/Harune-Portable-1.2.13.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.14/Harune-Setup-1.2.14.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.14/Harune-Portable-1.2.14.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }
