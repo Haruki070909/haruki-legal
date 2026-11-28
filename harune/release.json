@@ -1,14 +1,14 @@
 {
-  "version": "1.2.17",
+  "version": "1.2.18",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.17 - Zero 30s Previews, Cohesive Autoplay, 4-Track Preload, Studio DJ Mix & Centered Headers",
+  "title": "Harune v1.2.18 - Draggable Stage Top Bar on Desktop",
   "notes": [
-    "Tu dong nang cap bai 30s len ban Full, goi y Autoplay bam sat cung chu de, load truoc 4 bai trong Playlist va Hang phat, mix som hon voi DJ Bass-Swap 3 chang muot ma, can giua tuyet doi thanh tim kiem & san khau + keo tha mo khoang trong than thien."
+    "Cho phep giu chuot keo cua so thoai mai o phan trong thanh header tren cung ben trong man hinh phat nhac PC ma van bam muot moi nut."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.17/Harune-Setup-1.2.17.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.17/Harune-Portable-1.2.17.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.18/Harune-Setup-1.2.18.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.18/Harune-Portable-1.2.18.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }
