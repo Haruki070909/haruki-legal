@@ -1,14 +1,14 @@
 {
-  "version": "1.2.15",
+  "version": "1.2.16",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.15 - Full-Width Stage Header, Window Controls & Clean Update Loop Fix",
+  "title": "Harune v1.2.16 - Subtle White - / X Controls & Edge-to-Edge Player Header",
   "notes": [
-    "Mo rong thanh header san khau nhac full chieu ngang PC kem nut thu nho/phong to/dong ngay goc phai, bo han vung keo de moi nut phia tren bam muot 100%, va sua loi cap nhat PWA/Web khong bi reload quay ve ban cu."
+    "Thu gon nut an (-) va dong (X) mau trang tinh te o goc phai tren cua san khau nhac PC va can sat le 2 ben khong du khoang trong."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.15/Harune-Setup-1.2.15.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.15/Harune-Portable-1.2.15.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.16/Harune-Setup-1.2.16.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.16/Harune-Portable-1.2.16.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }
