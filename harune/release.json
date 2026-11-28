@@ -1,14 +1,14 @@
 {
-  "version": "1.2.14",
+  "version": "1.2.15",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.14 - Desktop Controls Fix, Studio AutoMix & Zero 00s Stall",
+  "title": "Harune v1.2.15 - Full-Width Stage Header, Window Controls & Clean Update Loop Fix",
   "notes": [
-    "Sua mat nut dong/thu nho PC App, an thanh cuon thua goc phai, sua nut khong bam duoc & cua so tran man hinh, nang cap AutoMix em muot giu nguyen cao do goc va sua triet de loi dung o 00s khi qua bai."
+    "Mo rong thanh header san khau nhac full chieu ngang PC kem nut thu nho/phong to/dong ngay goc phai, bo han vung keo de moi nut phia tren bam muot 100%, va sua loi cap nhat PWA/Web khong bi reload quay ve ban cu."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.14/Harune-Setup-1.2.14.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.14/Harune-Portable-1.2.14.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.15/Harune-Setup-1.2.15.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.15/Harune-Portable-1.2.15.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }

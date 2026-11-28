@@ -1,6 +1,6 @@
 // Harune Controlled Release Service Worker
 // Does NOT force-reload users silently! Updates only activate when the user taps "Cập nhật ngay".
-const APP_RELEASE_VERSION = "1.2.14";
+const APP_RELEASE_VERSION = "1.2.15";
 const CACHE_NAME = `harune-release-${APP_RELEASE_VERSION}`;
 const SHELL_ASSETS = [
   "./",
@@ -16,7 +16,9 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(SHELL_ASSETS.map((u) => cache.add(u))))
+      .then((cache) =>
+        Promise.allSettled(SHELL_ASSETS.map((u) => cache.add(new Request(u, { cache: "reload" }))))
+      )
       .catch(() => {})
   );
   // IMPORTANT: Intentionally NO self.skipWaiting() here!
@@ -64,7 +66,23 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-First for pinned release shell & assets (keeps installed version rock-solid until user updates!)
+  // HTML navigation uses Network-First with cache: "no-store" so hitting "Cập nhật ngay" ALWAYS gets the newest release!
+  if (req.mode === "navigate" || url.pathname.endsWith("/index.html")) {
+    event.respondWith(
+      fetch(new Request(req.url, { cache: "no-store" }))
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put("./index.html", clone)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // Cache-First for fingerprinted release assets (keeps installed version rock-solid until user updates!)
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
@@ -76,7 +94,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => (req.mode === "navigate" ? caches.match("./index.html") : undefined));
+        .catch(() => caches.match("./index.html"));
     })
   );
 });
