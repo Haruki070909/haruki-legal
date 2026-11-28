@@ -1,14 +1,14 @@
 {
-  "version": "1.2.20",
+  "version": "1.2.21",
   "released_at": "2026-11-28",
   "channel": "stable",
-  "title": "Harune v1.2.20 — Cancel Create Playlist & Interactive Image Cropper",
+  "title": "Harune v1.2.21 — Widescreen Split Lyrics Stage",
   "notes": [
-    "Them nut Huy khi bam tao Playlist moi va bo cong cu Cat/Zoom (Crop) anh tuong tac cho Avatar Playlist, Avatar nguoi dung, Anh bia Profile va Hinh nen Harune."
+    "Tu dong chuyen san khau Fullscreen màn hình rộng (PC / Tablet / ngang) sang bo cuc 2 cot: Bìa nhac + song ben trai va Lyric cuon muot ben phai giong iPhone landscape."
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.20/Harune-Setup-1.2.20.exe",
-    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.20/Harune-Portable-1.2.20.exe",
+    "windows_installer": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.21/Harune-Setup-1.2.21.exe",
+    "windows_portable": "https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.21/Harune-Portable-1.2.21.exe",
     "web_app": "https://haruki070909.github.io/haruki-legal/harune/"
   }
 }
