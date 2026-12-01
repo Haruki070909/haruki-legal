@@ -24,7 +24,7 @@
   <style>
 
     /* Native instantaneous hardware scroll */
-    #harubot, #harumod, #harune, #bots, #watcher, #about, #legal, section[id], article[id] {
+    #harubot, #harumod, #harune, #haquiz, #bots, #watcher, #about, #legal, section[id], article[id] {
       scroll-margin-top: 70px !important;
     }
     svg[fill="none"] {
@@ -1442,6 +1442,7 @@
         <a href="#harubot" data-i18n="navHaruBot">HaruBot</a>
         <a href="#harumod" data-i18n="navHaruMod">HaruMod</a>
         <a href="#harune" data-i18n="navHarune">Harune</a>
+        <a href="#haquiz" data-i18n="navHaquiz">Haquiz</a>
         <a href="#watcher" data-i18n="navWatcher">Watcher</a>
         <a href="#legal" data-i18n="navLegal">Điều Khoản & Bảo Mật</a>
       </nav>
@@ -1487,6 +1488,10 @@
       <a href="#harune" onclick="togglePortalMobileMenu()" class="portal-drawer-link" style="color:#38bdf8;font-weight:700;">
         <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
         <span data-i18n="navHarune">Harune Music</span>
+      </a>
+      <a href="#haquiz" onclick="togglePortalMobileMenu()" class="portal-drawer-link" style="color:#a5b4fc;font-weight:700;">
+        <svg viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+        <span data-i18n="navHaquiz">Haquiz AI</span>
       </a>
       <a href="#watcher" onclick="togglePortalMobileMenu()" class="portal-drawer-link">
         <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -1541,9 +1546,13 @@
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         <span data-i18n="btnExploreMod">Khám Phá HaruMod</span>
       </a>
-      <a href="./harune/" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border:1px solid rgba(125,211,252,0.45);">
+      <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border:1px solid rgba(125,211,252,0.45);">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
         <span data-i18n="btnOpenHarune">Mở App Harune</span>
+      </a>
+      <a href="./haquiz/" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border:1px solid rgba(196,181,253,0.45);">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span data-i18n="btnOpenHaquiz">Tải Haquiz AI</span>
       </a>
       <a href="#legal" class="btn btn-secondary">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 11 13 15 9"/></svg>
@@ -1699,23 +1708,23 @@
         </article>
       </div>
 
-      <!-- Dedicated Flagship Showcase Card: Harune Hi-Fi Music App (Permanent URL linked to VibeHost 24/7!) -->
+      <!-- Dedicated Flagship Showcase Card: Harune Hi-Fi Music App (Permanent URL linked to Haruki070909/harune!) -->
       <article class="bot-card harubot" id="harune" style="margin-top: 32px; border-color: rgba(56,189,248,0.28);">
         <div>
           <div class="bot-header">
             <div class="bot-avatar-box cyan" style="background:#02050b; overflow:hidden; padding:0;">
-              <img src="./harune/icons/harune-logo.png?v=3" alt="Harune Exclusive Logo" class="bot-avatar" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" loading="lazy" decoding="async">
+              <img src="https://haruki070909.github.io/harune/icons/harune-logo.png?v=3" alt="Harune Exclusive Logo" class="bot-avatar" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" loading="lazy" decoding="async">
             </div>
             <div class="bot-header-info">
               <h3>
                 Harune
-                <span id="harune-version-badge" style="font-size:0.75rem; font-weight:700; color:#38bdf8; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:3px 10px; border-radius:12px;">v1.2.7 · Hi-Fi Music App</span>
+                <span id="harune-version-badge" style="font-size:0.75rem; font-weight:700; color:#38bdf8; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:3px 10px; border-radius:12px;">v1.2.55 · Hi-Fi Music App</span>
               </h3>
               <p class="bot-tagline" data-i18n="haruneTagline">Nhạc Full Hi-Fi 32-bit · Sân khấu Wave · AI DJ Remix · Nghe Cùng Nhau (Jam)</p>
             </div>
           </div>
           <p class="bot-desc" data-i18n="haruneDesc">
-            Harune là ứng dụng nghe nhạc Hi-Fi độc quyền trong hệ sinh thái Haru, chạy trên hạ tầng VibeHost 24/7 và cài trực tiếp như App gốc trên iPhone, Android, iPad &amp; PC. Hỗ trợ chạy nền màn hình khóa như Spotify, EQ 10 băng, Karaoke, AI DJ remix trực tiếp, phòng nghe cùng bạn bè và phát đa tai nghe AirPods/Bluetooth Lossless.
+            Harune là ứng dụng nghe nhạc Hi-Fi độc quyền trong hệ sinh thái Haru, chạy trên hạ tầng Cloudflare Edge 24/7 và cài trực tiếp như App gốc trên iPhone, Android, iPad &amp; PC. Hỗ trợ chạy nền màn hình khóa như Spotify, EQ 10 băng, Karaoke, AI DJ remix trực tiếp, phòng nghe cùng bạn bè và phát đa tai nghe AirPods/Bluetooth Lossless.
           </p>
           <ul class="bot-features-list" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
             <li>
@@ -1738,25 +1747,79 @@
         </div>
         <div class="bot-card-footer">
           <div class="bot-btn-row" style="flex-wrap:wrap; gap:10px;">
-            <a href="./harune/" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border:1px solid rgba(125,211,252,0.45);">
+            <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);border:1px solid rgba(125,211,252,0.45);">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span data-i18n="btnOpenHarune">Mở App Harune</span>
             </a>
-            <a id="harune-dl-setup" href="https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.7/Harune-Setup-1.2.7.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.12);color:#e0f2fe;">
+            <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border-color:rgba(56,189,248,0.5);background:rgba(56,189,248,0.12);color:#e0f2fe;">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
               <span data-i18n="btnDownloadHarunePC">Tải PC Windows (.exe)</span>
             </a>
-            <a id="harune-dl-portable" href="https://github.com/Haruki070909/haruki-legal/releases/download/v1.2.7/Harune-Portable-1.2.7.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.35);color:#cbd5e1;">
+            <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Portable-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border-color:rgba(148,163,184,0.35);color:#cbd5e1;">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               <span data-i18n="btnDownloadHarunePortable">PC Portable (.exe)</span>
             </a>
-            <a href="./harune/?install=1" class="btn btn-secondary" style="border-color:rgba(56,189,248,0.45);color:#bae6fd;">
+            <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="border-color:rgba(56,189,248,0.45);color:#bae6fd;">
               <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               <span data-i18n="btnInstallHaruneMobile">Cài Điện Thoại (iOS · Android)</span>
             </a>
           </div>
           <div class="bot-legal-links">
-            <span style="font-size:0.82rem;color:#94a3b8;font-family:monospace;">Web/PWA: haruki070909.github.io/haruki-legal/harune/ · PC: GitHub Releases · VibeHost 24/7</span>
+            <span style="font-size:0.82rem;color:#94a3b8;font-family:monospace;">Web/PWA: haruki070909.github.io/harune/ · PC: GitHub Releases (Haruki070909/harune) · Cloudflare Edge 24/7</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sub-Product Showcase Card: Haquiz AI Study & Quiz Assistant (Chrome Extension) -->
+      <article class="bot-card harubot" id="haquiz" style="margin-top: 32px; border-color: rgba(129,140,248,0.38);">
+        <div>
+          <div class="bot-header">
+            <div class="bot-avatar-box cyan" style="background:#040712; overflow:hidden; padding:0; border-color:rgba(129,140,248,0.6); box-shadow:0 0 22px rgba(99,102,241,0.38);">
+              <img src="./haquiz/haquiz-logo.svg" alt="Haquiz AI Logo" class="bot-avatar" style="width:100%;height:100%;object-fit:cover;border-radius:16px;" loading="lazy" decoding="async">
+            </div>
+            <div class="bot-header-info">
+              <h3>
+                Haquiz
+                <span style="font-size:0.75rem; font-weight:700; color:#a5b4fc; background:rgba(99,102,241,0.16); border:1px solid rgba(129,140,248,0.42); padding:3px 10px; border-radius:12px;">v1.0.0 · Chrome Extension</span>
+              </h3>
+              <p class="bot-tagline" data-i18n="haquizTagline">Trợ lý học tập AI · Quét lai DOM/LaTeX + Vision · Closed Shadow DOM · Gemini 2.5 Flash</p>
+            </div>
+          </div>
+          <p class="bot-desc" data-i18n="haquizDesc">
+            Haquiz là tiện ích Chrome (Manifest V3) thuộc hệ sinh thái Haru hỗ trợ học tập và giải bài tập siêu tốc dưới 1.5 giây bằng Gemini 2.5 Flash. Tự động trích xuất văn bản &amp; công thức MathJax/KaTeX hoặc chụp vùng thông minh (Alt+Shift+Q), có chế độ Stealth Pill góc màn hình (ẩn khẩn cấp Alt+H), thẻ Study Card giải chi tiết + Chat hỏi tiếp, và hỗ trợ BYOK miễn phí bằng Gemini API Key cá nhân.
+          </p>
+          <ul class="bot-features-list" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+            <li>
+              <span class="feat-icon-badge cyan" style="border-color:rgba(129,140,248,0.65)!important;"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span data-i18n="haquizFeat1">Hybrid Capture: Quét chữ &amp; công thức KaTeX/MathJax trước, tự chuyển chụp vùng WebP khi có hình vẽ</span>
+            </li>
+            <li>
+              <span class="feat-icon-badge cyan" style="border-color:rgba(129,140,248,0.65)!important;"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span data-i18n="haquizFeat2">Closed Shadow DOM tách biệt hoàn toàn CSS · Stealth Pill siêu gọn &amp; Panic Hide (Alt+H)</span>
+            </li>
+            <li>
+              <span class="feat-icon-badge cyan" style="border-color:rgba(129,140,248,0.65)!important;"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+              <span data-i18n="haquizFeat3">Study Card hiển thị toán KaTeX sắc nét, lời giải từng bước &amp; Follow-up Chat theo ngữ cảnh</span>
+            </li>
+            <li>
+              <span class="feat-icon-badge cyan" style="border-color:rgba(129,140,248,0.65)!important;"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></span>
+              <span data-i18n="haquizFeat4">Hỗ trợ BYOK miễn phí 100% bằng Gemini API Key cá nhân hoặc kết nối Haru Cloud</span>
+            </li>
+          </ul>
+        </div>
+        <div class="bot-card-footer">
+          <div class="bot-btn-row" style="flex-wrap:wrap; gap:10px;">
+            <a href="./haquiz/haquiz-extension-v1.0.0.zip" download class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border:1px solid rgba(196,181,253,0.45);">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="btnDownloadHaquiz">Tải Extension (.zip)</span>
+            </a>
+            <a href="./haquiz/" class="btn btn-secondary" style="border-color:rgba(129,140,248,0.5);background:rgba(99,102,241,0.12);color:#e0e7ff;">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span data-i18n="btnHaquizGuide">Hướng Dẫn Cài &amp; Phím Tắt</span>
+            </a>
+          </div>
+          <div class="bot-legal-links">
+            <span style="font-size:0.82rem;color:#94a3b8;font-family:monospace;">Chrome / Edge / Brave / Cốc Cốc (MV3) · Page: haruki070909.github.io/haruki-legal/haquiz/</span>
           </div>
         </div>
       </article>
@@ -2181,8 +2244,18 @@
         navHaruBot: "HaruBot",
         navHaruMod: "HaruMod",
         navHarune: "Harune",
+        navHaquiz: "Haquiz",
         navWatcher: "Watcher",
         navLegal: "Điều Khoản & Bảo Mật",
+        btnOpenHaquiz: "Tải Haquiz AI",
+        btnDownloadHaquiz: "Tải Extension (.zip)",
+        btnHaquizGuide: "Hướng Dẫn Cài & Phím Tắt",
+        haquizTagline: "Trợ lý học tập AI · Quét lai DOM/LaTeX + Vision · Closed Shadow DOM · Gemini 2.5 Flash",
+        haquizDesc: "Haquiz là tiện ích Chrome (Manifest V3) thuộc hệ sinh thái Haru hỗ trợ học tập và giải bài tập siêu tốc dưới 1.5 giây bằng Gemini 2.5 Flash. Tự động trích xuất văn bản &amp; công thức MathJax/KaTeX hoặc chụp vùng thông minh (Alt+Shift+Q), có chế độ Stealth Pill góc màn hình (ẩn khẩn cấp Alt+H), thẻ Study Card giải chi tiết + Chat hỏi tiếp, và hỗ trợ BYOK miễn phí bằng Gemini API Key cá nhân.",
+        haquizFeat1: "Hybrid Capture: Quét chữ &amp; công thức KaTeX/MathJax trước, tự chuyển chụp vùng WebP khi có hình vẽ",
+        haquizFeat2: "Closed Shadow DOM tách biệt hoàn toàn CSS · Stealth Pill siêu gọn &amp; Panic Hide (Alt+H)",
+        haquizFeat3: "Study Card hiển thị toán KaTeX sắc nét, lời giải từng bước &amp; Follow-up Chat theo ngữ cảnh",
+        haquizFeat4: "Hỗ trợ BYOK miễn phí 100% bằng Gemini API Key cá nhân hoặc kết nối Haru Cloud",
         btnOpenHarune: "Mở App Harune",
         btnDownloadHarunePC: "Tải PC Windows (.exe)",
         btnDownloadHarunePortable: "PC Portable (.exe)",
@@ -2248,8 +2321,18 @@
         navHaruBot: "HaruBot",
         navHaruMod: "HaruMod",
         navHarune: "Harune",
+        navHaquiz: "Haquiz",
         navWatcher: "Watcher",
         navLegal: "Legal & Privacy",
+        btnOpenHaquiz: "Get Haquiz AI",
+        btnDownloadHaquiz: "Download Extension (.zip)",
+        btnHaquizGuide: "Install Guide & Shortcuts",
+        haquizTagline: "AI Study Assistant · Hybrid DOM/LaTeX + Vision · Closed Shadow DOM · Gemini 2.5 Flash",
+        haquizDesc: "Haquiz is a Manifest V3 Chrome Extension in the Haru Ecosystem built for sub-1.5s AI studying powered by Gemini 2.5 Flash. Extracts DOM text &amp; MathJax/KaTeX formulas or smart region crops (Alt+Shift+Q), isolated in a Closed Shadow DOM with Stealth Pill (Alt+H panic hide), expandable Study Card + Follow-up Chat, and free BYOK Gemini API key support.",
+        haquizFeat1: "Hybrid Capture: Extracts DOM/KaTeX/MathJax first, auto-switches to WebP region crop for visuals",
+        haquizFeat2: "Closed Shadow DOM CSS isolation · Minimal Stealth Pill &amp; instant Panic Hide (Alt+H)",
+        haquizFeat3: "Study Card with crisp KaTeX math, step-by-step explanations &amp; contextual Follow-up Chat",
+        haquizFeat4: "100% free BYOK mode with your own Gemini API key, plus Haru Cloud Backend support",
         btnOpenHarune: "Open Harune App",
         btnDownloadHarunePC: "Download PC (.exe)",
         btnDownloadHarunePortable: "PC Portable (.exe)",
@@ -2554,10 +2637,10 @@
     })();
   </script>
 
-  <!-- Auto-sync Harune PC download links & latest version pill from ./harune/release.json -->
+  <!-- Auto-sync Harune PC download links & latest version pill from official Harune repo release.json -->
   <script>
     (function() {
-      fetch("./harune/release.json?t=" + Date.now(), { cache: "no-store" })
+      fetch("https://haruki070909.github.io/harune/release.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(rel) {
           if (!rel || !rel.version) return;
@@ -2570,6 +2653,10 @@
           var portEl = document.getElementById("harune-dl-portable");
           if (portEl && rel.downloads && rel.downloads.windows_portable) {
             portEl.href = rel.downloads.windows_portable;
+          }
+          var webEl = document.getElementById("harune-open-web");
+          if (webEl && rel.downloads && rel.downloads.web_app) {
+            webEl.href = rel.downloads.web_app;
           }
         })
         .catch(function() {});
