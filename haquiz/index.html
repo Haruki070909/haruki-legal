@@ -311,8 +311,8 @@
       </div>
     </div>
 
-    <!-- Install Guide -->
-    <h2 class="hq-section-title" data-i18n="installTitle">Hướng Dẫn Cài Đặt (30 Giây)</h2>
+    <!-- Install Guide: Desktop -->
+    <h2 class="hq-section-title" data-i18n="installTitle">Hướng Dẫn Cài Haquiz Desktop (30 Giây)</h2>
     <div class="hq-steps">
       <div class="hq-card">
         <div class="hq-step-num">1</div>
@@ -336,6 +336,31 @@
       </div>
     </div>
 
+    <!-- Install Guide: Chrome Extension -->
+    <h2 id="chrome-install" class="hq-section-title" data-i18n="chromeInstallTitle">Hướng Dẫn Cài Vào Chrome / Edge / Cốc Cốc</h2>
+    <div class="hq-steps">
+      <div class="hq-card">
+        <div class="hq-step-num">1</div>
+        <h3 data-i18n="c1Title">Tải &amp; Giải Nén File .zip</h3>
+        <p data-i18n="c1Desc">Bấm <strong>Tải Chrome Extension (.zip)</strong> ở trên, chuột phải chọn <strong>Extract All (Giải nén)</strong> vào một thư mục cố định (VD: <code>C:\Haquiz-Ext</code>).</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">2</div>
+        <h3 data-i18n="c2Title">Mở Trang Tiện Ích Chrome</h3>
+        <p data-i18n="c2Desc">Mở trình duyệt Chrome / Edge / Cốc Cốc / Brave, gõ <span class="hq-kbd">chrome://extensions</span> lên thanh địa chỉ rồi bật công tắc <strong>Developer mode</strong> (Chế độ dành cho nhà phát triển) ở góc trên phải.</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">3</div>
+        <h3 data-i18n="c3Title">Bấm Load Unpacked</h3>
+        <p data-i18n="c3Desc">Nhấn nút <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) ở góc trên trái và chọn đúng thư mục vừa giải nén ở Bước 1.</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">4</div>
+        <h3 data-i18n="c4Title">Ghim &amp; Đăng Nhập Google</h3>
+        <p data-i18n="c4Desc">Bấm biểu tượng mảnh ghép trên Chrome → ghim <strong>Haquiz</strong> → mở Haquiz, đăng nhập Google nhận <strong>15 lượt miễn phí</strong> và bấm <span class="hq-kbd">Alt + Q</span> (hoặc <span class="hq-kbd">Alt + A</span> quét toàn trang)!</p>
+      </div>
+    </div>
+
     <!-- Shortcuts -->
     <h2 class="hq-section-title" data-i18n="shortcutTitle">Phím Tắt Mặc Định</h2>
     <div class="hq-card" style="padding:0;overflow:hidden;">
@@ -349,11 +374,15 @@
         <tbody>
           <tr>
             <td><span class="hq-kbd">Alt + Q</span></td>
-            <td data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn ngay góc dưới phải</td>
+            <td data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình / câu hỏi và trả đáp án gọn</td>
           </tr>
           <tr>
             <td><span class="hq-kbd">Alt + Shift + Q</span></td>
-            <td data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét màn hình kèm lời giải chi tiết từng bước</td>
+            <td data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét kèm lời giải chi tiết từng bước</td>
+          </tr>
+          <tr>
+            <td><span class="hq-kbd">Alt + A</span></td>
+            <td data-i18n="k4">Quét toàn bộ trang (Extension) — Tự động nhận diện và giải nhiều câu cùng lúc</td>
           </tr>
           <tr>
             <td><span class="hq-kbd">Alt + H</span></td>
@@ -362,6 +391,54 @@
         </tbody>
       </table>
     </div>
+
+    <!-- Terms of Service & Privacy -->
+    <h2 id="terms" class="hq-section-title" data-i18n="termsTitle">Điều Khoản Dịch Vụ &amp; Chính Sách Bảo Mật</h2>
+    <div class="hq-grid">
+      <div class="hq-card">
+        <h3 data-i18n="tos1Title">1. Mục đích sử dụng &amp; Quyền lợi</h3>
+        <p data-i18n="tos1Desc">Haquiz là công cụ AI hỗ trợ học tập, ôn luyện và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật và nội quy của nhà trường/tổ chức khi sử dụng.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="tos2Title">2. Chính sách lượt dùng &amp; Thanh toán SePay</h3>
+        <p data-i18n="tos2Desc">Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (áp dụng chống tạo tài khoản ảo). Lượt nạp qua SePay được cộng tự động 24/7 theo đúng nội dung chuyển khoản và không quy đổi ngược thành tiền mặt trừ trường hợp lỗi hệ thống.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="tos3Title">3. Quyền riêng tư &amp; Xử lý ảnh chụp</h3>
+        <p data-i18n="tos3Desc">Haquiz chỉ gửi ảnh chụp màn hình/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu, thông tin ngân hàng hay dữ liệu cá nhân ngoài email Google dùng để lưu số dư lượt.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="tos4Title">4. Giới hạn trách nhiệm &amp; Bảo trì</h3>
+        <p data-i18n="tos4Desc">Đáp án AI mang tính tham khảo học thuật. Haru Ecosystem có quyền nâng cấp mô hình AI, điều chỉnh gói lượt hoặc tạm dừng tài khoản vi phạm hành vi phá hoại hệ thống.</p>
+      </div>
+    </div>
+
+    <!-- Credits & Contact -->
+    <h2 id="contact" class="hq-section-title" data-i18n="contactTitle">Tác Giả (Credits) &amp; Liên Hệ Hỗ Trợ</h2>
+    <div class="hq-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+      <div>
+        <div style="font-size:0.76rem;font-weight:800;letter-spacing:0.06em;color:#38bdf8;margin-bottom:4px;">CREDITS · HARU ECOSYSTEM</div>
+        <h3 style="margin:0 0 6px;font-size:1.15rem;">Phát triển bởi Haruki (<span style="color:#a5b4fc;">@haruki_kino</span>)</h3>
+        <p style="margin:0;color:#94a3b8;font-size:0.9rem;max-width:560px;" data-i18n="contactDesc">
+          Thiết kế &amp; xây dựng toàn diện bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Cần hỗ trợ nạp SePay, báo lỗi hoặc hợp tác vui lòng liên hệ trực tiếp qua các kênh bên cạnh.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="hq-btn-primary" style="padding:10px 16px;font-size:0.86rem;">
+          Discord: @haruki_kino
+        </a>
+        <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="hq-btn-secondary" style="padding:10px 16px;font-size:0.86rem;">
+          Server: Garden of Dream
+        </a>
+        <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="hq-btn-secondary" style="padding:10px 16px;font-size:0.86rem;">
+          GitHub: Haruki070909
+        </a>
+      </div>
+    </div>
+
+    <footer style="margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;color:#64748b;font-size:0.82rem;">
+      © 2026 <strong>Haquiz AI</strong> · Created by <strong>Haruki (@haruki_kino)</strong> · Part of <a href="../index.html" style="color:#818cf8;text-decoration:none;">Haru Ecosystem</a>
+    </footer>
   </main>
 
   <script>
