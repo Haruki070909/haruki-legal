@@ -7870,6 +7870,27 @@
           </span>
           <span class="nav-status-pill is-off" id="nav-st-welcome">OFF</span>
         </button>
+        <button class="dyno-nav-item" id="cfg-btn-autoresponder" onclick="switchConfigTab('autoresponder')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+            <span data-i18n="sideAutoresponder">Autoresponder &amp; AFK</span>
+          </span>
+          <span class="nav-status-pill is-off" id="nav-st-autoresponder">OFF</span>
+        </button>
+        <button class="dyno-nav-item" id="cfg-btn-embeds" onclick="switchConfigTab('embeds')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            <span data-i18n="sideEmbeds">Embed Builder</span>
+          </span>
+          <span class="nav-status-pill is-off" id="nav-st-embeds">OFF</span>
+        </button>
+        <button class="dyno-nav-item" id="cfg-btn-tickets" onclick="switchConfigTab('tickets')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24"><path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/></svg>
+            <span data-i18n="sideTickets">Ticket System v2</span>
+          </span>
+          <span class="nav-status-pill is-off" id="nav-st-tickets">OFF</span>
+        </button>
       </div>
 
       <!-- GROUP 4: SYSTEM & TOOLS -->
@@ -9309,11 +9330,38 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">Nội Dung Tin Nhắn Chào Mừng</label>
+              <label class="form-label">Nội Dung Tin Nhắn Chào Mừng (Greeting)</label>
               <textarea id="cfg-welcome-msg" class="form-input" rows="3" oninput="triggerUnsaved()">Chào mừng {user} đã gia nhập {server}! Bạn là thành viên thứ #{member_count} 🌟 Chúc bạn có thời gian vui vẻ!</textarea>
-              <div style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">
-                Biến hỗ trợ: <code>{user}</code> (Tag thành viên), <code>{server}</code> (Tên máy chủ), <code>{member_count}</code> (Tổng số người).
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;">
+                <div style="font-size:0.75rem;color:var(--text-muted);">
+                  Hỗ trợ: <code>{user}</code>, <code>{user_name}</code>, <code>{server}</code>, <code>{member_count}</code>, <code>{member_count_ord}</code>, <code>{embed:tên}</code>, <code>\n</code>
+                </div>
+                <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="sendWelcomeTestToDiscord('welcome')">⚡ Gửi Test Greeting Ngay</button>
               </div>
+            </div>
+          </div>
+
+          <!-- DM on Join Card -->
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(99, 102, 241, 0.12);color:#818cf8;border-color:rgba(99, 102, 241, 0.3);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <h3 class="config-card-title">Nhắn Riêng DM Khi Thành Viên Mới Vào</h3>
+                  <label class="switch">
+                    <input type="checkbox" id="cfg-welcome-dm-enable" onchange="handleModuleToggleChange()">
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <p class="config-card-desc">Bot tự động gửi tin nhắn riêng (DM) chào mừng hoặc hướng dẫn nội quy khi có người mới gia nhập.</p>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Nội Dung Tin Nhắn DM (hỗ trợ {embed:tên} &amp; biến)</label>
+              <textarea id="cfg-welcome-dm-msg" class="form-input" rows="2" placeholder="Chào mừng {user_name} đến với {server}! Nhớ đọc luật server nhé." oninput="triggerUnsaved()"></textarea>
             </div>
           </div>
 
@@ -9331,7 +9379,7 @@
                     <span class="slider"></span>
                   </label>
                 </div>
-                <p class="config-card-desc">Gửi thông báo tạm biệt vào kênh log khi có thành viên rời khỏi máy chủ.</p>
+                <p class="config-card-desc">Gửi thông báo tạm biệt vào kênh chỉ định khi có thành viên rời khỏi máy chủ.</p>
               </div>
             </div>
 
@@ -9343,8 +9391,390 @@
             </div>
 
             <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Nội Dung Thông Báo Tạm Biệt</label>
-              <input type="text" id="cfg-goodbye-msg" class="form-input" value="Tạm biệt {user}, hy vọng gặp lại bạn ở {server}!" oninput="triggerUnsaved()">
+              <label class="form-label">Nội Dung Thông Báo Tạm Biệt (hỗ trợ {embed:tên})</label>
+              <textarea id="cfg-goodbye-msg" class="form-input" rows="2" oninput="triggerUnsaved()">Tạm biệt {user_tag}, hy vọng gặp lại bạn ở {server}!</textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+                <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="sendWelcomeTestToDiscord('goodbye')">⚡ Gửi Test Goodbye Ngay</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- TAB 9B: AUTORESPONDER (MIMU-STYLE) & AFK 5S           -->
+        <!-- ===================================================== -->
+        <div id="cfg-pane-autoresponder" class="tab-pane">
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(56, 189, 248, 0.12);color:#38bdf8;border-color:rgba(56, 189, 248, 0.3);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <h3 class="config-card-title">Quản Lý Autoresponder (Chuẩn Mimu)</h3>
+                  <button type="button" class="btn-secondary" style="color:#f87171;border-color:rgba(248,113,113,0.35);padding:6px 12px;font-size:0.8rem;" onclick="resetAllAutorespondersWeb()">🗑️ Reset Toàn Bộ</button>
+                </div>
+                <p class="config-card-desc">Tự động phản hồi theo từ khóa với 4 chế độ so khớp, hỗ trợ <code>{embed:tên}</code>, biến động và <code>/autoresponder</code>.</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Từ Khóa Kích Hoạt (Trigger)</label>
+                <input type="text" id="ar-input-trigger" class="form-input" placeholder="VD: hi, giá boost, ip server">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Chế Độ So Khớp (Match Mode)</label>
+                <select id="ar-input-matchmode" class="form-input">
+                  <option value="CONTAINS">Contains (Chứa từ khóa)</option>
+                  <option value="EXACT">Exact (Khớp chính xác 100%)</option>
+                  <option value="STARTS_WITH">Starts With (Bắt đầu bằng)</option>
+                  <option value="ENDS_WITH">Ends With (Kết thúc bằng)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nội Dung Trả Lời (Reply — hỗ trợ {embed:tên}, {user}, \n)</label>
+              <textarea id="ar-input-reply" class="form-input" rows="3" placeholder="Chào {user}! Dùng {embed:welcome} nếu muốn gửi kèm Embed..."></textarea>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-dim);cursor:pointer;">
+                  <input type="checkbox" id="ar-input-dm"> Trả lời qua tin nhắn riêng (DM)
+                </label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn-secondary" id="ar-btn-cancel-edit" style="display:none;padding:7px 14px;" onclick="cancelEditAutoresponder()">Hủy sửa</button>
+                  <button type="button" class="btn-primary" id="ar-btn-save" style="padding:8px 16px;" onclick="addOrUpdateAutoresponder()">➕ Thêm Autoresponder</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="form-label" style="margin-bottom:8px;">Danh Sách Autoresponder (<span id="ar-count-badge">0</span>)</div>
+              <div id="ar-rules-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(250, 204, 21, 0.12);color:#facc15;border-color:rgba(250, 204, 21, 0.3);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <h3 class="config-card-title">Cấu Hình AFK &amp; Các Lệnh Tiện Ích Mimu</h3>
+                <p class="config-card-desc">Điều chỉnh thời gian tự động ẩn thông báo khi ping người đang AFK và xem nhanh các lệnh tương tác mới trên Discord.</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:14px;align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Tự Xóa Thông Báo Ping AFK Sau (Giây)</label>
+                <input type="number" id="cfg-afk-delete-sec" class="form-input" min="2" max="60" value="5" oninput="triggerUnsaved()">
+              </div>
+              <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;">
+                Mặc định <strong>5 giây</strong>: khi thành viên tag người đang <code>/afk</code>, bot báo lý do + mốc thời gian rồi tự thu hồi để giữ sạch kênh chat.
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
+              <span class="dash-cmd-chip">/afk [reason]</span>
+              <span class="dash-cmd-chip">/reminders set|list|remove</span>
+              <span class="dash-cmd-chip">/imagelink [image]</span>
+              <span class="dash-cmd-chip">/reset server autoresponders|embeds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- TAB 9C: EMBED BUILDER & SENDER                        -->
+        <!-- ===================================================== -->
+        <div id="cfg-pane-embeds" class="tab-pane">
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(168, 85, 247, 0.12);color:#c084fc;border-color:rgba(168, 85, 247, 0.3);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <h3 class="config-card-title">Embed Builder Trực Quan (Lưu &amp; Dùng <code>{embed:tên}</code>)</h3>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="newSavedEmbedForm()">➕ Tạo Embed Mới</button>
+                    <button type="button" class="btn-secondary" style="color:#f87171;border-color:rgba(248,113,113,0.35);padding:6px 12px;font-size:0.8rem;" onclick="resetAllSavedEmbedsWeb()">🗑️ Reset Toàn Bộ</button>
+                  </div>
+                </div>
+                <p class="config-card-desc">Thiết kế Embed, xem trước trực tiếp theo giao diện Discord, lưu để chèn vào Greeting / Autoresponder hoặc gửi thẳng ra kênh.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Danh Sách Embed Đã Lưu (<span id="emb-count-badge">0</span>)</label>
+              <div id="emb-saved-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:18px;align-items:start;">
+              <div>
+                <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Tên Embed (viết liền không dấu)</label>
+                    <input type="text" id="emb-name" class="form-input" placeholder="VD: welcome, rules" oninput="renderEmbedLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Màu Viền (Hex)</label>
+                    <input type="color" id="emb-color" class="form-input" style="height:40px;padding:4px;" value="#5865F2" oninput="renderEmbedLivePreview()">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Tiêu Đề (Title)</label>
+                  <input type="text" id="emb-title" class="form-input" placeholder="Tiêu đề nổi bật của Embed" oninput="renderEmbedLivePreview()">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Nội Dung (Description — hỗ trợ Markdown &amp; Biến)</label>
+                  <textarea id="emb-desc" class="form-input" rows="4" placeholder="Chào mừng {user} đến với {server}..." oninput="renderEmbedLivePreview()"></textarea>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Author Text</label>
+                    <input type="text" id="emb-author-name" class="form-input" placeholder="Tên tác giả" oninput="renderEmbedLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Author Icon URL</label>
+                    <input type="text" id="emb-author-icon" class="form-input" placeholder="https://... hoặc {user_avatar}" oninput="renderEmbedLivePreview()">
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Image URL (Ảnh lớn)</label>
+                    <input type="text" id="emb-image" class="form-input" placeholder="https://..." oninput="renderEmbedLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Thumbnail URL (Ảnh nhỏ góc phải)</label>
+                    <input type="text" id="emb-thumb" class="form-input" placeholder="https://..." oninput="renderEmbedLivePreview()">
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <div class="form-group">
+                    <label class="form-label">Footer Text</label>
+                    <input type="text" id="emb-footer-text" class="form-input" placeholder="Chân trang Embed" oninput="renderEmbedLivePreview()">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Footer Icon URL</label>
+                    <input type="text" id="emb-footer-icon" class="form-input" placeholder="https://..." oninput="renderEmbedLivePreview()">
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
+                  <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-dim);cursor:pointer;">
+                    <input type="checkbox" id="emb-timestamp" onchange="renderEmbedLivePreview()"> Hiện Timestamp
+                  </label>
+                  <button type="button" class="btn-primary" style="padding:8px 18px;" onclick="saveEmbedFromWeb()">💾 Lưu Embed Này</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="form-label" style="margin-bottom:8px;">Xem Trước Trực Tiếp (Discord Preview)</div>
+                <div id="emb-live-preview" style="background:#313338;border-radius:8px;padding:14px;border:1px solid rgba(255,255,255,0.08);"></div>
+
+                <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+                  <label class="form-label">Gửi Embed Này Trực Tiếp Ra Kênh Discord</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <select id="emb-send-channel" class="form-input" style="flex:1;">
+                      <option value="">-- Chọn kênh văn bản --</option>
+                    </select>
+                    <button type="button" class="btn-primary" style="padding:9px 14px;white-space:nowrap;" onclick="sendEmbedToDiscordNow()">📤 Gửi Ngay</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- TAB 9D: TICKET SYSTEM V2                              -->
+        <!-- ===================================================== -->
+        <div id="cfg-pane-tickets" class="tab-pane">
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(16, 185, 129, 0.12);color:#10b981;border-color:rgba(16, 185, 129, 0.3);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <h3 class="config-card-title">Cấu Hình Hệ Thống Ticket v2</h3>
+                <p class="config-card-desc">Thiết lập danh mục mở/đóng, kênh lưu Transcript HTML &amp; Đánh giá sao, quyền Staff và giới hạn mở ticket.</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Category Chứa Ticket Mở</label>
+                <select id="tk-category" class="form-input" onchange="onTicketV2ConfigChange()">
+                  <option value="">-- Mặc định (Ngoài cùng) --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category Chứa Ticket Đã Đóng</label>
+                <select id="tk-closed-category" class="form-input" onchange="onTicketV2ConfigChange()">
+                  <option value="">-- Giữ nguyên danh mục --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kênh Log &amp; Transcript HTML</label>
+                <select id="tk-log-channel" class="form-input" onchange="onTicketV2ConfigChange()">
+                  <option value="">-- Chọn kênh Log --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Role Hỗ Trợ Mặc Định (Staff)</label>
+                <select id="tk-support-role" class="form-input" onchange="onTicketV2ConfigChange()">
+                  <option value="">-- Chọn Role Staff --</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tối Đa Ticket Mở / Người</label>
+                <input type="number" id="tk-max-open" class="form-input" min="1" max="10" value="1" oninput="onTicketV2ConfigChange()">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Chế Độ Claim (Nhận Xử Lý)</label>
+                <select id="tk-claim-mode" class="form-input" onchange="onTicketV2ConfigChange()">
+                  <option value="NOTIFY">Notify (Thông báo Staff đã nhận)</option>
+                  <option value="LOCK_OTHERS">Lock Others (Khóa Staff khác nhắn)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Định Dạng Tên Kênh</label>
+                <input type="text" id="tk-naming-format" class="form-input" value="ticket-{number}" oninput="onTicketV2ConfigChange()">
+              </div>
+              <div class="form-group" style="display:flex;align-items:center;padding-top:22px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-dim);cursor:pointer;">
+                  <input type="checkbox" id="tk-dm-transcript" checked onchange="onTicketV2ConfigChange()"> DM Transcript HTML + Đánh giá ⭐
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-card">
+            <div class="config-card-header">
+              <div class="config-card-icon" style="background:rgba(88, 101, 242, 0.14);color:#818cf8;border-color:rgba(88, 101, 242, 0.35);">
+                <svg style="width:22px;height:22px;flex-shrink:0;" viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+              </div>
+              <div style="flex:1;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                  <h3 class="config-card-title">Quản Lý Bảng Mở Ticket (Multi-Panel &amp; Form Modal)</h3>
+                  <button type="button" class="btn-secondary" style="padding:6px 12px;font-size:0.8rem;" onclick="newTicketPanelWeb()">➕ Tạo Panel Mới</button>
+                </div>
+                <p class="config-card-desc">Tạo nhiều bảng Ticket dạng Nút bấm hoặc Dropdown Select, cấu hình câu hỏi Modal trước khi mở rồi gửi trực tiếp vào kênh Discord.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Các Panel Đã Tạo (<span id="tkp-count-badge">0</span>)</label>
+              <div id="tkp-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Tên Panel (ID định danh)</label>
+                <input type="text" id="tkp-name" class="form-input" placeholder="VD: hotro, muahang">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kiểu Giao Diện</label>
+                <select id="tkp-style" class="form-input">
+                  <option value="BUTTONS">Nút Bấm (Buttons)</option>
+                  <option value="SELECT">Menu Thả Xuống (Dropdown Select)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Màu Embed Panel</label>
+                <input type="color" id="tkp-color" class="form-input" style="height:40px;padding:4px;" value="#5865F2">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tiêu Đề Panel</label>
+              <input type="text" id="tkp-title" class="form-input" value="🎫 Trung Tâm Hỗ Trợ">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mô Tả Panel</label>
+              <textarea id="tkp-desc" class="form-input" rows="2">Chọn chuyên mục bên dưới để tạo phòng hỗ trợ 1-1 cùng đội ngũ Staff.</textarea>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-group">
+                <label class="form-label">Ảnh Banner Panel (URL tùy chọn)</label>
+                <input type="text" id="tkp-image" class="form-input" placeholder="https://...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Footer Panel (tùy chọn)</label>
+                <input type="text" id="tkp-footer" class="form-input" placeholder="HaruMod Ticket v2">
+              </div>
+            </div>
+
+            <!-- Options Builder inside Panel -->
+            <div style="margin-top:10px;padding:14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+              <div class="form-label" style="margin-bottom:10px;">Thêm / Chỉnh Sửa Nút Mở Ticket Trong Panel Này</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Nhãn Nút / Mục (Label)</label>
+                  <input type="text" id="tkp-opt-label" class="form-input" placeholder="VD: Hỗ Trợ Chung">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Emoji</label>
+                  <input type="text" id="tkp-opt-emoji" class="form-input" placeholder="🎫">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Màu Nút (Buttons)</label>
+                  <select id="tkp-opt-style" class="form-input">
+                    <option value="PRIMARY">Xanh dương (Primary)</option>
+                    <option value="SUCCESS">Xanh lá (Success)</option>
+                    <option value="SECONDARY">Xám (Secondary)</option>
+                    <option value="DANGER">Đỏ (Danger)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Mô Tả (Dropdown)</label>
+                  <input type="text" id="tkp-opt-desc" class="form-input" placeholder="Mô tả ngắn cho mục này">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category Riêng (tùy chọn)</label>
+                  <select id="tkp-opt-category" class="form-input">
+                    <option value="">-- Theo cấu hình chung --</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Staff Role Riêng (tùy chọn)</label>
+                  <select id="tkp-opt-role" class="form-input">
+                    <option value="">-- Theo cấu hình chung --</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div class="form-group">
+                  <label class="form-label">Tin Nhắn Chào Trong Ticket (tùy chọn)</label>
+                  <input type="text" id="tkp-opt-welcome" class="form-input" placeholder="Chào {user}, Staff sẽ sớm hỗ trợ bạn!">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Câu Hỏi Form Modal (ngăn cách bằng |)</label>
+                  <input type="text" id="tkp-opt-questions" class="form-input" placeholder="VD: Vấn đề gặp phải? | Mã đơn hàng (nếu có)?">
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="btn-secondary" style="padding:7px 14px;" onclick="addOptionToActivePanel()">➕ Thêm Nút / Mục Vào Panel</button>
+              </div>
+              <div id="tkp-options-list" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;">
+              <button type="button" class="btn-secondary" style="padding:9px 16px;" onclick="saveActiveTicketPanelWeb()">💾 Lưu Panel Vào Danh Sách</button>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <select id="tkp-send-channel" class="form-input" style="min-width:220px;">
+                  <option value="">-- Chọn kênh gửi Panel --</option>
+                </select>
+                <button type="button" class="btn-primary" style="padding:9px 16px;" onclick="sendTicketPanelToDiscordNow()">📤 Lưu &amp; Gửi Panel Ra Discord Ngay</button>
+              </div>
             </div>
           </div>
         </div>
@@ -10722,6 +11152,9 @@
         "sideRoles": "Quản Lý Vai Trò",
         "sideReactionRoles": "Reaction Roles",
         "sideWelcome": "Tin Nhắn Chào Mừng",
+        "sideAutoresponder": "Autoresponder & AFK",
+        "sideEmbeds": "Embed Builder",
+        "sideTickets": "Ticket System v2",
         "navGroupSystem": "HỆ THỐNG & CÔNG CỤ",
         "sideVariables": "Biến Tự Động ({...})",
         "sideSimulator": "Giả Lập Bộ Lọc",
@@ -10863,7 +11296,7 @@
         btnClearHistory: "Xóa lịch sử",
         modulesTitle: "TẤT CẢ CHỨC NĂNG & LỆNH BẬT / TẮT (ALL BOT MODULES & COMMANDS)",
         modulesSub: "Chỉ cần gạt công tắc để Bật/Tắt module hoặc bấm vào card để mở cấu hình chi tiết & xem danh sách lệnh.",
-        filterAll: "Tất cả (9)",
+        filterAll: "Tất cả (12)",
         filterSecurity: "Bảo vệ & Auto-Mod",
         filterMod: "Kiểm duyệt",
         filterAdmin: "Quản trị",
@@ -11046,6 +11479,9 @@
         "sideRoles": "Role Management",
         "sideReactionRoles": "Reaction Roles",
         "sideWelcome": "Welcome & Goodbyes",
+        "sideAutoresponder": "Autoresponder & AFK",
+        "sideEmbeds": "Embed Builder",
+        "sideTickets": "Ticket System v2",
         "navGroupSystem": "SYSTEM & TOOLS",
         "sideVariables": "Variables ({...})",
         "sideSimulator": "Live Filter Tester",
@@ -11187,7 +11623,7 @@
         btnClearHistory: "Clear History",
         modulesTitle: "ALL BOT MODULES & COMMANDS",
         modulesSub: "Toggle switches to enable or disable features. Click any card for detailed configuration & command syntax.",
-        filterAll: "All (9)",
+        filterAll: "All (12)",
         filterSecurity: "Security & Auto-Mod",
         filterMod: "Moderation",
         filterAdmin: "Administration",
@@ -12090,6 +12526,9 @@
       slowmode: "Slowmode & Khóa kênh",
       chat: "Trò chuyện kênh trực tiếp",
       welcome: "Chào mừng & Tự động gán quyền",
+      autoresponder: "Autoresponder & AFK",
+      embeds: "Embed Builder & Gửi Embed",
+      tickets: "Hệ Thống Ticket v2",
       roles: "Quản lý Role & Quyền",
       reactionroles: "Reaction Roles",
       logs: "Action Log",
@@ -12400,6 +12839,9 @@
       if (tabKey === "automod" && typeof renderAutomodRules === "function") renderAutomodRules();
       if (tabKey === "roles" && typeof renderRoleManagementUI === "function") renderRoleManagementUI();
       if (tabKey === "reactionroles" && typeof renderReactionRolesTable === "function") renderReactionRolesTable();
+      if (tabKey === "autoresponder" && typeof renderAutorespondersUI === "function") renderAutorespondersUI();
+      if (tabKey === "embeds" && typeof renderEmbedBuilderUI === "function") renderEmbedBuilderUI();
+      if (tabKey === "tickets" && typeof renderTicketV2UI === "function") renderTicketV2UI();
       if (tabKey === "variables" && typeof renderVariablesGuide === "function") renderVariablesGuide();
       if (typeof applyGlobalDomTranslation === "function") applyGlobalDomTranslation(activeLang);
 
@@ -12798,9 +13240,17 @@
           welcomeEnabled: document.getElementById("cfg-welcome-enable") ? document.getElementById("cfg-welcome-enable").checked : false,
           welcomeChannel: document.getElementById("cfg-welcome-channel")?.value || "",
           welcomeMessage: document.getElementById("cfg-welcome-msg")?.value || "",
+          dmOnJoinEnabled: document.getElementById("cfg-welcome-dm-enable") ? document.getElementById("cfg-welcome-dm-enable").checked : false,
+          dmOnJoinMessage: document.getElementById("cfg-welcome-dm-msg")?.value || "",
           goodbyeEnabled: document.getElementById("cfg-goodbye-enable") ? document.getElementById("cfg-goodbye-enable").checked : false,
           goodbyeChannel: document.getElementById("cfg-goodbye-channel")?.value || "",
           goodbyeMessage: document.getElementById("cfg-goodbye-msg")?.value || ""
+        },
+        autoresponders: typeof getAutorespondersForSave === "function" ? getAutorespondersForSave() : [],
+        savedEmbeds: typeof getSavedEmbedsForSave === "function" ? getSavedEmbedsForSave() : [],
+        ticketV2: typeof getTicketV2ForSave === "function" ? getTicketV2ForSave() : null,
+        afkSettings: {
+          noticeDeleteSeconds: Math.max(2, Math.min(60, parseInt(document.getElementById("cfg-afk-delete-sec")?.value || "5", 10) || 5))
         },
         reactionRoles: typeof getReactionRolesForSave === "function" ? getReactionRolesForSave() : [],
         roleManagement: typeof getRoleManagementConfigForSave === "function" ? getRoleManagementConfigForSave() : null,
@@ -12948,6 +13398,12 @@
         if (typeof wCfg.welcomeMessage === "string" && document.getElementById("cfg-welcome-msg")) {
           document.getElementById("cfg-welcome-msg").value = wCfg.welcomeMessage;
         }
+        if (document.getElementById("cfg-welcome-dm-enable")) {
+          document.getElementById("cfg-welcome-dm-enable").checked = typeof wCfg.dmOnJoinEnabled === "boolean" ? wCfg.dmOnJoinEnabled : false;
+        }
+        if (typeof wCfg.dmOnJoinMessage === "string" && document.getElementById("cfg-welcome-dm-msg")) {
+          document.getElementById("cfg-welcome-dm-msg").value = wCfg.dmOnJoinMessage;
+        }
         if (document.getElementById("cfg-goodbye-enable")) {
           document.getElementById("cfg-goodbye-enable").checked = typeof wCfg.goodbyeEnabled === "boolean" ? wCfg.goodbyeEnabled : false;
         }
@@ -12956,6 +13412,18 @@
         }
         if (typeof wCfg.goodbyeMessage === "string" && document.getElementById("cfg-goodbye-msg")) {
           document.getElementById("cfg-goodbye-msg").value = wCfg.goodbyeMessage;
+        }
+        if (typeof applyAutorespondersFromCloud === "function") {
+          applyAutorespondersFromCloud(cfg.autoresponders);
+        }
+        if (typeof applySavedEmbedsFromCloud === "function") {
+          applySavedEmbedsFromCloud(cfg.savedEmbeds);
+        }
+        if (typeof applyTicketV2FromCloud === "function") {
+          applyTicketV2FromCloud(cfg.ticketV2);
+        }
+        if (cfg.afkSettings && typeof cfg.afkSettings.noticeDeleteSeconds === "number" && document.getElementById("cfg-afk-delete-sec")) {
+          document.getElementById("cfg-afk-delete-sec").value = String(cfg.afkSettings.noticeDeleteSeconds);
         }
         if (Array.isArray(cfg.autoDelete) && typeof autoDeleteRules !== "undefined") {
           autoDeleteRules = JSON.parse(JSON.stringify(cfg.autoDelete));
@@ -13107,7 +13575,12 @@
           if (document.getElementById("cfg-switch-autoban")) document.getElementById("cfg-switch-autoban").checked = false;
           if (document.getElementById("cfg-switch-autodelete")) document.getElementById("cfg-switch-autodelete").checked = false;
           if (document.getElementById("cfg-welcome-enable")) document.getElementById("cfg-welcome-enable").checked = false;
+          if (document.getElementById("cfg-welcome-dm-enable")) document.getElementById("cfg-welcome-dm-enable").checked = false;
           if (document.getElementById("cfg-goodbye-enable")) document.getElementById("cfg-goodbye-enable").checked = false;
+          if (document.getElementById("cfg-afk-delete-sec")) document.getElementById("cfg-afk-delete-sec").value = "5";
+          if (typeof applyAutorespondersFromCloud === "function") applyAutorespondersFromCloud([]);
+          if (typeof applySavedEmbedsFromCloud === "function") applySavedEmbedsFromCloud([]);
+          if (typeof applyTicketV2FromCloud === "function") applyTicketV2FromCloud(null);
           if (typeof autobanRules !== "undefined") { autobanRules = []; if (typeof renderAutobanRules === "function") renderAutobanRules(); }
           if (typeof autoDeleteRules !== "undefined") { autoDeleteRules = []; if (typeof renderAutoDeleteRules === "function") renderAutoDeleteRules(); }
           if (typeof autoPurgeJobs !== "undefined") { autoPurgeJobs = []; if (typeof renderAutoPurgeJobs === "function") renderAutoPurgeJobs(); }
@@ -13653,6 +14126,9 @@
         roles: "Quản lý Role & Quyền",
         reactionroles: "Reaction Roles",
         welcome: "Chào mừng & Tự động gán quyền",
+        autoresponder: "Autoresponder & AFK",
+        embeds: "Embed Builder & Gửi Embed",
+        tickets: "Hệ Thống Ticket v2",
         variables: "Danh Sách Biến Tự Động ({...})",
         sim: "Live Filter Tester",
         sync: "Đồng bộ Discord Real-time"
@@ -13673,6 +14149,9 @@
         roles: "Role Management",
         reactionroles: "Reaction Roles",
         welcome: "Welcome & Goodbyes",
+        autoresponder: "Autoresponder & AFK",
+        embeds: "Embed Builder",
+        tickets: "Ticket System v2",
         variables: "Variables & Placeholders ({...})",
         sim: "Live Filter Tester",
         sync: "Discord Real-time Sync"
@@ -13711,6 +14190,9 @@
         "cfg-dash-updates-channel",
         "rm-booster-channel-id",
         "rr-channel",
+        "emb-send-channel",
+        "tk-log-channel",
+        "tkp-send-channel",
         "chat-channel-select"
       ];
 
@@ -13719,7 +14201,7 @@
         if (!el) return;
         const curVal = el.value;
         el.innerHTML = id === "chat-channel-select" ? "" : '<option value="">Select Channel..</option>';
-        const listForSelect = (id === "chat-channel-select" || id === "hp-add-channel" || id === "cfg-honeypot-channel" || id === "rr-channel" || id === "rm-booster-channel-id")
+        const listForSelect = (id === "chat-channel-select" || id === "hp-add-channel" || id === "cfg-honeypot-channel" || id === "rr-channel" || id === "rm-booster-channel-id" || id === "emb-send-channel" || id === "tk-log-channel" || id === "tkp-send-channel")
           ? channels.filter(c => c.type === 0 || c.type === 5)
           : channels;
         listForSelect.forEach(ch => {
@@ -13736,6 +14218,21 @@
           el.value = defCh.id;
           activeChatChannelId = defCh.id;
         }
+      });
+
+      // Populate category-only dropdowns (Discord type 4)
+      ["tk-category", "tk-closed-category", "tkp-opt-category"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const curVal = el.value;
+        el.innerHTML = '<option value="">-- Mặc định / Không chọn --</option>';
+        channels.filter(c => c.type === 4).forEach(cat => {
+          const opt = document.createElement("option");
+          opt.value = cat.id;
+          opt.textContent = "📁 " + cat.name;
+          el.appendChild(opt);
+        });
+        if (curVal) el.value = curVal;
       });
 
       // Select default #staff-log or #staff if not set
@@ -13761,7 +14258,9 @@
         "rm-voice-role-id",
         "rm-booster-role-id",
         "rm-rank-role-picker",
-        "rm-quick-role-id"
+        "rm-quick-role-id",
+        "tk-support-role",
+        "tkp-opt-role"
       ];
       roleSelectIds.forEach(id => {
         const el = document.getElementById(id);
@@ -14235,7 +14734,10 @@
       const amOn = Boolean(automodConfig.enabled);
       const hpOn = Boolean(honeypotConfig.enabled) || Boolean(antiNukeConfig.enabled);
       const ladOn = Boolean(sanctionLadderConfig.enabled);
-      const welOn = Boolean(document.getElementById("cfg-welcome-enable")?.checked) || Boolean(document.getElementById("cfg-goodbye-enable")?.checked);
+      const welOn = Boolean(document.getElementById("cfg-welcome-enable")?.checked) || Boolean(document.getElementById("cfg-welcome-dm-enable")?.checked) || Boolean(document.getElementById("cfg-goodbye-enable")?.checked);
+      const arOn = typeof autorespondersConfig !== "undefined" && Array.isArray(autorespondersConfig) && autorespondersConfig.length > 0;
+      const embOn = typeof savedEmbedsConfig !== "undefined" && Array.isArray(savedEmbedsConfig) && savedEmbedsConfig.length > 0;
+      const tkOn = typeof ticketV2Config !== "undefined" && Boolean((ticketV2Config.panels && ticketV2Config.panels.length > 0) || ticketV2Config.config?.categoryId || ticketV2Config.config?.logChannelId);
       const rrOn = typeof reactionRolesConfig !== "undefined" && Array.isArray(reactionRolesConfig) && reactionRolesConfig.length > 0;
       const rmOn = typeof roleMgmtConfig !== "undefined" && Boolean(
         roleMgmtConfig.rolePersistEnabled ||
@@ -14255,6 +14757,9 @@
       setPill("nav-st-roles", rmOn);
       setPill("nav-st-reactionroles", rrOn);
       setPill("nav-st-welcome", welOn);
+      setPill("nav-st-autoresponder", arOn);
+      setPill("nav-st-embeds", embOn);
+      setPill("nav-st-tickets", tkOn);
 
       if (document.getElementById("cfg-automod-active")) document.getElementById("cfg-automod-active").checked = amOn;
       if (document.getElementById("cfg-honeypot-active")) document.getElementById("cfg-honeypot-active").checked = Boolean(honeypotConfig.enabled);
@@ -15149,15 +15654,54 @@
       {
         id: "welcome",
         category: "admin",
-        name_en: "Welcome & Goodbyes",
-        name_vi: "Tin Nhắn Chào Mừng & Tạm Biệt",
+        name_en: "Greeting, DM & Goodbyes",
+        name_vi: "Lời Chào Greeting, DM & Tạm Biệt",
         badge_en: "Member Flow",
         badge_vi: "Thành Viên",
-        desc_en: "Beautiful greeting cards with dynamic tokens {user}, {server}, {member_count} and custom departure farewell alerts.",
-        desc_vi: "Gửi thông báo chào đón người mới gia nhập với biến {user}, {server}, {member_count} và thông báo khi rời đi.",
-        cmds: ["welcome", "goodbye", "welcometest"],
+        desc_en: "Greeting cards, DM on join & farewell alerts with {embed:name}, {user}, {server} and live test.",
+        desc_vi: "Chào mừng, nhắn DM khi vào & tạm biệt hỗ trợ {embed:tên}, biến động và gửi thử ngay.",
+        cmds: ["greeting", "goodbye", "afk"],
         tab: "welcome",
         icon: '<svg style="width:22px;height:22px;fill:#34d399;" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>'
+      },
+      {
+        id: "autoresponder",
+        category: "admin",
+        name_en: "Autoresponder & AFK",
+        name_vi: "Autoresponder (Mimu) & AFK 5s",
+        badge_en: "Smart Triggers",
+        badge_vi: "Tự Động Trả Lời",
+        desc_en: "Keyword auto-replies with Exact/Contains/Starts/Ends modes, {embed:name} support & 5s AFK ping auto-delete.",
+        desc_vi: "Trả lời từ khóa 4 chế độ (hỗ trợ {embed:tên}), nhắc lịch cá nhân & báo AFK tự xóa sau 5 giây.",
+        cmds: ["autoresponder", "afk", "reminders", "reset"],
+        tab: "autoresponder",
+        icon: '<svg style="width:22px;height:22px;fill:#38bdf8;" viewBox="0 0 24 24"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>'
+      },
+      {
+        id: "embeds",
+        category: "utility",
+        name_en: "Embed Builder & ImageLink",
+        name_vi: "Embed Builder & ImageLink",
+        badge_en: "Visual Designer",
+        badge_vi: "Thiết Kế Embed",
+        desc_en: "Visual Discord Embed builder with live preview, {embed:name} reuse & direct channel sending.",
+        desc_vi: "Thiết kế Embed trực quan xem trước theo thời gian thực, lưu dùng lại bằng {embed:tên} hoặc gửi ngay.",
+        cmds: ["embed", "imagelink", "reset"],
+        tab: "embeds",
+        icon: '<svg style="width:22px;height:22px;fill:#c084fc;" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>'
+      },
+      {
+        id: "tickets",
+        category: "admin",
+        name_en: "Ticket System v2",
+        name_vi: "Hệ Thống Ticket v2 Đầy Đủ",
+        badge_en: "Support Suite",
+        badge_vi: "Ticket v2",
+        desc_en: "Multi-panel buttons/selects, pre-ticket modals, claim/unclaim, HTML transcripts & 1-5 star ratings.",
+        desc_vi: "Đa bảng mở Ticket, câu hỏi Modal, Claim/Unclaim, xuất Transcript HTML & đánh giá 1-5 sao.",
+        cmds: ["ticket setup", "ticket panel", "ticket stats"],
+        tab: "tickets",
+        icon: '<svg style="width:22px;height:22px;fill:#10b981;" viewBox="0 0 24 24"><path d="M22 10V6c0-1.11-.9-2-2-2H4c-1.1 0-1.99.89-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2z"/></svg>'
       },
       {
         id: "roles",
@@ -18025,6 +18569,726 @@
     }
 
     // =========================================================
+    // AUTORESPONDER, EMBED BUILDER, WELCOME TEST & TICKET V2
+    // =========================================================
+    let autorespondersConfig = [];
+    let editingArIndex = -1;
+    let savedEmbedsConfig = [];
+    let activeSavedEmbedName = "";
+    let ticketV2Config = createDefaultTicketV2Config();
+    let activeTicketPanelIndex = 0;
+
+    function createDefaultTicketV2Config() {
+      return {
+        config: {
+          categoryId: "",
+          closedCategoryId: "",
+          logChannelId: "",
+          supportRoleIds: [],
+          maxOpenPerUser: 1,
+          dmTranscript: true,
+          claimMode: "NOTIFY",
+          namingFormat: "ticket-{number}"
+        },
+        panels: []
+      };
+    }
+
+    function normalizeWebKey(raw) {
+      return String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    }
+
+    function replaceDashboardVars(text, guildOverride = null) {
+      let s = String(text || "").replace(/\\n/g, "\n");
+      const g = guildOverride || (typeof cachedGuilds !== "undefined" ? cachedGuilds.find(x => x.id === currentGuildId) : null);
+      const u = typeof currentUser !== "undefined" && currentUser ? currentUser : { id: "0", username: "Haruki", global_name: "Haruki" };
+      const uName = u.username || "Member";
+      const dName = u.global_name || uName;
+      const gName = (g && g.name) ? g.name : "Garden Of Dream";
+      const gCount = (g && g.approximate_member_count) ? String(g.approximate_member_count) : "500";
+      s = s.replace(/\{mention\}|\{user_mention\}|\{user\}/gi, `<@${u.id}>`);
+      s = s.replace(/\{user_name\}|\{username\}/gi, uName);
+      s = s.replace(/\{user_tag\}|\{user\(proper\)\}/gi, uName);
+      s = s.replace(/\{user_nick\}|\{display_name\}/gi, dName);
+      s = s.replace(/\{user_id\}|\{user\(id\)\}/gi, u.id);
+      s = s.replace(/\{server\}|\{server_name\}/gi, gName);
+      s = s.replace(/\{member_count\}|\{membercount\}|\{server_membercount\}/gi, gCount);
+      s = s.replace(/\{member_count_ord\}/gi, `${gCount}th`);
+      return s;
+    }
+
+    function buildDiscordEmbedPayloadObj(emb, applyVars = true) {
+      if (!emb) return { description: "\u200b", color: 0x5865f2 };
+      const tr = (v) => applyVars ? replaceDashboardVars(v) : String(v || "");
+      const hex = String(emb.color || "#5865F2").replace(/^#/, "");
+      const colorInt = /^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : 0x5865f2;
+      const out = { color: colorInt };
+      if (emb.title && emb.title.trim()) out.title = tr(emb.title).slice(0, 256);
+      if (emb.description && emb.description.trim()) out.description = tr(emb.description).slice(0, 4096);
+      if (emb.authorName && emb.authorName.trim()) {
+        out.author = { name: tr(emb.authorName).slice(0, 256) };
+        if (emb.authorIcon && /^https?:\/\//i.test(emb.authorIcon.trim())) out.author.icon_url = emb.authorIcon.trim();
+        if (emb.authorUrl && /^https?:\/\//i.test(emb.authorUrl.trim())) out.author.url = emb.authorUrl.trim();
+      }
+      if (emb.footerText && emb.footerText.trim()) {
+        out.footer = { text: tr(emb.footerText).slice(0, 2048) };
+        if (emb.footerIcon && /^https?:\/\//i.test(emb.footerIcon.trim())) out.footer.icon_url = emb.footerIcon.trim();
+      }
+      if (emb.imageUrl && /^https?:\/\//i.test(emb.imageUrl.trim())) out.image = { url: emb.imageUrl.trim() };
+      if (emb.thumbnailUrl && /^https?:\/\//i.test(emb.thumbnailUrl.trim())) out.thumbnail = { url: emb.thumbnailUrl.trim() };
+      if (emb.timestamp) out.timestamp = new Date().toISOString();
+      if (!out.title && !out.description && !out.author && !out.footer && !out.image && !out.thumbnail) {
+        out.description = "\u200b";
+      }
+      return out;
+    }
+
+    function resolveWebEmbedTags(rawText) {
+      const matches = [...String(rawText || "").matchAll(/\{embed:([a-zA-Z0-9_-]+)\}/gi)];
+      const embeds = [];
+      for (const m of matches) {
+        if (embeds.length >= 10) break;
+        const found = savedEmbedsConfig.find(e => e.name.toLowerCase() === m[1].toLowerCase());
+        if (found) embeds.push(buildDiscordEmbedPayloadObj(found, true));
+      }
+      const stripped = String(rawText || "").replace(/\{embed:[a-zA-Z0-9_-]+\}/gi, "").trim();
+      const content = stripped ? replaceDashboardVars(stripped) : undefined;
+      return { content: content || (embeds.length === 0 ? replaceDashboardVars(rawText) : undefined), embeds };
+    }
+
+    async function sendWelcomeTestToDiscord(kind) {
+      if (!currentGuildId) {
+        showToast("Vui lòng chọn server trước!", "warning");
+        return;
+      }
+      const chEl = document.getElementById(kind === "goodbye" ? "cfg-goodbye-channel" : "cfg-welcome-channel");
+      const msgEl = document.getElementById(kind === "goodbye" ? "cfg-goodbye-msg" : "cfg-welcome-msg");
+      const channelId = chEl ? chEl.value : "";
+      const rawMsg = msgEl ? msgEl.value.trim() : "";
+      if (!channelId) {
+        showToast(`Vui lòng chọn kênh ${kind === "goodbye" ? "Goodbye" : "Greeting"} trước!`, "warning");
+        return;
+      }
+      if (!rawMsg) {
+        showToast("Nội dung tin nhắn đang trống!", "warning");
+        return;
+      }
+      const resolved = resolveWebEmbedTags(rawMsg);
+      const body = {};
+      if (resolved.content) body.content = resolved.content.slice(0, 2000);
+      if (resolved.embeds && resolved.embeds.length > 0) body.embeds = resolved.embeds;
+      const res = await DiscordAPI.request(`/channels/${channelId}/messages`, "POST", body);
+      if (res.ok) {
+        showToast(`✅ Đã gửi tin nhắn test ${kind === "goodbye" ? "Goodbye" : "Greeting"} vào Discord!`, "success");
+      } else {
+        showToast(`❌ Gửi test thất bại: ${res.error || "Bot thiếu quyền gửi tin"}`, "danger");
+      }
+    }
+
+    // --- Autoresponder Web State & CRUD ---
+    function getAutorespondersForSave() {
+      return Array.isArray(autorespondersConfig) ? JSON.parse(JSON.stringify(autorespondersConfig)) : [];
+    }
+
+    function applyAutorespondersFromCloud(arr) {
+      autorespondersConfig = Array.isArray(arr)
+        ? arr.map((r, i) => ({
+            id: r?.id || `ar_${i}`,
+            trigger: String(r?.trigger || "").trim(),
+            response: String(r?.response || "").trim(),
+            matchType: ["EXACT", "CONTAINS", "STARTS_WITH", "ENDS_WITH"].includes(String(r?.matchType || "").toUpperCase())
+              ? String(r.matchType).toUpperCase()
+              : "CONTAINS",
+            replyInDm: Boolean(r?.replyInDm)
+          })).filter(r => r.trigger && r.response)
+        : [];
+      editingArIndex = -1;
+      renderAutorespondersUI();
+    }
+
+    function renderAutorespondersUI() {
+      const box = document.getElementById("ar-rules-list");
+      const badge = document.getElementById("ar-count-badge");
+      if (badge) badge.textContent = String(autorespondersConfig.length);
+      if (!box) return;
+      if (autorespondersConfig.length === 0) {
+        box.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);border:1px dashed rgba(255,255,255,0.12);border-radius:10px;">Chưa có autoresponder nào. Thêm từ khóa ở phía trên rồi bấm Lưu Cấu Hình!</div>`;
+        return;
+      }
+      box.innerHTML = autorespondersConfig.map((r, idx) => `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="sec-pill active" style="font-size:0.7rem;">${escapeHtml(r.matchType)}</span>
+              ${r.replyInDm ? '<span class="sec-pill" style="font-size:0.7rem;background:rgba(99,102,241,0.18);color:#a5b4fc;">DM</span>' : ''}
+              <code style="font-weight:700;color:#34d399;">${escapeHtml(r.trigger)}</code>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-dim);word-break:break-word;">${escapeHtml(r.response).slice(0, 140)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.78rem;" onclick="editAutoresponderWeb(${idx})">✏️ Sửa</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.78rem;color:#f87171;" onclick="deleteAutoresponderWeb(${idx})">🗑️ Xóa</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addOrUpdateAutoresponder() {
+      const trigEl = document.getElementById("ar-input-trigger");
+      const modeEl = document.getElementById("ar-input-matchmode");
+      const repEl = document.getElementById("ar-input-reply");
+      const dmEl = document.getElementById("ar-input-dm");
+      const trigger = (trigEl?.value || "").trim();
+      const response = (repEl?.value || "").trim();
+      const matchType = modeEl?.value || "CONTAINS";
+      const replyInDm = Boolean(dmEl?.checked);
+
+      if (!trigger || !response) {
+        showToast("Vui lòng nhập đầy đủ từ khóa Trigger và nội dung Reply!", "warning");
+        return;
+      }
+
+      if (editingArIndex >= 0 && editingArIndex < autorespondersConfig.length) {
+        autorespondersConfig[editingArIndex] = { ...autorespondersConfig[editingArIndex], trigger, response, matchType, replyInDm };
+        showToast(`✅ Đã cập nhật autoresponder "${trigger}"! Bấm Lưu để đồng bộ lên Bot.`, "success");
+      } else {
+        autorespondersConfig.push({ id: `ar_${Date.now()}`, trigger, response, matchType, replyInDm });
+        showToast(`✅ Đã thêm autoresponder "${trigger}"! Bấm Lưu để đồng bộ lên Bot.`, "success");
+      }
+      cancelEditAutoresponder();
+      renderAutorespondersUI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function editAutoresponderWeb(idx) {
+      const item = autorespondersConfig[idx];
+      if (!item) return;
+      editingArIndex = idx;
+      if (document.getElementById("ar-input-trigger")) document.getElementById("ar-input-trigger").value = item.trigger;
+      if (document.getElementById("ar-input-matchmode")) document.getElementById("ar-input-matchmode").value = item.matchType;
+      if (document.getElementById("ar-input-reply")) document.getElementById("ar-input-reply").value = item.response;
+      if (document.getElementById("ar-input-dm")) document.getElementById("ar-input-dm").checked = Boolean(item.replyInDm);
+      if (document.getElementById("ar-btn-save")) document.getElementById("ar-btn-save").textContent = "💾 Cập Nhật Autoresponder";
+      if (document.getElementById("ar-btn-cancel-edit")) document.getElementById("ar-btn-cancel-edit").style.display = "inline-flex";
+    }
+
+    function cancelEditAutoresponder() {
+      editingArIndex = -1;
+      if (document.getElementById("ar-input-trigger")) document.getElementById("ar-input-trigger").value = "";
+      if (document.getElementById("ar-input-reply")) document.getElementById("ar-input-reply").value = "";
+      if (document.getElementById("ar-input-dm")) document.getElementById("ar-input-dm").checked = false;
+      if (document.getElementById("ar-btn-save")) document.getElementById("ar-btn-save").textContent = "➕ Thêm Autoresponder";
+      if (document.getElementById("ar-btn-cancel-edit")) document.getElementById("ar-btn-cancel-edit").style.display = "none";
+    }
+
+    function deleteAutoresponderWeb(idx) {
+      autorespondersConfig.splice(idx, 1);
+      if (editingArIndex === idx) cancelEditAutoresponder();
+      renderAutorespondersUI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function resetAllAutorespondersWeb() {
+      if (autorespondersConfig.length === 0) return;
+      if (!confirm(`Bạn có chắc muốn xóa toàn bộ ${autorespondersConfig.length} autoresponder?`)) return;
+      autorespondersConfig = [];
+      cancelEditAutoresponder();
+      renderAutorespondersUI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+      showToast("🧹 Đã xóa toàn bộ autoresponder. Bấm Lưu để áp dụng lên Bot!", "warning");
+    }
+
+    // --- Saved Embed Builder State & UI ---
+    function getSavedEmbedsForSave() {
+      return Array.isArray(savedEmbedsConfig) ? JSON.parse(JSON.stringify(savedEmbedsConfig)) : [];
+    }
+
+    function applySavedEmbedsFromCloud(arr) {
+      savedEmbedsConfig = Array.isArray(arr)
+        ? arr.map(e => ({
+            name: normalizeWebKey(e?.name),
+            title: e?.title || "",
+            description: e?.description || "",
+            color: e?.color || "#5865F2",
+            authorName: e?.authorName || "",
+            authorIcon: e?.authorIcon || "",
+            authorUrl: e?.authorUrl || "",
+            footerText: e?.footerText || "",
+            footerIcon: e?.footerIcon || "",
+            imageUrl: e?.imageUrl || "",
+            thumbnailUrl: e?.thumbnailUrl || "",
+            timestamp: Boolean(e?.timestamp)
+          })).filter(e => e.name)
+        : [];
+      if (savedEmbedsConfig.length > 0 && !savedEmbedsConfig.some(e => e.name === activeSavedEmbedName)) {
+        loadSavedEmbedIntoWebForm(savedEmbedsConfig[0].name);
+      }
+      renderEmbedBuilderUI();
+    }
+
+    function readEmbedFormValues() {
+      return {
+        name: normalizeWebKey(document.getElementById("emb-name")?.value || ""),
+        color: document.getElementById("emb-color")?.value || "#5865F2",
+        title: document.getElementById("emb-title")?.value || "",
+        description: document.getElementById("emb-desc")?.value || "",
+        authorName: document.getElementById("emb-author-name")?.value || "",
+        authorIcon: document.getElementById("emb-author-icon")?.value || "",
+        authorUrl: "",
+        imageUrl: document.getElementById("emb-image")?.value || "",
+        thumbnailUrl: document.getElementById("emb-thumb")?.value || "",
+        footerText: document.getElementById("emb-footer-text")?.value || "",
+        footerIcon: document.getElementById("emb-footer-icon")?.value || "",
+        timestamp: Boolean(document.getElementById("emb-timestamp")?.checked)
+      };
+    }
+
+    function loadSavedEmbedIntoWebForm(name) {
+      const emb = savedEmbedsConfig.find(e => e.name === name);
+      if (!emb) return;
+      activeSavedEmbedName = emb.name;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+      setVal("emb-name", emb.name);
+      setVal("emb-color", /^#[0-9a-f]{6}$/i.test(emb.color || "") ? emb.color : "#5865F2");
+      setVal("emb-title", emb.title);
+      setVal("emb-desc", emb.description);
+      setVal("emb-author-name", emb.authorName);
+      setVal("emb-author-icon", emb.authorIcon);
+      setVal("emb-image", emb.imageUrl);
+      setVal("emb-thumb", emb.thumbnailUrl);
+      setVal("emb-footer-text", emb.footerText);
+      setVal("emb-footer-icon", emb.footerIcon);
+      if (document.getElementById("emb-timestamp")) document.getElementById("emb-timestamp").checked = Boolean(emb.timestamp);
+      renderEmbedBuilderUI();
+    }
+
+    function newSavedEmbedForm() {
+      activeSavedEmbedName = "";
+      ["emb-name", "emb-title", "emb-desc", "emb-author-name", "emb-author-icon", "emb-image", "emb-thumb", "emb-footer-text", "emb-footer-icon"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      if (document.getElementById("emb-color")) document.getElementById("emb-color").value = "#5865F2";
+      if (document.getElementById("emb-timestamp")) document.getElementById("emb-timestamp").checked = false;
+      renderEmbedLivePreview();
+      renderEmbedBuilderUI();
+    }
+
+    function renderEmbedLivePreview() {
+      const box = document.getElementById("emb-live-preview");
+      if (!box) return;
+      const emb = readEmbedFormValues();
+      const borderColor = /^#[0-9a-f]{6}$/i.test(emb.color) ? emb.color : "#5865F2";
+      const authorHtml = emb.authorName
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:0.78rem;font-weight:600;color:#fff;">${emb.authorIcon ? `<img src="${escapeHtml(emb.authorIcon)}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none'">` : ""}${escapeHtml(replaceDashboardVars(emb.authorName))}</div>`
+        : "";
+      const titleHtml = emb.title ? `<div style="font-weight:700;color:#fff;font-size:0.98rem;margin-bottom:6px;">${escapeHtml(replaceDashboardVars(emb.title))}</div>` : "";
+      const descHtml = emb.description ? `<div style="color:#dbdee1;font-size:0.86rem;line-height:1.45;white-space:pre-wrap;">${escapeHtml(replaceDashboardVars(emb.description))}</div>` : "";
+      const thumbHtml = emb.thumbnailUrl ? `<img src="${escapeHtml(emb.thumbnailUrl)}" style="width:68px;height:68px;border-radius:6px;object-fit:cover;flex-shrink:0;" onerror="this.style.display='none'">` : "";
+      const imgHtml = emb.imageUrl ? `<img src="${escapeHtml(emb.imageUrl)}" style="max-width:100%;max-height:220px;border-radius:6px;margin-top:10px;object-fit:cover;" onerror="this.style.display='none'">` : "";
+      const footerParts = [];
+      if (emb.footerText) footerParts.push(escapeHtml(replaceDashboardVars(emb.footerText)));
+      if (emb.timestamp) footerParts.push("Hôm nay lúc " + new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }));
+      const footerHtml = footerParts.length > 0
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:0.74rem;color:#b5bac1;">${emb.footerIcon ? `<img src="${escapeHtml(emb.footerIcon)}" style="width:16px;height:16px;border-radius:50%;object-fit:cover;" onerror="this.style.display='none'">` : ""}${footerParts.join(" • ")}</div>`
+        : "";
+
+      box.innerHTML = `
+        <div style="background:#2b2d31;border-left:4px solid ${escapeHtml(borderColor)};border-radius:4px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+            <div style="min-width:0;flex:1;">
+              ${authorHtml}${titleHtml}${descHtml || (!authorHtml && !titleHtml ? '<span style="color:#949ba4;font-style:italic;">Nhập nội dung để xem trước Embed...</span>' : "")}
+            </div>
+            ${thumbHtml}
+          </div>
+          ${imgHtml}${footerHtml}
+        </div>`;
+    }
+
+    function renderEmbedBuilderUI() {
+      const box = document.getElementById("emb-saved-list");
+      const badge = document.getElementById("emb-count-badge");
+      if (badge) badge.textContent = String(savedEmbedsConfig.length);
+      if (box) {
+        if (savedEmbedsConfig.length === 0) {
+          box.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Chưa có embed nào được lưu.</span>`;
+        } else {
+          box.innerHTML = savedEmbedsConfig.map(e => `
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:${e.name === activeSavedEmbedName ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.05)'};border:1px solid ${e.name === activeSavedEmbedName ? '#10b981' : 'rgba(255,255,255,0.12)'};">
+              <button type="button" style="background:none;border:none;color:#fff;font-size:0.82rem;cursor:pointer;font-weight:600;" onclick="loadSavedEmbedIntoWebForm('${escapeHtml(e.name)}')"><code>{embed:${escapeHtml(e.name)}}</code></button>
+              <button type="button" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:0.82rem;" onclick="deleteSavedEmbedWeb('${escapeHtml(e.name)}')" title="Xóa">✕</button>
+            </div>
+          `).join("");
+        }
+      }
+      renderEmbedLivePreview();
+    }
+
+    function saveEmbedFromWeb() {
+      const emb = readEmbedFormValues();
+      if (!emb.name) {
+        showToast("Vui lòng nhập Tên Embed hợp lệ (chỉ dùng chữ cái, số, _ hoặc -)!", "warning");
+        return;
+      }
+      const idx = savedEmbedsConfig.findIndex(e => e.name === emb.name);
+      if (idx >= 0) savedEmbedsConfig[idx] = emb;
+      else savedEmbedsConfig.push(emb);
+      activeSavedEmbedName = emb.name;
+      renderEmbedBuilderUI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+      showToast(`✅ Đã lưu {embed:${emb.name}}! Nhớ bấm Lưu Cấu Hình để đồng bộ lên Bot.`, "success");
+    }
+
+    function deleteSavedEmbedWeb(name) {
+      savedEmbedsConfig = savedEmbedsConfig.filter(e => e.name !== name);
+      if (activeSavedEmbedName === name) activeSavedEmbedName = "";
+      renderEmbedBuilderUI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function resetAllSavedEmbedsWeb() {
+      if (savedEmbedsConfig.length === 0) return;
+      if (!confirm(`Bạn có chắc muốn xóa toàn bộ ${savedEmbedsConfig.length} Embed đã lưu?`)) return;
+      savedEmbedsConfig = [];
+      newSavedEmbedForm();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+      showToast("🧹 Đã xóa toàn bộ Embed! Bấm Lưu để áp dụng lên Bot.", "warning");
+    }
+
+    async function sendEmbedToDiscordNow() {
+      const chId = document.getElementById("emb-send-channel")?.value || "";
+      if (!chId) {
+        showToast("Vui lòng chọn kênh văn bản để gửi Embed!", "warning");
+        return;
+      }
+      const emb = readEmbedFormValues();
+      const payload = buildDiscordEmbedPayloadObj(emb, true);
+      const res = await DiscordAPI.request(`/channels/${chId}/messages`, "POST", { embeds: [payload] });
+      if (res.ok) {
+        showToast("✅ Đã gửi Embed ra kênh Discord thành công!", "success");
+      } else {
+        showToast(`❌ Gửi Embed thất bại: ${res.error || "Bot thiếu quyền"}`, "danger");
+      }
+    }
+
+    // --- Ticket System v2 State & Multi-Panel Builder ---
+    function getTicketV2ForSave() {
+      syncTicketV2ConfigFromInputs();
+      return JSON.parse(JSON.stringify(ticketV2Config));
+    }
+
+    function syncTicketV2ConfigFromInputs() {
+      const c = ticketV2Config.config || {};
+      const g = (id) => document.getElementById(id)?.value || "";
+      c.categoryId = g("tk-category");
+      c.closedCategoryId = g("tk-closed-category");
+      c.logChannelId = g("tk-log-channel");
+      const supRole = g("tk-support-role");
+      c.supportRoleIds = supRole ? [supRole] : [];
+      c.maxOpenPerUser = Math.max(1, Math.min(10, parseInt(g("tk-max-open") || "1", 10) || 1));
+      c.claimMode = g("tk-claim-mode") === "LOCK_OTHERS" ? "LOCK_OTHERS" : "NOTIFY";
+      c.namingFormat = g("tk-naming-format").trim() || "ticket-{number}";
+      c.dmTranscript = document.getElementById("tk-dm-transcript") ? Boolean(document.getElementById("tk-dm-transcript").checked) : true;
+      ticketV2Config.config = c;
+    }
+
+    function onTicketV2ConfigChange() {
+      syncTicketV2ConfigFromInputs();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function applyTicketV2FromCloud(tk) {
+      if (!tk || typeof tk !== "object") {
+        ticketV2Config = createDefaultTicketV2Config();
+      } else {
+        const tc = tk.config || {};
+        ticketV2Config = {
+          config: {
+            categoryId: tc.categoryId || "",
+            closedCategoryId: tc.closedCategoryId || "",
+            logChannelId: tc.logChannelId || "",
+            supportRoleIds: Array.isArray(tc.supportRoleIds) ? tc.supportRoleIds.slice() : [],
+            maxOpenPerUser: Math.max(1, Number(tc.maxOpenPerUser || 1)),
+            dmTranscript: tc.dmTranscript !== false,
+            claimMode: tc.claimMode === "LOCK_OTHERS" ? "LOCK_OTHERS" : "NOTIFY",
+            namingFormat: tc.namingFormat || "ticket-{number}"
+          },
+          panels: Array.isArray(tk.panels) ? JSON.parse(JSON.stringify(tk.panels)) : []
+        };
+      }
+      activeTicketPanelIndex = 0;
+      renderTicketV2UI();
+    }
+
+    function ensureActiveTicketPanelObject() {
+      if (!Array.isArray(ticketV2Config.panels)) ticketV2Config.panels = [];
+      if (ticketV2Config.panels.length === 0) {
+        const gid = currentGuildId || "guild";
+        ticketV2Config.panels.push({
+          id: `web_${gid}_hotro`,
+          name: "hotro",
+          title: "🎫 Trung Tâm Hỗ Trợ",
+          description: "Chọn chuyên mục bên dưới để mở Ticket hỗ trợ 1-1 cùng Staff.",
+          color: "#5865F2",
+          imageUrl: "",
+          footerText: "HaruMod Ticket v2",
+          style: "BUTTONS",
+          channelId: "",
+          messageId: "",
+          options: [
+            { id: "ho_tro_chung", label: "Hỗ Trợ Chung", emoji: "📩", buttonStyle: "PRIMARY", description: "", categoryId: "", supportRoleId: "", welcomeMessage: "", questions: [] }
+          ]
+        });
+      }
+      if (activeTicketPanelIndex < 0 || activeTicketPanelIndex >= ticketV2Config.panels.length) {
+        activeTicketPanelIndex = 0;
+      }
+      return ticketV2Config.panels[activeTicketPanelIndex];
+    }
+
+    function newTicketPanelWeb() {
+      const idx = ticketV2Config.panels.length + 1;
+      const name = `panel${idx}`;
+      const gid = currentGuildId || "guild";
+      ticketV2Config.panels.push({
+        id: `web_${gid}_${name}_${Date.now().toString().slice(-4)}`,
+        name,
+        title: `🎫 Bảng Hỗ Trợ #${idx}`,
+        description: "Chọn chuyên mục bên dưới để mở Ticket hỗ trợ.",
+        color: "#5865F2",
+        imageUrl: "",
+        footerText: "HaruMod Ticket v2",
+        style: "BUTTONS",
+        channelId: "",
+        messageId: "",
+        options: [
+          { id: "ho_tro", label: "Mở Ticket", emoji: "📩", buttonStyle: "PRIMARY", description: "", categoryId: "", supportRoleId: "", welcomeMessage: "", questions: [] }
+        ]
+      });
+      activeTicketPanelIndex = ticketV2Config.panels.length - 1;
+      renderTicketV2UI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function selectTicketPanelWeb(idx) {
+      activeTicketPanelIndex = idx;
+      renderTicketV2UI();
+    }
+
+    function deleteTicketPanelWeb(idx) {
+      ticketV2Config.panels.splice(idx, 1);
+      if (activeTicketPanelIndex >= ticketV2Config.panels.length) activeTicketPanelIndex = Math.max(0, ticketV2Config.panels.length - 1);
+      renderTicketV2UI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+    }
+
+    function readActivePanelFromInputs() {
+      const p = ensureActiveTicketPanelObject();
+      const normName = normalizeWebKey(document.getElementById("tkp-name")?.value || p.name || "hotro") || "hotro";
+      p.name = normName;
+      if (!p.id) p.id = `web_${currentGuildId || "guild"}_${normName}`;
+      p.style = document.getElementById("tkp-style")?.value === "SELECT" ? "SELECT" : "BUTTONS";
+      p.color = document.getElementById("tkp-color")?.value || "#5865F2";
+      p.title = document.getElementById("tkp-title")?.value?.trim() || "🎫 Trung Tâm Hỗ Trợ";
+      p.description = document.getElementById("tkp-desc")?.value?.trim() || "Chọn chuyên mục bên dưới để mở Ticket.";
+      p.imageUrl = document.getElementById("tkp-image")?.value?.trim() || "";
+      p.footerText = document.getElementById("tkp-footer")?.value?.trim() || "";
+      return p;
+    }
+
+    function saveActiveTicketPanelWeb() {
+      const p = readActivePanelFromInputs();
+      renderTicketV2UI();
+      updateSidebarStatusIndicators();
+      triggerUnsaved();
+      showToast(`✅ Đã lưu Panel Ticket "${p.name}"! Bấm Lưu Cấu Hình để đồng bộ lên Bot.`, "success");
+    }
+
+    function addOptionToActivePanel() {
+      const p = readActivePanelFromInputs();
+      const label = (document.getElementById("tkp-opt-label")?.value || "").trim();
+      if (!label) {
+        showToast("Vui lòng nhập Nhãn Nút / Mục (Label)!", "warning");
+        return;
+      }
+      const rawQs = (document.getElementById("tkp-opt-questions")?.value || "").trim();
+      const questions = rawQs ? rawQs.split("|").map(s => s.trim()).filter(Boolean).slice(0, 5) : [];
+      const optId = normalizeWebKey(label).slice(0, 40) || `opt_${Date.now()}`;
+      const optObj = {
+        id: optId,
+        label,
+        emoji: (document.getElementById("tkp-opt-emoji")?.value || "").trim() || undefined,
+        description: (document.getElementById("tkp-opt-desc")?.value || "").trim() || undefined,
+        buttonStyle: document.getElementById("tkp-opt-style")?.value || "PRIMARY",
+        categoryId: document.getElementById("tkp-opt-category")?.value || null,
+        supportRoleId: document.getElementById("tkp-opt-role")?.value || null,
+        welcomeMessage: (document.getElementById("tkp-opt-welcome")?.value || "").trim() || null,
+        questions
+      };
+      if (!Array.isArray(p.options)) p.options = [];
+      const idx = p.options.findIndex(o => o.id === optId || o.label.toLowerCase() === label.toLowerCase());
+      if (idx >= 0) p.options[idx] = optObj;
+      else p.options.push(optObj);
+
+      ["tkp-opt-label", "tkp-opt-emoji", "tkp-opt-desc", "tkp-opt-welcome", "tkp-opt-questions"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      renderTicketV2UI();
+      triggerUnsaved();
+    }
+
+    function removeOptionFromActivePanel(optIdx) {
+      const p = ensureActiveTicketPanelObject();
+      if (!Array.isArray(p.options)) return;
+      p.options.splice(optIdx, 1);
+      renderTicketV2UI();
+      triggerUnsaved();
+    }
+
+    function renderTicketV2UI() {
+      const c = ticketV2Config.config || {};
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+      setVal("tk-category", c.categoryId);
+      setVal("tk-closed-category", c.closedCategoryId);
+      setVal("tk-log-channel", c.logChannelId);
+      setVal("tk-support-role", Array.isArray(c.supportRoleIds) ? (c.supportRoleIds[0] || "") : "");
+      setVal("tk-max-open", String(c.maxOpenPerUser || 1));
+      setVal("tk-claim-mode", c.claimMode || "NOTIFY");
+      setVal("tk-naming-format", c.namingFormat || "ticket-{number}");
+      if (document.getElementById("tk-dm-transcript")) document.getElementById("tk-dm-transcript").checked = c.dmTranscript !== false;
+
+      const panelsBox = document.getElementById("tkp-list");
+      const countBadge = document.getElementById("tkp-count-badge");
+      if (countBadge) countBadge.textContent = String((ticketV2Config.panels || []).length);
+      if (panelsBox) {
+        if (!ticketV2Config.panels || ticketV2Config.panels.length === 0) {
+          panelsBox.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Chưa có panel nào — bấm "➕ Tạo Panel Mới" hoặc điền form bên dưới rồi bấm Lưu Panel.</span>`;
+        } else {
+          panelsBox.innerHTML = ticketV2Config.panels.map((pl, idx) => `
+            <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:${idx === activeTicketPanelIndex ? 'rgba(88,101,242,0.22)' : 'rgba(255,255,255,0.05)'};border:1px solid ${idx === activeTicketPanelIndex ? '#818cf8' : 'rgba(255,255,255,0.12)'};">
+              <button type="button" style="background:none;border:none;color:#fff;font-size:0.82rem;cursor:pointer;font-weight:600;" onclick="selectTicketPanelWeb(${idx})">🎫 ${escapeHtml(pl.name)} (${(pl.options || []).length})</button>
+              <button type="button" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:0.82rem;" onclick="deleteTicketPanelWeb(${idx})">✕</button>
+            </div>
+          `).join("");
+        }
+      }
+
+      const activePanel = ticketV2Config.panels && ticketV2Config.panels[activeTicketPanelIndex];
+      if (activePanel) {
+        setVal("tkp-name", activePanel.name);
+        setVal("tkp-style", activePanel.style || "BUTTONS");
+        setVal("tkp-color", /^#[0-9a-f]{6}$/i.test(activePanel.color || "") ? activePanel.color : "#5865F2");
+        setVal("tkp-title", activePanel.title);
+        setVal("tkp-desc", activePanel.description);
+        setVal("tkp-image", activePanel.imageUrl);
+        setVal("tkp-footer", activePanel.footerText);
+      }
+
+      const optsBox = document.getElementById("tkp-options-list");
+      if (optsBox) {
+        const opts = activePanel && Array.isArray(activePanel.options) ? activePanel.options : [];
+        if (opts.length === 0) {
+          optsBox.innerHTML = `<div style="font-size:0.8rem;color:var(--text-muted);">Chưa có nút/mục nào trong panel này.</div>`;
+        } else {
+          optsBox.innerHTML = opts.map((o, i) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:0.84rem;color:#e2e8f0;">
+                <strong>${escapeHtml(o.emoji || "📩")} ${escapeHtml(o.label)}</strong>
+                <span style="color:var(--text-muted);margin-left:6px;">[${escapeHtml(o.buttonStyle || "PRIMARY")}]</span>
+                ${(o.questions && o.questions.length) ? `<span class="sec-pill active" style="margin-left:6px;font-size:0.7rem;">Form ${o.questions.length} câu</span>` : ""}
+              </div>
+              <button type="button" class="btn-secondary" style="padding:4px 8px;font-size:0.75rem;color:#f87171;" onclick="removeOptionFromActivePanel(${i})">Gỡ</button>
+            </div>
+          `).join("");
+        }
+      }
+      if (typeof window.syncAllHaruSelectLabels === "function") window.syncAllHaruSelectLabels();
+    }
+
+    async function sendTicketPanelToDiscordNow() {
+      if (!currentGuildId) {
+        showToast("Vui lòng chọn server trước!", "warning");
+        return;
+      }
+      const chId = document.getElementById("tkp-send-channel")?.value || "";
+      if (!chId) {
+        showToast("Vui lòng chọn kênh Discord để gửi Panel Ticket!", "warning");
+        return;
+      }
+      syncTicketV2ConfigFromInputs();
+      const panel = readActivePanelFromInputs();
+      const opts = Array.isArray(panel.options) && panel.options.length > 0
+        ? panel.options
+        : [{ id: "ho_tro_chung", label: "Hỗ Trợ Chung", emoji: "📩", buttonStyle: "PRIMARY" }];
+
+      const hex = String(panel.color || "#5865F2").replace(/^#/, "");
+      const colorInt = /^[0-9a-f]{6}$/i.test(hex) ? parseInt(hex, 16) : 0x5865f2;
+      const embedObj = {
+        title: panel.title || "🎫 Trung Tâm Hỗ Trợ",
+        description: panel.description || "Nhấn nút hoặc chọn danh mục bên dưới để mở Ticket hỗ trợ.",
+        color: colorInt,
+        footer: { text: panel.footerText || "HaruMod Ticket v2" },
+        timestamp: new Date().toISOString()
+      };
+      if (panel.imageUrl && /^https?:\/\//i.test(panel.imageUrl)) embedObj.image = { url: panel.imageUrl };
+
+      const styleNumMap = { PRIMARY: 1, SECONDARY: 2, SUCCESS: 3, DANGER: 4 };
+      const components = [];
+      if (panel.style === "SELECT") {
+        components.push({
+          type: 1,
+          components: [{
+            type: 3,
+            custom_id: `tkv2_select:${panel.id}`,
+            placeholder: "Chọn danh mục hỗ trợ để mở Ticket...",
+            options: opts.slice(0, 25).map(o => ({
+              label: String(o.label).slice(0, 100),
+              value: String(o.id).slice(0, 100),
+              description: o.description ? String(o.description).slice(0, 100) : undefined
+            }))
+          }]
+        });
+      } else {
+        for (let i = 0; i < Math.min(25, opts.length); i += 5) {
+          const chunk = opts.slice(i, i + 5);
+          components.push({
+            type: 1,
+            components: chunk.map(o => ({
+              type: 2,
+              style: styleNumMap[String(o.buttonStyle || "PRIMARY").toUpperCase()] || 1,
+              label: `${o.emoji ? o.emoji + " " : ""}${o.label}`.slice(0, 80),
+              custom_id: `tkv2_open:${panel.id}:${o.id}`.slice(0, 100)
+            }))
+          });
+        }
+      }
+
+      const res = await DiscordAPI.request(`/channels/${chId}/messages`, "POST", {
+        embeds: [embedObj],
+        components
+      });
+      if (res.ok) {
+        panel.channelId = chId;
+        panel.messageId = res.data?.id || "";
+        renderTicketV2UI();
+        await saveAllServerSettingsAndSync(false);
+        showToast(`🎉 Đã gửi Panel Ticket "${panel.name}" lên Discord & đồng bộ Bot thành công!`, "success");
+      } else {
+        showToast(`❌ Gửi Panel thất bại: ${res.error || "Bot thiếu quyền"}`, "danger");
+      }
+    }
+
+    // =========================================================
     // ENSURE STRICT BILINGUAL & AUTH INITIALIZATION ON LOAD
     // =========================================================
     window.addEventListener("DOMContentLoaded", function() {
@@ -18049,6 +19313,15 @@
       }
       if (typeof renderRoleManagementUI === "function") {
         renderRoleManagementUI();
+      }
+      if (typeof renderAutorespondersUI === "function") {
+        renderAutorespondersUI();
+      }
+      if (typeof renderEmbedBuilderUI === "function") {
+        renderEmbedBuilderUI();
+      }
+      if (typeof renderTicketV2UI === "function") {
+        renderTicketV2UI();
       }
       if (typeof renderVariablesGuide === "function") {
         renderVariablesGuide();
@@ -18079,7 +19352,7 @@
       if (cfgSuiteEl && !cfgSuiteEl.dataset.unsavedGuardAttached) {
         cfgSuiteEl.dataset.unsavedGuardAttached = "1";
         const ignoredPaneSelector = "#cfg-pane-chat, #cfg-pane-sim, #cfg-pane-variables, #cfg-pane-members, #cfg-pane-slowmode, #cfg-pane-reactionroles";
-        const ignoredFieldIds = new Set(["rm-role-search", "cfg-dash-language"]);
+        const ignoredFieldIds = new Set(["rm-role-search", "cfg-dash-language", "tkp-opt-label", "tkp-opt-emoji", "tkp-opt-desc", "tkp-opt-welcome", "tkp-opt-questions", "ar-input-trigger", "ar-input-reply", "emb-send-channel", "tkp-send-channel"]);
         const handleSuiteControlActivity = (ev) => {
           if (isApplyingConfigSnapshot) return;
           const target = ev && ev.target;
