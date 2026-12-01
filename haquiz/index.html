@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Haquiz — AI Study &amp; Quiz Assistant | Haru Ecosystem</title>
+  <meta name="description" content="Haquiz — Tiện ích Chrome AI hỗ trợ học tập &amp; giải bài tập siêu tốc dùng Gemini 2.5 Flash thuộc hệ sinh thái Haru Ecosystem.">
+  <meta name="theme-color" content="#070913">
+  <link rel="icon" type="image/svg+xml" href="./haquiz-logo.svg">
+  <link rel="stylesheet" href="../shared.css?v=5.6">
+  <style>
+    body {
+      background: #070913;
+      color: #f8fafc;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+    }
+    .hq-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 19, 0.88);
+      backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hq-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hq-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+    .hq-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+    }
+    .hq-back {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s ease;
+    }
+    .hq-back:hover {
+      color: #fff;
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+    .hq-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    .hq-hero {
+      text-align: center;
+      padding: 20px 0 42px;
+    }
+    .hq-logo-hero {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      margin: 0 auto 18px;
+      display: block;
+      box-shadow: 0 0 36px rgba(99, 102, 241, 0.42);
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+    }
+    .hq-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      margin-bottom: 14px;
+    }
+    .hq-hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+      line-height: 1.15;
+    }
+    .hq-grad {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hq-sub {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+    }
+    .hq-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hq-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border: 1px solid rgba(196, 181, 253, 0.4);
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.45);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .hq-btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .hq-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+    .hq-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+    .hq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .hq-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+    }
+    .hq-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .hq-card p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .hq-section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 48px 0 16px;
+      color: #fff;
+    }
+    .hq-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .hq-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.2);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #c7d2fe;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+    .hq-kbd {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #c7d2fe;
+    }
+    .hq-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .hq-table th, .hq-table td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hq-table th {
+      color: #94a3b8;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .hq-lang {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .hq-lang button {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hq-lang button.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="hq-nav">
+    <div class="hq-nav-inner">
+      <a href="../index.html#haquiz" class="hq-brand">
+        <img src="./haquiz-logo.svg" alt="Haquiz Logo">
+        <span>Haquiz</span>
+        <span style="font-size:0.7rem;color:#a5b4fc;background:rgba(99,102,241,0.16);border:1px solid rgba(129,140,248,0.35);padding:3px 9px;border-radius:999px;">HARU ECOSYSTEM</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="hq-lang">
+          <button id="hq-vi" class="active" onclick="setLang('vi')">VI</button>
+          <button id="hq-en" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="../index.html" class="hq-back" data-i18n="backHome">← Về Haru Ecosystem</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="hq-container">
+    <section class="hq-hero">
+      <img src="./haquiz-logo.svg" alt="Haquiz" class="hq-logo-hero">
+      <div class="hq-pill">v1.0.0 · Chrome Extension (Manifest V3) · Gemini 2.5 Flash</div>
+      <h1><span class="hq-grad">Haquiz</span> — AI Study &amp; Quiz Assistant</h1>
+      <p class="hq-sub" data-i18n="heroSub">
+        Trợ lý học tập &amp; giải bài tập AI thế hệ mới thuộc <strong>Haru Ecosystem</strong>. Quét lai DOM/LaTeX + Chụp vùng thông minh, ẩn hoàn toàn trong Closed Shadow DOM, có cả chế độ Stealth Pill siêu gọn và Study Card giải chi tiết bằng KaTeX + Chat hỏi tiếp.
+      </p>
+      <div class="hq-cta-row">
+        <a href="./haquiz-extension-v1.0.0.zip" download class="hq-btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="btnDownload">Tải Haquiz Extension v1.0.0 (.zip)</span>
+        </a>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="hq-btn-secondary">
+          <span data-i18n="btnGetKey">Lấy Gemini API Key Miễn Phí →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Core Highlights -->
+    <div class="hq-grid">
+      <div class="hq-card">
+        <h3 data-i18n="f1Title">Hybrid Capture (DOM + Vision)</h3>
+        <p data-i18n="f1Desc">Ưu tiên trích xuất văn bản &amp; công thức MathJax/KaTeX trực tiếp để siêu nhanh. Gặp hình vẽ/biểu đồ hoặc trang chặn copy sẽ chụp vùng bằng OffscreenCanvas WebP.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="f2Title">Closed Shadow DOM &amp; Stealth</h3>
+        <p data-i18n="f2Desc">Toàn bộ giao diện nằm trong Closed Shadow DOM tách biệt hoàn toàn CSS trang web. Chế độ Stealth Pill hiển thị đáp án góc màn hình (B · 99%) + ẩn khẩn cấp Alt+H.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="f3Title">Study Card + Follow-up Chat</h3>
+        <p data-i18n="f3Desc">Mở rộng thẻ học tập hiển thị công thức toán KaTeX sắc nét, giải thích từng bước và khung chat hỏi tiếp ngay trong ngữ cảnh bài tập.</p>
+      </div>
+      <div class="hq-card">
+        <h3 data-i18n="f4Title">BYOK Miễn Phí &amp; Cloud Mode</h3>
+        <p data-i18n="f4Desc">Dùng ngay miễn phí bằng Gemini API Key cá nhân (BYOK) trong Options hoặc kết nối Haru Cloud Backend.</p>
+      </div>
+    </div>
+
+    <!-- Install Guide -->
+    <h2 class="hq-section-title" data-i18n="installTitle">Hướng Dẫn Cài Đặt (1 Phút)</h2>
+    <div class="hq-steps">
+      <div class="hq-card">
+        <div class="hq-step-num">1</div>
+        <h3 data-i18n="s1Title">Tải &amp; Giải Nén</h3>
+        <p data-i18n="s1Desc">Nhấn nút <strong>Tải Haquiz Extension (.zip)</strong> ở trên, sau đó giải nén ra một thư mục cố định (vd: <code>C:\Haquiz</code>).</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">2</div>
+        <h3 data-i18n="s2Title">Mở Trang Tiện Ích</h3>
+        <p data-i18n="s2Desc">Mở Chrome / Edge / Brave / Cốc Cốc, gõ <span class="hq-kbd">chrome://extensions</span> lên thanh địa chỉ và bật <strong>Developer mode</strong> (Chế độ dành cho nhà phát triển).</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">3</div>
+        <h3 data-i18n="s3Title">Load Unpacked</h3>
+        <p data-i18n="s3Desc">Nhấn <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) và chọn thư mục vừa giải nén ở bước 1.</p>
+      </div>
+      <div class="hq-card">
+        <div class="hq-step-num">4</div>
+        <h3 data-i18n="s4Title">Dán Gemini Key &amp; Dùng</h3>
+        <p data-i18n="s4Desc">Mở <strong>Haquiz Options</strong>, dán Gemini API Key miễn phí từ Google AI Studio, lưu lại và bấm <span class="hq-kbd">Alt+Q</span> trên bất kỳ trang nào!</p>
+      </div>
+    </div>
+
+    <!-- Shortcuts -->
+    <h2 class="hq-section-title" data-i18n="shortcutTitle">Phím Tắt Mặc Định</h2>
+    <div class="hq-card" style="padding:0;overflow:hidden;">
+      <table class="hq-table">
+        <thead>
+          <tr>
+            <th data-i18n="thKey">Phím tắt</th>
+            <th data-i18n="thFunc">Chức năng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="hq-kbd">Alt + Q</span></td>
+            <td data-i18n="k1">Hybrid Quick Solve — Quét chữ/công thức đang bôi đen hoặc trong màn hình, tự chuyển chụp vùng nếu cần</td>
+          </tr>
+          <tr>
+            <td><span class="hq-kbd">Alt + Shift + Q</span></td>
+            <td data-i18n="k2">Region Crop Vision — Kéo chọn vùng câu hỏi / hình vẽ / sơ đồ để gửi Gemini Vision</td>
+          </tr>
+          <tr>
+            <td><span class="hq-kbd">Alt + H</span></td>
+            <td data-i18n="k3">Panic Hide — Ẩn hoặc hiện lại toàn bộ giao diện Haquiz ngay lập tức</td>
+          </tr>
+          <tr>
+            <td><span class="hq-kbd">Alt + M</span></td>
+            <td data-i18n="k4">Chuyển nhanh giữa Stealth Pill (gọn góc) và Study Card (giải chi tiết + Chat)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const DICT = {
+      vi: {
+        backHome: "← Về Haru Ecosystem",
+        heroSub: "Trợ lý học tập &amp; giải bài tập AI thế hệ mới thuộc <strong>Haru Ecosystem</strong>. Quét lai DOM/LaTeX + Chụp vùng thông minh, ẩn hoàn toàn trong Closed Shadow DOM, có cả chế độ Stealth Pill siêu gọn và Study Card giải chi tiết bằng KaTeX + Chat hỏi tiếp.",
+        btnDownload: "Tải Haquiz Extension v1.0.0 (.zip)",
+        btnGetKey: "Lấy Gemini API Key Miễn Phí →",
+        f1Title: "Hybrid Capture (DOM + Vision)",
+        f1Desc: "Ưu tiên trích xuất văn bản &amp; công thức MathJax/KaTeX trực tiếp để siêu nhanh. Gặp hình vẽ/biểu đồ hoặc trang chặn copy sẽ chụp vùng bằng OffscreenCanvas WebP.",
+        f2Title: "Closed Shadow DOM &amp; Stealth",
+        f2Desc: "Toàn bộ giao diện nằm trong Closed Shadow DOM tách biệt hoàn toàn CSS trang web. Chế độ Stealth Pill hiển thị đáp án góc màn hình (B · 99%) + ẩn khẩn cấp Alt+H.",
+        f3Title: "Study Card + Follow-up Chat",
+        f3Desc: "Mở rộng thẻ học tập hiển thị công thức toán KaTeX sắc nét, giải thích từng bước và khung chat hỏi tiếp ngay trong ngữ cảnh bài tập.",
+        f4Title: "BYOK Miễn Phí &amp; Cloud Mode",
+        f4Desc: "Dùng ngay miễn phí bằng Gemini API Key cá nhân (BYOK) trong Options hoặc kết nối Haru Cloud Backend.",
+        installTitle: "Hướng Dẫn Cài Đặt (1 Phút)",
+        s1Title: "Tải &amp; Giải Nén",
+        s1Desc: "Nhấn nút <strong>Tải Haquiz Extension (.zip)</strong> ở trên, sau đó giải nén ra một thư mục cố định (vd: <code>C:\\Haquiz</code>).",
+        s2Title: "Mở Trang Tiện Ích",
+        s2Desc: "Mở Chrome / Edge / Brave / Cốc Cốc, gõ <span class=\"hq-kbd\">chrome://extensions</span> lên thanh địa chỉ và bật <strong>Developer mode</strong> (Chế độ dành cho nhà phát triển).",
+        s3Title: "Load Unpacked",
+        s3Desc: "Nhấn <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) và chọn thư mục vừa giải nén ở bước 1.",
+        s4Title: "Dán Gemini Key &amp; Dùng",
+        s4Desc: "Mở <strong>Haquiz Options</strong>, dán Gemini API Key miễn phí từ Google AI Studio, lưu lại và bấm <span class=\"hq-kbd\">Alt+Q</span> trên bất kỳ trang nào!",
+        shortcutTitle: "Phím Tắt Mặc Định",
+        thKey: "Phím tắt",
+        thFunc: "Chức năng",
+        k1: "Hybrid Quick Solve — Quét chữ/công thức đang bôi đen hoặc trong màn hình, tự chuyển chụp vùng nếu cần",
+        k2: "Region Crop Vision — Kéo chọn vùng câu hỏi / hình vẽ / sơ đồ để gửi Gemini Vision",
+        k3: "Panic Hide — Ẩn hoặc hiện lại toàn bộ giao diện Haquiz ngay lập tức",
+        k4: "Chuyển nhanh giữa Stealth Pill (gọn góc) và Study Card (giải chi tiết + Chat)"
+      },
+      en: {
+        backHome: "← Back to Haru Ecosystem",
+        heroSub: "Next-gen AI study &amp; quiz Chrome Extension in the <strong>Haru Ecosystem</strong>. Hybrid DOM/LaTeX + Region Vision capture, isolated inside a Closed Shadow DOM with Stealth Pill mode and expandable Study Card with KaTeX + Follow-up Chat.",
+        btnDownload: "Download Haquiz Extension v1.0.0 (.zip)",
+        btnGetKey: "Get Free Gemini API Key →",
+        f1Title: "Hybrid Capture (DOM + Vision)",
+        f1Desc: "Extracts highlighted text and MathJax/KaTeX formulas first for sub-1.5s answers. Automatically falls back to WebP OffscreenCanvas region capture for diagrams or copy-blocked pages.",
+        f2Title: "Closed Shadow DOM &amp; Stealth",
+        f2Desc: "All UI lives inside a closed Shadow DOM preventing CSS leaks. Stealth Pill shows a minimal corner badge (B · 99%) with auto-fade and instant Alt+H Panic Hide.",
+        f3Title: "Study Card + Follow-up Chat",
+        f3Desc: "Expand into a floating study card with crisp KaTeX math, step-by-step explanations, and an interactive follow-up tutor chat.",
+        f4Title: "Free BYOK &amp; Cloud Mode",
+        f4Desc: "Use immediately for free with your own Gemini API key (BYOK) in Extension Options, or connect to the Haquiz Cloud Backend.",
+        installTitle: "1-Minute Installation Guide",
+        s1Title: "Download &amp; Unzip",
+        s1Desc: "Click <strong>Download Haquiz Extension (.zip)</strong> above and extract it to a permanent folder (e.g., <code>C:\\Haquiz</code>).",
+        s2Title: "Open Extensions Page",
+        s2Desc: "Open Chrome / Edge / Brave, go to <span class=\"hq-kbd\">chrome://extensions</span>, and turn on <strong>Developer mode</strong>.",
+        s3Title: "Load Unpacked",
+        s3Desc: "Click <strong>Load unpacked</strong> and select the extracted folder from Step 1.",
+        s4Title: "Add Gemini Key &amp; Go",
+        s4Desc: "Open <strong>Haquiz Options</strong>, paste your free Gemini API key from Google AI Studio, save, and press <span class=\"hq-kbd\">Alt+Q</span> on any webpage!",
+        shortcutTitle: "Default Keyboard Shortcuts",
+        thKey: "Shortcut",
+        thFunc: "Action",
+        k1: "Hybrid Quick Solve — Reads highlighted text/LaTeX or viewport DOM, auto-switches to crop if needed",
+        k2: "Region Crop Vision — Drag to capture diagrams, equations, or copy-protected questions",
+        k3: "Panic Hide — Instantly hide or restore all Haquiz overlays",
+        k4: "Toggle between Stealth Pill and Study Card modes"
+      }
+    };
+
+    function setLang(lang) {
+      const active = lang === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", active);
+      document.documentElement.lang = active;
+      document.getElementById("hq-vi").classList.toggle("active", active === "vi");
+      document.getElementById("hq-en").classList.toggle("active", active === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (DICT[active][k]) el.innerHTML = DICT[active][k];
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLang(localStorage.getItem("haruki_lang") || "vi");
+    });
+  </script>
+</body>
+</html>
