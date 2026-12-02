@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-ecosystem-v38";
+const CACHE_NAME = "haru-ecosystem-v39";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -89,6 +89,7 @@ function updateCacheInBackground(request) {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (!req || req.method !== "GET") return;
+  if (req.headers.has("range") || req.destination === "video" || req.destination === "audio") return;
 
   let reqUrl;
   try {
