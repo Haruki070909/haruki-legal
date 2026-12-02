@@ -1956,14 +1956,14 @@
               <div>
                 <div class="eco-title-row">
                   <h3>Harune</h3>
-                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.77 · Hi-Fi Music App</span>
+                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.3.0 · Studio Edition</span>
                 </div>
                 <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows · MacBook · iOS (.ipa) &amp; Android (.apk)</div>
               </div>
             </div>
-            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu chạy 24/7 trên Cloudflare Edge: True LUFS &amp; AutoEQ Harman, Lyrics song ngữ AI + Karaoke từng chữ, Spotify Connect Remote, Wallpaper Stage 3D (Windows/MacBook) &amp; CarPlay / Android Auto.</p>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu chạy 24/7 trên Cloudflare Edge: True LUFS &amp; 61 mẫu AutoEQ Harman (gồm AirPods Pro 3), Lyrics song ngữ AI theo nhịp nhạc, Wallpaper Stage 3D đổi màu theo bài hát (Windows/MacBook) &amp; CarPlay / Android Auto.</p>
             <div class="eco-chips">
-              <span class="eco-chip">🎧 True LUFS · AutoEQ</span>
+              <span class="eco-chip">🎧 61 AutoEQ · True LUFS</span>
               <span class="eco-chip">🎤 Lyrics AI · AirPlay</span>
               <span class="eco-chip">🖥 Wallpaper 3D · Remote</span>
             </div>
@@ -2480,7 +2480,7 @@
         ecoBotChip1: "🎵 Nhạc &amp; Lyrics",
         ecoBadgeSecurity: "Discord Bot · Bảo mật",
         ecoModDesc: "Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.",
-        ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.",
+        ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu chạy 24/7 trên Cloudflare Edge: True LUFS & 61 mẫu AutoEQ Harman (gồm AirPods Pro 3), Lyrics song ngữ AI theo nhịp nhạc, Wallpaper Stage 3D đổi màu theo bài hát & CarPlay / Android Auto.",
         ecoHaquizDesc: "Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.",
         ecoBtnInvite: "Mời Bot",
         ecoBtnDetails: "Chi tiết",
@@ -2586,7 +2586,7 @@
         ecoBotChip1: "🎵 Music &amp; Lyrics",
         ecoBadgeSecurity: "Discord Bot · Security",
         ecoModDesc: "Complete Discord server defense: anti-raid Honeypot traps, multi-tier Auto-Mod, 36 separated log streams, and 1-on-1 Ticket System v2.",
-        ecoHaruneDesc: "32-bit Hi-Fi music app powered 24/7 on Cloudflare Edge: 60 FPS Wave Stage, Live AI DJ remix, Karaoke, and real-time Jam rooms.",
+        ecoHaruneDesc: "32-bit studio Hi-Fi music app powered 24/7 on Cloudflare Edge: True LUFS & 61 Harman AutoEQ profiles (incl. AirPods Pro 3), tempo-adaptive AI bilingual lyrics, song-colored 3D Wallpaper Stage & CarPlay / Android Auto.",
         ecoHaquizDesc: "Multi-source AI study assistant (Math, Physics, Chemistry, English) via Alt+Q / Alt+A shortcuts. 15 free uses + 24/7 SePay &amp; PayPal top-up.",
         ecoBtnInvite: "Invite Bot",
         ecoBtnDetails: "Details",
@@ -3038,7 +3038,7 @@
           if (!rel || !rel.version) return;
           var ver = String(rel.version).replace(/^v/i, "");
           var badge = document.getElementById("harune-version-badge");
-          if (badge) badge.textContent = "v" + ver + " · Hi-Fi Music App";
+          if (badge) badge.textContent = "v" + ver + " · Studio Edition";
           applyDownload("harune-dl-setup", edgeDl + "/windows?v=" + encodeURIComponent(ver));
           applyDownload("harune-dl-portable", edgeDl + "/portable?v=" + encodeURIComponent(ver));
           applyDownload("harune-guide-dl-mac", edgeDl + "/mac?v=" + encodeURIComponent(ver));
