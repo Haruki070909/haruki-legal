@@ -3039,13 +3039,13 @@
           var ver = String(rel.version).replace(/^v/i, "");
           var badge = document.getElementById("harune-version-badge");
           if (badge) badge.textContent = "v" + ver + " · Studio Edition";
-          applyDownload("harune-dl-setup", edgeDl + "/windows?v=" + encodeURIComponent(ver));
-          applyDownload("harune-dl-portable", edgeDl + "/portable?v=" + encodeURIComponent(ver));
-          applyDownload("harune-guide-dl-mac", edgeDl + "/mac?v=" + encodeURIComponent(ver));
-          applyDownload("harune-dl-ipa", edgeDl + "/ios?v=" + encodeURIComponent(ver));
-          applyDownload("harune-guide-dl-ipa", edgeDl + "/ios?v=" + encodeURIComponent(ver));
-          applyDownload("harune-dl-apk", edgeDl + "/android?v=" + encodeURIComponent(ver));
-          applyDownload("harune-guide-dl-apk", edgeDl + "/android?v=" + encodeURIComponent(ver));
+          applyDownload("harune-dl-setup", edgeDl + "/windows/Harune-Setup-" + encodeURIComponent(ver) + ".exe");
+          applyDownload("harune-dl-portable", edgeDl + "/portable/Harune-Portable-" + encodeURIComponent(ver) + ".exe");
+          applyDownload("harune-guide-dl-mac", edgeDl + "/mac/Harune-macOS-" + encodeURIComponent(ver) + "-arm64.dmg");
+          applyDownload("harune-dl-ipa", edgeDl + "/ios/Harune-iOS-" + encodeURIComponent(ver) + ".ipa");
+          applyDownload("harune-guide-dl-ipa", edgeDl + "/ios/Harune-iOS-" + encodeURIComponent(ver) + ".ipa");
+          applyDownload("harune-dl-apk", edgeDl + "/android/Harune-Android-" + encodeURIComponent(ver) + ".apk");
+          applyDownload("harune-guide-dl-apk", edgeDl + "/android/Harune-Android-" + encodeURIComponent(ver) + ".apk");
         })
         .catch(function() {});
     })();
