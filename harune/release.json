@@ -1,21 +1,20 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "released_at": "2026-12-02",
   "channel": "stable",
-  "title": "Harune v1.3.0 — Studio Edition (Major Release)",
+  "title": "Harune v1.3.1 — Studio Vocal-Locked Sync",
   "notes": [
-    "Wallpaper Stage 1.3.0 thiết kế lại toàn diện: căn đối xứng 3 cột, hết chồng chữ đồng hồ/thanh tiến độ, chữ & nền kính đổi màu sống động theo ảnh bìa bài hát, gắn xuyên thấu trực tiếp lên hình nền Windows & MacBook",
-    "Thư viện 61 mẫu AutoEQ Tai nghe & Loa chuẩn Harman (AirPods Pro Gen 3/2/1, Sony XM6/XM5/XM4, Samsung, Sennheiser, Bose, Marshall, JBL, IEM, Gaming) dạng bộ chọn gọn + Tự động nhận diện & khóa thủ công",
-    "Audio Pro Engine: True LUFS (-14 LUFS), Adaptive Bitrate (ABR), Gapless 0ms Album Playback & Head-Stitching FixedLengthStream loại bỏ hoàn toàn kẹt 0:00 trên iPhone 5G",
-    "Lời bài hát chuẩn xác cao (khóa kiểm chứng tên/ca sĩ/thời lượng cả 4 tầng, dịch song ngữ AI Tiếng Việt + Phiên âm, animation thông minh tắt khi nhạc nhanh & mượt khi nhạc chậm)",
-    "Hệ sinh thái đa thiết bị: Spotify Connect Remote Control, Apple AirPlay gốc, Daily Mixes / Daylist, Thẻ Replay 9:16 HD, bộ lọc Nguồn nhạc ngay đầu Cài đặt & tải trực tiếp qua Edge CDN không qua GitHub"
+    "Khóa nhịp AI Whisper v2 + VAD thực tế (bỏ sai lệch 22s giữa bài và bỏ nội suy tempo giả): lời bám chặt giọng hát ca sĩ từ đầu đến cuối bài",
+    "Bộ phân tích Vocal 50Hz Mid-Minus-Side tách giọng hát khỏi guitar/nhạc cụ nền & tinh chỉnh từng câu hát sai số 20ms",
+    "Wallpaper Stage 3D nền Desktop hết trễ nhịp: bù trễ truyền IPC + PLL đồng hồ mượt + giữ AI khớp nhịp hoạt động liên tục khi thu nhỏ",
+    "Khôi phục tải & cập nhật trực tiếp bên trong app Harune PC/Mac (.exe/.dmg) qua Edge CDN + bù độ trễ tai nghe Bluetooth/AirPods Pro 3"
   ],
   "downloads": {
-    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows/Harune-Setup-1.3.0.exe",
-    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable/Harune-Portable-1.3.0.exe",
-    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac/Harune-macOS-1.3.0-arm64.dmg",
-    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios/Harune-iOS-1.3.0.ipa",
-    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android/Harune-Android-1.3.0.apk",
+    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows/Harune-Setup-1.3.1.exe",
+    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable/Harune-Portable-1.3.1.exe",
+    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac/Harune-macOS-1.3.1-arm64.dmg",
+    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios/Harune-iOS-1.3.1.ipa",
+    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android/Harune-Android-1.3.1.apk",
     "web_app": "https://haruki070909.github.io/harune/"
   }
 }
