@@ -1,19 +1,19 @@
 {
-  "version": "1.3.3",
+  "version": "1.4.0",
   "released_at": "2026-12-02",
   "channel": "stable",
-  "title": "Harune v1.3.3 — Instant Play Fix & ISP Bypass",
+  "title": "Harune v1.4.0 — Cinema MV Wallpaper & Spotlight Stage",
   "notes": [
-    "Sửa triệt để lỗi kẹt 12% tự tụt về 0% và bấm Phát không chạy ở AudioEngineBridge",
-    "Tăng tốc vượt chặn mạng ISP: Desktop PC ưu tiên phát trực tiếp qua local /yt-proxy và thay endpoint tìm kiếm YouTube Music sạch tránh tràn header",
-    "Siết độ chuẩn khớp bài Hi-Fi (>= 4 ký tự, tránh match nhầm) và bổ sung timeout đồng bộ cho mọi request Edge"
+    "Nâng cấp toàn diện Wallpaper Stage (Windows, macOS & Web/PWA): phát Music Video (MV) chính thức toàn màn hình 720p/1080p mượt mà đồng bộ nhịp nhạc + viền sáng Horizon Glow đổi màu theo bài hát",
+    "Bổ sung 3 chế độ hiển thị trung tâm tức thì: Cover Flow 3D 5 thẻ đối xứng, Cinema MV thuần túy và Center Glow Lyrics cỡ lớn không khung viền",
+    "Thanh điều khiển Dock tích hợp bộ chuyển nguồn (YouTube Music, Spotify, Apple Music, SoundCloud, Automatic) kèm Spotlight Search (nhấn / hoặc Ctrl+K) tìm bài hát & nghệ sĩ trực tiếp ngay trên hình nền"
   ],
   "downloads": {
-    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows/Harune-Setup-1.3.3.exe",
-    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable/Harune-Portable-1.3.3.exe",
-    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac/Harune-macOS-1.3.3-arm64.dmg",
-    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios/Harune-iOS-1.3.3.ipa",
-    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android/Harune-Android-1.3.3.apk",
+    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows/Harune-Setup-1.4.0.exe",
+    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable/Harune-Portable-1.4.0.exe",
+    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac/Harune-macOS-1.4.0-arm64.dmg",
+    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios/Harune-iOS-1.4.0.ipa",
+    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android/Harune-Android-1.4.0.apk",
     "web_app": "https://haruki070909.github.io/harune/"
   }
 }
