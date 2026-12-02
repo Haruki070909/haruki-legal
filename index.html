@@ -1764,28 +1764,31 @@
               <div>
                 <div class="eco-title-row">
                   <h3>Harune</h3>
-                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.55 · Music App</span>
+                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.69 · Hi-Fi Music App</span>
                 </div>
-                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows PC · iOS &amp; Android</div>
+                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows PC · iOS (.ipa) &amp; Android (.apk)</div>
               </div>
             </div>
-            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.</p>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AutoMix bắt nhịp, CarPlay / Android Auto và phòng Jam nghe cùng bạn bè.</p>
             <div class="eco-chips">
-              <span class="eco-chip">🎧 Lossless Hi-Fi</span>
-              <span class="eco-chip">⚡ AI DJ Remix</span>
-              <span class="eco-chip">👥 Jam Real-Time</span>
+              <span class="eco-chip">🎧 Lossless &amp; Car Bass</span>
+              <span class="eco-chip">🚗 CarPlay · Android Auto</span>
+              <span class="eco-chip">✨ AutoMix Beat-Lock</span>
             </div>
           </div>
           <div>
             <div class="eco-actions">
               <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);" data-i18n="ecoBtnOpenWeb">Mở Web App</a>
-              <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="ecoBtnDownloadPC">Tải PC (.exe)</a>
-              <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Portable-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Portable</a>
+              <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.69/Harune-Setup-1.2.69.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="ecoBtnDownloadPC">Tải PC (.exe)</a>
+              <a id="harune-dl-ipa" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Tải bản iOS Native (.ipa) hỗ trợ Apple CarPlay">🍎 iOS (.ipa)</a>
+              <a id="harune-dl-apk" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Tải bản Android Native (.apk) hỗ trợ Android Auto">🤖 Android (.apk)</a>
             </div>
             <div class="eco-foot">
-              <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" data-i18n="ecoLinkMobile">Cài iOS / Android</a>
+              <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.69/Harune-Portable-1.2.69.exe" target="_blank" rel="noopener noreferrer">PC Portable (.exe)</a>
               <span>·</span>
-              <span>Cloudflare Edge 24/7</span>
+              <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" data-i18n="ecoLinkMobile">Cài PWA nhanh</a>
+              <span>·</span>
+              <a href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
             </div>
           </div>
         </article>
@@ -2711,27 +2714,44 @@
     })();
   </script>
 
-  <!-- Auto-sync Harune PC download links & latest version pill from official Harune repo release.json -->
+  <!-- Auto-sync Harune PC, iOS (.ipa) & Android (.apk) download links + latest version from official Harune repo -->
   <script>
     (function() {
+      var applyDownload = function(id, url, label) {
+        var el = document.getElementById(id);
+        if (!el || !url) return;
+        el.href = url;
+        if (label) el.textContent = label;
+      };
       fetch("https://haruki070909.github.io/harune/release.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(rel) {
           if (!rel || !rel.version) return;
           var badge = document.getElementById("harune-version-badge");
           if (badge) badge.textContent = "v" + rel.version + " · Hi-Fi Music App";
-          var setupEl = document.getElementById("harune-dl-setup");
-          if (setupEl && rel.downloads && rel.downloads.windows_installer) {
-            setupEl.href = rel.downloads.windows_installer;
+          if (rel.downloads) {
+            applyDownload("harune-dl-setup", rel.downloads.windows_installer);
+            applyDownload("harune-dl-portable", rel.downloads.windows_portable);
+            applyDownload("harune-open-web", rel.downloads.web_app);
+            applyDownload("harune-dl-ipa", rel.downloads.ios_ipa);
+            applyDownload("harune-dl-apk", rel.downloads.android_apk);
           }
-          var portEl = document.getElementById("harune-dl-portable");
-          if (portEl && rel.downloads && rel.downloads.windows_portable) {
-            portEl.href = rel.downloads.windows_portable;
-          }
-          var webEl = document.getElementById("harune-open-web");
-          if (webEl && rel.downloads && rel.downloads.web_app) {
-            webEl.href = rel.downloads.web_app;
-          }
+        })
+        .catch(function() {});
+
+      // Also inspect GitHub Releases latest assets so freshly built .ipa / .apk attach with 1-click direct download!
+      fetch("https://api.github.com/repos/Haruki070909/harune/releases/latest", { cache: "no-store" })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(gh) {
+          if (!gh || !Array.isArray(gh.assets)) return;
+          var ipa = gh.assets.find(function(a) { return a && /\.ipa$/i.test(a.name || ""); });
+          var apk = gh.assets.find(function(a) { return a && /\.apk$/i.test(a.name || ""); });
+          var setup = gh.assets.find(function(a) { return a && /Setup.*\.exe$/i.test(a.name || ""); });
+          var portable = gh.assets.find(function(a) { return a && /Portable.*\.exe$/i.test(a.name || ""); });
+          if (setup && setup.browser_download_url) applyDownload("harune-dl-setup", setup.browser_download_url);
+          if (portable && portable.browser_download_url) applyDownload("harune-dl-portable", portable.browser_download_url);
+          if (ipa && ipa.browser_download_url) applyDownload("harune-dl-ipa", ipa.browser_download_url, "🍎 Tải iOS (.ipa)");
+          if (apk && apk.browser_download_url) applyDownload("harune-dl-apk", apk.browser_download_url, "🤖 Tải Android (.apk)");
         })
         .catch(function() {});
     })();
