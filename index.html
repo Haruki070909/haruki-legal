@@ -1690,7 +1690,7 @@
         }
         .harune-os-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 7px;
         }
         .harune-os-btn {
@@ -1727,6 +1727,7 @@
           transform: translateY(-1px);
         }
         .harune-os-btn.is-win:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); }
+        .harune-os-btn.is-mac:hover { border-color: rgba(167, 139, 250, 0.55); background: rgba(139, 92, 246, 0.14); }
         .harune-os-btn.is-ios:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.12); }
         .harune-os-btn.is-adr:hover { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.12); }
         .harune-guide-backdrop {
@@ -1955,16 +1956,16 @@
               <div>
                 <div class="eco-title-row">
                   <h3>Harune</h3>
-                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.70 · Hi-Fi Music App</span>
+                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.75 · Hi-Fi Music App</span>
                 </div>
-                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows PC · iOS (.ipa) &amp; Android (.apk)</div>
+                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows · MacBook · iOS (.ipa) &amp; Android (.apk)</div>
               </div>
             </div>
-            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AutoMix bắt nhịp, CarPlay / Android Auto và phòng Jam nghe cùng bạn bè.</p>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: Wallpaper Stage 3D nghiêng trên hình nền Windows/MacBook, AutoMix bắt nhịp, CarPlay / Android Auto và phòng Jam nghe cùng bạn bè.</p>
             <div class="eco-chips">
-              <span class="eco-chip">🎧 Lossless &amp; Car Bass</span>
+              <span class="eco-chip">🖥 Wallpaper Stage 3D</span>
+              <span class="eco-chip">⚡ Instant Play 1-Hop</span>
               <span class="eco-chip">🚗 CarPlay · Android Auto</span>
-              <span class="eco-chip">✨ AutoMix Beat-Lock</span>
             </div>
           </div>
           <div>
@@ -1974,24 +1975,28 @@
                 <span data-i18n="ecoBtnOpenWeb">Mở Web App</span>
               </a>
               <div class="harune-os-grid">
-                <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.70/Harune-Setup-1.2.70.exe" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-win" title="Tải Harune cho Windows PC (.exe)">
+                <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-win" title="Tải Harune cho Windows PC (.exe)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.05H3V5.55Zm8.4-1.2L21 3v8.55h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z"/></svg>
-                  <span>PC</span><span class="os-ext">.exe</span>
+                  <span>Windows</span><span class="os-ext">.exe</span>
                 </a>
-                <a id="harune-dl-ipa" href="https://github.com/Haruki070909/harune/releases/download/v1.2.70/Harune-iOS-1.2.70.ipa" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-ios" title="Tải Harune Native cho iOS &amp; Apple CarPlay (.ipa)">
+                <a id="harune-dl-mac" href="#harune-guide-mac" onclick="openHaruneInstallGuide('mac'); return false;" class="harune-os-btn is-mac" title="Tải &amp; Hướng dẫn cài Harune cho MacBook / macOS (Apple Silicon &amp; Intel)">
+                  <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                  <span>MacBook</span><span class="os-ext">macOS</span>
+                </a>
+                <a id="harune-dl-ipa" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-ios" title="Tải Harune Native cho iOS &amp; Apple CarPlay (.ipa)">
                   <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
                   <span>iOS</span><span class="os-ext">.ipa</span>
                 </a>
-                <a id="harune-dl-apk" href="https://github.com/Haruki070909/harune/releases/download/v1.2.70/Harune-Android-1.2.70.apk" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-adr" title="Tải Harune Native cho Android &amp; Android Auto (.apk)">
+                <a id="harune-dl-apk" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="harune-os-btn is-adr" title="Tải Harune Native cho Android &amp; Android Auto (.apk)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.35 11.35 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18.5h22a10.78 10.78 0 0 0-5.4-9.02ZM7.5 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
                   <span>Android</span><span class="os-ext">.apk</span>
                 </a>
               </div>
             </div>
             <div class="eco-foot">
-              <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.70/Harune-Portable-1.2.70.exe" target="_blank" rel="noopener noreferrer">Portable (.exe)</a>
+              <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer">Portable (.exe)</a>
               <span>·</span>
-              <a href="#harune-guide" id="harune-open-guide" onclick="openHaruneInstallGuide('ios'); return false;" style="color:#38bdf8;font-weight:600;">Hướng dẫn cài .ipa / .apk</a>
+              <a href="#harune-guide" id="harune-open-guide" onclick="openHaruneInstallGuide('mac'); return false;" style="color:#38bdf8;font-weight:600;">Hướng dẫn cài Mac / iOS / Android</a>
               <span>·</span>
               <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" data-i18n="ecoLinkMobile">Cài PWA</a>
             </div>
@@ -2919,16 +2924,20 @@
     })();
   </script>
 
-  <!-- Harune iOS (.ipa) & Android (.apk) Install Guide Modal -->
+  <!-- Harune MacBook, iOS (.ipa) & Android (.apk) Install Guide Modal -->
   <div id="harune-guide-modal" class="harune-guide-backdrop" role="dialog" aria-modal="true" aria-labelledby="harune-guide-title" onclick="if(event.target===this) closeHaruneInstallGuide();">
     <div class="harune-guide-dialog">
       <div class="harune-guide-head">
-        <h3 id="harune-guide-title">Hướng dẫn cài Harune (.ipa &amp; .apk)</h3>
+        <h3 id="harune-guide-title">Hướng dẫn cài Harune (MacBook · iOS · Android)</h3>
         <button type="button" class="harune-guide-close" aria-label="Đóng" onclick="closeHaruneInstallGuide()">✕</button>
       </div>
 
       <div class="harune-guide-tabs">
-        <button type="button" id="hg-tab-ios" class="harune-guide-tab active" onclick="switchHaruneGuideTab('ios')">
+        <button type="button" id="hg-tab-mac" class="harune-guide-tab active" onclick="switchHaruneGuideTab('mac')">
+          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          <span>MacBook</span>
+        </button>
+        <button type="button" id="hg-tab-ios" class="harune-guide-tab" onclick="switchHaruneGuideTab('ios')">
           <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
           <span>iOS (.ipa)</span>
         </button>
@@ -2938,8 +2947,23 @@
         </button>
       </div>
 
+      <!-- MacBook / macOS Panel -->
+      <div id="hg-panel-mac">
+        <ol class="harune-guide-steps">
+          <li><span class="harune-step-num">1</span><div><strong>Cài siêu nhanh qua Safari Dock (5 giây — mọi MacBook):</strong> Mở <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Harune Web App</a> bằng <strong>Safari</strong> (macOS Sonoma 14+) → trên thanh menu góc trên chọn <em>Tệp (File) → Thêm vào Dock (Add to Dock)</em>. Dùng Chrome/Edge thì bấm icon Cài đặt cuối thanh địa chỉ.</div></li>
+          <li><span class="harune-step-num">2</span><div><strong>Bản Native macOS (.dmg — chạy Wallpaper Stage 3D trên hình nền MacBook):</strong> Mở tệp <code>Harune-*.dmg</code> → kéo biểu tượng <strong>Harune</strong> thả vào thư mục <strong>Applications</strong>.</div></li>
+          <li><span class="harune-step-num">3</span><div><strong>Mở lần đầu (bỏ chặn Gatekeeper macOS):</strong> Nhấn <strong>Chuột phải → Mở (Open)</strong> vào Harune trong Applications. Nếu macOS báo <em>"App bị hỏng / chưa xác minh"</em>, mở <strong>Terminal</strong> và dán 1 dòng: <code>xattr -cr /Applications/Harune.app</code> rồi mở lại bình thường.</div></li>
+          <li><span class="harune-step-num">4</span><div><strong>Tự đóng gói .dmg trên MacBook (Apple Silicon M1–M4 &amp; Intel):</strong> Nếu bản Release mới chưa đính kèm <code>.dmg</code>, mở Terminal chạy: <code>git clone https://github.com/Haruki070909/harune.git &amp;&amp; cd harune/frontend &amp;&amp; npm i &amp;&amp; npm run build &amp;&amp; cd ../desktop &amp;&amp; npm i &amp;&amp; npm run build:mac</code></div></li>
+        </ol>
+        <div class="harune-guide-note">🖥 <strong>Wallpaper Stage 3D trên MacBook:</strong> Sau khi cài bản Native macOS, nhấn <code>Option + Shift + W</code> (hoặc nút <strong>Wallpaper</strong> trên thanh nhạc) để chạy nhạc, avatar nghiêng 3D và lời bài hát ngay trên hình nền Desktop macOS!</div>
+        <div class="harune-guide-cta" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="harune-guide-dl-mac" href="https://github.com/Haruki070909/harune/releases/latest" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 6px 18px -6px rgba(139,92,246,0.5);">Tải Harune macOS (.dmg / Releases)</a>
+          <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;">Mở Safari Web App</a>
+        </div>
+      </div>
+
       <!-- iOS .ipa Panel -->
-      <div id="hg-panel-ios">
+      <div id="hg-panel-ios" style="display:none;">
         <ol class="harune-guide-steps">
           <li><span class="harune-step-num">1</span><div><strong>Tải file .ipa:</strong> Bấm nút tải <strong>Harune iOS (.ipa)</strong> bên dưới về máy tính Windows/Mac (hoặc trực tiếp trên iPhone nếu dùng ESign/Feather/SideStore).</div></li>
           <li><span class="harune-step-num">2</span><div><strong>Cài lên iPhone bằng Sideloadly (dễ nhất):</strong> Tải <a href="https://sideloadly.io/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Sideloadly</a> + iTunes (bản web Apple) → cắm cáp iPhone vào PC → kéo file <code>.ipa</code> vào → nhập Apple ID → bấm <strong>Start</strong>.</div></li>
@@ -2983,15 +3007,19 @@
       document.body.style.overflow = "";
     }
     function switchHaruneGuideTab(tab) {
-      var isApk = tab === "apk";
+      var activeTab = tab === "apk" ? "apk" : tab === "ios" ? "ios" : "mac";
+      var pMac = document.getElementById("hg-panel-mac");
       var pIos = document.getElementById("hg-panel-ios");
       var pApk = document.getElementById("hg-panel-apk");
+      var tMac = document.getElementById("hg-tab-mac");
       var tIos = document.getElementById("hg-tab-ios");
       var tApk = document.getElementById("hg-tab-apk");
-      if (pIos) pIos.style.display = isApk ? "none" : "block";
-      if (pApk) pApk.style.display = isApk ? "block" : "none";
-      if (tIos) tIos.classList.toggle("active", !isApk);
-      if (tApk) tApk.classList.toggle("active", isApk);
+      if (pMac) pMac.style.display = activeTab === "mac" ? "block" : "none";
+      if (pIos) pIos.style.display = activeTab === "ios" ? "block" : "none";
+      if (pApk) pApk.style.display = activeTab === "apk" ? "block" : "none";
+      if (tMac) tMac.classList.toggle("active", activeTab === "mac");
+      if (tIos) tIos.classList.toggle("active", activeTab === "ios");
+      if (tApk) tApk.classList.toggle("active", activeTab === "apk");
     }
     document.addEventListener("keydown", function(e) {
       if (e.key === "Escape") closeHaruneInstallGuide();
@@ -3013,6 +3041,7 @@
             applyDownload("harune-dl-setup", rel.downloads.windows_installer);
             applyDownload("harune-dl-portable", rel.downloads.windows_portable);
             applyDownload("harune-open-web", rel.downloads.web_app);
+            if (rel.downloads.mac_dmg) applyDownload("harune-guide-dl-mac", rel.downloads.mac_dmg);
             applyDownload("harune-dl-ipa", rel.downloads.ios_ipa);
             applyDownload("harune-guide-dl-ipa", rel.downloads.ios_ipa);
             applyDownload("harune-dl-apk", rel.downloads.android_apk);
@@ -3021,17 +3050,21 @@
         })
         .catch(function() {});
 
-      // Also inspect GitHub Releases latest assets so freshly built .ipa / .apk attach with 1-click direct download!
+      // Also inspect GitHub Releases latest assets so freshly built .dmg / .ipa / .apk attach with 1-click direct download!
       fetch("https://api.github.com/repos/Haruki070909/harune/releases/latest", { cache: "no-store" })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(gh) {
           if (!gh || !Array.isArray(gh.assets)) return;
+          var dmg = gh.assets.find(function(a) { return a && /\.dmg$/i.test(a.name || ""); });
           var ipa = gh.assets.find(function(a) { return a && /\.ipa$/i.test(a.name || ""); });
           var apk = gh.assets.find(function(a) { return a && /\.apk$/i.test(a.name || ""); });
           var setup = gh.assets.find(function(a) { return a && /Setup.*\.exe$/i.test(a.name || ""); });
           var portable = gh.assets.find(function(a) { return a && /Portable.*\.exe$/i.test(a.name || ""); });
           if (setup && setup.browser_download_url) applyDownload("harune-dl-setup", setup.browser_download_url);
           if (portable && portable.browser_download_url) applyDownload("harune-dl-portable", portable.browser_download_url);
+          if (dmg && dmg.browser_download_url) {
+            applyDownload("harune-guide-dl-mac", dmg.browser_download_url);
+          }
           if (ipa && ipa.browser_download_url) {
             applyDownload("harune-dl-ipa", ipa.browser_download_url);
             applyDownload("harune-guide-dl-ipa", ipa.browser_download_url);
