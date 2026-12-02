@@ -1840,7 +1840,7 @@
     };
 
     const APP = {
-      lang: (localStorage.getItem("haruki_dash_lang") || localStorage.getItem("haruki_portal_lang") || "vi").startsWith("en") ? "en" : "vi",
+      lang: (localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || localStorage.getItem("haruki_portal_lang") || "en").startsWith("en") ? "en" : "vi",
       token: localStorage.getItem("discord_access_token") || "",
       discordUser: null,
       bridgeOnline: null,
@@ -1885,6 +1885,58 @@
 
     function t(key) { return (I18N[APP.lang] && I18N[APP.lang][key]) || I18N.vi[key] || key; }
 
+    const VI_TO_EN_FISHING = {"Tải Game": "Install Game", "RuCoin Thật": "Real RuCoin", "6 Đảo · 9 Thời Tiết": "6 Islands · 9 Weathers", "Rèn Rank & Rarity": "Rank & Rarity Forge", "Thủy Cung +1%/giờ": "Aquarium +1%/hr", "BXH Global": "Global Ranks", "Biển lặng": "Calm Seas", "Không hiệu ứng": "No active effect", "Ví Discord 1-1": "1-1 Discord Wallet", "TẬP LUYỆN": "PRACTICE", "Thoát tập": "Exit Practice", "Bỏ lượt": "Abandon", "CÁ CẮN CÂU!": "FISH ON THE HOOK!", "IDLE TỰ ĐỘNG...": "IDLE AUTO-FISHING...", "Đang quăng dây...": "Casting line...", "Sẵn sàng thả cần": "Ready to cast", "Chưa có mẻ cá nào trong phiên này — bấm Thả Cần hoặc nhấn Space để bắt đầu!": "No catches yet this session — click Cast Line or press Space to begin!", "Đổi Đảo": "Islands", "Chọn Mồi": "Bait", "Không dùng mồi": "No bait", "Tập Đánh ĐÀN": "Practice", "Tập Đánh Đàn": "Practice", "Bỏ qua Mini-game!": "Mini-game Skipped!", "BỎ QUA MINI-GAME": "MINI-GAME SKIPPED", "THẦN THÚ VŨ TRỤ!": "COSMIC LEVIATHAN!", "CỰC PHẨM SIÊU VIỆT!": "TRANSCENDENT CATCH!", "TRÚNG CÁ HUYỀN THOẠI!": "MYTHICAL / LEGENDARY CATCH!", "CÁ HIẾM ĐẶC BIỆT!": "SPECIAL RARE CATCH!", "Cân nặng": "Weight", "Giá trị": "Value", "Kinh nghiệm": "XP", "Khóa cá": "Lock Fish", "Mở khóa": "Unlock", "Thả Bể": "To Aquarium", "Nuôi": "Tank", "Bán": "Sell", "Tuyệt Vời!": "Awesome!", "Tuyệt vời!": "Awesome!", "Tuyệt vời": "Awesome!", "Đóng": "Close", "RƯƠNG BÁU": "TREASURE CHEST", "RƯƠNG BÁU!": "CHEST FOUND!", "TRANG BỊ!": "GEAR DROP!", "NGUYÊN LIỆU": "MATERIAL", "ĐỨT DÂY!": "LINE SNAPPED!", "TUỘT DÂY!": "FISH ESCAPED!", "LUYỆN XONG!": "PRACTICE CLEAR!", "TRƯỢT TẬP!": "PRACTICE FAILED!", "Đã cất vào Túi Đồ. Vào mục Túi Đồ → Vật phẩm để mở!": "Stored in your Bag. Go to Bag → Items to open it!", "Đã thêm vào Túi Đồ! Nâng Rank & Rarity trong Xưởng Rèn theo công thức Discord.": "Added to your Bag! Upgrade Rank & Rarity in the Workshop just like on Discord.", "Đã thêm vào Túi Đồ Nguyên Liệu! Dùng để chế tạo Cần Câu hoặc Mồi trong Xưởng Rèn.": "Added to Material Inventory! Craft Rods or Bait in the Workshop.", "Cá đã giật đứt dây thoát mất!": "The fish snapped your line and escaped!", "PHIÊN TREO AFK 8 TIẾNG": "8-HOUR AFK SESSION", "CÂU CÁ AFK 8 TIẾNG": "8-HOUR AFK FISHING", "SẴN SÀNG NHẬN": "READY TO CLAIM", "ĐANG CÂU OFFLINE": "FISHING OFFLINE", "Thời gian còn lại": "Time Remaining", "Cá dự kiến đã câu": "Est. Fish Caught", "RuCoin ước tính": "Est. RuCoin", "Chạy liên tục dù tắt App": "Runs continuously even offline", "Mở lại game sau 8 tiếng để hốt trọn mẻ lớn!": "Come back after 8 hours to claim the full haul!", "Cần treo tối thiểu 1 phút": "Minimum 1 min required", "Nhận Quà AFK 8H Ngay!": "Claim 8H AFK Rewards Now!", "NHẬN QUÀ AFK SỚM?": "CLAIM AFK EARLY?", "Thời gian 8 tiếng chưa kết thúc. Nếu thu hoạch ngay bây giờ, phiên AFK sẽ kết thúc và bạn nhận cá + RuCoin tính đến thời điểm hiện tại.": "The 8-hour session is still running. Claiming early ends the session and grants catches + RuCoin earned so far.", "Nhận Ngay": "Claim Now", "Treo Tiếp": "Keep Running", "TỔNG KẾT TREO AFK": "AFK SESSION SUMMARY", "Tổng thu nhập AFK": "Total AFK Income", "Top Cá Hiếm Đã Cất Vào Túi:": "Top Rare Catches Kept:", "Đã quy đổi toàn bộ thành RuCoin.": "All catches converted to RuCoin.", "Dùng vé": "Use an", "trong Shop để Bot tự câu suốt": "ticket from the Shop so the bot fishes for", "8 tiếng ngay cả khi đóng web/tắt máy": "8 hours even when you close the app", ". Hệ thống giữ lại cá hiếm nhất & gửi thêm RuCoin thụ động.": ". Keeps rarest catches and generates passive RuCoin.", "TIÊU CHUẨN 8H": "STANDARD 8H", "HOÀNG KIM ×2": "GOLDEN ×2", "~20 cá/giờ · Giữ 40 cá hiếm nhất + RuCoin thụ động suốt 8 tiếng.": "~20 fish/hr · Keeps top 40 rare fish + passive RuCoin for 8h.", "~30 cá/giờ · +Luck & Giữ 60 cá hiếm nhất · Tiền AFK gấp bội!": "~30 fish/hr · +Luck & Keeps top 60 rare fish · Double AFK payout!", "CHỌN ĐẢO CÂU": "SELECT ISLAND", "CHỌN MỒI CÂU NHANH": "QUICK BAIT SELECT", "Hiện không dùng mồi câu.": "No bait currently equipped.", "Bỏ mồi": "Unequip Bait", "Gắn mồi": "Equip Bait", "Đang tải danh sách mồi từ túi đồ Discord...": "Loading baits from Discord inventory...", "Chưa có mồi trong túi đồ. Bạn có thể mua thêm ở tab Shop!": "No bait in bag. Buy some in the Shop tab!", "TẬP ĐÁNH ĐÀN (LEGENDARY → OMEGA)": "PRACTICE BAR (LEGENDARY → OMEGA)", "Cá Common – Epic sẽ câu thẳng vào túi! Chỉ cá từ": "Common – Epic fish go straight to your bag! Only", "Legendary trở lên": "Legendary+ fish", "mới mở mini-game Phóng Đạn & Giữ Thanh Xanh. Tập trước miễn phí 100% tại đây để quen tay (không tốn mồi / không mất streak):": "trigger the Mini-game. Practice risk-free here (no bait cost, streak safe):", "Thử ngay": "Try Now", "Đang tải túi đồ thật từ Discord...": "Loading live Discord inventory...", "Tìm tên...": "Search name...", "LỌC THEO ĐỘ HIẾM": "FILTER BY RARITY", "Đang trong Thủy Cung": "In Aquarium", "Túi cá trống.": "Fish bag is empty.", "Túi vật phẩm trống.": "Item inventory is empty.", "Mở ×1": "Open ×1", "Mở ×5": "Open ×5", "Dùng (+5p)": "Use (+5m)", "NÓN (HEAD)": "HAT (HEAD)", "GIÁP (BODY)": "BODY (ARMOR)", "NHẪN (RING)": "RING", "PHỤ KIỆN (RELIC)": "RELIC", "Tháo": "Unequip", "ĐANG Ở ĐÂY": "CURRENT", "ĐÃ MỞ": "UNLOCKED", "CHƯA MỞ": "LOCKED", "Mở khóa đảo": "Unlock Island", "CHỌN CẦN CÂU": "SELECT FISHING ROD", "CHỌN MỒI CÂU": "SELECT BAIT", "Chưa có cần": "No rod", "BẢNG TRANG BỊ CẦN THỦ": "ANGLER LOADOUT", "HÀNH TRÌNH 6 HÒN ĐẢO": "6-ISLAND JOURNEY", "Đang tải cửa hàng thật từ Discord...": "Loading live Discord shop...", "Tất cả": "All", "Boost AFK 8H": "8H AFK Boost", "Cần câu": "Rods", "Mồi câu": "Bait", "Ổ khóa cá": "Fish Lock", "Chìa khóa rương": "Chest Keys", "Cậy khóa": "Lockpick", "Thuốc Mutation": "Mutation Potion", "Đang tải xưởng chế tạo...": "Loading workshop recipes...", "Đang tải...": "Loading...", "CHỌN ĐỒ CẦN NÂNG / RÈN": "SELECT ITEM TO UPGRADE / FORGE", "CHỌN TRANG BỊ LÀM PHÔI": "SELECT SACRIFICE GEAR", "Bạn chưa có cần hoặc trang bị để nâng cấp.": "No rods or gear available to upgrade.", "Chọn cần câu hoặc trang bị cần nâng:": "Choose rod or gear to upgrade:", "Tỉ lệ mỗi lần:": "Per-attempt odds:", "60% Lên": "60% Success", "35% Hụt": "35% Miss", "5% Tụt (F-/F không tụt)": "5% Downgrade (safe at F-/F)", "Đã đạt Transcendent": "Max Transcendent Reached", "Ghép 2 Trang Bị Cùng Rarity (Tiêu hao 1 phôi)": "Fuse 2 Same-Rarity Gear (Consumes 1 material gear)", "Cần ít nhất 2 trang bị cùng Rarity trong túi để làm phôi.": "Need at least 2 gear pieces of matching rarity in bag.", "Mở Khóa Vĩnh Viễn Bỏ Minigame": "Permanent Mini-game Auto-Skip", "Hiện chưa có Boss nào được triệu hồi trong server (Admin dùng lệnh /fishboss trong Discord để gọi Boss).": "No World Boss summoned in this server yet (Admins can run /fishboss in Discord).", "Đang tải Thủy Cung...": "Loading Aquarium...", "Lấy ra": "Remove", "CHỌN CÁ THẢ THỦY CUNG": "SELECT FISH FOR AQUARIUM", "Thả cá vào bể": "Place in Tank", "Chưa có cá nào trong Thủy Cung.": "No fish in your Aquarium yet.", "Đang tải bộ sưu tập...": "Loading Bestiary...", "Cá đắt nhất": "Highest Value", "Cá nặng nhất": "Heaviest Fish", "Tổng lượt bắt": "Total Catches", "Hôm nay": "Today", "Đang tải bảng xếp hạng...": "Loading leaderboard...", "Chưa có dữ liệu.": "No data yet.", "Mở Rương Vũ Trụ Thành Công!": "Cosmic Chest Unlocked!", "Rương đã khóa lại!": "Chest Locked!", "Đã hết 4 lượt thử.": "Out of 4 attempts.", "Thử mở rương": "Guess Symbols", "Không có phần thưởng": "No rewards", "Chọn...": "Select...", "Không tìm thấy mục phù hợp.": "No matching items found.", "Đang thử kết nối lại...": "Reconnecting...", "Phiên Discord hết hạn. Vui lòng đăng nhập lại.": "Discord session expired. Please sign in again.", "HaruBot Bridge đang ngoại tuyến hoặc phản hồi quá thời gian.": "HaruBot Bridge is offline or timed out.", "Không tải được dữ liệu từ HaruBot": "Failed to load data from HaruBot", "Không kết nối được tới HaruBot Bridge": "Could not connect to HaruBot Bridge", "Lỗi tải tab": "Failed to load tab", "Idle tạm dừng": "Idle paused", "Lỗi kết nối Idle": "Idle connection error", "Không thể kích hoạt AFK 8H": "Could not activate 8H AFK", "Đã bật treo AFK 8 giờ!": "8-Hour AFK Fishing activated!", "Lỗi kết nối AFK": "AFK connection error", "Chưa thể thu hoạch AFK": "Cannot claim AFK rewards yet", "Lỗi thu hoạch AFK": "Failed to claim AFK rewards", "Không thả cần được": "Failed to cast line", "Lỗi kết nối khi thả cần": "Connection error while casting", "Không chốt được kết quả thử thách": "Could not submit challenge result", "Lỗi đồng bộ kết quả thử thách": "Challenge sync error", "Không khóa được cá": "Could not lock fish", "Đã cập nhật khóa cá": "Fish lock updated", "Không bán được": "Could not sell", "Không có cá để bán": "No fish to sell", "Không có cá bậc này": "No fish of that rarity", "Lỗi trang bị": "Equip failed", "Đã cập nhật trang bị!": "Equipment updated!", "Không đi được tới đảo": "Could not travel to island", "Chưa đủ điều kiện mở đảo": "Island unlock requirements not met", "Mua thất bại": "Purchase failed", "Chế tạo thất bại": "Crafting failed", "Lỗi nâng Rank": "Rank upgrade failed", "Lỗi nâng Rarity": "Rarity upgrade failed", "Ghép thất bại": "Forge failed", "Không dùng được Lọ Mutation": "Could not use Mutation Potion", "Đã kích hoạt Lọ Mutation (5 phút)!": "Mutation Potion activated (5 mins)!", "Chưa đủ điểm": "Not enough Skill Points", "Không mở được": "Could not unlock", "Không mở được rương": "Could not open chest", "Lỗi mở rương": "Chest open error", "Không thả vào bể được": "Could not place fish in tank", "Đã thả cá vào Thủy Cung!": "Fish placed in Aquarium!", "Đã đưa cá về túi đồ.": "Fish returned to bag.", "Chưa có RuCoin để thu hoạch": "No RuCoin ready to collect", "Không tấn công được": "Attack failed", "Đặt": "Placed", "Cần gỗ": "Starter Rod"};
+    const VI_REGEX_EN_FISHING = [
+      [new RegExp("^\\[T\u1eadp\\]\\s+(.+)$"), "[Practice] $1"], [new RegExp("^\\+(\\d+)\\s+c\u00e1 k\u00e8m trong m\u1ebb l\u01b0\u1edbi$"), "+$1 bonus fish in net"], [new RegExp("^\\+(\\d+)\\s+c\u00e1 k\u00e8m$"), "+$1 bonus fish"], [new RegExp("^\u0110\u1ea3o treo:\\s*(.+)$"), "AFK Island: $1"], [new RegExp("^Gi\u1eef\\s+(\\d+)\\s+con hi\u1ebfm nh\u1ea5t$"), "Keeps top $1 rarest fish"], [new RegExp("^Nh\u1eadn S\u1edbm\\s*\\((\\d+)p\\)$"), "Claim Early ($1m)"], [new RegExp("^Th\u00f9 lao\\s+(.+?)\\s*\\+\\s*B\u00e1n d\u01b0\\s+(.+)$"), "Stipend $1 + Auto-sold $2"], [new RegExp("^C\u00e1 c\u00e2u trong\\s+(.+)$"), "Caught in $1"], [new RegExp("^C\u1ea5t T\u00fai\\s+(\\d+)\\s*\u00b7\\s*T\u1ef1 b\u00e1n\\s+(\\d+)\\s*\u00b7\\s*\\+(\\d+)\\s*XP$"), "Kept $1 \u00b7 Auto-sold $2 \u00b7 +$3 XP"], [new RegExp("^Level hi\u1ec7n t\u1ea1i:\\s*LV\\.(.+)$"), "Current Level: LV.$1"], [new RegExp("^\u0110ang c\u00f3:\\s*\u00d7(.+)$"), "Owned: \u00d7$1"], [new RegExp("^K\u00edch Ho\u1ea1t\\s*(.+)$"), "Activate $1"], [new RegExp("^C\u1ea7n:\\s*(.+)$"), "Requires: $1"], [new RegExp("^M\u1ecdi \u0111\u1ed9 hi\u1ebfm\\s*\\((\\d+)\\)$"), "All Rarities ($1)"], [new RegExp("^(\\d[\\d,]*)\\s+c\u00e1$"), "$1 fish"], [new RegExp("^B\u00e1n h\u1ebft b\u1eadc\\s+(.+)$"), "Sell all $1"], [new RegExp("^B\u00e1n\\s*\\(\\+(.+)\\s*RC\\)$"), "Sell (+$1 RC)"], [new RegExp("^B\u00e1n d\u01b0\\s*\\((.+)\\s*RC\\)$"), "Sell Excess ($1 RC)"], [new RegExp("^B\u00e1n\\s*\\(([\\d,]+)\\)$"), "Sell ($1)"], [new RegExp("^B\u00e1n\\s*\\(([\\d,]+)\\s*c\u00e1\\)$"), "Sell ($1 fish)"], [new RegExp("^Phi\u00ean:\\s*([\\d,]+)\\s*c\u00e1$"), "Session: $1 fish"], [new RegExp("^B\u1ebeN C\u00c2U\\s*\u00b7\\s*(.+)$"), "PIER \u00b7 $1"], [new RegExp("^T\u1ea3i:\\s*([\\d,]+)\\s*kg$"), "Max Weight: $1 kg"], [new RegExp("^C\u1ea7n C\u00e2u\\s*\\((\\d+)\\s*s\u1edf h\u1eefu\\)$"), "Fishing Rods ($1 owned)"], [new RegExp("^M\u1ed3i C\u00e2u\\s*\\((\\d+)\\s*lo\u1ea1i\\)$"), "Baits ($1 types)"], [new RegExp("^Ch\u1ecdn trang b\u1ecb\\s*\\((\\d+)\\)$"), "Select gear ($1)"], [new RegExp("^\u0110\u1ed5i trang b\u1ecb\\s*\\((\\d+)\\)$"), "Swap gear ($1)"], [new RegExp("^TRANG B\u1eca \u00d4\\s+(.+)$"), "EQUIP $1 SLOT"], [new RegExp("^TRANG B\u1eca\\s*\u00b7\\s*(.+)$"), "GEAR \u00b7 $1"], [new RegExp("^B\u1ed9 s\u01b0u t\u1eadp:\\s*(.+)$"), "Bestiary: $1"], [new RegExp("^Khuy\u00ean d\u00f9ng:\\s*(.+)$"), "Recommended: $1"], [new RegExp("^\u0110i\u1ec1u ki\u1ec7n:\\s*(.+)$"), "Requirement: $1"], [new RegExp("^Ph\u00ed:\\s*(.+)$"), "Fee: $1"], [new RegExp("^N\u00e2ng Rank\\s*\\((.+)\\)$"), "Upgrade Rank ($1)"], [new RegExp("^L\u00ean\\s+(.+?)\\s*\\(C\u1ea7n Rank\\s*(.+)\\)$"), "Promote to $1 (Requires Rank $2)"], [new RegExp("^Gh\u00e9p\\s*\\((.+)\\)$"), "Forge ($1)"], [new RegExp("^Ph\u00f4i:\\s*(.+)$"), "Sacrifice: $1"], [new RegExp("^B\u1ecf qua Minigame\\s+(.+)$"), "Skip Minigame: $1"], [new RegExp("^\u0110i\u1ec3m K\u1ef9 N\u0103ng c\u00f2n l\u1ea1i:\\s*(.+)$"), "Available Skill Points: $1"], [new RegExp("^TH\u1ee6Y CUNG\\s*\\((.+)\\)$"), "AQUARIUM ($1)"], [new RegExp("^T\u1ea1o \\+1% gi\u00e1 c\u00e1/gi\u1edd\\s*\\((.+)\\)$"), "+1% fish value/hr ($1)"], [new RegExp("^\\+(.+?)\\s*RC/gi\u1edd\\s*\u00b7\\s*T\u00edch l\u0169y:\\s*(.+)$"), "+$1 RC/hr \u00b7 Accrued: $2"], [new RegExp("^\u0110\u00e3 b\u1eaft:\\s*(.+)$"), "Caught: $1"], [new RegExp("^C\u00f2n\\s+(\\d+m)$"), "$1 left"], [new RegExp("^Th\u01b0\u1edfng:\\s*(.+)$"), "Reward: $1"], [new RegExp("^S\u00e1t th\u01b0\u01a1ng:\\s*(.+)$"), "Damage: $1"], [new RegExp("^V\u1ecb tr\u00ed\\s+(\\d+)(.*)$"), "Slot $1$2"], [new RegExp("^C\u00f2n\\s+\u00d7([\\d,]+)$"), "\u00d7$1 left"], [new RegExp("^NH\u1eacN AFK!$"), "CLAIM AFK!"], [new RegExp("^HO\u00c0N T\u1ea4T 8/8 GI\u1edc!$"), "8/8H COMPLETE!"]
+    ];
+    function translateFishingStr(s) {
+      if (APP.lang !== "en" || !s) return s;
+      const norm = String(s).trim().replace(/\s+/g, " ");
+      if (!norm) return s;
+      if (VI_TO_EN_FISHING[norm]) return VI_TO_EN_FISHING[norm];
+      for (const [re, rep] of VI_REGEX_EN_FISHING) {
+        if (re.test(norm)) return norm.replace(re, rep);
+      }
+      return s;
+    }
+    function applyFishingDomTranslation(rootEl) {
+      const root = rootEl || document.body;
+      if (!root) return;
+      const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT"]);
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const pTag = node.parentElement ? node.parentElement.tagName : "";
+        if (skip.has(pTag)) continue;
+        if (node._fishOrigVi === undefined) node._fishOrigVi = node.nodeValue || "";
+        const orig = node._fishOrigVi;
+        const norm = orig.trim().replace(/\s+/g, " ");
+        if (!norm) continue;
+        if (APP.lang === "en") {
+          const en = translateFishingStr(norm);
+          if (en && en !== norm) {
+            const lead = (orig.match(/^\s*/) || [""])[0];
+            const trail = (orig.match(/\s*$/) || [""])[0];
+            node.nodeValue = lead + en + trail;
+          }
+        } else if (node.nodeValue !== orig) {
+          node.nodeValue = orig;
+        }
+      }
+      ["placeholder", "title", "aria-label"].forEach(attr => {
+        root.querySelectorAll("[" + attr + "]").forEach(el => {
+          if (el.dataset["fishOrig_" + attr] === undefined) el.dataset["fishOrig_" + attr] = el.getAttribute(attr) || "";
+          const o = el.dataset["fishOrig_" + attr];
+          if (APP.lang === "en") {
+            const en = translateFishingStr(o);
+            if (en && en !== o) el.setAttribute(attr, en);
+          } else if (el.getAttribute(attr) !== o) {
+            el.setAttribute(attr, o);
+          }
+        });
+      });
+    }
+
     function esc(s) {
       return String(s == null ? "" : s)
         .replace(/&/g, "&amp;")
@@ -1927,7 +1979,7 @@
       el.className = "toast" + (kind ? " " + kind : "");
       const ico = iconName || (kind === "ok" ? "check" : (kind === "err" ? "warn" : "sparkle"));
       const txt = document.createElement("span");
-      txt.textContent = msg;
+      txt.textContent = translateFishingStr(msg);
       el.innerHTML = pxIcon(ico, 16);
       el.appendChild(txt);
       wrap.appendChild(el);
@@ -2023,7 +2075,10 @@
 
     function setLang(l) {
       APP.lang = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", APP.lang);
       localStorage.setItem("haruki_dash_lang", APP.lang);
+      localStorage.setItem("haruki_portal_lang", APP.lang);
+      document.documentElement.lang = APP.lang;
       document.getElementById("btn-lang-vi").classList.toggle("active", APP.lang === "vi");
       document.getElementById("btn-lang-en").classList.toggle("active", APP.lang === "en");
       document.querySelectorAll("[data-t]").forEach(el => {
@@ -2031,6 +2086,10 @@
         if (k) el.textContent = t(k);
       });
       render();
+      applyFishingDomTranslation(document.querySelector(".topbar"));
+      if (document.getElementById("modal-root")?.classList.contains("open")) {
+        applyFishingDomTranslation(document.getElementById("modal-body"));
+      }
     }
 
     function loginWithDiscord() {
@@ -2371,6 +2430,7 @@
             <button type="button" class="btn btn-emerald" onclick="closeRareCatchOverlay(true)">${pxIcon("trophy", 15)} Tuyệt Vời!</button>
           </div>
         </div>`;
+      applyFishingDomTranslation(ov);
       APP._rcOpenedAt = Date.now();
       ov.classList.add("open");
     }
@@ -2755,7 +2815,7 @@
         bonus_count: 0,
         catch_preview: {
           fish_id: "practice_" + meta.id,
-          fish_name: "[Tập] " + meta.fish,
+          fish_name: (APP.lang === "en" ? "[Practice] " : "[Tập] ") + meta.fish,
           rarity_id: meta.id,
           rarity_name: meta.name.toUpperCase(),
           rarity_color: meta.color,
@@ -3337,6 +3397,7 @@
 
     function openModal(html) {
       document.getElementById("modal-body").innerHTML = html;
+      applyFishingDomTranslation(document.getElementById("modal-body"));
       document.getElementById("modal-root").classList.add("open");
     }
     function closeModal() {
@@ -3714,6 +3775,9 @@
         if (window.HaruMiniGame) HaruMiniGame.stop();
         if (window.HaruOceanStage) HaruOceanStage.unmount();
       }
+      applyFishingDomTranslation(document.getElementById("app-root"));
+      applyFishingDomTranslation(document.getElementById("px-mobile-hotbar"));
+      applyFishingDomTranslation(document.querySelector(".topbar"));
     }
 
     function renderFishTab() {
@@ -4502,9 +4566,9 @@
         APP.state.afk.elapsed_seconds = elapsedNow;
         if (elapsedNow >= 60) APP.state.afk.can_claim = true;
         const dockClock = document.getElementById("afk-dock-clock");
-        if (dockClock) dockClock.textContent = afkRem > 0 ? formatDurationHMS(afkRem) : "NHẬN AFK!";
+        if (dockClock) dockClock.textContent = afkRem > 0 ? formatDurationHMS(afkRem) : (APP.lang === "en" ? "CLAIM AFK!" : "NHẬN AFK!");
         const modalClock = document.getElementById("afk-modal-clock");
-        if (modalClock) modalClock.textContent = afkRem > 0 ? formatDurationHMS(afkRem) : "HOÀN TẤT 8/8 GIỜ!";
+        if (modalClock) modalClock.textContent = afkRem > 0 ? formatDurationHMS(afkRem) : (APP.lang === "en" ? "8/8H COMPLETE!" : "HOÀN TẤT 8/8 GIỜ!");
         const modalBar = document.getElementById("afk-modal-bar");
         if (modalBar) modalBar.style.width = `${Math.min(100, Math.round((elapsedNow / dur) * 100))}%`;
         if (afkRem === 0 && !APP.state.afk.completed && !APP.activeChallenge) {

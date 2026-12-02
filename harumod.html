@@ -737,11 +737,11 @@
             <input type="search" id="mod-cmd-search" placeholder="Tìm tên lệnh, tham số hoặc chức năng (vd: ban, mute, antiraid)..." style="width:100%; box-sizing:border-box; background:#0b1329; border:1.5px solid rgba(16,185,129,0.35); border-radius:12px; padding:12px 16px 12px 42px; color:#ffffff; font-size:14px; outline:none; transition:all 0.2s ease;">
           </div>
           <div id="mod-cmd-tabs" style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="mod-cat-btn active" data-cat="all" onclick="filterModCmdCat('all', this)">Tất cả (<span id="mod-cmd-count">20</span>)</button>
-            <button class="mod-cat-btn" data-cat="security" onclick="filterModCmdCat('security', this)">Bảo Vệ & Anti-Raid</button>
-            <button class="mod-cat-btn" data-cat="moderation" onclick="filterModCmdCat('moderation', this)">Kiểm Duyệt & Xử Phạt</button>
-            <button class="mod-cat-btn" data-cat="logs" onclick="filterModCmdCat('logs', this)">Audit Logs & Nhật Ký</button>
-            <button class="mod-cat-btn" data-cat="utility" onclick="filterModCmdCat('utility', this)">Cấu Hình & Tiện Ích</button>
+            <button class="mod-cat-btn active" data-cat="all" onclick="filterModCmdCat('all', this)"><span data-i18n="catAll">Tất cả</span> (<span id="mod-cmd-count">24</span>)</button>
+            <button class="mod-cat-btn" data-cat="security" onclick="filterModCmdCat('security', this)" data-i18n="catSec">Bảo Vệ &amp; Anti-Raid</button>
+            <button class="mod-cat-btn" data-cat="moderation" onclick="filterModCmdCat('moderation', this)" data-i18n="catMod">Kiểm Duyệt &amp; Xử Phạt</button>
+            <button class="mod-cat-btn" data-cat="logs" onclick="filterModCmdCat('logs', this)" data-i18n="catLogs">Audit Logs &amp; Nhật Ký</button>
+            <button class="mod-cat-btn" data-cat="utility" onclick="filterModCmdCat('utility', this)" data-i18n="catUtil">Cấu Hình &amp; Tiện Ích</button>
           </div>
         </div>
 
@@ -757,28 +757,28 @@
   
 <!-- HaruMod Command Directory & Security Tools -->
 <section class="section-heading scroll-reveal" id="commands-section" style="margin-top: 56px;">
-  <p class="eyebrow"><span class="eyebrow-line"></span><span>BẢNG LỆNH QUẢN TRỊ & BẢO MẬT</span></p>
-  <h2>Tra Cứu Lệnh HaruMod</h2>
-  <p>Toàn bộ 24+ lệnh quản trị, anti-raid, honeypot và phân quyền tự động dành cho Moderator & Server Owner.</p>
+  <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="dirEyebrow">BẢNG LỆNH QUẢN TRỊ &amp; BẢO MẬT</span></p>
+  <h2 data-i18n="dirTitle">Tra Cứu Lệnh HaruMod</h2>
+  <p data-i18n="dirDesc">Toàn bộ 24+ lệnh quản trị, anti-raid, honeypot và phân quyền tự động dành cho Moderator &amp; Server Owner.</p>
 </section>
 
 <div class="command-browser" style="max-width: 1200px; margin: 0 auto 60px auto; background: rgba(9, 11, 22, 0.75); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 20px; padding: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
     <div>
       <span style="font-size: 11px; font-weight: 800; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 8px; border-radius: 6px; text-transform: uppercase;">SLASH COMMANDS</span>
-      <h3 style="margin: 6px 0 0 0; font-size: 18px; color: #fff; font-weight: 700;">Danh Sách Lệnh HaruMod Live</h3>
+      <h3 style="margin: 6px 0 0 0; font-size: 18px; color: #fff; font-weight: 700;" data-i18n="dirListTitle">Danh Sách Lệnh HaruMod Live</h3>
     </div>
-    <span id="mod-cmd-count" style="font-size: 12px; font-weight: 700; color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 12px; border-radius: 20px;">24 lệnh</span>
+    <span id="mod-cmd-count-live" style="font-size: 12px; font-weight: 700; color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 12px; border-radius: 20px;">24 lệnh</span>
   </div>
 
   <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
-    <input id="mod-cmd-search" type="search" placeholder="Tìm kiếm lệnh (vd: /ban, /honeypot, /automod, /botnick)..." style="flex: 1; min-width: 260px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 16px; color: #fff; font-size: 14px; outline: none;">
+    <input id="mod-cmd-search-live" type="search" placeholder="Tìm kiếm lệnh (vd: /ban, /honeypot, /automod, /botnick)..." style="flex: 1; min-width: 260px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 16px; color: #fff; font-size: 14px; outline: none;">
     <select id="mod-cmd-category" style="background: rgba(12, 21, 39, 0.95); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 11px 16px; color: #fff; font-size: 14px; outline: none; cursor: pointer;">
-      <option value="all">Tất cả nhóm lệnh</option>
-      <option value="mod">Xử Phạt & Răn Đe (Sanctions)</option>
-      <option value="defense">Phòng Thủ & Anti-Raid (Defense)</option>
-      <option value="roles">Role, Captcha & Tiện Ích (Management)</option>
-      <option value="sync">Đồng Bộ & Báo Cáo (Sync & Logs)</option>
+      <option value="all" data-i18n="optAll">Tất cả nhóm lệnh</option>
+      <option value="mod" data-i18n="optMod">Xử Phạt &amp; Răn Đe (Sanctions)</option>
+      <option value="defense" data-i18n="optDef">Phòng Thủ &amp; Anti-Raid (Defense)</option>
+      <option value="roles" data-i18n="optRoles">Role, Captcha &amp; Tiện Ích (Management)</option>
+      <option value="sync" data-i18n="optSync">Đồng Bộ &amp; Báo Cáo (Sync &amp; Logs)</option>
     </select>
   </div>
 
@@ -953,7 +953,7 @@
 </article>
   </div>
 
-  <p style="margin-top: 18px; font-size: 12px; color: #94a3b8; text-align: center;">
+  <p style="margin-top: 18px; font-size: 12px; color: #94a3b8; text-align: center;" data-i18n="dirPermNote">
     Hầu hết các lệnh trên yêu cầu quyền <code>Administrator</code> hoặc <code>Manage Server</code>. Gõ <code>/help</code> trực tiếp trong Discord để xem chi tiết.
   </p>
 </div>
@@ -961,13 +961,14 @@
 <script>
 (function() {
   function filterModCommands() {
-    var searchInput = document.getElementById("mod-cmd-search");
+    var searchInput = document.getElementById("mod-cmd-search-live");
     var categorySelect = document.getElementById("mod-cmd-category");
-    var countBadge = document.getElementById("mod-cmd-count");
+    var countBadge = document.getElementById("mod-cmd-count-live");
     if (!searchInput) return;
 
     var query = (searchInput.value || "").trim().toLowerCase();
     var cat = categorySelect ? categorySelect.value : "all";
+    var isEn = (document.documentElement.lang === "en");
 
     var items = document.querySelectorAll("#mod-command-list .mod-cmd-item");
     var matchCount = 0;
@@ -990,12 +991,13 @@
     });
 
     if (countBadge) {
-      countBadge.textContent = matchCount + " lệnh";
+      countBadge.textContent = matchCount + (isEn ? " commands" : " lệnh");
     }
   }
+  window.filterModLiveCommands = filterModCommands;
 
   document.addEventListener("DOMContentLoaded", function() {
-    var searchInput = document.getElementById("mod-cmd-search");
+    var searchInput = document.getElementById("mod-cmd-search-live");
     var categorySelect = document.getElementById("mod-cmd-category");
     if (searchInput) searchInput.addEventListener("input", filterModCommands);
     if (categorySelect) categorySelect.addEventListener("change", filterModCommands);
@@ -1077,6 +1079,21 @@
         secTagCmds: "HỆ THỐNG LỆNH HYBRID",
         secTitleCmds: "Hỗ Trợ Song Song Prefix h? & Slash /",
         secDescCmds: "Chạy mượt mà trên cả máy tính lẫn điện thoại thông qua cùng một logic xử lý.",
+        catAll: "Tất cả",
+        catSec: "Bảo Vệ &amp; Anti-Raid",
+        catMod: "Kiểm Duyệt &amp; Xử Phạt",
+        catLogs: "Audit Logs &amp; Nhật Ký",
+        catUtil: "Cấu Hình &amp; Tiện Ích",
+        dirEyebrow: "BẢNG LỆNH QUẢN TRỊ &amp; BẢO MẬT",
+        dirTitle: "Tra Cứu Lệnh HaruMod",
+        dirDesc: "Toàn bộ 24+ lệnh quản trị, anti-raid, honeypot và phân quyền tự động dành cho Moderator &amp; Server Owner.",
+        dirListTitle: "Danh Sách Lệnh HaruMod Live",
+        optAll: "Tất cả nhóm lệnh",
+        optMod: "Xử Phạt &amp; Răn Đe (Sanctions)",
+        optDef: "Phòng Thủ &amp; Anti-Raid (Defense)",
+        optRoles: "Role, Captcha &amp; Tiện Ích (Management)",
+        optSync: "Đồng Bộ &amp; Báo Cáo (Sync &amp; Logs)",
+        dirPermNote: "Hầu hết các lệnh trên yêu cầu quyền <code>Administrator</code> hoặc <code>Manage Server</code>. Gõ <code>/help</code> trực tiếp trong Discord để xem chi tiết.",
         thCmd: "Lệnh Prefix / Slash",
         thArgs: "Tham Số",
         thDesc: "Mô Tả Chức Năng",
@@ -1124,6 +1141,21 @@
         secTagCmds: "HYBRID COMMAND ARCHITECTURE",
         secTitleCmds: "Parallel Support for Prefix h? & Slash /",
         secDescCmds: "Unified execution logic across PC and Mobile Discord clients.",
+        catAll: "All",
+        catSec: "Security &amp; Anti-Raid",
+        catMod: "Moderation &amp; Sanctions",
+        catLogs: "Audit Logs",
+        catUtil: "Config &amp; Utilities",
+        dirEyebrow: "SECURITY &amp; MODERATION COMMANDS",
+        dirTitle: "HaruMod Command Directory",
+        dirDesc: "All 24+ moderation, anti-raid, honeypot, and automated role management commands for Moderators &amp; Server Owners.",
+        dirListTitle: "Live HaruMod Command Directory",
+        optAll: "All Command Categories",
+        optMod: "Moderation &amp; Sanctions",
+        optDef: "Defense &amp; Anti-Raid",
+        optRoles: "Roles, Captcha &amp; Utilities",
+        optSync: "Sync &amp; Logs",
+        dirPermNote: "Most commands above require <code>Administrator</code> or <code>Manage Server</code> permissions. Type <code>/help</code> in Discord for details.",
         thCmd: "Prefix / Slash Command",
         thArgs: "Parameters",
         thDesc: "Description",
@@ -1142,7 +1174,9 @@
 
     function setHaruModLanguage(lang) {
       const activeLang = (lang === "en") ? "en" : "vi";
+      const isEn = activeLang === "en";
       localStorage.setItem("haruki_lang", activeLang);
+      localStorage.setItem("haruki_dash_lang", activeLang);
       document.documentElement.lang = activeLang;
 
       const viBtn = document.getElementById("mod-lang-vi");
@@ -1164,10 +1198,31 @@
           el.innerHTML = dict[key];
         }
       });
+
+      const s1 = document.getElementById("mod-cmd-search");
+      if (s1) {
+        s1.placeholder = isEn
+          ? "Search command, argument or feature (e.g. ban, mute, antiraid)..."
+          : "Tìm tên lệnh, tham số hoặc chức năng (vd: ban, mute, antiraid)...";
+      }
+      const s2 = document.getElementById("mod-cmd-search-live");
+      if (s2) {
+        s2.placeholder = isEn
+          ? "Search commands (e.g. /ban, /honeypot, /automod, /botnick)..."
+          : "Tìm kiếm lệnh (vd: /ban, /honeypot, /automod, /botnick)...";
+      }
+
+      document.querySelectorAll("#mod-command-list .command-description").forEach(el => {
+        const text = isEn ? el.getAttribute("data-en") : el.getAttribute("data-vi");
+        if (text) el.textContent = text;
+      });
+
+      if (typeof renderHaruModCommands === "function") renderHaruModCommands();
+      if (typeof window.filterModLiveCommands === "function") window.filterModLiveCommands();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("haruki_lang") || "en";
+      const saved = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en";
       setHaruModLanguage(saved);
     });
   

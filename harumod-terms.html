@@ -326,7 +326,9 @@
     function switchLegalLang(lang) {
       const isEn = (lang === "en");
       localStorage.setItem("haruki_lang", lang);
+      localStorage.setItem("haruki_dash_lang", lang);
       document.documentElement.lang = lang;
+      document.title = isEn ? "HaruMod Terms of Service" : "Điều Khoản Dịch Vụ HaruMod";
 
       const viBlock = document.getElementById("policy-vi");
       const enBlock = document.getElementById("policy-en");
@@ -349,7 +351,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("haruki_lang") || "en";
+      const saved = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en";
       switchLegalLang(saved);
     });
   </script>

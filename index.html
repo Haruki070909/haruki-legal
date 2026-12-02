@@ -1440,8 +1440,8 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#bots">Sản phẩm</a>
-        <a href="#watcher">Watcher</a>
+        <a href="#bots" data-i18n="navProducts">Sản phẩm</a>
+        <a href="#watcher" data-i18n="navWatcher">Watcher</a>
         <a href="#about" data-i18n="navAbout">Về Tác Giả</a>
         <a href="#legal" data-i18n="navLegal">Pháp lý</a>
       </nav>
@@ -1474,7 +1474,7 @@
     <div class="portal-drawer-inner">
       <a href="#bots" onclick="togglePortalMobileMenu()" class="portal-drawer-link" style="color:#38bdf8;font-weight:700;">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>Sản phẩm</span>
+        <span data-i18n="navProducts">Sản phẩm</span>
       </a>
       <a href="#watcher" onclick="togglePortalMobileMenu()" class="portal-drawer-link">
         <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -1527,7 +1527,7 @@
     <div class="hero-actions">
       <a href="#bots" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#0ea5e9);border:1px solid rgba(125,211,252,0.45);">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>Khám Phá Sản Phẩm</span>
+        <span data-i18n="btnExploreProducts">Khám Phá Sản Phẩm</span>
       </a>
       <a href="#legal" class="btn btn-secondary">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 11 13 15 9"/></svg>
@@ -1676,13 +1676,13 @@
       </style>
 
       <div class="section-head" style="margin-bottom:18px;">
-        <span class="section-tag">HARU ECOSYSTEM · DANH MỤC SẢN PHẨM</span>
-        <h2 class="section-title">Khám Phá Hệ Sinh Thái Haru</h2>
-        <p class="section-desc">Phân loại rõ ràng theo từng mảng — bấm chọn mục bên dưới để xem nhanh.</p>
+        <span class="section-tag" data-i18n="ecoTag">HARU ECOSYSTEM · DANH MỤC SẢN PHẨM</span>
+        <h2 class="section-title" data-i18n="ecoTitle">Khám Phá Hệ Sinh Thái Haru</h2>
+        <p class="section-desc" data-i18n="ecoDesc">Phân loại rõ ràng theo từng mảng — bấm chọn mục bên dưới để xem nhanh.</p>
       </div>
 
       <div class="eco-tabs" role="tablist">
-        <button type="button" class="eco-tab active" data-eco-tab="all" onclick="filterEcoCategory('all')">Tất cả (4)</button>
+        <button type="button" class="eco-tab active" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="ecoTabAll">Tất cả (4)</button>
         <button type="button" class="eco-tab" data-eco-tab="bots" onclick="filterEcoCategory('bots')">Discord Bots (2)</button>
         <button type="button" class="eco-tab" data-eco-tab="apps" onclick="filterEcoCategory('apps')">Apps &amp; Music (1)</button>
         <button type="button" class="eco-tab" data-eco-tab="ai" onclick="filterEcoCategory('ai')">AI &amp; Study (1)</button>
@@ -1697,28 +1697,28 @@
               <div>
                 <div class="eco-title-row">
                   <h3>HaruBot</h3>
-                  <span class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">Discord Bot · Giải trí</span>
+                  <span class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);" data-i18n="ecoBadgeEntertainment">Discord Bot · Giải trí</span>
                 </div>
-                <div style="font-size:0.76rem;color:#64748b;">Nhạc Hi-Fi · RPG Câu cá · Kinh tế RuCoin</div>
+                <div style="font-size:0.76rem;color:#64748b;" data-i18n="ecoBotSub">Nhạc Hi-Fi · RPG Câu cá · Kinh tế RuCoin</div>
               </div>
             </div>
-            <p class="eco-desc">Bot giải trí Discord thế hệ mới với trình phát nhạc Hi-Fi, Web Dashboard FX, game RPG câu cá 40+ loài và hệ thống thăng hoa (Ascension).</p>
+            <p class="eco-desc" data-i18n="ecoBotDesc">Bot giải trí Discord thế hệ mới với trình phát nhạc Hi-Fi, Web Dashboard FX, game RPG câu cá 40+ loài và hệ thống thăng hoa (Ascension).</p>
             <div class="eco-chips">
-              <span class="eco-chip">🎵 Nhạc &amp; Lyrics</span>
+              <span class="eco-chip" data-i18n="ecoBotChip1">🎵 Nhạc &amp; Lyrics</span>
               <span class="eco-chip">🎣 Fishing RPG</span>
               <span class="eco-chip">💎 RuCoin</span>
             </div>
           </div>
           <div>
             <div class="eco-actions">
-              <a href="https://discord.com/oauth2/authorize?client_id=1559612562008572084&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-primary">Mời Bot</a>
-              <a href="./harubot.html?v=3.6" class="btn btn-secondary">Chi tiết</a>
+              <a href="https://discord.com/oauth2/authorize?client_id=1559612562008572084&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-primary" data-i18n="ecoBtnInvite">Mời Bot</a>
+              <a href="./harubot.html?v=3.6" class="btn btn-secondary" data-i18n="ecoBtnDetails">Chi tiết</a>
               <a href="./fishing.html" class="btn btn-secondary">🎮 Fishing RPG</a>
             </div>
             <div class="eco-foot">
-              <a href="./harubot-terms.html">Điều khoản</a>
+              <a href="./harubot-terms.html" data-i18n="ecoLinkTerms">Điều khoản</a>
               <span>·</span>
-              <a href="./harubot-privacy.html">Bảo mật</a>
+              <a href="./harubot-privacy.html" data-i18n="ecoLinkPrivacy">Bảo mật</a>
             </div>
           </div>
         </article>
@@ -1731,12 +1731,12 @@
               <div>
                 <div class="eco-title-row">
                   <h3>HaruMod</h3>
-                  <span class="eco-badge" style="color:#10b981;background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.35);">Discord Bot · Bảo mật</span>
+                  <span class="eco-badge" style="color:#10b981;background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.35);" data-i18n="ecoBadgeSecurity">Discord Bot · Bảo mật</span>
                 </div>
                 <div style="font-size:0.76rem;color:#64748b;">Anti-Nuke · Honeypot · 36 Action Logs</div>
               </div>
             </div>
-            <p class="eco-desc">Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.</p>
+            <p class="eco-desc" data-i18n="ecoModDesc">Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.</p>
             <div class="eco-chips">
               <span class="eco-chip">🛡 Anti-Nuke</span>
               <span class="eco-chip">📋 36 Logs</span>
@@ -1745,13 +1745,13 @@
           </div>
           <div>
             <div class="eco-actions">
-              <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-emerald">Mời Bot</a>
-              <a href="./harumod.html?v=3.6" class="btn btn-secondary">Chi tiết</a>
+              <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-emerald" data-i18n="ecoBtnInvite">Mời Bot</a>
+              <a href="./harumod.html?v=3.6" class="btn btn-secondary" data-i18n="ecoBtnDetails">Chi tiết</a>
             </div>
             <div class="eco-foot">
-              <a href="./harumod-terms.html">Điều khoản</a>
+              <a href="./harumod-terms.html" data-i18n="ecoLinkTerms">Điều khoản</a>
               <span>·</span>
-              <a href="./harumod-privacy.html">Bảo mật</a>
+              <a href="./harumod-privacy.html" data-i18n="ecoLinkPrivacy">Bảo mật</a>
             </div>
           </div>
         </article>
@@ -1769,7 +1769,7 @@
                 <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows PC · iOS &amp; Android</div>
               </div>
             </div>
-            <p class="eco-desc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.</p>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.</p>
             <div class="eco-chips">
               <span class="eco-chip">🎧 Lossless Hi-Fi</span>
               <span class="eco-chip">⚡ AI DJ Remix</span>
@@ -1778,12 +1778,12 @@
           </div>
           <div>
             <div class="eco-actions">
-              <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);">Mở Web App</a>
-              <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Tải PC (.exe)</a>
+              <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);" data-i18n="ecoBtnOpenWeb">Mở Web App</a>
+              <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="ecoBtnDownloadPC">Tải PC (.exe)</a>
               <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Portable-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Portable</a>
             </div>
             <div class="eco-foot">
-              <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer">Cài iOS / Android</a>
+              <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" data-i18n="ecoLinkMobile">Cài iOS / Android</a>
               <span>·</span>
               <span>Cloudflare Edge 24/7</span>
             </div>
@@ -1803,7 +1803,7 @@
                 <div style="font-size:0.76rem;color:#64748b;">Windows Desktop · Chrome Extension · Cloud 24/7</div>
               </div>
             </div>
-            <p class="eco-desc">Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.</p>
+            <p class="eco-desc" data-i18n="ecoHaquizDesc">Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.</p>
             <div class="eco-chips">
               <span class="eco-chip">⚡ Alt+Q / Alt+A</span>
               <span class="eco-chip">📊 Token Analysis</span>
@@ -1812,16 +1812,16 @@
           </div>
           <div>
             <div class="eco-actions">
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.0.0/Haquiz-Desktop.exe" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);">Tải Desktop (.exe)</a>
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.0.0/Haquiz-Desktop.exe" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);" data-i18n="ecoBtnDownloadDesktop">Tải Desktop (.exe)</a>
               <a href="./haquiz/haquiz-extension-v1.0.0.zip" download class="btn btn-secondary">Extension (.zip)</a>
-              <a href="./haquiz/" class="btn btn-secondary">Chi tiết</a>
+              <a href="./haquiz/" class="btn btn-secondary" data-i18n="ecoBtnDetails">Chi tiết</a>
             </div>
             <div class="eco-foot">
-              <a href="./haquiz/#chrome-install">Cách cài Chrome</a>
+              <a href="./haquiz/#chrome-install" data-i18n="ecoLinkChrome">Cách cài Chrome</a>
               <span>·</span>
-              <a href="./haquiz/#terms">Điều khoản</a>
+              <a href="./haquiz/#terms" data-i18n="ecoLinkTerms">Điều khoản</a>
               <span>·</span>
-              <a href="./haquiz/#contact">Liên hệ</a>
+              <a href="./haquiz/#contact" data-i18n="ecoLinkContact">Liên hệ</a>
             </div>
           </div>
         </article>
@@ -1883,7 +1883,7 @@
             </span>
             <span id="discord-activity-pill" class="status-pill-live" style="display:none; border-color:rgba(56,189,248,0.38); background:rgba(56,189,248,0.12);">
               <span id="activity-icon" style="display:inline-flex; align-items:center;"><svg class="svg-solid" style="width:14px;height:14px;color:#7dd3fc;" viewBox="0 0 24 24"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg></span>
-              <span id="activity-text" style="color:#f0f9ff;">Đang hoạt động</span>
+              <span id="activity-text" style="color:#f0f9ff;" data-i18n="presenceActive">Đang hoạt động</span>
             </span>
           </div>
 
@@ -1900,10 +1900,10 @@
               <div class="spotify-badge-row">
                 <svg class="svg-solid" style="width:14px;height:14px;color:#1ed760;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
                 <span class="sp-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span id="spotify-badge-text" class="spotify-badge">ĐANG NGHE SPOTIFY</span>
+                <span id="spotify-badge-text" class="spotify-badge" data-i18n="spotifyListening">ĐANG NGHE SPOTIFY</span>
               </div>
-              <div id="spotify-title" class="spotify-title">Tên bài hát</div>
-              <div id="spotify-artist" class="spotify-artist">Nghệ sĩ</div>
+              <div id="spotify-title" class="spotify-title" data-i18n="spotifyTrackTitle">Tên bài hát</div>
+              <div id="spotify-artist" class="spotify-artist" data-i18n="spotifyArtist">Nghệ sĩ</div>
               <div class="spotify-progress-wrap">
                 <div class="spotify-progress-track">
                   <div id="spotify-progress-fill" class="spotify-progress-fill"></div>
@@ -2019,7 +2019,7 @@
 
   <!-- Toast Copy Notification -->
   <div id="copy-toast" style="display:none; position:fixed; bottom:24px; right:24px; background:#10b981; color:#fff; padding:12px 20px; border-radius:10px; font-weight:600; box-shadow:0 10px 25px rgba(0,0,0,0.5); z-index:9999; align-items:center; gap:8px;">
-    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span>Đã sao chép liên kết vào bộ nhớ tạm!</span>
+    <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11 11 13 15 9"/></svg> <span data-i18n="copyToast">Đã sao chép liên kết vào bộ nhớ tạm!</span>
   </div>
 
   <!-- Interactive Scripts -->
@@ -2255,6 +2255,35 @@
   <script>
     const PORTAL_I18N = {
       vi: {
+        navProducts: "Sản phẩm",
+        btnExploreProducts: "Khám Phá Sản Phẩm",
+        ecoTag: "HARU ECOSYSTEM · DANH MỤC SẢN PHẨM",
+        ecoTitle: "Khám Phá Hệ Sinh Thái Haru",
+        ecoDesc: "Phân loại rõ ràng theo từng mảng — bấm chọn mục bên dưới để xem nhanh.",
+        ecoTabAll: "Tất cả (4)",
+        ecoBadgeEntertainment: "Discord Bot · Giải trí",
+        ecoBotSub: "Nhạc Hi-Fi · RPG Câu cá · Kinh tế RuCoin",
+        ecoBotDesc: "Bot giải trí Discord thế hệ mới với trình phát nhạc Hi-Fi, Web Dashboard FX, game RPG câu cá 40+ loài và hệ thống thăng hoa (Ascension).",
+        ecoBotChip1: "🎵 Nhạc &amp; Lyrics",
+        ecoBadgeSecurity: "Discord Bot · Bảo mật",
+        ecoModDesc: "Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.",
+        ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.",
+        ecoHaquizDesc: "Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.",
+        ecoBtnInvite: "Mời Bot",
+        ecoBtnDetails: "Chi tiết",
+        ecoBtnOpenWeb: "Mở Web App",
+        ecoBtnDownloadPC: "Tải PC (.exe)",
+        ecoBtnDownloadDesktop: "Tải Desktop (.exe)",
+        ecoLinkTerms: "Điều khoản",
+        ecoLinkPrivacy: "Bảo mật",
+        ecoLinkMobile: "Cài iOS / Android",
+        ecoLinkChrome: "Cách cài Chrome",
+        ecoLinkContact: "Liên hệ",
+        presenceActive: "Đang hoạt động",
+        spotifyListening: "ĐANG NGHE SPOTIFY",
+        spotifyTrackTitle: "Tên bài hát",
+        spotifyArtist: "Nghệ sĩ",
+        copyToast: "Đã sao chép liên kết vào bộ nhớ tạm!",
         navAbout: "Về Tác Giả",
         navHaruBot: "HaruBot",
         navHaruMod: "HaruMod",
@@ -2332,6 +2361,35 @@
         footerCopy: "© 2026 Haruki (haruki_kino). All rights reserved."
       },
       en: {
+        navProducts: "Products",
+        btnExploreProducts: "Explore Products",
+        ecoTag: "HARU ECOSYSTEM · PRODUCT CATALOG",
+        ecoTitle: "Explore the Haru Ecosystem",
+        ecoDesc: "Clearly organized by category — choose a filter below to browse.",
+        ecoTabAll: "All (4)",
+        ecoBadgeEntertainment: "Discord Bot · Entertainment",
+        ecoBotSub: "Hi-Fi Music · Fishing RPG · RuCoin Economy",
+        ecoBotDesc: "Next-gen Discord entertainment bot with a Hi-Fi music player, Web Dashboard FX, 40+ species Fishing RPG, and Ascension progression.",
+        ecoBotChip1: "🎵 Music &amp; Lyrics",
+        ecoBadgeSecurity: "Discord Bot · Security",
+        ecoModDesc: "Complete Discord server defense: anti-raid Honeypot traps, multi-tier Auto-Mod, 36 separated log streams, and 1-on-1 Ticket System v2.",
+        ecoHaruneDesc: "32-bit Hi-Fi music app powered 24/7 on Cloudflare Edge: 60 FPS Wave Stage, Live AI DJ remix, Karaoke, and real-time Jam rooms.",
+        ecoHaquizDesc: "Multi-source AI study assistant (Math, Physics, Chemistry, English) via Alt+Q / Alt+A shortcuts. 15 free uses + 24/7 SePay &amp; PayPal top-up.",
+        ecoBtnInvite: "Invite Bot",
+        ecoBtnDetails: "Details",
+        ecoBtnOpenWeb: "Open Web App",
+        ecoBtnDownloadPC: "Download PC (.exe)",
+        ecoBtnDownloadDesktop: "Download Desktop (.exe)",
+        ecoLinkTerms: "Terms",
+        ecoLinkPrivacy: "Privacy",
+        ecoLinkMobile: "Install iOS / Android",
+        ecoLinkChrome: "Chrome Setup",
+        ecoLinkContact: "Contact",
+        presenceActive: "Online",
+        spotifyListening: "LISTENING TO SPOTIFY",
+        spotifyTrackTitle: "Track Title",
+        spotifyArtist: "Artist",
+        copyToast: "Link copied to clipboard!",
         navAbout: "About Author",
         navHaruBot: "HaruBot",
         navHaruMod: "HaruMod",
@@ -2414,6 +2472,7 @@
     function setPortalLanguage(lang) {
       const activeLang = (lang === "en") ? "en" : "vi";
       localStorage.setItem("haruki_lang", activeLang);
+      localStorage.setItem("haruki_dash_lang", activeLang);
       document.documentElement.lang = activeLang;
 
       const viBtn = document.getElementById("portal-lang-vi");
@@ -2442,7 +2501,7 @@
 
     // Auto-init saved language
     document.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("haruki_lang") || "en";
+      const saved = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en";
       setPortalLanguage(saved);
     });</script>
 

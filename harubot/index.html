@@ -9039,7 +9039,7 @@ select option {
 
 
 
- const savedLang = localStorage.getItem("haruki_lang") || "en";
+ const savedLang = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en";
 
  setAppLanguage(savedLang);
 
@@ -9361,9 +9361,180 @@ function copyCommand(cmd, btn) {
   });
 }
 
+const VI_TO_EN_HARUBOT = {
+  "🎮 Chơi Haru Fishing": "🎮 Play Haru Fishing",
+  "⬇ Tải Game (App)": "⬇ Download Game (App)",
+  "Mở Activity này trong Discord để bắt đầu khám phá.": "Open this Activity in Discord to start exploring.",
+  "Bass Thường (Trầm nhẹ)": "Soft Bass (Light Low-End)",
+  "Bass Thường": "Soft Bass",
+  "Dừng": "Stop",
+  "Xáo trộn": "Shuffle",
+  "🎮 Chơi Haru Fishing RPG (16-Bit) →": "🎮 Play Haru Fishing RPG (16-Bit) →",
+  "⬇ Tải Game Câu Cá Về Máy (App)": "⬇ Download Fishing App",
+  "Ngư Dân Tập Sự": "Novice Angler",
+  "Chưa mang trang bị": "No gear equipped",
+  "Nắng Ấm (+0%)": "Sunny (+0%)",
+  "LƯỢT 1/3: GIẰNG CO CĂNG DÂY": "ROUND 1/3: TUG OF WAR",
+  "Cá đang vùng vẫy dữ dội!": "The fish is struggling fiercely!",
+  "Quan sát hành động của cá và chọn nút phản xạ chuẩn xác trong thời gian đếm ngược!": "Watch the fish's behavior and press the matching reaction button before time runs out!",
+  "Kéo mạnh": "Pull Hard",
+  "Giữ dây": "Hold Line",
+  "Thả lỏng": "Slack Line",
+  "Đảo Khởi Nguyên (Nước ngọt & Biển nông)": "Starter Island (Freshwater & Shallow Sea)",
+  "Đầm Lầy Sương Mù (Cá Trê & Arapaima)": "Misty Swamp (Catfish & Arapaima)",
+  "Băng Đảo Bắc Cực (Cá Tuyết & Quái Ngư Băng)": "Arctic Ice Island (Cod & Frost Leviathan)",
+  "Biển Lửa Núi Lửa (Cá Dung Nham & Leviathan)": "Volcanic Lava Sea (Magma Fish & Leviathan)",
+  "Vực Thẳm Biển Sâu (Cthulhu & Cự Xà Hư Không)": "Deep Sea Abyss (Cthulhu & Void Serpent)",
+  "Biển Sao Vũ Trụ (Cá Tinh Vân & Thần Ngư Omega)": "Astral Star Sea (Nebula Fish & Omega Leviathan)",
+  "Cường hóa: +0": "Enhance: +0",
+  "Cần Gỗ Tập Sự (Tải max 10kg · Luck +0)": "Wooden Starter Rod (Max 10kg · Luck +0)",
+  "Cần Sắt Cường Hóa (Tải max 35kg · Luck +0.1)": "Reinforced Iron Rod (Max 35kg · Luck +0.1)",
+  "Cần Steampunk Bánh Răng (Tải max 80kg · Luck +1.2)": "Steampunk Gear Rod (Max 80kg · Luck +1.2)",
+  "Cần Lam Ngọc Ma Pháp (Tải max 200kg · Luck +1.5)": "Arcane Sapphire Rod (Max 200kg · Luck +1.5)",
+  "Cần Hoàng Kim Long Tộc (Tải max 600kg · Luck +1.9)": "Golden Dragon Rod (Max 600kg · Luck +1.9)",
+  "Cần Tinh Vân Ngân Hà (Tải max 20,000kg · Luck +6.6)": "Galaxy Nebula Rod (Max 20,000kg · Luck +6.6)",
+  "Cần Thần Kích Poseidon (Tải max 135,000kg · Luck +12.1)": "Poseidon Trident Rod (Max 135,000kg · Luck +12.1)",
+  "Mồi Giun Đất (+5% tốc độ cắn · Luck +0.15)": "Earthworm Bait (+5% Bite Speed · Luck +0.15)",
+  "Mồi Tôm Tươi (Tăng tỉ lệ cá Rare/Epic)": "Fresh Shrimp Bait (Boosts Rare/Epic rate)",
+  "Mồi Sứa Phát Quang (Thu hút cá Vực Sâu Abyssal)": "Glowing Jellyfish Bait (Attracts Abyssal fish)",
+  "Mồi Ớt Dung Nham (Thu hút cá Đảo Lửa Volcanic)": "Magma Chili Bait (Attracts Volcanic fish)",
+  "Mồi Bụi Sao Vũ Trụ (Thu hút cá Biển Sao Astral)": "Cosmic Stardust Bait (Attracts Astral fish)",
+  "Cường hóa sao cần câu để gia tăng sức chịu tải Max Weight và tăng vĩnh viễn chỉ số May Mắn (Luck)!": "Enhance your rod stars to permanently boost Max Weight capacity and Luck!",
+  "Cấp sao hiện tại": "Current Star Level",
+  "Cần Hoàng Kim Long Tộc": "Golden Dragon Rod",
+  "SỨC CHỊU TẢI": "MAX WEIGHT",
+  "CHỈ SỐ MAY MẮN": "LUCK STAT",
+  "◈ Phí RuCoin:": "◈ RuCoin Fee:",
+  "Thép Tôi Luyện:": "Tempered Steel:",
+  "Bụi Sao Thiên Hà:": "Galactic Stardust:",
+  "Thả cá câu được vào bể nuôi! Cá trong bể sẽ tự động sinh RuCoin thụ động mỗi 10 giây!": "Place caught fish into the aquarium! Fish in the tank generate passive RuCoin every 10 seconds!",
+  "TÍCH LŨY THỤ ĐỘNG": "PASSIVE INCOME",
+  "Thu Hoạch": "Harvest",
+  "Bể thủy cung đang trống!": "Your aquarium tank is empty!",
+  "Hãy vào": "Go to",
+  "Túi đồ": "Backpack",
+  "bấm": "and click",
+  "[Thả vào Thủy Cung]": "[Place in Aquarium]",
+  "để bắt đầu nhận RuCoin thụ động!": "to start earning passive RuCoin!",
+  "Sức chứa bể:": "Tank Capacity:",
+  "Tốc độ sinh lời:": "Earning Rate:",
+  "ĐẠI CHIẾN SĂN TRÙM THỜI GIAN THỰC": "REAL-TIME BOSS RAID BATTLE",
+  "Bấm liên tục nút [ KÉO CẦN TẤN CÔNG] để rút cạn thanh máu HP của Thủy Quái trước khi hết 20 giây!": "Mash [REEL ATTACK] rapidly to deplete the Leviathan's HP before the 20s timer ends!",
+  "HP THỦY QUÁI": "BOSS HP",
+  "Thời gian còn lại:": "Time remaining:",
+  "KỶ LỤC CÁ KHỦNG NHẤT CỦA BẠN": "YOUR BIGGEST FISH RECORD",
+  "Hãy thả cần để lập kỷ lục đầu tiên!": "Cast your line to set your first record!",
+  "Điểm kỹ năng khả dụng:": "Available Skill Points:",
+  "0 điểm": "0 pts",
+  "Mắt Đại Dương": "Ocean Eye",
+  "Hiển thị trước bóng cá và tỉ lệ cắn câu dưới mặt nước.": "Preview underwater fish silhouettes and bite odds.",
+  "Nâng cấp (1 ĐTB)": "Upgrade (1 SP)",
+  "Kéo Thần Tốc": "Rapid Reel",
+  "Giảm 25% thời gian chờ cá cắn câu ở mọi quần đảo.": "Reduces bite wait time by 25% across all islands.",
+  "Kéo Cá Đôi (Double Catch)": "Double Catch",
+  "Cơ hội 20% câu được 2 con cá cùng lúc chỉ trong một lần thả cần!": "20% chance to hook 2 fish at once in a single cast!",
+  "Phước Lành Biển Cả": "Ocean's Blessing",
+  "Tăng vĩnh viễn +1.5 chỉ số May Mắn (Luck) cho mọi loại cần câu.": "Permanently grants +1.5 Luck across all rods.",
+  "Thủy Quái Nham Thạch Leviathan": "Volcanic Magma Leviathan",
+  "Đột biến: Hoàng Kim (x3.5 Giá)": "Mutation: Golden (x3.5 Value)",
+  "Chiều dài: 450.2 cm · Trọng lượng: 18,750 kg": "Length: 450.2 cm · Weight: 18,750 kg",
+  "GIÁ TRỊ QUY ĐỔI": "SELL VALUE",
+  "KINH NGHIỆM": "EXPERIENCE",
+  "Rương Vàng Hải Tặc": "Golden Pirate Chest",
+  "Bấm mở rương để nhận kho báu RuCoin, nguyên liệu rèn và mồi câu hiếm!": "Open chest to claim RuCoin treasure, forge materials, and rare bait!",
+  "MỞ RƯƠNG NGAY": "OPEN CHEST NOW",
+  "Đóng lại": "Close",
+  "Túi Cá (": "Fish Bag (",
+  "Nguyên Liệu (": "Materials (",
+  "Trang Bị (": "Gear (",
+  "Tổng giá trị cá:": "Total fish value:",
+  "Dữ liệu gốc từ 4 server Fishing Game 1, 2, 3, 4 trên Haruki Bot Discord": "Live data powered by Haruki Bot Fishing Game servers 1–4 on Discord",
+  "Lời Bài Hát Đồng Bộ (Lyrics)": "Synced Lyrics",
+  "Hàng Chờ Bài Hát (Queue)": "Track Queue",
+  "Thông báo": "Notifications",
+  "Minh họa cá hoạt hình trong hồ": "Animated fish illustration in pond",
+  "Tua lại 15 giây": "Rewind 15 seconds",
+  "Tạm dừng / Tiếp tục": "Pause / Resume",
+  "Tua tới 15 giây": "Forward 15 seconds",
+  "Bỏ qua bài (Skip)": "Skip Track",
+  "Dừng phát": "Stop Playback",
+  "Chế độ lặp": "Loop Mode",
+  "Xáo trộn hàng chờ": "Shuffle Queue",
+  "Xem lời bài hát (Lyrics)": "View Lyrics",
+  "Bộ lọc MusicFX": "MusicFX Filters",
+  "Xem danh sách hàng chờ": "View Queue",
+  "Dán link YouTube / Spotify hoặc tên bài hát...": "Paste YouTube / Spotify link or song title...",
+  "Bấm để đổi thời tiết": "Click to switch weather",
+  "Tìm tên lệnh hoặc tính năng": "Search command name or feature",
+  "Tất cả nhóm lệnh (27)": "All Categories (27)",
+  "Âm nhạc & MusicFX": "Music & MusicFX",
+  "Câu cá RPG Pro": "Fishing RPG Pro",
+  "Kinh tế & RuCoin": "Economy & RuCoin",
+  "Hệ thống & Khác": "System & Others"
+};
+
+function applyHaruBotDomTranslation(lang) {
+  const isEn = (lang === "en");
+  const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "INPUT"]);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || skipTags.has(parent.tagName)) continue;
+    if (node._hbOrigVi === undefined) node._hbOrigVi = node.nodeValue || "";
+    const orig = node._hbOrigVi;
+    const norm = orig.trim().replace(/\s+/g, " ");
+    if (!norm) continue;
+    if (isEn) {
+      let enVal = VI_TO_EN_HARUBOT[norm] || VI_TO_EN_HARUBOT[orig.trim()];
+      if (!enVal) {
+        if (/^Túi Cá \(/.test(norm)) enVal = norm.replace(/^Túi Cá \(/, "Fish Bag (");
+        else if (/^Nguyên Liệu \(/.test(norm)) enVal = norm.replace(/^Nguyên Liệu \(/, "Materials (");
+        else if (/^Trang Bị \(/.test(norm)) enVal = norm.replace(/^Trang Bị \(/, "Gear (");
+      }
+      if (enVal) {
+        const lead = (orig.match(/^\s*/) || [""])[0];
+        const trail = (orig.match(/\s*$/) || [""])[0];
+        node.nodeValue = lead + enVal + trail;
+      }
+    } else if (node.nodeValue !== orig) {
+      node.nodeValue = orig;
+    }
+  }
+
+  document.querySelectorAll("[placeholder], [title], [aria-label]").forEach(el => {
+    ["placeholder", "title", "aria-label"].forEach(attr => {
+      const k = "hbOrig_" + attr.replace(/-/g, "_");
+      if (el.dataset[k] === undefined && el.hasAttribute(attr)) {
+        el.dataset[k] = el.getAttribute(attr) || "";
+      }
+      const origAttr = el.dataset[k];
+      if (!origAttr) return;
+      if (isEn) {
+        const enVal = VI_TO_EN_HARUBOT[origAttr.trim()] || VI_TO_EN_HARUBOT[origAttr.trim().replace(/\s+/g, " ")];
+        if (enVal) el.setAttribute(attr, enVal);
+      } else {
+        el.setAttribute(attr, origAttr);
+      }
+    });
+  });
+
+  document.querySelectorAll("#command-category option, .cyber-dropdown-menu .cyber-option").forEach(el => {
+    if (el.dataset.hbOrigOpt === undefined) el.dataset.hbOrigOpt = el.textContent || "";
+    const orig = el.dataset.hbOrigOpt;
+    if (isEn) {
+      const enVal = VI_TO_EN_HARUBOT[orig.trim()];
+      if (enVal) el.textContent = enVal;
+    } else {
+      el.textContent = orig;
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initCustomCyberDropdowns();
   renderHaruBotCommandList();
+  applyHaruBotDomTranslation(window.currentLang || "en");
 
   const searchInput = document.getElementById("command-search");
   if (searchInput) searchInput.addEventListener("input", renderHaruBotCommandList);
@@ -9376,9 +9547,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 const origSetAppLanguage = window.setAppLanguage;
 window.setAppLanguage = function(lang) {
-  if (typeof origSetAppLanguage === "function") origSetAppLanguage(lang);
+  const activeLang = (lang === "en") ? "en" : "vi";
+  localStorage.setItem("haruki_lang", activeLang);
+  localStorage.setItem("haruki_dash_lang", activeLang);
+  if (typeof origSetAppLanguage === "function") origSetAppLanguage(activeLang);
   renderHaruBotCommandList();
   initCustomCyberDropdowns();
+  applyHaruBotDomTranslation(activeLang);
 };
 </script>
 

@@ -33,10 +33,11 @@
   }
 
   function getActiveUiLang() {
-    const pLang = localStorage.getItem("haruki_portal_lang");
+    const gLang = localStorage.getItem("haruki_lang");
     const dLang = localStorage.getItem("haruki_dash_lang");
+    const pLang = localStorage.getItem("haruki_portal_lang");
     const docLang = (document.documentElement.lang || "").toLowerCase();
-    const raw = (pLang || dLang || docLang || "vi").toLowerCase();
+    const raw = (gLang || dLang || pLang || docLang || "en").toLowerCase();
     return raw.startsWith("en") ? "en" : "vi";
   }
 

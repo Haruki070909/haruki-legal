@@ -418,7 +418,7 @@
     <div class="hq-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
       <div>
         <div style="font-size:0.76rem;font-weight:800;letter-spacing:0.06em;color:#38bdf8;margin-bottom:4px;">CREDITS · HARU ECOSYSTEM</div>
-        <h3 style="margin:0 0 6px;font-size:1.15rem;">Phát triển bởi Haruki (<span style="color:#a5b4fc;">@haruki_kino</span>)</h3>
+        <h3 style="margin:0 0 6px;font-size:1.15rem;" data-i18n="contactAuthor">Phát triển bởi Haruki (<span style="color:#a5b4fc;">@haruki_kino</span>)</h3>
         <p style="margin:0;color:#94a3b8;font-size:0.9rem;max-width:560px;" data-i18n="contactDesc">
           Thiết kế &amp; xây dựng toàn diện bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Cần hỗ trợ nạp SePay, báo lỗi hoặc hợp tác vui lòng liên hệ trực tiếp qua các kênh bên cạnh.
         </p>
@@ -470,7 +470,29 @@
         thFunc: "Chức năng",
         k1: "Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn ngay góc dưới phải",
         k2: "Giải Chi Tiết (2 lượt) — Quét màn hình kèm lời giải chi tiết từng bước",
-        k3: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz ngay lập tức"
+        k3: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz ngay lập tức",
+        k4: "Quét toàn bộ trang (Extension) — Tự động nhận diện và giải nhiều câu cùng lúc",
+        chromeInstallTitle: "Hướng Dẫn Cài Vào Chrome / Edge / Cốc Cốc",
+        c1Title: "Tải &amp; Giải Nén File .zip",
+        c1Desc: "Bấm <strong>Tải Chrome Extension (.zip)</strong> ở trên, chuột phải chọn <strong>Extract All (Giải nén)</strong> vào một thư mục cố định.",
+        c2Title: "Mở Trang Tiện Ích Chrome",
+        c2Desc: "Mở trình duyệt Chrome / Edge / Cốc Cốc / Brave, gõ <span class=\"hq-kbd\">chrome://extensions</span> lên thanh địa chỉ rồi bật <strong>Developer mode</strong> ở góc trên phải.",
+        c3Title: "Bấm Load Unpacked",
+        c3Desc: "Nhấn nút <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) ở góc trên trái và chọn đúng thư mục vừa giải nén ở bước 1.",
+        c4Title: "Ghim &amp; Đăng Nhập Google",
+        c4Desc: "Bấm biểu tượng mảnh ghép trên Chrome → ghim <strong>Haquiz</strong> → mở Haquiz, đăng nhập Google nhận <strong>15 lượt miễn phí</strong> và trải nghiệm!",
+        termsTitle: "Điều Khoản Dịch Vụ &amp; Chính Sách Bảo Mật",
+        tos1Title: "1. Mục đích sử dụng &amp; Quyền lợi",
+        tos1Desc: "Haquiz là công cụ AI hỗ trợ học tập, ôn luyện và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.",
+        tos2Title: "2. Chính sách lượt dùng &amp; Thanh toán SePay",
+        tos2Desc: "Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (áp dụng chống tạo tài khoản ảo). Lượt nạp qua SePay được cộng tự động ngay khi giao dịch thành công và không hoàn tiền khi đã tiêu thụ.",
+        tos3Title: "3. Quyền riêng tư &amp; Xử lý ảnh chụp",
+        tos3Desc: "Haquiz chỉ gửi ảnh chụp màn hình/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu, thông tin cá nhân ngoài email Google để quản lý số dư lượt.",
+        tos4Title: "4. Giới hạn trách nhiệm &amp; Bảo trì",
+        tos4Desc: "Đáp án AI mang tính tham khảo học thuật. Haru Ecosystem có quyền nâng cấp mô hình AI, điều chỉnh gói lượt hoặc tạm dừng bảo trì hệ thống khi cần thiết.",
+        contactTitle: "Tác Giả (Credits) &amp; Liên Hệ Hỗ Trợ",
+        contactAuthor: "Phát triển bởi Haruki (<span style=\"color:#a5b4fc;\">@haruki_kino</span>)",
+        contactDesc: "Thiết kế &amp; xây dựng toàn diện bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Cần hỗ trợ nạp SePay, báo lỗi hoặc hợp tác vui lòng liên hệ trực tiếp qua các kênh bên cạnh."
       },
       en: {
         backHome: "← Back to Haru Ecosystem",
@@ -499,13 +521,36 @@
         thFunc: "Action",
         k1: "Quick Solve (1 credit) — Scan screen and show concise answers in the corner pill",
         k2: "Detailed Solve (2 credits) — Scan screen with full step-by-step explanation",
-        k3: "Hide / Show — Instantly toggle the Haquiz answer pill"
+        k3: "Hide / Show — Instantly toggle the Haquiz answer pill",
+        k4: "Full-Page Scan (Extension) — Automatically detect and solve multiple questions at once",
+        chromeInstallTitle: "Chrome / Edge / Cốc Cốc Extension Setup",
+        c1Title: "Download &amp; Extract the .zip",
+        c1Desc: "Click <strong>Download Chrome Extension (.zip)</strong> above, right-click it and select <strong>Extract All</strong> into a permanent folder.",
+        c2Title: "Open Chrome Extensions Page",
+        c2Desc: "Open Chrome / Edge / Brave, go to <span class=\"hq-kbd\">chrome://extensions</span> and turn ON <strong>Developer mode</strong> in the top-right corner.",
+        c3Title: "Click Load Unpacked",
+        c3Desc: "Click <strong>Load unpacked</strong> in the top-left corner and choose the folder you extracted in Step 1.",
+        c4Title: "Pin &amp; Sign In with Google",
+        c4Desc: "Click the puzzle icon in Chrome → pin <strong>Haquiz</strong> → open Haquiz, sign in with Google to claim <strong>15 free credits</strong> and start scanning!",
+        termsTitle: "Terms of Service &amp; Privacy Policy",
+        tos1Title: "1. Intended Use &amp; Rights",
+        tos1Desc: "Haquiz is an AI study and explanation assistant. Users are responsible for complying with the academic rules and honor codes of their institutions.",
+        tos2Title: "2. Credits &amp; Payment Policy",
+        tos2Desc: "Every new account receives up to 15 free credits (with anti-abuse protection). Top-ups via SePay QR or PayPal are credited automatically upon confirmation and are non-refundable once spent.",
+        tos3Title: "3. Privacy &amp; Screenshot Processing",
+        tos3Desc: "Haquiz only captures and sends question text or screenshots when you explicitly trigger a shortcut. No passwords or unrelated personal data beyond your Google email (for balance tracking) are stored.",
+        tos4Title: "4. Limitation of Liability &amp; Maintenance",
+        tos4Desc: "AI answers are provided for study reference. Haru Ecosystem reserves the right to upgrade AI models, adjust credit packs, or perform scheduled maintenance when needed.",
+        contactTitle: "Credits &amp; Support Contact",
+        contactAuthor: "Developed by Haruki (<span style=\"color:#a5b4fc;\">@haruki_kino</span>)",
+        contactDesc: "Designed and engineered by Haruki Studio · Part of Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Reach out via the links on the right for payment support, bug reports, or partnerships."
       }
     };
 
     function setLang(lang) {
       const active = lang === "en" ? "en" : "vi";
       localStorage.setItem("haruki_lang", active);
+      localStorage.setItem("haruki_dash_lang", active);
       document.documentElement.lang = active;
       document.getElementById("hq-vi").classList.toggle("active", active === "vi");
       document.getElementById("hq-en").classList.toggle("active", active === "en");
@@ -516,7 +561,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      setLang(localStorage.getItem("haruki_lang") || "vi");
+      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en");
     });
   </script>
 </body>
