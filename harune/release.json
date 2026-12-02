@@ -11,11 +11,11 @@
     "Hệ sinh thái đa thiết bị: Spotify Connect Remote Control, Apple AirPlay gốc, Daily Mixes / Daylist, Thẻ Replay 9:16 HD, bộ lọc Nguồn nhạc ngay đầu Cài đặt & tải trực tiếp qua Edge CDN không qua GitHub"
   ],
   "downloads": {
-    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows?v=1.3.0",
-    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable?v=1.3.0",
-    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac?v=1.3.0",
-    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios?v=1.3.0",
-    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android?v=1.3.0",
+    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows/Harune-Setup-1.3.0.exe",
+    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable/Harune-Portable-1.3.0.exe",
+    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac/Harune-macOS-1.3.0-arm64.dmg",
+    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios/Harune-iOS-1.3.0.ipa",
+    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android/Harune-Android-1.3.0.apk",
     "web_app": "https://haruki070909.github.io/harune/"
   }
 }
