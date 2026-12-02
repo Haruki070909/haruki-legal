@@ -1,17 +1,21 @@
 {
-  "version": "1.2.77",
+  "version": "1.3.0",
   "released_at": "2026-12-02",
   "channel": "stable",
-  "title": "Harune v1.2.77 — Pro Audio & Platform Suite",
+  "title": "Harune v1.3.0 — Studio Edition (Major Release)",
   "notes": [
-    "Nâng cấp toàn diện chuẩn nền tảng lớn: 1) True LUFS Loudness Normalization (-14 LUFS chuẩn ITU-R BS.1770); 2) AutoEQ chuẩn phòng thu Harman Target (12 mẫu tai nghe); 3) Adaptive Bitrate (ABR); 4) Gapless 0ms Album Playback; 5) Lyrics song ngữ AI + Karaoke từng chữ; 6) Apple AirPlay gốc; 7) Daily Mixes, Daylist & Thẻ Replay 9:16 HD; 8) Spotify Connect Remote Control & Wallpaper Stage gắn xuyên thấu trực tiếp lên hình nền thật trên Windows/macOS Native."
+    "Wallpaper Stage 1.3.0 thiết kế lại toàn diện: căn đối xứng 3 cột, hết chồng chữ đồng hồ/thanh tiến độ, chữ & nền kính đổi màu sống động theo ảnh bìa bài hát, gắn xuyên thấu trực tiếp lên hình nền Windows & MacBook",
+    "Thư viện 61 mẫu AutoEQ Tai nghe & Loa chuẩn Harman (AirPods Pro Gen 3/2/1, Sony XM6/XM5/XM4, Samsung, Sennheiser, Bose, Marshall, JBL, IEM, Gaming) dạng bộ chọn gọn + Tự động nhận diện & khóa thủ công",
+    "Audio Pro Engine: True LUFS (-14 LUFS), Adaptive Bitrate (ABR), Gapless 0ms Album Playback & Head-Stitching FixedLengthStream loại bỏ hoàn toàn kẹt 0:00 trên iPhone 5G",
+    "Lời bài hát chuẩn xác cao (khóa kiểm chứng tên/ca sĩ/thời lượng cả 4 tầng, dịch song ngữ AI Tiếng Việt + Phiên âm, animation thông minh tắt khi nhạc nhanh & mượt khi nhạc chậm)",
+    "Hệ sinh thái đa thiết bị: Spotify Connect Remote Control, Apple AirPlay gốc, Daily Mixes / Daylist, Thẻ Replay 9:16 HD, bộ lọc Nguồn nhạc ngay đầu Cài đặt & tải trực tiếp qua Edge CDN không qua GitHub"
   ],
   "downloads": {
-    "windows_installer": "https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-Setup-1.2.77.exe",
-    "windows_portable": "https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-Portable-1.2.77.exe",
-    "ios_ipa": "https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-iOS-1.2.77.ipa",
-    "android_apk": "https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-Android-1.2.77.apk",
-    "web_app": "https://haruki070909.github.io/harune/",
-    "mac_dmg": "https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-macOS-1.2.77-arm64.dmg"
+    "windows_installer": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows?v=1.3.0",
+    "windows_portable": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable?v=1.3.0",
+    "mac_dmg": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac?v=1.3.0",
+    "ios_ipa": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios?v=1.3.0",
+    "android_apk": "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android?v=1.3.0",
+    "web_app": "https://haruki070909.github.io/harune/"
   }
 }
