@@ -2949,16 +2949,16 @@
 
       <!-- MacBook / macOS Panel -->
       <div id="hg-panel-mac">
-        <ol class="harune-guide-steps">
-          <li><span class="harune-step-num">1</span><div><strong>Cài siêu nhanh qua Safari Dock (5 giây — mọi MacBook):</strong> Mở <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Harune Web App</a> bằng <strong>Safari</strong> (macOS Sonoma 14+) → trên thanh menu góc trên chọn <em>Tệp (File) → Thêm vào Dock (Add to Dock)</em>. Dùng Chrome/Edge thì bấm icon Cài đặt cuối thanh địa chỉ.</div></li>
-          <li><span class="harune-step-num">2</span><div><strong>Bản Native macOS (.dmg — chạy Wallpaper Stage 3D trên hình nền MacBook):</strong> Mở tệp <code>Harune-*.dmg</code> → kéo biểu tượng <strong>Harune</strong> thả vào thư mục <strong>Applications</strong>.</div></li>
-          <li><span class="harune-step-num">3</span><div><strong>Mở lần đầu (bỏ chặn Gatekeeper macOS):</strong> Nhấn <strong>Chuột phải → Mở (Open)</strong> vào Harune trong Applications. Nếu macOS báo <em>"App bị hỏng / chưa xác minh"</em>, mở <strong>Terminal</strong> và dán 1 dòng: <code>xattr -cr /Applications/Harune.app</code> rồi mở lại bình thường.</div></li>
-        </ol>
-        <div class="harune-guide-note">🖥 <strong>Wallpaper Stage 3D &amp; AirPlay trên MacBook:</strong> Hỗ trợ hoàn toàn Apple Silicon (M1–M4) &amp; Intel, tự động cập nhật OTA và phát trực tiếp qua AirPlay tới loa HomePod / Apple TV.</div>
-        <div class="harune-guide-cta" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a id="harune-guide-dl-mac" href="https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-macOS-1.2.77-arm64.dmg" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 6px 18px -6px rgba(139,92,246,0.5);">Tải Harune MacBook (.dmg)</a>
+        <div class="harune-guide-cta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:0;margin-bottom:14px;">
+          <a id="harune-guide-dl-mac" href="https://github.com/Haruki070909/harune/releases/download/v1.2.77/Harune-macOS-1.2.77-arm64.dmg" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 6px 18px -6px rgba(139,92,246,0.5);">Tải Harune MacBook (.dmg · M1–M4)</a>
           <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;">Mở Safari Web App</a>
         </div>
+        <ol class="harune-guide-steps">
+          <li><span class="harune-step-num">1</span><div><strong>Cài bản Native macOS (.dmg — gắn Wallpaper Stage 3D trực tiếp lên hình nền thật):</strong> Mở tệp <code>Harune-macOS-*.dmg</code> vừa tải → kéo biểu tượng <strong>Harune</strong> thả vào thư mục <strong>Applications</strong>.</div></li>
+          <li><span class="harune-step-num">2</span><div><strong>Bỏ chặn Gatekeeper macOS (chỉ làm 1 lần đầu):</strong> Mở <strong>Terminal</strong>, dán 1 dòng lệnh sau rồi nhấn Enter, sau đó mở Harune bình thường:<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.1);"><code style="flex:1;color:#6ee7b7;font-size:0.78rem;">xattr -cr /Applications/Harune.app</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('xattr -cr /Applications/Harune.app');this.textContent='Đã chép!';var b=this;setTimeout(function(){b.textContent='Copy';},1800);" style="border:0;border-radius:7px;padding:4px 10px;background:rgba(56,189,248,0.22);color:#e0f2fe;font-size:0.74rem;font-weight:700;cursor:pointer;">Copy</button></div></div></li>
+          <li><span class="harune-step-num">3</span><div><strong>Hoặc dùng nhanh không cần cài file .dmg:</strong> Mở <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Harune Web App</a> bằng <strong>Safari</strong> (macOS Sonoma 14+) → <em>Tệp (File) → Thêm vào Dock (Add to Dock)</em>.</div></li>
+        </ol>
+        <div class="harune-guide-note">🖥 <strong>Wallpaper Stage 3D gắn hình nền thật:</strong> Trong bản Native <code>.dmg</code>, bấm nút <strong>Wallpaper</strong> (hoặc <code>Option + Shift + W</code>) — cửa sổ chính sẽ tự thu gọn để đồng hồ, avatar nghiêng 3D &amp; lời bài hát nổi xuyên thấu trực tiếp trên hình nền thật của MacBook!</div>
       </div>
 
       <!-- iOS .ipa Panel -->
