@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-ecosystem-v56";
+const CACHE_NAME = "haru-ecosystem-v57";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
