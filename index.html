@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -18,7 +18,7 @@
   <meta property="og:description" content="Hệ sinh thái Discord Bots của Haruki: HaruBot (Nhạc, RPG Câu Cá) &amp; HaruMod (Bảo mật, Anti-Nuke &amp; Dashboard).">
   <meta property="og:image" content="https://haruki070909.github.io/haruki-legal/icons/haru-app-icon-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icons/haru-app-icon-192.png">
+  <link rel="icon" type="image/jpeg" href="./haru-ecosystem-avatar.jpg?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./shared.css?v=5.6">
   <style>
@@ -1433,7 +1433,7 @@
     <div class="navbar-content">
       <a href="./index.html" class="brand">
         <div class="brand-avatar-box">
-          <img src="./haru-avatar.webp" alt="Haru Ecosystem Avatar" class="brand-avatar">
+          <img src="./haru-ecosystem-avatar.jpg?v=2" alt="Haru Ecosystem Avatar" class="brand-avatar">
         </div>
         <span class="brand-name">HARU</span>
         <span class="brand-badge">ECOSYSTEM</span>
@@ -1980,29 +1980,34 @@
         <!-- 3. Harune -->
         <article class="eco-card" id="harune" data-cat="apps" style="border-color:rgba(56,189,248,0.28);">
           <div>
-            <div class="eco-head">
-              <img src="https://haruki070909.github.io/harune/icons/harune-logo.png?v=4" alt="Harune" class="eco-icon" loading="lazy">
+            <a href="./harune.html" class="eco-head" style="text-decoration:none;color:inherit;">
+              <img src="./harune-logo.png?v=5" alt="Harune" class="eco-icon" loading="lazy">
               <div>
                 <div class="eco-title-row">
                   <h3>Harune</h3>
-                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.5.34 · Studio Edition</span>
+                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.5.45 · Studio Edition</span>
                 </div>
                 <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows · MacBook · iOS (.ipa) &amp; Android (.apk)</div>
               </div>
-            </div>
-            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu chạy 24/7 trên Cloudflare Edge: True LUFS &amp; 61 mẫu AutoEQ Harman (gồm AirPods Pro 3), Lyrics song ngữ AI theo nhịp nhạc, Wallpaper Stage 3D đổi màu theo bài hát (Windows/MacBook) &amp; CarPlay / Android Auto.</p>
+            </a>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu: 61 AutoEQ Harman, Pro AI DJ 3D Spatial Deck Stack, Wallpaper Stage 3D (Windows/MacBook), Hot-OTA 2 giây không mất dữ liệu &amp; CarPlay / Android Auto.</p>
             <div class="eco-chips">
               <span class="eco-chip">🎧 61 AutoEQ · True LUFS</span>
-              <span class="eco-chip">🎤 Lyrics AI · AirPlay</span>
-              <span class="eco-chip">🖥 Wallpaper 3D · Remote</span>
+              <span class="eco-chip">🎛 Pro AI DJ 3D</span>
+              <span class="eco-chip">⚡ Hot-OTA 2s · Wallpaper 3D</span>
             </div>
           </div>
           <div>
             <div class="harune-cta-stack">
-              <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
-                <span data-i18n="ecoBtnOpenWeb">Mở Web App</span>
-              </a>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                  <span data-i18n="ecoBtnOpenWeb">Mở Web App</span>
+                </a>
+                <a href="./harune.html" class="btn btn-secondary" style="justify-content:center;border-radius:12px;border-color:rgba(56,189,248,0.4);color:#bae6fd;">
+                  Chi tiết &amp; Thiết bị →
+                </a>
+              </div>
               <div class="harune-os-grid">
                 <a id="harune-dl-setup" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows" class="harune-os-btn is-win" title="Tải ngay Harune cho Windows PC (.exe)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.05H3V5.55Zm8.4-1.2L21 3v8.55h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z"/></svg>
@@ -2242,7 +2247,7 @@
       <div>
         <a href="./index.html" class="brand" style="margin-bottom:8px;">
           <div class="brand-avatar-box">
-            <img src="./haru-avatar.webp" alt="Haru Ecosystem Avatar" class="brand-avatar">
+            <img src="./haru-ecosystem-avatar.jpg?v=2" alt="Haru Ecosystem Avatar" class="brand-avatar">
           </div>
           <span class="brand-name">HARU</span>
           <span class="brand-badge">ECOSYSTEM</span>

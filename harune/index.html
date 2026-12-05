@@ -1,1 +1,921 @@
-<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=https://haruki070909.github.io/harune/"><script>location.replace("https://haruki070909.github.io/harune/"+location.search+location.hash);</script></head><body>Redirecting to <a href="https://haruki070909.github.io/harune/">Harune</a>...</body></html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Harune — Ứng Dụng Nghe Nhạc Hi-Fi 32-bit Đa Nền Tảng · Haru Ecosystem</title>
+  <meta name="description" content="Khám phá chi tiết Harune Hi-Fi Studio Music: 61 AutoEQ Harman, Pro AI DJ 3D Spatial Deck Stack, Wallpaper Stage 3D, Hot-OTA 2 giây, bảng khuyên dùng thiết bị & minh bạch giới hạn từng nền tảng." />
+  <link rel="icon" type="image/png" href="../harune-logo.png?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070e;
+      --surface: rgba(14, 19, 34, 0.72);
+      --surface-strong: rgba(16, 22, 40, 0.9);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --text: #f5f7ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body {
+      background:
+        radial-gradient(1200px 620px at 14% -8%, rgba(56, 189, 248, 0.17), transparent 60%),
+        radial-gradient(900px 540px at 88% 4%, rgba(129, 140, 248, 0.16), transparent 58%),
+        radial-gradient(800px 520px at 50% 96%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .container { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* Sticky Liquid-Glass Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(7, 10, 20, 0.74);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 66px;
+    }
+    .brand-group { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+      object-fit: cover;
+    }
+    .brand-title { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; line-height: 1.1; }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.84rem; font-weight: 500;
+      padding: 7px 12px; border-radius: 999px; transition: 0.2s ease;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+
+    .nav-cta { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 30px -8px rgba(56, 189, 248, 0.6);
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.26); color: #fff; }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.11);
+      color: #bae6fd;
+    }
+    .pill.emerald { border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .dot.emerald { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+    .grad-text {
+      background: linear-gradient(125deg, #ffffff 20%, #7dd3fc 58%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      font-size: 1.02rem;
+      color: #b4c2d9;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 540px;
+    }
+    .metric-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .metric-val { font-size: 1.12rem; font-weight: 800; color: #fff; }
+    .metric-lbl { font-size: 0.72rem; color: var(--muted); }
+
+    /* Interactive 3D Visual Stage Mockup */
+    .stage-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 22px;
+      background: linear-gradient(155deg, rgba(20, 27, 48, 0.92), rgba(9, 13, 25, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+    .stage-aura {
+      position: absolute; inset: -40% -20% auto -20%; height: 260px;
+      background: radial-gradient(circle at 35% 50%, rgba(56, 189, 248, 0.34), transparent 55%),
+                  radial-gradient(circle at 72% 45%, rgba(167, 139, 250, 0.32), transparent 55%);
+      filter: blur(42px);
+      pointer-events: none;
+    }
+    .stage-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+    .win-dots span:nth-child(1) { background: #fb7185; }
+    .win-dots span:nth-child(2) { background: #fbbf24; }
+    .win-dots span:nth-child(3) { background: #34d399; }
+
+    .deck-stage {
+      position: relative; z-index: 2;
+      height: 214px;
+      perspective: 1100px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .deck {
+      position: absolute;
+      width: 172px; height: 172px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .deck-a {
+      transform: translate3d(-56px, -6px, -60px) scale(0.84) rotateY(14deg);
+      opacity: 0.56;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8 55%, #38bdf8);
+    }
+    .deck-b {
+      transform: translate3d(18px, 4px, 20px) scale(1) rotateY(-4deg);
+      background: linear-gradient(135deg, #1e1b4b, #6d28d9 50%, #38bdf8 100%);
+      z-index: 3;
+    }
+    .deck img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45)); }
+    .deck-badge {
+      position: absolute; top: 10px; right: 10px;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(8, 12, 24, 0.72); border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; color: #7dd3fc;
+    }
+
+    .crossfade-pill {
+      position: relative; z-index: 3;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(12, 16, 28, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars i { display: block; width: 2.5px; border-radius: 99px; animation: eqPulse 0.9s ease-in-out infinite alternate; }
+    .eq-bars i:nth-child(1) { height: 7px; background: #38bdf8; animation-delay: 0s; }
+    .eq-bars i:nth-child(2) { height: 12px; background: #818cf8; animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { height: 9px; background: #38bdf8; animation-delay: 0.4s; }
+    @keyframes eqPulse { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+    .pill-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.08em; color: #7dd3fc; }
+    .pill-track { font-size: 0.76rem; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+    .pill-progress {
+      position: absolute; left: 0; bottom: 0; height: 2px; width: 68%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    }
+
+    .stage-mini-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .mini-panel {
+      padding: 12px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mini-panel-title { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .lyric-line { font-size: 0.78rem; color: #fff; font-weight: 600; }
+    .lyric-sub { font-size: 0.7rem; color: #7dd3fc; margin-top: 2px; }
+
+    /* Section Headings */
+    section { padding: 54px 0; }
+    .sec-head { margin-bottom: 28px; max-width: 720px; }
+    .sec-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .sec-title { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .sec-desc { color: var(--muted); font-size: 0.96rem; }
+
+    /* Feature Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.35); transform: translateY(-2px); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-12 { grid-column: span 12; }
+
+    .f-icon {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #7dd3fc;
+    }
+    .f-icon.indigo { background: rgba(129, 140, 248, 0.14); border-color: rgba(129, 140, 248, 0.3); color: #c7d2fe; }
+    .f-icon.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.3); color: #6ee7b7; }
+    .f-icon.amber { background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); color: #fde68a; }
+    .f-icon.rose { background: rgba(251, 113, 133, 0.12); border-color: rgba(251, 113, 133, 0.3); color: #fecdd3; }
+
+    .card h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .card p { font-size: 0.88rem; color: #a9b8d0; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .chip {
+      font-size: 0.72rem; font-weight: 600; color: #cbd5e1;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* Device Recommendation Cards */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .device-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .device-card.top-pick {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, rgba(17, 29, 52, 0.88), rgba(11, 16, 30, 0.9));
+      box-shadow: 0 20px 50px -24px rgba(56, 189, 248, 0.35);
+    }
+    .device-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .device-name { font-size: 1.06rem; font-weight: 800; }
+    .device-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .rec-badge {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .rec-best { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .rec-good { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.38); }
+    .rec-alt { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); }
+
+    .pros-cons { display: grid; gap: 7px; font-size: 0.84rem; }
+    .pro { color: #d1fae5; }
+    .pro strong { color: #34d399; }
+    .con { color: #fde68a; }
+    .con strong { color: #fbbf24; }
+    .best-for {
+      font-size: 0.79rem; color: #cbd5e1;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 28, 0.85);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.84rem; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: rgba(255, 255, 255, 0.03); }
+    tr:last-child td { border-bottom: none; }
+    .yes { color: #34d399; font-weight: 700; }
+    .partial { color: #fbbf24; font-weight: 600; }
+    .no { color: #94a3b8; }
+
+    /* Limitations / Caveats */
+    .limit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .limit-card {
+      padding: 20px; border-radius: 20px;
+      background: linear-gradient(160deg, rgba(34, 20, 28, 0.55), rgba(14, 17, 29, 0.85));
+      border: 1px solid rgba(251, 113, 133, 0.24);
+    }
+    .limit-card h3 { font-size: 0.98rem; font-weight: 700; color: #ffe4e6; margin-bottom: 6px; }
+    .limit-card p { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 10px; }
+    .limit-fix {
+      font-size: 0.8rem; color: #a7f3d0;
+      padding: 9px 12px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* Download Hub */
+    .dl-hub {
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(20, 32, 62, 0.9), rgba(11, 15, 28, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 28px 80px -24px rgba(56, 189, 248, 0.28);
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .dl-tile {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 16px 14px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff; text-decoration: none;
+      transition: 0.2s ease;
+    }
+    .dl-tile:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+    .dl-os { font-weight: 700; font-size: 0.92rem; }
+    .dl-meta { font-size: 0.74rem; color: var(--muted); }
+    .dl-tag { font-size: 0.68rem; font-weight: 700; color: #7dd3fc; margin-top: auto; }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .foot-links a { color: #94a3b8; text-decoration: none; }
+    .foot-links a:hover { color: #fff; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
+      .device-grid, .limit-grid { grid-template-columns: 1fr; }
+      .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 520px) {
+      .hero-metrics { grid-template-columns: 1fr; }
+      .dl-grid { grid-template-columns: 1fr; }
+      .stage-mini-grid { grid-template-columns: 1fr; }
+      .dl-hub { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand-group">
+        <img src="../haru-ecosystem-avatar.jpg?v=2" onerror="this.src='../harune-logo.png?v=5'" alt="Haru Ecosystem" class="brand-icon" />
+        <div>
+          <span class="brand-title">Harune Studio</span>
+          <span class="brand-sub">Thuộc hệ sinh thái Haru Ecosystem</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng Harune">
+        <a href="#features">Tính năng</a>
+        <a href="#devices">Khuyên dùng thiết bị</a>
+        <a href="#limitations">Khuyết điểm &amp; Giới hạn</a>
+        <a href="#downloads">Tải xuống</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="../index.html" class="btn btn-glass">Về Haru Ecosystem</a>
+        <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở Web App</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill mono"><span class="dot"></span><span id="live-ver-pill">v1.5.45 · Studio Edition</span></span>
+            <span class="pill emerald"><span class="dot emerald"></span>Hot-OTA 1-Click · Không mất dữ liệu</span>
+          </div>
+          <h1><span class="grad-text">Âm thanh Phòng thu 32-bit.</span><br />Tự do trên Mọi Thiết bị.</h1>
+          <p class="hero-lead">
+            Harune là ứng dụng nghe nhạc đa nền tảng được thiết kế theo chuẩn Apple Music &amp; VisionOS: tích hợp <strong>61 mẫu AutoEQ Harman</strong>, <strong>Pro AI DJ 3D Spatial Deck Stack</strong>, <strong>Wallpaper Stage 3D</strong> gắn hình nền PC/Mac và kho nhạc <strong>Offline Vault</strong> bền vững.
+          </p>
+          <div class="hero-actions">
+            <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Nghe ngay trên Web / PWA</a>
+            <a href="#downloads" class="btn btn-glass">Tải bản PC · Mac · Mobile</a>
+            <a href="#devices" class="btn btn-glass">Xem máy nào dùng ngon nhất</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-box">
+              <div class="metric-val mono">61 AutoEQ</div>
+              <div class="metric-lbl">Harman Target &amp; AirPods Pro 3</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val mono">2–3 giây</div>
+              <div class="metric-lbl">Cập nhật nóng Hot-OTA trong app</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val mono">5 nền tảng</div>
+              <div class="metric-lbl">Win · Mac · iOS · Android · Web</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Product Showcase Mockup -->
+        <div class="stage-card" aria-label="Xem trước giao diện Harune">
+          <div class="stage-aura"></div>
+          <div class="stage-top">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span class="mono" style="font-size:0.7rem;color:#7dd3fc;">harune://app · 32-bit Float · -14 LUFS</span>
+          </div>
+
+          <div class="deck-stage">
+            <div class="deck deck-a">
+              <img src="../harune-logo.png?v=5" alt="Deck A" />
+              <span class="deck-badge mono">DECK A</span>
+            </div>
+            <div class="deck deck-b">
+              <img src="../harune-logo.png?v=5" alt="Deck B" />
+              <span class="deck-badge mono">3D SPATIAL</span>
+            </div>
+          </div>
+
+          <div class="crossfade-pill">
+            <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pill-tag mono">AI DJ MIX</span>
+            <span class="pill-track">Bass-Swap 128 BPM → Incoming Track</span>
+            <div class="pill-progress"></div>
+          </div>
+
+          <div class="stage-mini-grid">
+            <div class="mini-panel">
+              <div class="mini-panel-title mono">10-Band DSP &amp; AutoEQ</div>
+              <svg viewBox="0 0 220 44" width="100%" height="44" aria-hidden="true">
+                <defs>
+                  <linearGradient id="eqGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#a78bfa" />
+                  </linearGradient>
+                </defs>
+                <path d="M4,30 C32,12 58,34 86,20 C114,8 142,28 172,15 C192,8 206,18 216,12" fill="none" stroke="url(#eqGrad)" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="86" cy="20" r="3.5" fill="#38bdf8" />
+                <circle cx="172" cy="15" r="3.5" fill="#a78bfa" />
+              </svg>
+            </div>
+            <div class="mini-panel">
+              <div class="mini-panel-title mono">Lyrics Song Ngữ AI</div>
+              <div class="lyric-line">Từng giai điệu chạm sâu vào không gian</div>
+              <div class="lyric-sub">Every melody resonates through the night</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag mono">KIẾN TRÚC TÍNH NĂNG TOÀN DIỆN</span>
+          <h2 class="sec-title">Mọi công cụ âm thanh cao cấp — gói gọn trong một ứng dụng</h2>
+          <p class="sec-desc">Từ xử lý DSP 32-bit, AI DJ chuyển bài chuẩn club đến hình nền 3D sống động và đồng bộ đám mây đa thiết bị.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card span-7">
+            <div class="f-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </div>
+            <h3>Âm thanh Phòng thu 32-bit · 61 AutoEQ Harman &amp; True LUFS</h3>
+            <p>Bộ xử lý DSP thời gian thực với Equalizer 10 băng tần, chuẩn hóa âm lượng True LUFS (-14 LUFS) không vỡ tiếng, tự động nhận diện tai nghe (gồm AirPods Pro 3, Sony XM5, Bose, IEM...) để bù dải tần chuẩn Harman Target, kèm Sub-Bass Limiter và phát nối bài Gapless 0ms.</p>
+            <div class="chip-list">
+              <span class="chip">10-Band Parametric EQ</span>
+              <span class="chip">61 AutoEQ Profiles</span>
+              <span class="chip">True LUFS -14dB</span>
+              <span class="chip">Spatial 3D &amp; Crossfeed</span>
+              <span class="chip">Gapless 0ms</span>
+            </div>
+          </article>
+
+          <article class="card span-5">
+            <div class="f-icon indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+            </div>
+            <h3>Pro AI DJ &amp; 3D Spatial Deck Stack</h3>
+            <p>Tự động phân tích BPM (75–165 BPM), đồng bộ nhịp 0.94x–1.06x và chuyển bài bằng Bass-Swap EQ 3 băng tần với 4 phong cách remix (Club Beatmatch, Smooth Radio, Echo Vinyl Drop, Highlight Mashup), kết hợp hiệu ứng xếp tầng 2 bìa đĩa 3D mượt 60fps trên GPU.</p>
+            <div class="chip-list">
+              <span class="chip">Auto-BPM Sync</span>
+              <span class="chip">Bass-Swap 3-Band</span>
+              <span class="chip">4 Remix Styles</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="f-icon emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            </div>
+            <h3>Wallpaper Stage 3D</h3>
+            <p>Gắn trực tiếp sân khấu nhạc, sóng âm ánh sáng và lời bài hát lên màn hình nền thật của Windows (WorkerW) và macOS Desktop. Hỗ trợ chế độ xuyên chuột để vừa làm việc vừa thưởng thức.</p>
+            <div class="chip-list">
+              <span class="chip">Windows WorkerW</span>
+              <span class="chip">macOS Desktop Layer</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="f-icon amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3>Hot-OTA 1-Click &amp; Bảo toàn dữ liệu</h3>
+            <p>Trên Desktop dùng origin cố định <span class="mono">harune://app</span>: cập nhật nóng trong 2–3 giây ngay trong app, kiểm tra SHA-256 + tự động Rollback 10s nếu lỗi. Tuyệt đối không mất đăng nhập hay kho nhạc Offline.</p>
+            <div class="chip-list">
+              <span class="chip">SHA-256 Verified</span>
+              <span class="chip">10s Auto-Rollback</span>
+            </div>
+          </article>
+
+          <article class="card span-4">
+            <div class="f-icon rose">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+            </div>
+            <h3>Lyrics Song ngữ AI &amp; Offline Vault</h3>
+            <p>Karaoke Sweep chuẩn từng nhịp, dịch song ngữ tức thì, xuất ảnh trích dẫn Lyric 9:16. Tải nhạc về Offline Vault nghe không cần mạng cùng hệ thống đệm 4 tầng phát tức thì 512KB đầu tiên.</p>
+            <div class="chip-list">
+              <span class="chip">Bilingual AI</span>
+              <span class="chip">4-Layer Buffering</span>
+            </div>
+          </article>
+
+          <article class="card span-12">
+            <div class="f-icon indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Hệ sinh thái kết nối: Discord / Google · Social Jam · Car Mode · Remote</h3>
+            <p>Đăng nhập 1 chạm bằng <strong>Discord</strong> hoặc <strong>Google</strong> để đồng bộ Playlist, lịch sử nghe và hồ sơ cá nhân lên đám mây. Nghe nhạc đồng bộ thời gian thực cùng bạn bè qua <strong>Social Jam</strong>, điều khiển phát nhạc từ xa giữa điện thoại và PC, hỗ trợ <strong>Car Mode / Apple CarPlay / Android Auto</strong> và tổng kết năm <strong>Harune Wrapped</strong>.</p>
+            <div class="chip-list">
+              <span class="chip">Discord &amp; Google OAuth</span>
+              <span class="chip">Cloud Sync</span>
+              <span class="chip">Social Jam Live</span>
+              <span class="chip">Spotify-Connect Remote</span>
+              <span class="chip">CarPlay &amp; Android Auto</span>
+              <span class="chip">Harune Wrapped</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICE RECOMMENDATIONS -->
+    <section id="devices">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag mono">KHUYÊN DÙNG THEO TỪNG THIẾT BỊ</span>
+          <h2 class="sec-title">Thiết bị nào chạy Harune tốt nhất?</h2>
+          <p class="sec-desc">Mỗi hệ điều hành có ưu thế và cơ chế bảo mật riêng. Bảng dưới đây giúp bạn chọn đúng phiên bản để có trải nghiệm mượt và ổn định nhất.</p>
+        </div>
+
+        <div class="device-grid">
+          <article class="device-card top-pick">
+            <div>
+              <div class="device-head">
+                <div>
+                  <div class="device-name">Windows PC (Installer .exe / Portable)</div>
+                  <div class="device-sub">Windows 10 / 11 (x64) · Điểm trải nghiệm: 10/10</div>
+                </div>
+                <span class="rec-badge rec-best">Khuyên dùng nhất</span>
+              </div>
+              <div class="pros-cons" style="margin-top:14px;">
+                <div class="pro"><strong>+ Đầy đủ 100% tính năng:</strong> Wallpaper Stage 3D gắn nền WorkerW, DSP 32-bit Full, AI DJ, phím media toàn cục, thu nhỏ khay hệ thống phát nền siêu nhẹ RAM.</div>
+                <div class="pro"><strong>+ Cập nhật nóng 2 giây:</strong> Cài bản v1.5.45+ một lần, từ sau trở đi bấm cập nhật ngay trong app, không hiện lại trình cài đặt.</div>
+                <div class="con"><strong>! Lưu ý:</strong> Lần cài đầu tiên Windows SmartScreen có thể cảnh báo ứng dụng chưa ký chứng chỉ → bấm <em>More info → Run anyway</em>.</div>
+              </div>
+            </div>
+            <div class="best-for"><strong>Phù hợp nhất cho:</strong> Nghe nhạc làm việc, chơi game, dùng tai nghe/DAC rời và trang trí desktop với Wallpaper 3D.</div>
+          </article>
+
+          <article class="device-card top-pick">
+            <div>
+              <div class="device-head">
+                <div>
+                  <div class="device-name">MacBook / macOS (.dmg Native)</div>
+                  <div class="device-sub">Apple Silicon M1–M4 &amp; Intel · Điểm: 9.5/10</div>
+                </div>
+                <span class="rec-badge rec-best">Rất khuyên dùng</span>
+              </div>
+              <div class="pros-cons" style="margin-top:14px;">
+                <div class="pro"><strong>+ Tối ưu macOS chuyên sâu:</strong> Chống App Nap &amp; chống màn hình đen khi chạy nền lâu, tự phục hồi GPU, hỗ trợ Wallpaper Stage 3D &amp; AirPlay.</div>
+                <div class="pro"><strong>+ Hot-OTA 1-Click:</strong> Từ v1.5.45+ tự cập nhật bên trong app, không cần tải lại file .dmg hay gỡ quarantine lại mỗi lần update.</div>
+                <div class="con"><strong>! Lưu ý:</strong> Lần đầu mở file .dmg cần mở quyền Gatekeeper (chuột phải → Open hoặc chạy lệnh <span class="mono">xattr -cr</span>).</div>
+              </div>
+            </div>
+            <div class="best-for"><strong>Phù hợp nhất cho:</strong> Người dùng MacBook nghe nhạc nền cả ngày, xuất âm thanh AirPlay / HomePod / AirPods.</div>
+          </article>
+
+          <article class="device-card">
+            <div>
+              <div class="device-head">
+                <div>
+                  <div class="device-name">iPhone &amp; iPad — Safari PWA (Thêm vào MH chính)</div>
+                  <div class="device-sub">iOS / iPadOS 16+ · Điểm: 9/10</div>
+                </div>
+                <span class="rec-badge rec-good">Khuyên dùng cho iOS</span>
+              </div>
+              <div class="pros-cons" style="margin-top:14px;">
+                <div class="pro"><strong>+ Dùng vĩnh viễn không hết hạn 7 ngày:</strong> Không cần PC, không cần chứng chỉ sideload, tự cập nhật tức thì qua Service Worker.</div>
+                <div class="pro"><strong>+ Lưu nhạc Offline &amp; tắt màn hình:</strong> Hỗ trợ khóa màn hình vẫn phát, điều khiển trên AirPods, AirPlay và màn hình ngang iPad mượt.</div>
+                <div class="con"><strong>! Giới hạn:</strong> Không có Apple CarPlay native (nếu đi ô tô cần CarPlay, hãy cài thêm bản <strong>.ipa</strong> qua SideStore/Sideloadly).</div>
+              </div>
+            </div>
+            <div class="best-for"><strong>Phù hợp nhất cho:</strong> 95% người dùng iPhone &amp; iPad muốn nghe nhạc hàng ngày ổn định, không lo rắc rối gia hạn chứng chỉ.</div>
+          </article>
+
+          <article class="device-card">
+            <div>
+              <div class="device-head">
+                <div>
+                  <div class="device-name">Android (.apk Native) &amp; Android Auto</div>
+                  <div class="device-sub">Android 10+ · Điểm: 9.5/10</div>
+                </div>
+                <span class="rec-badge rec-good">Rất khuyên dùng</span>
+              </div>
+              <div class="pros-cons" style="margin-top:14px;">
+                <div class="pro"><strong>+ Media3 Dual-ExoPlayer gốc:</strong> Phát nền siêu tiết kiệm pin, bộ nhớ đệm 128MB SimpleCache và hỗ trợ màn hình xe hơi <strong>Android Auto</strong>.</div>
+                <div class="pro"><strong>+ Cài trực tiếp 1 lần:</strong> Không giới hạn 7 ngày như iOS, hoạt động ổn định cả khi màn hình tắt lâu.</div>
+                <div class="con"><strong>! Lưu ý:</strong> Khi cài file .apk lần đầu cần bật quyền <em>Cài ứng dụng không rõ nguồn gốc</em> cho trình duyệt.</div>
+              </div>
+            </div>
+            <div class="best-for"><strong>Phù hợp nhất cho:</strong> Điện thoại/máy tính bảng Android và lái xe dùng màn hình Android Auto.</div>
+          </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tính năng / Trải nghiệm</th>
+                <th>Windows (.exe)</th>
+                <th>macOS (.dmg)</th>
+                <th>iOS PWA (Safari)</th>
+                <th>iOS (.ipa)</th>
+                <th>Android (.apk)</th>
+                <th>Web thuần</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DSP 32-bit &amp; 61 AutoEQ</strong></td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+              </tr>
+              <tr>
+                <td><strong>Pro AI DJ &amp; 3D Deck Stack</strong></td>
+                <td class="yes">Full GPU</td>
+                <td class="yes">Full GPU</td>
+                <td class="partial">WebKit-Safe</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">Đầy đủ</td>
+              </tr>
+              <tr>
+                <td><strong>Wallpaper Stage 3D gắn nền</strong></td>
+                <td class="yes">WorkerW</td>
+                <td class="yes">Desktop Layer</td>
+                <td class="no">Không</td>
+                <td class="no">Không</td>
+                <td class="no">Không</td>
+                <td class="no">Không</td>
+              </tr>
+              <tr>
+                <td><strong>Cập nhật nóng 1-Click (không cài lại)</strong></td>
+                <td class="yes">Hot-OTA 2s</td>
+                <td class="yes">Hot-OTA 2s</td>
+                <td class="yes">Tức thì</td>
+                <td class="partial">Cần ký lại</td>
+                <td class="partial">Tải APK</td>
+                <td class="yes">Tức thì</td>
+              </tr>
+              <tr>
+                <td><strong>Kho nhạc Offline bền vững</strong></td>
+                <td class="yes">Không giới hạn</td>
+                <td class="yes">Không giới hạn</td>
+                <td class="partial">Theo bộ nhớ trống</td>
+                <td class="yes">Đầy đủ</td>
+                <td class="yes">128MB+ Cache</td>
+                <td class="partial">Tạm theo trình duyệt</td>
+              </tr>
+              <tr>
+                <td><strong>Apple CarPlay / Android Auto</strong></td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">Dùng Bluetooth</td>
+                <td class="yes">CarPlay</td>
+                <td class="yes">Android Auto</td>
+                <td class="no">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST LIMITATIONS & CAVEATS -->
+    <section id="limitations">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag mono" style="color:var(--rose);">MINH BẠCH KHUYẾT ĐIỂM &amp; GIỚI HẠN</span>
+          <h2 class="sec-title">Những điều bạn nên biết trước khi cài đặt</h2>
+          <p class="sec-desc">Harune được phát triển độc lập bởi Haru Ecosystem. Chúng tôi ghi rõ các giới hạn kỹ thuật hiện tại để bạn chủ động chọn cách dùng tối ưu nhất.</p>
+        </div>
+
+        <div class="limit-grid">
+          <article class="limit-card">
+            <h3>1. Cảnh báo SmartScreen (Windows) &amp; Gatekeeper (macOS) ở lần đầu</h3>
+            <p>Vì Harune là dự án độc lập miễn phí, chưa mua chứng chỉ ký số EV Code Signing thương mại (~300–500$/năm), nên Windows và macOS sẽ cảnh báo ở lần mở file cài đặt đầu tiên.</p>
+            <div class="limit-fix"><strong>Cách khắc phục:</strong> Chỉ cần duyệt 1 lần duy nhất khi cài bản mới nhất. Từ lần cập nhật tiếp theo, hệ thống <strong>Hot-OTA</strong> cập nhật trực tiếp bên trong app nên không bao giờ bị hỏi lại.</div>
+          </article>
+
+          <article class="limit-card">
+            <h3>2. Giới hạn 7 ngày của file iOS (.ipa) khi không có Apple Developer</h3>
+            <p>Apple bắt buộc các ứng dụng cài ngoài (.ipa) bằng tài khoản thường phải làm mới chữ ký sau mỗi 7 ngày nếu không lên App Store chính thức.</p>
+            <div class="limit-fix"><strong>Khuyên dùng:</strong> Dùng bản <strong>PWA trên Safari</strong> (Chia sẻ → Thêm vào Màn hình chính) để dùng vĩnh viễn không hết hạn. Chỉ dùng .ipa nếu bạn thực sự cần giao diện Apple CarPlay.</div>
+          </article>
+
+          <article class="limit-card">
+            <h3>3. Giới hạn bộ nhớ &amp; WebKit trên Safari iPhone / iPad</h3>
+            <p>iOS có cơ chế tự dọn dữ liệu Web/PWA nếu bộ nhớ máy sắp đầy, và WebKit hạn chế một số luồng Web Audio phức tạp khi màn hình khóa lâu.</p>
+            <div class="limit-fix"><strong>Tối ưu sẵn trong Harune:</strong> App tự bật chế độ WebKit-Safe cho AI DJ trên iPhone/iPad để không bao giờ đứng nhạc khi tắt màn hình. Hãy giữ máy trống tối thiểu 2GB để kho Offline luôn bền vững.</div>
+          </article>
+
+          <article class="limit-card">
+            <h3>4. Phụ thuộc nguồn phát trực tuyến &amp; lời bài hát đồng bộ</h3>
+            <p>Harune tổng hợp luồng nhạc chất lượng cao qua hạ tầng Edge/Extractor thời gian thực. Một số bản remix hiếm, nhạc mới đăng vài phút có thể phân giải chậm hơn 1–2 giây hoặc chưa có synced lyrics.</p>
+            <div class="limit-fix"><strong>Tối ưu sẵn trong Harune:</strong> Cơ chế chuyển nguồn thông minh (Multi-source Failover), tải trước bài kế tiếp và bộ nhớ đệm 4 tầng giúp giảm giật tối đa.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD HUB -->
+    <section id="downloads">
+      <div class="container">
+        <div class="dl-hub">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;">
+            <div>
+              <span class="sec-tag mono">SẴN SÀNG TRẢI NGHIỆM</span>
+              <h2 class="sec-title" style="margin-bottom:4px;">Tải Harune <span id="dl-version-text" class="mono" style="color:var(--accent);">v1.5.45</span></h2>
+              <p class="sec-desc">Chọn đúng nền tảng của bạn — dữ liệu Playlist &amp; tài khoản tự động đồng bộ qua Discord / Google.</p>
+            </div>
+            <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở ngay trên Web / Safari PWA</a>
+          </div>
+
+          <div class="dl-grid">
+            <a id="dl-win" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows" class="dl-tile">
+              <span class="dl-os">Windows PC</span>
+              <span class="dl-meta">Installer (.exe) · x64</span>
+              <span class="dl-tag mono">KHUYÊN DÙNG NHẤT →</span>
+            </a>
+            <a id="dl-portable" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable" class="dl-tile">
+              <span class="dl-os">Windows Portable</span>
+              <span class="dl-meta">Chạy ngay không cần cài</span>
+              <span class="dl-tag mono">TẢI .EXE →</span>
+            </a>
+            <a id="dl-mac" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac" class="dl-tile">
+              <span class="dl-os">MacBook / macOS</span>
+              <span class="dl-meta">Apple Silicon M1–M4 (.dmg)</span>
+              <span class="dl-tag mono">TẢI .DMG →</span>
+            </a>
+            <a id="dl-android" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android" class="dl-tile">
+              <span class="dl-os">Android</span>
+              <span class="dl-meta">Native + Android Auto (.apk)</span>
+              <span class="dl-tag mono">TẢI .APK →</span>
+            </a>
+            <a id="dl-ios" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios" class="dl-tile">
+              <span class="dl-os">iOS Sideload</span>
+              <span class="dl-meta">Native + CarPlay (.ipa)</span>
+              <span class="dl-tag mono">TẢI .IPA →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2026 <strong>Haru Ecosystem</strong> · Harune Studio Music.</div>
+      <div class="foot-links">
+        <a href="../index.html">Trang chủ Haru Ecosystem</a>
+        <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer">Harune Web App</a>
+        <a href="https://github.com/Haruki070909/harune/releases" target="_blank" rel="noopener noreferrer">Lịch sử phiên bản</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function syncHaruneLatestRelease() {
+      try {
+        const res = await fetch("https://haruki070909.github.io/harune/release.json?_t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.version) return;
+        const v = String(data.version).replace(/^v/i, "");
+        const pill = document.getElementById("live-ver-pill");
+        const dlTxt = document.getElementById("dl-version-text");
+        if (pill) pill.textContent = "v" + v + " · Studio Edition";
+        if (dlTxt) dlTxt.textContent = "v" + v;
+        if (data.downloads) {
+          const map = {
+            "dl-win": data.downloads.windows_installer,
+            "dl-portable": data.downloads.windows_portable,
+            "dl-mac": data.downloads.mac_dmg,
+            "dl-android": data.downloads.android_apk,
+            "dl-ios": data.downloads.ios_ipa
+          };
+          Object.entries(map).forEach(([id, href]) => {
+            const el = document.getElementById(id);
+            if (el && href) el.href = href;
+          });
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
