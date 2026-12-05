@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-ecosystem-v63";
+const CACHE_NAME = "haru-ecosystem-v66";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,9 @@ const CORE_SHELL_ASSETS = [
   "./manifest.webmanifest",
   "./fishing-manifest.webmanifest",
   "./pwa-app.js?v=6",
+  "./haru-ecosystem-avatar.jpg",
+  "./haru-ecosystem-logo.png",
+  "./haru-ecosystem-og.jpg",
   "./haru-avatar.webp",
   "./harumod-avatar.png",
   "./icons/haru-app-icon-192.png",
