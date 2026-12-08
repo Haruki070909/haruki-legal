@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -14,21 +14,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Haru Ecosystem">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://haruki070909.github.io/haruki-legal/">
-  <meta property="og:title" content="Haru Ecosystem — Harune, HaruBot &amp; HaruMod">
-  <meta property="og:description" content="Hệ sinh thái ứng dụng &amp; Discord Bots chính thức của Haruki: Harune (Hi-Fi Studio Music), HaruBot (Giải trí &amp; RPG) &amp; HaruMod (Bảo mật, Anti-Nuke &amp; Dashboard).">
-  <meta property="og:image" content="https://haruki070909.github.io/haruki-legal/haru-ecosystem-og.jpg?v=3">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Haru Ecosystem — Harune, HaruBot &amp; HaruMod">
-  <meta name="twitter:description" content="Hệ sinh thái ứng dụng &amp; Discord Bots chính thức của Haruki: Harune, HaruBot &amp; HaruMod.">
-  <meta name="twitter:image" content="https://haruki070909.github.io/haruki-legal/haru-ecosystem-og.jpg?v=3">
+  <meta property="og:title" content="Haru Ecosystem — HaruBot &amp; HaruMod">
+  <meta property="og:description" content="Hệ sinh thái Discord Bots của Haruki: HaruBot (Nhạc, RPG Câu Cá) &amp; HaruMod (Bảo mật, Anti-Nuke &amp; Dashboard).">
+  <meta property="og:image" content="https://haruki070909.github.io/haruki-legal/icons/haru-app-icon-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./haru-ecosystem-logo.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/haru-app-icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./shared.css?v=5.6">
   <style>
 
@@ -1442,7 +1433,7 @@
     <div class="navbar-content">
       <a href="./index.html" class="brand">
         <div class="brand-avatar-box">
-          <img src="./haru-ecosystem-avatar.jpg?v=3" alt="Haru Ecosystem Avatar" class="brand-avatar">
+          <img src="./haru-avatar.webp" alt="Haru Ecosystem Avatar" class="brand-avatar">
         </div>
         <span class="brand-name">HARU</span>
         <span class="brand-badge">ECOSYSTEM</span>
@@ -1588,32 +1579,22 @@
         }
         .eco-grid {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
-          align-items: stretch;
-        }
-        @media (max-width: 780px) {
-          .eco-grid {
-            grid-template-columns: 1fr;
-            gap: 16px;
-          }
+          grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+          gap: 18px;
         }
         .eco-card {
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: 14px;
-          background: linear-gradient(165deg, rgba(16, 23, 42, 0.92), rgba(10, 15, 28, 0.94));
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 20px;
-          padding: 22px 24px;
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px -14px rgba(0, 0, 0, 0.68);
-          transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+          background: rgba(12, 18, 34, 0.88);
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          border-radius: 18px;
+          padding: 20px;
+          transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .eco-card:hover {
-          transform: translateY(-2px);
-          border-color: rgba(56, 189, 248, 0.35);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 42px -12px rgba(0, 0, 0, 0.78);
+          transform: translateY(-3px);
+          border-color: rgba(99, 102, 241, 0.45);
         }
         .eco-card.hidden { display: none; }
         .eco-head {
@@ -1681,237 +1662,10 @@
           font-size: 0.82rem;
           border-radius: 10px;
         }
-        .harune-cta-stack {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          margin-bottom: 10px;
-        }
-        .harune-primary-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          width: 100%;
-          padding: 9px 14px;
-          border-radius: 11px;
-          font-size: 0.84rem;
-          font-weight: 700;
-          color: #fff;
-          text-decoration: none;
-          background: linear-gradient(135deg, #0ea5e9, #2563eb);
-          box-shadow: 0 6px 18px -6px rgba(14, 165, 233, 0.55);
-          transition: transform 0.16s ease, filter 0.16s ease;
-        }
-        .harune-primary-btn:hover {
-          transform: translateY(-1px);
-          filter: brightness(1.08);
-        }
-        .harune-os-grid {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 6px;
-        }
-        @media (max-width: 560px) {
-          .harune-os-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-        .harune-os-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 5px;
-          padding: 7px 6px;
-          border-radius: 10px;
-          background: rgba(255, 255, 255, 0.045);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          color: #e2e8f0;
-          font-size: 0.75rem;
-          font-weight: 600;
-          text-decoration: none;
-          white-space: nowrap;
-          transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
-        }
-        .harune-os-btn svg {
-          width: 14px;
-          height: 14px;
-          flex-shrink: 0;
-          fill: currentColor;
-        }
-        .harune-os-btn .os-ext {
-          font-size: 0.68rem;
-          color: #94a3b8;
-          font-weight: 500;
-        }
-        .harune-os-btn:hover {
-          background: rgba(255, 255, 255, 0.1);
-          border-color: rgba(255, 255, 255, 0.24);
-          color: #fff;
-          transform: translateY(-1px);
-        }
-        .harune-os-btn.is-win:hover { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); }
-        .harune-os-btn.is-mac:hover { border-color: rgba(167, 139, 250, 0.55); background: rgba(139, 92, 246, 0.14); }
-        .harune-os-btn.is-ios:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.12); }
-        .harune-os-btn.is-adr:hover { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.12); }
-        .harune-guide-backdrop {
-          position: fixed;
-          inset: 0;
-          z-index: 9999;
-          display: none;
-          align-items: center;
-          justify-content: center;
-          padding: 16px;
-          background: rgba(4, 7, 15, 0.78);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
-        }
-        .harune-guide-backdrop.open { display: flex; }
-        .harune-guide-dialog {
-          width: 100%;
-          max-width: 520px;
-          max-height: 86vh;
-          overflow-y: auto;
-          background: #0d1324;
-          border: 1px solid rgba(56, 189, 248, 0.28);
-          border-radius: 20px;
-          padding: 20px;
-          color: #e2e8f0;
-          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-        }
-        .harune-guide-head {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-          padding-bottom: 12px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .harune-guide-head h3 {
-          margin: 0;
-          font-size: 1.05rem;
-          font-weight: 800;
-          color: #fff;
-        }
-        .harune-guide-close {
-          background: rgba(255, 255, 255, 0.07);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          color: #cbd5e1;
-          width: 32px;
-          height: 32px;
-          border-radius: 999px;
-          font-size: 1rem;
-          cursor: pointer;
-        }
-        .harune-guide-tabs {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 8px;
-          margin: 14px 0;
-        }
-        .harune-guide-tab {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 7px;
-          padding: 9px 12px;
-          border-radius: 12px;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          background: rgba(255, 255, 255, 0.04);
-          color: #cbd5e1;
-          font-size: 0.84rem;
-          font-weight: 700;
-          cursor: pointer;
-        }
-        .harune-guide-tab.active {
-          background: rgba(56, 189, 248, 0.18);
-          border-color: rgba(56, 189, 248, 0.55);
-          color: #fff;
-        }
-        .harune-guide-tab svg { width: 15px; height: 15px; fill: currentColor; }
-        .harune-guide-steps {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-        }
-        .harune-guide-steps li {
-          display: flex;
-          gap: 10px;
-          align-items: flex-start;
-          background: rgba(255, 255, 255, 0.035);
-          border: 1px solid rgba(255, 255, 255, 0.07);
-          border-radius: 12px;
-          padding: 10px 12px;
-          font-size: 0.84rem;
-          line-height: 1.5;
-        }
-        .harune-step-num {
-          flex-shrink: 0;
-          width: 22px;
-          height: 22px;
-          border-radius: 999px;
-          background: rgba(56, 189, 248, 0.22);
-          color: #7dd3fc;
-          font-size: 0.75rem;
-          font-weight: 800;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          margin-top: 1px;
-        }
-        .harune-guide-note {
-          margin-top: 12px;
-          padding: 10px 12px;
-          border-radius: 12px;
-          background: rgba(16, 185, 129, 0.08);
-          border: 1px solid rgba(16, 185, 129, 0.28);
-          font-size: 0.78rem;
-          color: #a7f3d0;
-          line-height: 1.5;
-        }
-        .harune-guide-cta {
-          margin-top: 14px;
-          display: flex;
-          gap: 8px;
-          flex-wrap: wrap;
-        }
-        .harune-pwa-layout {
-          display: flex;
-          gap: 14px;
-          align-items: flex-start;
-        }
-        .harune-pwa-phone {
-          width: 176px;
-          flex-shrink: 0;
-          border-radius: 24px;
-          overflow: hidden;
-          border: 1px solid rgba(255, 255, 255, 0.16);
-          background: #000;
-          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
-        }
-        .harune-pwa-phone video {
-          display: block;
-          width: 100%;
-          aspect-ratio: 9 / 19.5;
-          object-fit: cover;
-        }
-        @media (max-width: 520px) {
-          .harune-pwa-layout {
-            flex-direction: column;
-            align-items: center;
-          }
-          .harune-pwa-phone {
-            width: 205px;
-          }
-        }
         .eco-foot {
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
-          gap: 6px 10px;
+          gap: 12px;
           padding-top: 10px;
           border-top: 1px solid rgba(255, 255, 255, 0.06);
           font-size: 0.76rem;
@@ -2005,59 +1759,33 @@
         <!-- 3. Harune -->
         <article class="eco-card" id="harune" data-cat="apps" style="border-color:rgba(56,189,248,0.28);">
           <div>
-            <a href="./harune.html" class="eco-head" style="text-decoration:none;color:inherit;">
-              <img src="./harune-logo.png?v=5" alt="Harune" class="eco-icon" loading="lazy">
+            <div class="eco-head">
+              <img src="https://haruki070909.github.io/harune/icons/harune-logo.png?v=3" alt="Harune" class="eco-icon" loading="lazy">
               <div>
                 <div class="eco-title-row">
                   <h3>Harune</h3>
-                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.5.45 · Studio Edition</span>
+                  <span id="harune-version-badge" class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.35);">v1.2.55 · Music App</span>
                 </div>
-                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows · MacBook · iOS (.ipa) &amp; Android (.apk)</div>
+                <div style="font-size:0.76rem;color:#64748b;">Web/PWA · Windows PC · iOS &amp; Android</div>
               </div>
-            </a>
-            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu: 61 AutoEQ Harman, Pro AI DJ 3D Spatial Deck Stack, Wallpaper Stage 3D (Windows/MacBook), Hot-OTA 2 giây không mất dữ liệu &amp; CarPlay / Android Auto.</p>
+            </div>
+            <p class="eco-desc" data-i18n="ecoHaruneDesc">Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.</p>
             <div class="eco-chips">
-              <span class="eco-chip">🎧 61 AutoEQ · True LUFS</span>
-              <span class="eco-chip">🎛 Pro AI DJ 3D</span>
-              <span class="eco-chip">⚡ Hot-OTA 2s · Wallpaper 3D</span>
+              <span class="eco-chip">🎧 Lossless Hi-Fi</span>
+              <span class="eco-chip">⚡ AI DJ Remix</span>
+              <span class="eco-chip">👥 Jam Real-Time</span>
             </div>
           </div>
           <div>
-            <div class="harune-cta-stack">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
-                  <span data-i18n="ecoBtnOpenWeb">Mở Web App</span>
-                </a>
-                <a href="./harune.html" class="btn btn-secondary" style="justify-content:center;border-radius:12px;border-color:rgba(56,189,248,0.4);color:#bae6fd;">
-                  Chi tiết &amp; Thiết bị →
-                </a>
-              </div>
-              <div class="harune-os-grid">
-                <a id="harune-dl-setup" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/windows" class="harune-os-btn is-win" title="Tải ngay Harune cho Windows PC (.exe)">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.05H3V5.55Zm8.4-1.2L21 3v8.55h-9.6V4.35ZM3 12.6h7.35v7.05L3 18.6v-6Zm8.4 0H21V21l-9.6-1.35V12.6Z"/></svg>
-                  <span>Windows</span><span class="os-ext">.exe</span>
-                </a>
-                <a id="harune-dl-mac" href="#harune-guide-mac" onclick="openHaruneInstallGuide('mac'); return false;" class="harune-os-btn is-mac" title="Tải ngay &amp; Hướng dẫn cài Harune Native (.dmg) cho MacBook M1–M4">
-                  <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                  <span>MacBook</span><span class="os-ext">.dmg</span>
-                </a>
-                <a id="harune-dl-ipa" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios" class="harune-os-btn is-ios" title="Tải ngay Harune Native cho iOS &amp; Apple CarPlay (.ipa)">
-                  <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-                  <span>iOS</span><span class="os-ext">.ipa</span>
-                </a>
-                <a id="harune-dl-apk" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android" class="harune-os-btn is-adr" title="Tải ngay Harune Native cho Android &amp; Android Auto (.apk)">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.35 11.35 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18.5h22a10.78 10.78 0 0 0-5.4-9.02ZM7.5 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
-                  <span>Android</span><span class="os-ext">.apk</span>
-                </a>
-              </div>
+            <div class="eco-actions">
+              <a id="harune-open-web" href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);" data-i18n="ecoBtnOpenWeb">Mở Web App</a>
+              <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="ecoBtnDownloadPC">Tải PC (.exe)</a>
+              <a id="harune-dl-portable" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Portable-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Portable</a>
             </div>
             <div class="eco-foot">
-              <a id="harune-dl-portable" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/portable">Portable (.exe)</a>
+              <a href="https://haruki070909.github.io/harune/?install=1" target="_blank" rel="noopener noreferrer" data-i18n="ecoLinkMobile">Cài iOS / Android</a>
               <span>·</span>
-              <a href="#harune-guide" id="harune-open-guide" onclick="openHaruneInstallGuide('pwa'); return false;" style="color:#38bdf8;font-weight:600;">Hướng dẫn cài (iOS · Mac · Android)</a>
-              <span>·</span>
-              <a href="#harune-guide-pwa" onclick="openHaruneInstallGuide('pwa'); return false;" style="color:#38bdf8;font-weight:600;" data-i18n="ecoLinkMobile">Video cài PWA iOS</a>
+              <span>Cloudflare Edge 24/7</span>
             </div>
           </div>
         </article>
@@ -2070,7 +1798,7 @@
               <div>
                 <div class="eco-title-row">
                   <h3>Haquiz AI</h3>
-                  <span class="eco-badge" style="color:#a5b4fc;background:rgba(99,102,241,0.16);border-color:rgba(129,140,248,0.42);">v1.0.0 · AI Study</span>
+                  <span class="eco-badge" style="color:#a5b4fc;background:rgba(99,102,241,0.16);border-color:rgba(129,140,248,0.42);">v1.1.0 · AI Study</span>
                 </div>
                 <div style="font-size:0.76rem;color:#64748b;">Windows Desktop · Chrome Extension · Cloud 24/7</div>
               </div>
@@ -2084,8 +1812,8 @@
           </div>
           <div>
             <div class="eco-actions">
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.0.0/Haquiz-Desktop.exe" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);" data-i18n="ecoBtnDownloadDesktop">Tải Desktop (.exe)</a>
-              <a href="./haquiz/haquiz-extension-v1.0.0.zip" download class="btn btn-secondary">Extension (.zip)</a>
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.1.0/Haquiz-Desktop.exe" class="btn btn-primary" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);" data-i18n="ecoBtnDownloadDesktop">Tải Desktop (.exe)</a>
+              <a href="./haquiz/haquiz-extension-v1.1.0.zip" download class="btn btn-secondary">Extension (.zip)</a>
               <a href="./haquiz/" class="btn btn-secondary" data-i18n="ecoBtnDetails">Chi tiết</a>
             </div>
             <div class="eco-foot">
@@ -2272,7 +2000,7 @@
       <div>
         <a href="./index.html" class="brand" style="margin-bottom:8px;">
           <div class="brand-avatar-box">
-            <img src="./haru-ecosystem-avatar.jpg?v=3" alt="Haru Ecosystem Avatar" class="brand-avatar">
+            <img src="./haru-avatar.webp" alt="Haru Ecosystem Avatar" class="brand-avatar">
           </div>
           <span class="brand-name">HARU</span>
           <span class="brand-badge">ECOSYSTEM</span>
@@ -2539,7 +2267,7 @@
         ecoBotChip1: "🎵 Nhạc &amp; Lyrics",
         ecoBadgeSecurity: "Discord Bot · Bảo mật",
         ecoModDesc: "Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.",
-        ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chuẩn phòng thu chạy 24/7 trên Cloudflare Edge: True LUFS & 61 mẫu AutoEQ Harman (gồm AirPods Pro 3), Lyrics song ngữ AI theo nhịp nhạc, Wallpaper Stage 3D đổi màu theo bài hát & CarPlay / Android Auto.",
+        ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.",
         ecoHaquizDesc: "Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.",
         ecoBtnInvite: "Mời Bot",
         ecoBtnDetails: "Chi tiết",
@@ -2645,7 +2373,7 @@
         ecoBotChip1: "🎵 Music &amp; Lyrics",
         ecoBadgeSecurity: "Discord Bot · Security",
         ecoModDesc: "Complete Discord server defense: anti-raid Honeypot traps, multi-tier Auto-Mod, 36 separated log streams, and 1-on-1 Ticket System v2.",
-        ecoHaruneDesc: "32-bit studio Hi-Fi music app powered 24/7 on Cloudflare Edge: True LUFS & 61 Harman AutoEQ profiles (incl. AirPods Pro 3), tempo-adaptive AI bilingual lyrics, song-colored 3D Wallpaper Stage & CarPlay / Android Auto.",
+        ecoHaruneDesc: "32-bit Hi-Fi music app powered 24/7 on Cloudflare Edge: 60 FPS Wave Stage, Live AI DJ remix, Karaoke, and real-time Jam rooms.",
         ecoHaquizDesc: "Multi-source AI study assistant (Math, Physics, Chemistry, English) via Alt+Q / Alt+A shortcuts. 15 free uses + 24/7 SePay &amp; PayPal top-up.",
         ecoBtnInvite: "Invite Bot",
         ecoBtnDetails: "Details",
@@ -2983,168 +2711,27 @@
     })();
   </script>
 
-  <!-- Harune iOS PWA, MacBook, iOS (.ipa) & Android (.apk) Install Guide Modal -->
-  <div id="harune-guide-modal" class="harune-guide-backdrop" role="dialog" aria-modal="true" aria-labelledby="harune-guide-title" onclick="if(event.target===this) closeHaruneInstallGuide();">
-    <div class="harune-guide-dialog">
-      <div class="harune-guide-head">
-        <h3 id="harune-guide-title">Hướng dẫn cài Harune (iOS PWA · Mac · .ipa · .apk)</h3>
-        <button type="button" class="harune-guide-close" aria-label="Đóng" onclick="closeHaruneInstallGuide()">✕</button>
-      </div>
-
-      <div class="harune-guide-tabs">
-        <button type="button" id="hg-tab-pwa" class="harune-guide-tab active" onclick="switchHaruneGuideTab('pwa')">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          <span>iOS PWA (10s)</span>
-        </button>
-        <button type="button" id="hg-tab-mac" class="harune-guide-tab" onclick="switchHaruneGuideTab('mac')">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          <span>MacBook</span>
-        </button>
-        <button type="button" id="hg-tab-ios" class="harune-guide-tab" onclick="switchHaruneGuideTab('ios')">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          <span>iOS (.ipa)</span>
-        </button>
-        <button type="button" id="hg-tab-apk" class="harune-guide-tab" onclick="switchHaruneGuideTab('apk')">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.48.48 0 0 0-.17-.65.48.48 0 0 0-.65.17l-1.86 3.22a11.35 11.35 0 0 0-9.52 0L5.38 5.82a.48.48 0 0 0-.65-.17.48.48 0 0 0-.17.65L6.4 9.48A10.78 10.78 0 0 0 1 18.5h22a10.78 10.78 0 0 0-5.4-9.02ZM7.5 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm9 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
-          <span>Android (.apk)</span>
-        </button>
-      </div>
-
-      <!-- iOS PWA Video Guide Panel -->
-      <div id="hg-panel-pwa">
-        <div class="harune-pwa-layout">
-          <div class="harune-pwa-phone">
-            <video id="harune-ios-pwa-video" src="./assets/harune-ios-pwa-guide.mp4" poster="./assets/harune-ios-pwa-guide-poster.jpg" controls playsinline muted loop preload="metadata"></video>
-          </div>
-          <div style="flex:1;min-width:0;">
-            <ol class="harune-guide-steps">
-              <li><span class="harune-step-num">1</span><div>Mở <strong>Harune</strong> trên <strong>Safari</strong> → chạm nút <strong>Chia sẻ (↑)</strong> ở thanh dưới cùng.</div></li>
-              <li><span class="harune-step-num">2</span><div>Bấm <strong>Xem thêm (View More)</strong> để mở rộng danh sách tùy chọn.</div></li>
-              <li><span class="harune-step-num">3</span><div>Chọn <strong>Thêm vào Màn hình chính (Add to Home Screen)</strong>.</div></li>
-              <li><span class="harune-step-num">4</span><div>Giữ bật <strong>Mở như Ứng dụng Web (Open as Web App)</strong> → bấm <strong>Thêm (Add)</strong>.</div></li>
-            </ol>
-          </div>
-        </div>
-        <div class="harune-guide-note">✨ <strong>Khuyên dùng trên iPhone:</strong> Không cần máy tính, không hết hạn 7 ngày. Mở lại từ biểu tượng <strong>Harune</strong> ngoài màn hình chính để chạy toàn màn hình và bấm Dynamic Island quay thẳng về Harune!</div>
-        <div class="harune-guide-cta">
-          <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;">Mở Harune Web App ngay</a>
-        </div>
-      </div>
-
-      <!-- MacBook / macOS Panel -->
-      <div id="hg-panel-mac" style="display:none;">
-        <div class="harune-guide-cta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:0;margin-bottom:14px;">
-          <a id="harune-guide-dl-mac" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/mac" class="harune-primary-btn" style="flex:1;background:linear-gradient(135deg,#8b5cf6,#6366f1);box-shadow:0 6px 18px -6px rgba(139,92,246,0.5);">Tải ngay Harune MacBook (.dmg · M1–M4)</a>
-          <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="harune-primary-btn" style="flex:1;">Mở Safari Web App</a>
-        </div>
-        <ol class="harune-guide-steps">
-          <li><span class="harune-step-num">1</span><div><strong>Cài bản Native macOS (.dmg — gắn Wallpaper Stage 3D trực tiếp lên hình nền thật):</strong> Mở tệp <code>Harune-macOS-*.dmg</code> vừa tải → kéo biểu tượng <strong>Harune</strong> thả vào thư mục <strong>Applications</strong>.</div></li>
-          <li><span class="harune-step-num">2</span><div><strong>Bỏ chặn Gatekeeper macOS (chỉ làm 1 lần đầu):</strong> Mở <strong>Terminal</strong>, dán 1 dòng lệnh sau rồi nhấn Enter, sau đó mở Harune bình thường:<div style="display:flex;align-items:center;gap:8px;margin-top:6px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.1);"><code style="flex:1;color:#6ee7b7;font-size:0.78rem;">xattr -cr /Applications/Harune.app</code><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('xattr -cr /Applications/Harune.app');this.textContent='Đã chép!';var b=this;setTimeout(function(){b.textContent='Copy';},1800);" style="border:0;border-radius:7px;padding:4px 10px;background:rgba(56,189,248,0.22);color:#e0f2fe;font-size:0.74rem;font-weight:700;cursor:pointer;">Copy</button></div></div></li>
-          <li><span class="harune-step-num">3</span><div><strong>Hoặc dùng nhanh không cần cài file .dmg:</strong> Mở <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Harune Web App</a> bằng <strong>Safari</strong> (macOS Sonoma 14+) → <em>Tệp (File) → Thêm vào Dock (Add to Dock)</em>.</div></li>
-        </ol>
-        <div class="harune-guide-note">🖥 <strong>Wallpaper Stage 3D gắn hình nền thật:</strong> Trong bản Native <code>.dmg</code>, bấm nút <strong>Wallpaper</strong> (hoặc <code>Option + Shift + W</code>) — cửa sổ chính sẽ tự thu gọn để đồng hồ, avatar nghiêng 3D &amp; lời bài hát nổi xuyên thấu trực tiếp trên hình nền thật của MacBook!</div>
-      </div>
-
-      <!-- iOS .ipa Panel -->
-      <div id="hg-panel-ios" style="display:none;">
-        <ol class="harune-guide-steps">
-          <li><span class="harune-step-num">1</span><div><strong>Tải file .ipa:</strong> Bấm nút tải <strong>Harune iOS (.ipa)</strong> bên dưới về máy tính Windows/Mac (hoặc trực tiếp trên iPhone nếu dùng ESign/Feather/SideStore).</div></li>
-          <li><span class="harune-step-num">2</span><div><strong>Cài lên iPhone bằng Sideloadly (dễ nhất):</strong> Tải <a href="https://sideloadly.io/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">Sideloadly</a> + iTunes (bản web Apple) → cắm cáp iPhone vào PC → kéo file <code>.ipa</code> vào → nhập Apple ID → bấm <strong>Start</strong>.</div></li>
-          <li><span class="harune-step-num">3</span><div><strong>Tin cậy ứng dụng (1 lần):</strong> Trên iPhone vào <em>Cài đặt → Cài đặt chung → Quản lý VPN &amp; Thiết bị</em> → chọn Apple ID → bấm <strong>Tin cậy (Trust)</strong>. Nếu máy hỏi, bật thêm <em>Quyền riêng tư &amp; Bảo mật → Chế độ nhà phát triển</em>.</div></li>
-          <li><span class="harune-step-num">4</span><div><strong>Gia hạn &amp; CarPlay:</strong> Apple ID miễn phí dùng 7 ngày/lần (bật Wi-Fi Refresh của Sideloadly hoặc dùng <a href="https://sidestore.io/" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">SideStore</a> để tự gia hạn trên iPhone). Nếu có chứng chỉ Apple Developer đã bật quyền <code>CarPlay Audio</code>, icon Harune sẽ hiện thẳng trên màn hình xe!</div></li>
-        </ol>
-        <div class="harune-guide-note">💡 <strong>Không muốn cài qua máy tính?</strong> <a href="#harune-guide-pwa" onclick="switchHaruneGuideTab('pwa'); return false;" style="color:#38bdf8;font-weight:700;text-decoration:underline;">Xem video hướng dẫn cài iOS PWA (10 giây)</a> để dùng ngay không cần Sideloadly!</div>
-        <div class="harune-guide-cta">
-          <a id="harune-guide-dl-ipa" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/ios" class="harune-primary-btn" style="flex:1;">Tải ngay Harune iOS (.ipa)</a>
-        </div>
-      </div>
-
-      <!-- Android .apk Panel -->
-      <div id="hg-panel-apk" style="display:none;">
-        <ol class="harune-guide-steps">
-          <li><span class="harune-step-num">1</span><div><strong>Tải trực tiếp trên điện thoại:</strong> Bấm nút <strong>Tải Harune Android (.apk)</strong> bên dưới để tải thẳng tệp <code>Harune-Android-*.apk</code> về máy.</div></li>
-          <li><span class="harune-step-num">2</span><div><strong>Cài đặt ứng dụng:</strong> Chạm mở file <code>.apk</code> vừa tải trong thông báo hoặc mục <em>Tệp đã tải xuống</em> → nếu Android hỏi, chọn <strong>Cho phép cài từ nguồn này (Unknown Sources)</strong> → bấm <strong>Cài đặt (Install)</strong>.</div></li>
-          <li><span class="harune-step-num">3</span><div><strong>Hiện Harune lên màn hình Android Auto (xe hơi):</strong> Mở app <em>Android Auto → Cài đặt</em> → kéo xuống cuối bấm <strong>10 lần vào mục Phiên bản</strong> để bật Chế độ nhà phát triển → bấm menu <code>⋮</code> góc phải → <em>Cài đặt nhà phát triển</em> → tick <strong>Nguồn không xác định (Unknown sources)</strong>.</div></li>
-        </ol>
-        <div class="harune-guide-note">🚀 Bản Android Native dùng <strong>Dual-ExoPlayer Media3</strong> với bộ đệm 2.5 phút + 128 MB bộ nhớ đệm bền giúp chạy ngầm cực mượt và không mất tiếng khi đi qua khu vực yếu sóng.</div>
-        <div class="harune-guide-cta">
-          <a id="harune-guide-dl-apk" href="https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download/android" class="harune-primary-btn" style="flex:1;background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 18px -6px rgba(16,185,129,0.5);">Tải ngay Harune Android (.apk)</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Auto-sync Harune latest version badge & direct Edge CDN download links (never jumps to github.com!) -->
+  <!-- Auto-sync Harune PC download links & latest version pill from official Harune repo release.json -->
   <script>
-    function openHaruneInstallGuide(tab) {
-      var m = document.getElementById("harune-guide-modal");
-      if (!m) return;
-      switchHaruneGuideTab(tab || "pwa");
-      m.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-    function closeHaruneInstallGuide() {
-      var m = document.getElementById("harune-guide-modal");
-      if (!m) return;
-      var v = document.getElementById("harune-ios-pwa-video");
-      if (v && typeof v.pause === "function") v.pause();
-      m.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-    function switchHaruneGuideTab(tab) {
-      var activeTab = tab === "apk" ? "apk" : tab === "ios" ? "ios" : tab === "mac" ? "mac" : "pwa";
-      var pPwa = document.getElementById("hg-panel-pwa");
-      var pMac = document.getElementById("hg-panel-mac");
-      var pIos = document.getElementById("hg-panel-ios");
-      var pApk = document.getElementById("hg-panel-apk");
-      var tPwa = document.getElementById("hg-tab-pwa");
-      var tMac = document.getElementById("hg-tab-mac");
-      var tIos = document.getElementById("hg-tab-ios");
-      var tApk = document.getElementById("hg-tab-apk");
-      if (pPwa) pPwa.style.display = activeTab === "pwa" ? "block" : "none";
-      if (pMac) pMac.style.display = activeTab === "mac" ? "block" : "none";
-      if (pIos) pIos.style.display = activeTab === "ios" ? "block" : "none";
-      if (pApk) pApk.style.display = activeTab === "apk" ? "block" : "none";
-      if (tPwa) tPwa.classList.toggle("active", activeTab === "pwa");
-      if (tMac) tMac.classList.toggle("active", activeTab === "mac");
-      if (tIos) tIos.classList.toggle("active", activeTab === "ios");
-      if (tApk) tApk.classList.toggle("active", activeTab === "apk");
-      var v = document.getElementById("harune-ios-pwa-video");
-      if (v) {
-        if (activeTab === "pwa") {
-          var playRes = v.play && v.play();
-          if (playRes && typeof playRes.catch === "function") playRes.catch(function(){});
-        } else if (typeof v.pause === "function") {
-          v.pause();
-        }
-      }
-    }
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") closeHaruneInstallGuide();
-    });
-
     (function() {
-      var edgeDl = "https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/download";
-      var applyDownload = function(id, url) {
-        var el = document.getElementById(id);
-        if (!el || !url) return;
-        el.href = url;
-      };
-      fetch("https://harune-edge-api.spkgm321.workers.dev/api/v1/releases/latest?t=" + Date.now(), { cache: "no-store" })
+      fetch("https://haruki070909.github.io/harune/release.json?t=" + Date.now(), { cache: "no-store" })
         .then(function(r) { return r.ok ? r.json() : null; })
-        .then(function(payload) {
-          var rel = payload && payload.release ? payload.release : payload;
+        .then(function(rel) {
           if (!rel || !rel.version) return;
-          var ver = String(rel.version).replace(/^v/i, "");
           var badge = document.getElementById("harune-version-badge");
-          if (badge) badge.textContent = "v" + ver + " · Studio Edition";
-          applyDownload("harune-dl-setup", edgeDl + "/windows/Harune-Setup-" + encodeURIComponent(ver) + ".exe");
-          applyDownload("harune-dl-portable", edgeDl + "/portable/Harune-Portable-" + encodeURIComponent(ver) + ".exe");
-          applyDownload("harune-guide-dl-mac", edgeDl + "/mac/Harune-macOS-" + encodeURIComponent(ver) + "-arm64.dmg");
-          applyDownload("harune-dl-ipa", edgeDl + "/ios/Harune-iOS-" + encodeURIComponent(ver) + ".ipa");
-          applyDownload("harune-guide-dl-ipa", edgeDl + "/ios/Harune-iOS-" + encodeURIComponent(ver) + ".ipa");
-          applyDownload("harune-dl-apk", edgeDl + "/android/Harune-Android-" + encodeURIComponent(ver) + ".apk");
-          applyDownload("harune-guide-dl-apk", edgeDl + "/android/Harune-Android-" + encodeURIComponent(ver) + ".apk");
+          if (badge) badge.textContent = "v" + rel.version + " · Hi-Fi Music App";
+          var setupEl = document.getElementById("harune-dl-setup");
+          if (setupEl && rel.downloads && rel.downloads.windows_installer) {
+            setupEl.href = rel.downloads.windows_installer;
+          }
+          var portEl = document.getElementById("harune-dl-portable");
+          if (portEl && rel.downloads && rel.downloads.windows_portable) {
+            portEl.href = rel.downloads.windows_portable;
+          }
+          var webEl = document.getElementById("harune-open-web");
+          if (webEl && rel.downloads && rel.downloads.web_app) {
+            webEl.href = rel.downloads.web_app;
+          }
         })
         .catch(function() {});
     })();
