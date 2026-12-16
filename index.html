@@ -24,7 +24,7 @@
   <style>
 
     /* Native instantaneous hardware scroll */
-    #harubot, #harumod, #harune, #haquiz, #bots, #watcher, #about, #legal, section[id], article[id] {
+    #harubot, #harumod, #harune, #haquiz, #hablox, #bots, #watcher, #about, #legal, section[id], article[id] {
       scroll-margin-top: 70px !important;
     }
     svg[fill="none"] {
@@ -1682,9 +1682,9 @@
       </div>
 
       <div class="eco-tabs" role="tablist">
-        <button type="button" class="eco-tab active" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="ecoTabAll">Tất cả (4)</button>
+        <button type="button" class="eco-tab active" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="ecoTabAll">Tất cả (5)</button>
         <button type="button" class="eco-tab" data-eco-tab="bots" onclick="filterEcoCategory('bots')">Discord Bots (2)</button>
-        <button type="button" class="eco-tab" data-eco-tab="apps" onclick="filterEcoCategory('apps')">Apps &amp; Music (1)</button>
+        <button type="button" class="eco-tab" data-eco-tab="apps" onclick="filterEcoCategory('apps')">Apps &amp; Tools (2)</button>
         <button type="button" class="eco-tab" data-eco-tab="ai" onclick="filterEcoCategory('ai')">AI &amp; Study (1)</button>
       </div>
 
@@ -1822,6 +1822,39 @@
               <a href="./haquiz/#terms" data-i18n="ecoLinkTerms">Điều khoản</a>
               <span>·</span>
               <a href="./haquiz/#contact" data-i18n="ecoLinkContact">Liên hệ</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. HaBlox -->
+        <article class="eco-card" id="hablox" data-cat="apps" style="border-color:rgba(56,189,248,0.35);">
+          <div>
+            <div class="eco-head">
+              <img src="./hablox/hablox-logo.svg" alt="HaBlox" class="eco-icon" loading="lazy">
+              <div>
+                <div class="eco-title-row">
+                  <h3>HaBlox</h3>
+                  <span class="eco-badge" style="color:#38bdf8;background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.38);">v1.0.0 · Roblox Multi-Hub</span>
+                </div>
+                <div style="font-size:0.76rem;color:#64748b;">Windows Desktop · C# Native Engine · Local Web UI</div>
+              </div>
+            </div>
+            <p class="eco-desc" data-i18n="ecoHabloxDesc">Trình quản lý đa tài khoản Roblox thế hệ mới (Zero-Injection): mở nhiều phiên song song, chia lưới cửa sổ Borderless, tối ưu EcoQoS/RAM Cap, Anti-AFK và Vault mã hóa DPAPI / AES-256.</p>
+            <div class="eco-chips">
+              <span class="eco-chip">🪟 Multi-Instance</span>
+              <span class="eco-chip">📊 Live Telemetry</span>
+              <span class="eco-chip">🔒 DPAPI / AES-256</span>
+            </div>
+          </div>
+          <div>
+            <div class="eco-actions">
+              <a href="http://127.0.0.1:48620" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" data-i18n="ecoBtnOpenLocal">Mở HaBlox (Local)</a>
+              <a href="./hablox/" class="btn btn-secondary" data-i18n="ecoBtnDetails">Chi tiết</a>
+            </div>
+            <div class="eco-foot">
+              <span>Zero-Injection</span>
+              <span>·</span>
+              <span>Windows 10/11</span>
             </div>
           </div>
         </article>
@@ -2260,7 +2293,7 @@
         ecoTag: "HARU ECOSYSTEM · DANH MỤC SẢN PHẨM",
         ecoTitle: "Khám Phá Hệ Sinh Thái Haru",
         ecoDesc: "Phân loại rõ ràng theo từng mảng — bấm chọn mục bên dưới để xem nhanh.",
-        ecoTabAll: "Tất cả (4)",
+        ecoTabAll: "Tất cả (5)",
         ecoBadgeEntertainment: "Discord Bot · Giải trí",
         ecoBotSub: "Nhạc Hi-Fi · RPG Câu cá · Kinh tế RuCoin",
         ecoBotDesc: "Bot giải trí Discord thế hệ mới với trình phát nhạc Hi-Fi, Web Dashboard FX, game RPG câu cá 40+ loài và hệ thống thăng hoa (Ascension).",
@@ -2269,6 +2302,8 @@
         ecoModDesc: "Lá chắn bảo vệ máy chủ Discord toàn diện: bẫy Honeypot chống raid, Auto-Mod đa tầng, 36 kênh log tách biệt và hệ thống Ticket 1-1.",
         ecoHaruneDesc: "Ứng dụng nghe nhạc Hi-Fi 32-bit chạy trên Cloudflare Edge 24/7: sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe cùng bạn bè.",
         ecoHaquizDesc: "Trợ lý giải bài tập AI đa nguồn (Toán, Lý, Hóa, Anh, Đúng/Sai 4 ý) bằng phím tắt Alt+Q / Alt+A. Tặng 15 lượt miễn phí, nạp SePay &amp; PayPal 24/7.",
+        ecoHabloxDesc: "Trình quản lý đa tài khoản Roblox thế hệ mới (Zero-Injection): mở nhiều phiên song song, chia lưới cửa sổ Borderless, tối ưu EcoQoS/RAM Cap, Anti-AFK và Vault mã hóa DPAPI / AES-256.",
+        ecoBtnOpenLocal: "Mở HaBlox (Local)",
         ecoBtnInvite: "Mời Bot",
         ecoBtnDetails: "Chi tiết",
         ecoBtnOpenWeb: "Mở Web App",
@@ -2366,7 +2401,7 @@
         ecoTag: "HARU ECOSYSTEM · PRODUCT CATALOG",
         ecoTitle: "Explore the Haru Ecosystem",
         ecoDesc: "Clearly organized by category — choose a filter below to browse.",
-        ecoTabAll: "All (4)",
+        ecoTabAll: "All (5)",
         ecoBadgeEntertainment: "Discord Bot · Entertainment",
         ecoBotSub: "Hi-Fi Music · Fishing RPG · RuCoin Economy",
         ecoBotDesc: "Next-gen Discord entertainment bot with a Hi-Fi music player, Web Dashboard FX, 40+ species Fishing RPG, and Ascension progression.",
@@ -2375,6 +2410,8 @@
         ecoModDesc: "Complete Discord server defense: anti-raid Honeypot traps, multi-tier Auto-Mod, 36 separated log streams, and 1-on-1 Ticket System v2.",
         ecoHaruneDesc: "32-bit Hi-Fi music app powered 24/7 on Cloudflare Edge: 60 FPS Wave Stage, Live AI DJ remix, Karaoke, and real-time Jam rooms.",
         ecoHaquizDesc: "Multi-source AI study assistant (Math, Physics, Chemistry, English) via Alt+Q / Alt+A shortcuts. 15 free uses + 24/7 SePay &amp; PayPal top-up.",
+        ecoHabloxDesc: "Next-gen zero-injection Roblox multi-account manager: multi-instance mutex, borderless window tiling, EcoQoS/RAM cap optimizer, smart Anti-AFK, and DPAPI / AES-256 encrypted vault.",
+        ecoBtnOpenLocal: "Open HaBlox (Local)",
         ecoBtnInvite: "Invite Bot",
         ecoBtnDetails: "Details",
         ecoBtnOpenWeb: "Open Web App",
