@@ -1,567 +1,385 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Haquiz — AI Study &amp; Quiz Assistant | Haru Ecosystem</title>
-  <meta name="description" content="Haquiz — Tiện ích Chrome AI hỗ trợ học tập &amp; giải bài tập siêu tốc dùng Gemini 2.5 Flash thuộc hệ sinh thái Haru Ecosystem.">
-  <meta name="theme-color" content="#070913">
-  <link rel="icon" type="image/png" href="./haquiz-logo.png?v=2">
-  <link rel="stylesheet" href="../shared.css?v=5.6">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Haquiz AI — Study &amp; Quiz Assistant | Haru Ecosystem</title>
+  <meta name="description" content="Haquiz AI — Trợ lý học tập và giải bài tập phím tắt trên Windows Desktop &amp; Chrome Extension thuộc Haru Ecosystem." />
+  <meta name="theme-color" content="#060b12" />
+  <link rel="icon" type="image/png" href="./haquiz-logo.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #060b12;
+      --surface: #0c1520;
+      --surface-2: #121e2d;
+      --line: rgba(45, 212, 191, 0.13);
+      --line-hi: rgba(103, 232, 249, 0.26);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #89a2b2;
+      --accent: #2dd4bf;
+      --ice: #67e8f9;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #1f3940 transparent; }
     body {
-      background: #070913;
-      color: #f8fafc;
-      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      margin: 0;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .hq-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(7, 9, 19, 0.88);
-      backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, [role="button"], summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232dd4bf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      input, textarea { cursor: text; }
     }
-    .hq-nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 11, 18, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .hq-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.08rem;
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); }
+    .nav { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--text-2); }
+    .nav a:hover { color: var(--text); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; }
+    .lang button.active { background: var(--surface-2); color: var(--text); }
+    .back { font-size: 0.82rem; color: var(--text-2); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+    .back:hover { color: var(--text); border-color: var(--line-hi); }
+
+    .hero {
+      position: relative; padding: 74px 0 68px; border-bottom: 1px solid var(--line); overflow: hidden;
+      background: radial-gradient(ellipse 65% 60% at 75% 0%, rgba(45, 212, 191, 0.14), transparent 65%);
     }
-    .hq-brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid rgba(129, 140, 248, 0.5);
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
     }
-    .hq-back {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      transition: all 0.2s ease;
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.34); font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); margin-bottom: 18px; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.15rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-bottom: 18px; }
+    .lead { color: var(--text-2); font-size: 1rem; max-width: 52ch; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap; }
+    .btn-accent { background: var(--accent); color: #031917; }
+    .btn-accent:hover { background: var(--ice); }
+    .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-hi); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 8px; }
+
+    .solve-mock { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+    .sm-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    kbd { font-family: var(--font-mono); font-size: 0.74rem; padding: 2px 7px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line-hi); color: var(--ice); display: inline-block; }
+    .sm-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .q-box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; font-size: 0.86rem; color: var(--text-2); }
+    .ans-box { background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(103, 232, 249, 0.34); border-radius: 10px; padding: 14px; }
+    .ans-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ice); letter-spacing: 0.06em; margin-bottom: 4px; }
+    .ans-main { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .ans-sub { font-size: 0.8rem; color: var(--text-2); }
+    .sm-foot { display: flex; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+
+    .section { padding: 66px 0; border-bottom: 1px solid var(--line); }
+    .section h2 { font-size: 1.72rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 22px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
+    .card h3 { font-size: 1.01rem; font-weight: 700; margin-bottom: 7px; color: var(--text); }
+    .card p { color: var(--text-2); font-size: 0.88rem; line-height: 1.58; }
+    .card code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ice); }
+    .step-n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.36);
+      color: var(--ice); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 11px;
     }
-    .hq-back:hover {
-      color: #fff;
-      border-color: rgba(129, 140, 248, 0.55);
+
+    .table-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
+    th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--surface-2); }
+    td.muted { color: var(--text-2); }
+
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; padding: 26px 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .hq-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 48px 20px 80px;
-    }
-    .hq-hero {
-      text-align: center;
-      padding: 20px 0 42px;
-    }
-    .hq-logo-hero {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      margin: 0 auto 18px;
-      display: block;
-      box-shadow: 0 0 36px rgba(99, 102, 241, 0.42);
-      border: 1.5px solid rgba(129, 140, 248, 0.5);
-    }
-    .hq-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #c7d2fe;
-      background: rgba(99, 102, 241, 0.14);
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      margin-bottom: 14px;
-    }
-    .hq-hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      margin: 0 0 14px;
-      line-height: 1.15;
-    }
-    .hq-grad {
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hq-sub {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      max-width: 680px;
-      margin: 0 auto 28px;
-      line-height: 1.65;
-    }
-    .hq-cta-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .hq-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 24px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: #fff;
-      text-decoration: none;
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      border: 1px solid rgba(196, 181, 253, 0.4);
-      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.45);
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-    .hq-btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-    .hq-btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.94rem;
-      color: #e2e8f0;
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: all 0.2s ease;
-    }
-    .hq-btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(129, 140, 248, 0.5);
-    }
-    .hq-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 24px;
-    }
-    .hq-card {
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(14px);
-    }
-    .hq-card h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      color: #fff;
-    }
-    .hq-card p {
-      margin: 0;
-      color: #94a3b8;
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-    .hq-section-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin: 48px 0 16px;
-      color: #fff;
-    }
-    .hq-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .hq-step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: rgba(99, 102, 241, 0.2);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      color: #c7d2fe;
-      font-weight: 800;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-    }
-    .hq-kbd {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(129, 140, 248, 0.4);
-      color: #c7d2fe;
-    }
-    .hq-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    .hq-table th, .hq-table td {
-      text-align: left;
-      padding: 13px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .hq-table th {
-      color: #94a3b8;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .hq-lang {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 2px;
-    }
-    .hq-lang button {
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .hq-lang button.active {
-      background: linear-gradient(135deg, #4f46e5, #7c3aed);
-      color: #fff;
+    .contact-k { font-family: var(--font-mono); font-size: 0.71rem; color: var(--ice); letter-spacing: 0.06em; margin-bottom: 5px; }
+    .contact-box h3 { font-size: 1.18rem; margin-bottom: 6px; }
+    .contact-box p { color: var(--text-2); font-size: 0.89rem; max-width: 58ch; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    footer { padding: 32px 0 42px; font-size: 0.84rem; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-inner a { color: var(--ice); }
+
+    @media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 860px) { .hero-grid, .grid-2 { grid-template-columns: 1fr; } .nav { display: none; } }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 52px 0 46px; }
+      .section { padding: 50px 0; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .back { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="hq-nav">
-    <div class="hq-nav-inner">
-      <a href="../index.html#haquiz" class="hq-brand">
-        <img src="./haquiz-logo.png?v=2" alt="Haquiz Logo">
-        <span>Haquiz</span>
-        <span style="font-size:0.7rem;color:#a5b4fc;background:rgba(99,102,241,0.16);border:1px solid rgba(129,140,248,0.35);padding:3px 9px;border-radius:999px;">HARU ECOSYSTEM</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="./haquiz-logo.png?v=2" alt="Haquiz AI" />
+        <span>Haquiz AI</span>
       </a>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div class="hq-lang">
-          <button id="hq-vi" class="active" onclick="setLang('vi')">VI</button>
-          <button id="hq-en" onclick="setLang('en')">EN</button>
+      <nav class="nav">
+        <a href="#features" data-i18n="navFeat">Tính năng</a>
+        <a href="#chrome-install" data-i18n="navChrome">Cài Chrome</a>
+        <a href="#shortcuts" data-i18n="navKeys">Phím tắt</a>
+        <a href="#terms" data-i18n="navTerms">Điều khoản</a>
+        <a href="#contact" data-i18n="navContact">Liên hệ</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="lang">
+          <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a href="../index.html" class="hq-back" data-i18n="backHome">← Về Haru Ecosystem</a>
+        <a href="../index.html" class="back" data-i18n="backHome">Về Haru Ecosystem</a>
       </div>
     </div>
   </header>
 
-  <main class="hq-container">
-    <section class="hq-hero">
-      <img src="./haquiz-logo.png?v=2" alt="Haquiz" class="hq-logo-hero">
-      <div class="hq-pill">v1.2.1 · Windows Desktop &amp; Chrome Extension · Haquiz Cloud Edge 24/7</div>
-      <h1><span class="hq-grad">Haquiz</span> — AI Study &amp; Quiz Assistant</h1>
-      <p class="hq-sub" data-i18n="heroSub">
-        Trợ lý học tập &amp; giải bài tập AI thế hệ mới thuộc <strong>Haru Ecosystem</strong>. Quét toàn màn hình cực nhanh bằng <strong>Alt + Q</strong> hoặc quét toàn trang <strong>Alt + A</strong> (hỗ trợ đủ trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, tự luận &amp; phân tích token trực tiếp). Tặng ngay <strong>15 lượt miễn phí</strong> khi đăng nhập Google, nạp tự động 24/7 qua <strong>SePay &amp; PayPal</strong>.
-      </p>
-      <div class="hq-cta-row">
-        <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.2.1/Haquiz-Desktop.exe" class="hq-btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="btnDownloadDesktop">Tải Haquiz Desktop v1.2.1 (Windows .exe)</span>
-        </a>
-        <a href="./haquiz-extension-v1.2.1.zip" download class="hq-btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="btnDownload">Tải Chrome Extension v1.2.1 (.zip)</span>
-        </a>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI Study Assistant · v1.2.1 · Cloud Edge 24/7</span>
+          <h1 data-i18n="heroTitle">Giải bài tập bằng phím tắt, không rời màn hình.</h1>
+          <p class="lead" data-i18n="heroSub">Hỗ trợ Toán, Lý, Hóa, Tiếng Anh và câu Đúng/Sai 4 ý bằng phím tắt <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Chạy song song Windows Desktop &amp; Chrome Extension, tặng <strong>15 lượt miễn phí</strong> khi đăng nhập Google.</p>
+          <div class="actions">
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.2.1/Haquiz-Desktop.exe" class="btn btn-accent" data-i18n="btnDlDesktop">Tải Desktop (.exe)</a>
+            <a href="./haquiz-extension-v1.2.1.zip" download class="btn btn-outline" data-i18n="btnDlExt">Extension (.zip)</a>
+            <a href="#chrome-install" class="btn btn-outline" data-i18n="btnChromeGuide">Hướng dẫn Chrome</a>
+          </div>
+        </div>
+
+        <div class="solve-mock" aria-label="Haquiz instant overlay preview">
+          <div class="sm-head"><span>INSTANT OVERLAY</span><span><kbd>Alt + Q</kbd> &rarr; <kbd>Alt + A</kbd></span></div>
+          <div class="sm-body">
+            <div class="q-box">Đạo hàm của hàm số <span class="mono">f(x) = x³ - 3x + 2</span> tại điểm <span class="mono">x = 2</span> là bao nhiêu?</div>
+            <div class="ans-box">
+              <div class="ans-label" data-i18n="mockLabel">ĐÁP ÁN CHÍNH XÁC</div>
+              <div class="ans-main">f'(2) = 9</div>
+              <div class="ans-sub">f'(x) = 3x² - 3 &rarr; thay x = 2 được 3(4) - 3 = 9.</div>
+            </div>
+          </div>
+          <div class="sm-foot"><span>Free Starter: 15 lượt</span><span style="color:#67e8f9;">SePay / PayPal 24/7</span></div>
+        </div>
       </div>
     </section>
 
-    <!-- Core Highlights -->
-    <div class="hq-grid">
-      <div class="hq-card">
-        <h3 data-i18n="f1Title">Đa Nguồn AI Cloud &amp; Đúng/Sai 4 Ý</h3>
-        <p data-i18n="f1Desc">Tự động luân phiên nhiều nguồn AI mạnh nhất trên Haquiz Cloud Edge 24/7. Hỗ trợ chuẩn xác trắc nghiệm 1 đáp án, trắc nghiệm Đúng/Sai 4 ý (aĐ bS cĐ dS), trả lời ngắn &amp; tự luận.</p>
+    <section class="section" id="features">
+      <div class="container">
+        <h2 data-i18n="featTitle">Điểm nổi bật</h2>
+        <div class="grid-2">
+          <div class="card"><h3 data-i18n="f1t">Đa nguồn AI Cloud &amp; Đúng/Sai 4 ý</h3><p data-i18n="f1d">Tự động luân phiên nhiều nguồn AI trên Haquiz Cloud Edge 24/7. Xử lý chuẩn xác trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, trả lời ngắn và tự luận.</p></div>
+          <div class="card"><h3 data-i18n="f2t">Lọc nhiễu thông minh &amp; Phân tích Token</h3><p data-i18n="f2d">Tự động bỏ qua đồng hồ, tiêu đề và thanh điều hướng để tiết kiệm lượt. Hiển thị rõ token đã dùng, số dư, độ tin cậy (%) và độ trễ.</p></div>
+          <div class="card"><h3 data-i18n="f3t">Cực kỳ kín đáo &amp; Chạy ngầm</h3><p data-i18n="f3d">Đồng bộ giao diện 3 tab gọn nhẹ (Trang chủ · Nạp lượt · Cài đặt) trên Desktop và Extension. Ô đáp án gọn góc màn hình, ẩn tức thì bằng Alt + H.</p></div>
+          <div class="card"><h3 data-i18n="f4t">15 lượt miễn phí · SePay &amp; PayPal 24/7</h3><p data-i18n="f4d">Đăng nhập Google 1 chạm nhận 15 lượt miễn phí. Nạp tự động từ 10.000đ qua QR SePay hoặc PayPal quốc tế, cộng lượt sau vài giây.</p></div>
+        </div>
       </div>
-      <div class="hq-card">
-        <h3 data-i18n="f2Title">Lọc Nhiễu Thông Minh &amp; Phân Tích Token</h3>
-        <p data-i18n="f2Desc">Tự động bỏ qua đồng hồ đếm ngược, tiêu đề và thanh điều hướng để không tốn token oan. Hiển thị thanh Analysis trực tiếp: số lượt đã tốn, số dư còn lại, độ tin cậy (%) và thời gian quét.</p>
-      </div>
-      <div class="hq-card">
-        <h3 data-i18n="f3Title">Giao Diện 3 Tab Gọn Đẹp &amp; Chạy Ngầm</h3>
-        <p data-i18n="f3Desc">Đồng bộ giao diện 3 tab (Trang chủ · Nạp lượt · Cài đặt) trên cả Desktop &amp; Chrome Extension. Ô đáp án gọn góc màn hình, click trái copy nhanh, Alt + H ẩn/hiện tức thì.</p>
-      </div>
-      <div class="hq-card">
-        <h3 data-i18n="f4Title">15 Lượt Miễn Phí · SePay &amp; PayPal 24/7</h3>
-        <p data-i18n="f4Desc">Đăng nhập Google 1 chạm nhận ngay 15 lượt miễn phí. Nạp thêm lượt siêu tốc từ 10.000đ qua mã QR SePay hoặc thanh toán quốc tế qua PayPal, tự động cộng vào ví sau vài giây.</p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Install Guide: Desktop -->
-    <h2 class="hq-section-title" data-i18n="installTitle">Hướng Dẫn Cài Haquiz Desktop (30 Giây)</h2>
-    <div class="hq-steps">
-      <div class="hq-card">
-        <div class="hq-step-num">1</div>
-        <h3 data-i18n="s1Title">Tải Haquiz Desktop</h3>
-        <p data-i18n="s1Desc">Nhấn nút <strong>Tải Haquiz Desktop (Windows .exe)</strong> ở trên để tải trực tiếp file chạy không cần cài đặt phức tạp.</p>
+    <section class="section">
+      <div class="container">
+        <h2 data-i18n="deskTitle">Cài Haquiz Desktop (30 giây)</h2>
+        <div class="grid-4">
+          <div class="card"><div class="step-n">1</div><h3 data-i18n="s1t">Tải file chạy</h3><p data-i18n="s1d">Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.</p></div>
+          <div class="card"><div class="step-n">2</div><h3 data-i18n="s2t">Đăng nhập Google</h3><p data-i18n="s2d">Mở <code>Haquiz-Desktop.exe</code> và đăng nhập tài khoản Google để nhận <strong>15 lượt miễn phí</strong>.</p></div>
+          <div class="card"><div class="step-n">3</div><h3 data-i18n="s3t">Bấm Alt + Q</h3><p data-i18n="s3d">Quét bất kỳ cửa sổ nào với <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết).</p></div>
+          <div class="card"><div class="step-n">4</div><h3 data-i18n="s4t">Chạy ngầm &amp; Nạp</h3><p data-i18n="s4d">Thu gọn xuống khay hệ thống. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> để quét QR SePay 24/7.</p></div>
+        </div>
       </div>
-      <div class="hq-card">
-        <div class="hq-step-num">2</div>
-        <h3 data-i18n="s2Title">Mở App &amp; Đăng Nhập Google</h3>
-        <p data-i18n="s2Desc">Mở <code>Haquiz-Desktop.exe</code>, bấm <strong>Tiếp tục với tài khoản Google</strong> để nhận ngay <strong>15 lượt miễn phí</strong>.</p>
-      </div>
-      <div class="hq-card">
-        <div class="hq-step-num">3</div>
-        <h3 data-i18n="s3Title">Bấm Alt + Q Để Quét</h3>
-        <p data-i18n="s3Desc">Mở bài tập trên bất kỳ trình duyệt hoặc ứng dụng nào, bấm <span class="hq-kbd">Alt + Q</span> (Giải Nhanh) hoặc <span class="hq-kbd">Alt + Shift + Q</span> (Giải Chi Tiết).</p>
-      </div>
-      <div class="hq-card">
-        <div class="hq-step-num">4</div>
-        <h3 data-i18n="s4Title">Chạy Ngầm &amp; Nạp SePay</h3>
-        <p data-i18n="s4Desc">Bấm <strong>Chạy ngầm</strong> để thu gọn xuống khay hệ thống. Khi hết lượt, mở tab <strong>Nạp lượt</strong> để thanh toán tự động 24/7 qua SePay.</p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Install Guide: Chrome Extension -->
-    <h2 id="chrome-install" class="hq-section-title" data-i18n="chromeInstallTitle">Hướng Dẫn Cài Vào Chrome / Edge / Cốc Cốc</h2>
-    <div class="hq-steps">
-      <div class="hq-card">
-        <div class="hq-step-num">1</div>
-        <h3 data-i18n="c1Title">Tải &amp; Giải Nén File .zip</h3>
-        <p data-i18n="c1Desc">Bấm <strong>Tải Chrome Extension v1.2.1 (.zip)</strong> ở trên, chuột phải chọn <strong>Extract All (Giải nén)</strong> vào một thư mục cố định (VD: <code>C:\Haquiz-Ext</code>).</p>
+    <section class="section" id="chrome-install">
+      <div class="container">
+        <h2 data-i18n="chromeTitle">Cài Chrome Extension (Chrome / Edge / Cốc Cốc)</h2>
+        <div class="grid-4">
+          <div class="card"><div class="step-n">1</div><h3 data-i18n="c1t">Tải &amp; Giải nén .zip</h3><p data-i18n="c1d">Tải file <code>haquiz-extension-v1.2.1.zip</code> và giải nén vào một thư mục cố định trên máy.</p></div>
+          <div class="card"><div class="step-n">2</div><h3 data-i18n="c2t">Mở trang Extensions</h3><p data-i18n="c2d">Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.</p></div>
+          <div class="card"><div class="step-n">3</div><h3 data-i18n="c3t">Load unpacked</h3><p data-i18n="c3d">Bấm nút <strong>Load unpacked</strong> ở góc trên trái và chọn thư mục vừa giải nén ở Bước 1.</p></div>
+          <div class="card"><div class="step-n">4</div><h3 data-i18n="c4t">Ghim &amp; Sử dụng</h3><p data-i18n="c4d">Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google nhận 15 lượt và bấm <kbd>Alt + A</kbd> quét toàn trang.</p></div>
+        </div>
       </div>
-      <div class="hq-card">
-        <div class="hq-step-num">2</div>
-        <h3 data-i18n="c2Title">Mở Trang Tiện Ích Chrome</h3>
-        <p data-i18n="c2Desc">Mở trình duyệt Chrome / Edge / Cốc Cốc / Brave, gõ <span class="hq-kbd">chrome://extensions</span> lên thanh địa chỉ rồi bật công tắc <strong>Developer mode</strong> (Chế độ dành cho nhà phát triển) ở góc trên phải.</p>
-      </div>
-      <div class="hq-card">
-        <div class="hq-step-num">3</div>
-        <h3 data-i18n="c3Title">Bấm Load Unpacked</h3>
-        <p data-i18n="c3Desc">Nhấn nút <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) ở góc trên trái và chọn đúng thư mục vừa giải nén ở Bước 1.</p>
-      </div>
-      <div class="hq-card">
-        <div class="hq-step-num">4</div>
-        <h3 data-i18n="c4Title">Ghim &amp; Đăng Nhập Google</h3>
-        <p data-i18n="c4Desc">Bấm biểu tượng mảnh ghép trên Chrome → ghim <strong>Haquiz</strong> → mở Haquiz, đăng nhập Google nhận <strong>15 lượt miễn phí</strong> và bấm <span class="hq-kbd">Alt + Q</span> (hoặc <span class="hq-kbd">Alt + A</span> quét toàn trang)!</p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Shortcuts -->
-    <h2 class="hq-section-title" data-i18n="shortcutTitle">Phím Tắt Mặc Định</h2>
-    <div class="hq-card" style="padding:0;overflow:hidden;">
-      <table class="hq-table">
-        <thead>
-          <tr>
-            <th data-i18n="thKey">Phím tắt</th>
-            <th data-i18n="thFunc">Chức năng</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="hq-kbd">Alt + Q</span></td>
-            <td data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình / câu hỏi và trả đáp án gọn</td>
-          </tr>
-          <tr>
-            <td><span class="hq-kbd">Alt + Shift + Q</span></td>
-            <td data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét kèm lời giải chi tiết từng bước</td>
-          </tr>
-          <tr>
-            <td><span class="hq-kbd">Alt + A</span></td>
-            <td data-i18n="k4">Quét toàn bộ trang (Extension) — Tự động nhận diện và giải nhiều câu cùng lúc</td>
-          </tr>
-          <tr>
-            <td><span class="hq-kbd">Alt + H</span></td>
-            <td data-i18n="k3">Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz ngay lập tức</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <section class="section" id="shortcuts">
+      <div class="container">
+        <h2 data-i18n="keysTitle">Phím tắt mặc định</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr><th data-i18n="thKey">Phím tắt</th><th data-i18n="thFunc">Chức năng</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><kbd>Alt + Q</kbd></td><td class="muted" data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn góc dưới phải</td></tr>
+              <tr><td><kbd>Alt + Shift + Q</kbd></td><td class="muted" data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét kèm lời giải từng bước</td></tr>
+              <tr><td><kbd>Alt + A</kbd></td><td class="muted" data-i18n="k3">Quét toàn bộ trang (Extension) — Giải nhiều câu cùng lúc</td></tr>
+              <tr><td><kbd>Alt + H</kbd></td><td class="muted" data-i18n="k4">Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    <!-- Terms of Service & Privacy -->
-    <h2 id="terms" class="hq-section-title" data-i18n="termsTitle">Điều Khoản Dịch Vụ &amp; Chính Sách Bảo Mật</h2>
-    <div class="hq-grid">
-      <div class="hq-card">
-        <h3 data-i18n="tos1Title">1. Mục đích sử dụng &amp; Quyền lợi</h3>
-        <p data-i18n="tos1Desc">Haquiz là công cụ AI hỗ trợ học tập, ôn luyện và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật và nội quy của nhà trường/tổ chức khi sử dụng.</p>
+    <section class="section" id="terms">
+      <div class="container">
+        <h2 data-i18n="termsTitle">Điều khoản dịch vụ &amp; Bảo mật</h2>
+        <div class="grid-2">
+          <div class="card"><h3 data-i18n="t1t">1. Mục đích sử dụng</h3><p data-i18n="t1d">Haquiz là công cụ AI hỗ trợ học tập và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.</p></div>
+          <div class="card"><h3 data-i18n="t2t">2. Quyền riêng tư dữ liệu</h3><p data-i18n="t2d">Chỉ gửi ảnh chụp/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu hay thông tin ngoài email Google lưu số dư.</p></div>
+          <div class="card"><h3 data-i18n="t3t">3. Tài khoản &amp; Lượt dùng</h3><p data-i18n="t3d">Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (có chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7.</p></div>
+          <div class="card"><h3 data-i18n="t4t">4. Hỗ trợ &amp; Chính sách hoàn tiền</h3><p data-i18n="t4d">Lượt đã nạp không quy đổi thành tiền mặt khi đã tiêu thụ. Nếu có lỗi hệ thống giao dịch, đội ngũ sẽ đối soát và bù lượt đầy đủ.</p></div>
+        </div>
       </div>
-      <div class="hq-card">
-        <h3 data-i18n="tos2Title">2. Chính sách lượt dùng &amp; Thanh toán SePay</h3>
-        <p data-i18n="tos2Desc">Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (áp dụng chống tạo tài khoản ảo). Lượt nạp qua SePay được cộng tự động 24/7 theo đúng nội dung chuyển khoản và không quy đổi ngược thành tiền mặt trừ trường hợp lỗi hệ thống.</p>
-      </div>
-      <div class="hq-card">
-        <h3 data-i18n="tos3Title">3. Quyền riêng tư &amp; Xử lý ảnh chụp</h3>
-        <p data-i18n="tos3Desc">Haquiz chỉ gửi ảnh chụp màn hình/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu, thông tin ngân hàng hay dữ liệu cá nhân ngoài email Google dùng để lưu số dư lượt.</p>
-      </div>
-      <div class="hq-card">
-        <h3 data-i18n="tos4Title">4. Giới hạn trách nhiệm &amp; Bảo trì</h3>
-        <p data-i18n="tos4Desc">Đáp án AI mang tính tham khảo học thuật. Haru Ecosystem có quyền nâng cấp mô hình AI, điều chỉnh gói lượt hoặc tạm dừng tài khoản vi phạm hành vi phá hoại hệ thống.</p>
-      </div>
-    </div>
+    </section>
 
-    <!-- Credits & Contact -->
-    <h2 id="contact" class="hq-section-title" data-i18n="contactTitle">Tác Giả (Credits) &amp; Liên Hệ Hỗ Trợ</h2>
-    <div class="hq-card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
-      <div>
-        <div style="font-size:0.76rem;font-weight:800;letter-spacing:0.06em;color:#38bdf8;margin-bottom:4px;">CREDITS · HARU ECOSYSTEM</div>
-        <h3 style="margin:0 0 6px;font-size:1.15rem;" data-i18n="contactAuthor">Phát triển bởi Haruki (<span style="color:#a5b4fc;">@haruki_kino</span>)</h3>
-        <p style="margin:0;color:#94a3b8;font-size:0.9rem;max-width:560px;" data-i18n="contactDesc">
-          Thiết kế &amp; xây dựng toàn diện bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Cần hỗ trợ nạp SePay, báo lỗi hoặc hợp tác vui lòng liên hệ trực tiếp qua các kênh bên cạnh.
-        </p>
+    <section class="section" id="contact" style="border-bottom:0;">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="contact-k">CREDITS · HARU ECOSYSTEM</div>
+            <h3 data-i18n="contactAuthor">Phát triển bởi Haruki (<span style="color:#67e8f9;">@haruki_kino</span>)</h3>
+            <p data-i18n="contactDesc">Thiết kế và xây dựng bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Liên hệ qua Discord hoặc GitHub khi cần hỗ trợ nạp SePay hoặc báo lỗi.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Discord: @haruki_kino</a>
+            <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Garden of Dream</a>
+            <a href="https://github.com/Haruki070909/haruki-legal" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="hq-btn-primary" style="padding:10px 16px;font-size:0.86rem;">
-          Discord: @haruki_kino
-        </a>
-        <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="hq-btn-secondary" style="padding:10px 16px;font-size:0.86rem;">
-          Server: Garden of Dream
-        </a>
-        <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="hq-btn-secondary" style="padding:10px 16px;font-size:0.86rem;">
-          GitHub: Haruki070909
-        </a>
-      </div>
-    </div>
-
-    <footer style="margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;color:#64748b;font-size:0.82rem;">
-      © 2026 <strong>Haquiz AI</strong> · Created by <strong>Haruki (@haruki_kino)</strong> · Part of <a href="../index.html" style="color:#818cf8;text-decoration:none;">Haru Ecosystem</a>
-    </footer>
+    </section>
   </main>
+
+  <footer style="border-top:1px solid var(--line);">
+    <div class="container foot-inner">
+      <span>&copy; 2026 Haquiz AI · Haruki (@haruki_kino)</span>
+      <a href="../index.html" data-i18n="backHome">Về Haru Ecosystem</a>
+    </div>
+  </footer>
 
   <script>
     const DICT = {
       vi: {
-        backHome: "← Về Haru Ecosystem",
-        heroSub: "Trợ lý học tập &amp; giải bài tập AI thế hệ mới thuộc <strong>Haru Ecosystem</strong>. Quét toàn màn hình cực nhanh bằng <strong>Alt + Q</strong> hoặc quét toàn trang <strong>Alt + A</strong> (hỗ trợ đủ trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, tự luận &amp; phân tích token trực tiếp). Tặng ngay <strong>15 lượt miễn phí</strong> khi đăng nhập Google, nạp tự động 24/7 qua <strong>SePay &amp; PayPal</strong>.",
-        btnDownloadDesktop: "Tải Haquiz Desktop v1.2.1 (Windows .exe)",
-        btnDownload: "Tải Chrome Extension v1.2.1 (.zip)",
-        f1Title: "Đa Nguồn AI Cloud &amp; Đúng/Sai 4 Ý",
-        f1Desc: "Tự động luân phiên nhiều nguồn AI mạnh nhất trên Haquiz Cloud Edge 24/7. Hỗ trợ chuẩn xác trắc nghiệm 1 đáp án, trắc nghiệm Đúng/Sai 4 ý (aĐ bS cĐ dS), trả lời ngắn &amp; tự luận.",
-        f2Title: "Lọc Nhiễu Thông Minh &amp; Phân Tích Token",
-        f2Desc: "Tự động bỏ qua đồng hồ đếm ngược, tiêu đề và thanh điều hướng để không tốn token oan. Hiển thị thanh Analysis trực tiếp: số lượt đã tốn, số dư còn lại, độ tin cậy (%) và thời gian quét.",
-        f3Title: "Giao Diện 3 Tab Gọn Đẹp &amp; Chạy Ngầm",
-        f3Desc: "Đồng bộ giao diện 3 tab (Trang chủ · Nạp lượt · Cài đặt) trên cả Desktop &amp; Chrome Extension. Ô đáp án gọn góc màn hình, click trái copy nhanh, Alt + H ẩn/hiện tức thì.",
-        f4Title: "15 Lượt Miễn Phí · SePay &amp; PayPal 24/7",
-        f4Desc: "Đăng nhập Google 1 chạm nhận ngay 15 lượt miễn phí. Nạp thêm lượt siêu tốc từ 10.000đ qua mã QR SePay hoặc thanh toán quốc tế qua PayPal, tự động cộng vào ví sau vài giây.",
-        installTitle: "Hướng Dẫn Cài Đặt (30 Giây)",
-        s1Title: "Tải Haquiz Desktop",
-        s1Desc: "Nhấn nút <strong>Tải Haquiz Desktop (Windows .exe)</strong> ở trên để tải trực tiếp file chạy không cần cài đặt phức tạp.",
-        s2Title: "Mở App &amp; Đăng Nhập Google",
-        s2Desc: "Mở <code>Haquiz-Desktop.exe</code>, bấm <strong>Tiếp tục với tài khoản Google</strong> để nhận ngay <strong>15 lượt miễn phí</strong>.",
-        s3Title: "Bấm Alt + Q Để Quét",
-        s3Desc: "Mở bài tập trên bất kỳ trình duyệt hoặc ứng dụng nào, bấm <span class=\"hq-kbd\">Alt + Q</span> (Giải Nhanh) hoặc <span class=\"hq-kbd\">Alt + Shift + Q</span> (Giải Chi Tiết).",
-        s4Title: "Chạy Ngầm &amp; Nạp SePay",
-        s4Desc: "Bấm <strong>Chạy ngầm</strong> để thu gọn xuống khay hệ thống. Khi hết lượt, mở tab <strong>Nạp lượt</strong> để thanh toán tự động 24/7 qua SePay.",
-        shortcutTitle: "Phím Tắt Mặc Định",
-        thKey: "Phím tắt",
-        thFunc: "Chức năng",
-        k1: "Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn ngay góc dưới phải",
-        k2: "Giải Chi Tiết (2 lượt) — Quét màn hình kèm lời giải chi tiết từng bước",
-        k3: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz ngay lập tức",
-        k4: "Quét toàn bộ trang (Extension) — Tự động nhận diện và giải nhiều câu cùng lúc",
-        chromeInstallTitle: "Hướng Dẫn Cài Vào Chrome / Edge / Cốc Cốc",
-        c1Title: "Tải &amp; Giải Nén File .zip",
-        c1Desc: "Bấm <strong>Tải Chrome Extension v1.2.1 (.zip)</strong> ở trên, chuột phải chọn <strong>Extract All (Giải nén)</strong> vào một thư mục cố định.",
-        c2Title: "Mở Trang Tiện Ích Chrome",
-        c2Desc: "Mở trình duyệt Chrome / Edge / Cốc Cốc / Brave, gõ <span class=\"hq-kbd\">chrome://extensions</span> lên thanh địa chỉ rồi bật <strong>Developer mode</strong> ở góc trên phải.",
-        c3Title: "Bấm Load Unpacked",
-        c3Desc: "Nhấn nút <strong>Load unpacked</strong> (Tải tiện ích đã giải nén) ở góc trên trái và chọn đúng thư mục vừa giải nén ở bước 1.",
-        c4Title: "Ghim &amp; Đăng Nhập Google",
-        c4Desc: "Bấm biểu tượng mảnh ghép trên Chrome → ghim <strong>Haquiz</strong> → mở Haquiz, đăng nhập Google nhận <strong>15 lượt miễn phí</strong> và trải nghiệm!",
-        termsTitle: "Điều Khoản Dịch Vụ &amp; Chính Sách Bảo Mật",
-        tos1Title: "1. Mục đích sử dụng &amp; Quyền lợi",
-        tos1Desc: "Haquiz là công cụ AI hỗ trợ học tập, ôn luyện và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.",
-        tos2Title: "2. Chính sách lượt dùng &amp; Thanh toán SePay",
-        tos2Desc: "Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (áp dụng chống tạo tài khoản ảo). Lượt nạp qua SePay được cộng tự động ngay khi giao dịch thành công và không hoàn tiền khi đã tiêu thụ.",
-        tos3Title: "3. Quyền riêng tư &amp; Xử lý ảnh chụp",
-        tos3Desc: "Haquiz chỉ gửi ảnh chụp màn hình/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu, thông tin cá nhân ngoài email Google để quản lý số dư lượt.",
-        tos4Title: "4. Giới hạn trách nhiệm &amp; Bảo trì",
-        tos4Desc: "Đáp án AI mang tính tham khảo học thuật. Haru Ecosystem có quyền nâng cấp mô hình AI, điều chỉnh gói lượt hoặc tạm dừng bảo trì hệ thống khi cần thiết.",
-        contactTitle: "Tác Giả (Credits) &amp; Liên Hệ Hỗ Trợ",
-        contactAuthor: "Phát triển bởi Haruki (<span style=\"color:#a5b4fc;\">@haruki_kino</span>)",
-        contactDesc: "Thiết kế &amp; xây dựng toàn diện bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Cần hỗ trợ nạp SePay, báo lỗi hoặc hợp tác vui lòng liên hệ trực tiếp qua các kênh bên cạnh."
+        navFeat: "Tính năng", navChrome: "Cài Chrome", navKeys: "Phím tắt", navTerms: "Điều khoản", navContact: "Liên hệ",
+        backHome: "Về Haru Ecosystem",
+        heroTitle: "Giải bài tập bằng phím tắt, không rời màn hình.",
+        heroSub: "Hỗ trợ Toán, Lý, Hóa, Tiếng Anh và câu Đúng/Sai 4 ý bằng phím tắt <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Chạy song song Windows Desktop &amp; Chrome Extension, tặng <strong>15 lượt miễn phí</strong> khi đăng nhập Google.",
+        btnDlDesktop: "Tải Desktop (.exe)", btnDlExt: "Extension (.zip)", btnChromeGuide: "Hướng dẫn Chrome",
+        mockLabel: "ĐÁP ÁN CHÍNH XÁC",
+        featTitle: "Điểm nổi bật",
+        f1t: "Đa nguồn AI Cloud & Đúng/Sai 4 ý", f1d: "Tự động luân phiên nhiều nguồn AI trên Haquiz Cloud Edge 24/7. Xử lý chuẩn xác trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, trả lời ngắn và tự luận.",
+        f2t: "Lọc nhiễu thông minh & Phân tích Token", f2d: "Tự động bỏ qua đồng hồ, tiêu đề và thanh điều hướng để tiết kiệm lượt. Hiển thị rõ token đã dùng, số dư, độ tin cậy (%) và độ trễ.",
+        f3t: "Cực kỳ kín đáo & Chạy ngầm", f3d: "Đồng bộ giao diện 3 tab gọn nhẹ (Trang chủ · Nạp lượt · Cài đặt) trên Desktop và Extension. Ô đáp án gọn góc màn hình, ẩn tức thì bằng Alt + H.",
+        f4t: "15 lượt miễn phí · SePay & PayPal 24/7", f4d: "Đăng nhập Google 1 chạm nhận 15 lượt miễn phí. Nạp tự động từ 10.000đ qua QR SePay hoặc PayPal quốc tế, cộng lượt sau vài giây.",
+        deskTitle: "Cài Haquiz Desktop (30 giây)",
+        s1t: "Tải file chạy", s1d: "Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.",
+        s2t: "Đăng nhập Google", s2d: "Mở <code>Haquiz-Desktop.exe</code> và đăng nhập tài khoản Google để nhận <strong>15 lượt miễn phí</strong>.",
+        s3t: "Bấm Alt + Q", s3d: "Quét bất kỳ cửa sổ nào với <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết).",
+        s4t: "Chạy ngầm & Nạp", s4d: "Thu gọn xuống khay hệ thống. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> để quét QR SePay 24/7.",
+        chromeTitle: "Cài Chrome Extension (Chrome / Edge / Cốc Cốc)",
+        c1t: "Tải & Giải nén .zip", c1d: "Tải file <code>haquiz-extension-v1.2.1.zip</code> và giải nén vào một thư mục cố định trên máy.",
+        c2t: "Mở trang Extensions", c2d: "Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.",
+        c3t: "Load unpacked", c3d: "Bấm nút <strong>Load unpacked</strong> ở góc trên trái và chọn thư mục vừa giải nén ở Bước 1.",
+        c4t: "Ghim & Sử dụng", c4d: "Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google nhận 15 lượt và bấm <kbd>Alt + A</kbd> quét toàn trang.",
+        keysTitle: "Phím tắt mặc định", thKey: "Phím tắt", thFunc: "Chức năng",
+        k1: "Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn góc dưới phải",
+        k2: "Giải Chi Tiết (2 lượt) — Quét kèm lời giải từng bước",
+        k3: "Quét toàn bộ trang (Extension) — Giải nhiều câu cùng lúc",
+        k4: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì",
+        termsTitle: "Điều khoản dịch vụ & Bảo mật",
+        t1t: "1. Mục đích sử dụng", t1d: "Haquiz là công cụ AI hỗ trợ học tập và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.",
+        t2t: "2. Quyền riêng tư dữ liệu", t2d: "Chỉ gửi ảnh chụp/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu hay thông tin ngoài email Google lưu số dư.",
+        t3t: "3. Tài khoản & Lượt dùng", t3d: "Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (có chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7.",
+        t4t: "4. Hỗ trợ & Chính sách hoàn tiền", t4d: "Lượt đã nạp không quy đổi thành tiền mặt khi đã tiêu thụ. Nếu có lỗi hệ thống giao dịch, đội ngũ sẽ đối soát và bù lượt đầy đủ.",
+        contactAuthor: "Phát triển bởi Haruki (<span style=\"color:#67e8f9;\">@haruki_kino</span>)",
+        contactDesc: "Thiết kế và xây dựng bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Liên hệ qua Discord hoặc GitHub khi cần hỗ trợ nạp SePay hoặc báo lỗi."
       },
       en: {
-        backHome: "← Back to Haru Ecosystem",
-        heroSub: "Next-gen AI study &amp; quiz assistant in the <strong>Haru Ecosystem</strong>. Instant screen scan (<strong>Alt + Q</strong>) &amp; full-page batch scan (<strong>Alt + A</strong>) with 4-part True/False support, smart noise filtering, live token analytics, <strong>15 free credits</strong> on Google sign-in, and 24/7 <strong>SePay &amp; PayPal</strong> top-ups.",
-        btnDownloadDesktop: "Download Haquiz Desktop v1.2.1 (Windows .exe)",
-        btnDownload: "Download Chrome Extension v1.2.1 (.zip)",
-        f1Title: "Multi-Provider Cloud AI &amp; 4-Part True/False",
-        f1Desc: "Runs 24/7 on Haquiz Cloud Edge with multi-provider AI failover. Accurately solves MCQs, 4-part True/False (aT bF cT dF), short numeric answers, and essays.",
-        f2Title: "Smart Noise Filter &amp; Token Analytics",
-        f2Desc: "Automatically skips timers, section headers, and sidebars so you never waste credits. Live scan analytics show credits spent, remaining balance, confidence %, and latency.",
-        f3Title: "Compact 3-Tab UI &amp; System Tray",
-        f3Desc: "Unified 3-tab interface (Home · Top-up · Settings) across Windows Desktop &amp; Chrome Extension, with a minimal corner answer pill and instant Alt + H toggle.",
-        f4Title: "15 Free Credits · SePay &amp; PayPal 24/7",
-        f4Desc: "Sign in with Google for 15 free credits immediately. Top up anytime via SePay QR (VND) or PayPal (USD) with automatic balance crediting.",
-        installTitle: "30-Second Setup Guide",
-        s1Title: "Download Haquiz Desktop",
-        s1Desc: "Click <strong>Download Haquiz Desktop (Windows .exe)</strong> above to get the standalone Windows app.",
-        s2Title: "Open &amp; Sign In with Google",
-        s2Desc: "Run <code>Haquiz-Desktop.exe</code> and sign in with Google to claim your <strong>15 free credits</strong>.",
-        s3Title: "Press Alt + Q to Scan",
-        s3Desc: "Press <span class=\"hq-kbd\">Alt + Q</span> (Quick) or <span class=\"hq-kbd\">Alt + Shift + Q</span> (Detailed) over any study material.",
-        s4Title: "System Tray &amp; SePay Top-up",
-        s4Desc: "Minimize to the system tray anytime. Switch to the <strong>Top-up</strong> tab inside the app for instant SePay QR checkout.",
-        shortcutTitle: "Default Keyboard Shortcuts",
-        thKey: "Shortcut",
-        thFunc: "Action",
-        k1: "Quick Solve (1 credit) — Scan screen and show concise answers in the corner pill",
-        k2: "Detailed Solve (2 credits) — Scan screen with full step-by-step explanation",
-        k3: "Hide / Show — Instantly toggle the Haquiz answer pill",
-        k4: "Full-Page Scan (Extension) — Automatically detect and solve multiple questions at once",
-        chromeInstallTitle: "Chrome / Edge / Cốc Cốc Extension Setup",
-        c1Title: "Download &amp; Extract the .zip",
-        c1Desc: "Click <strong>Download Chrome Extension v1.2.1 (.zip)</strong> above, right-click it and select <strong>Extract All</strong> into a permanent folder.",
-        c2Title: "Open Chrome Extensions Page",
-        c2Desc: "Open Chrome / Edge / Brave, go to <span class=\"hq-kbd\">chrome://extensions</span> and turn ON <strong>Developer mode</strong> in the top-right corner.",
-        c3Title: "Click Load Unpacked",
-        c3Desc: "Click <strong>Load unpacked</strong> in the top-left corner and choose the folder you extracted in Step 1.",
-        c4Title: "Pin &amp; Sign In with Google",
-        c4Desc: "Click the puzzle icon in Chrome → pin <strong>Haquiz</strong> → open Haquiz, sign in with Google to claim <strong>15 free credits</strong> and start scanning!",
-        termsTitle: "Terms of Service &amp; Privacy Policy",
-        tos1Title: "1. Intended Use &amp; Rights",
-        tos1Desc: "Haquiz is an AI study and explanation assistant. Users are responsible for complying with the academic rules and honor codes of their institutions.",
-        tos2Title: "2. Credits &amp; Payment Policy",
-        tos2Desc: "Every new account receives up to 15 free credits (with anti-abuse protection). Top-ups via SePay QR or PayPal are credited automatically upon confirmation and are non-refundable once spent.",
-        tos3Title: "3. Privacy &amp; Screenshot Processing",
-        tos3Desc: "Haquiz only captures and sends question text or screenshots when you explicitly trigger a shortcut. No passwords or unrelated personal data beyond your Google email (for balance tracking) are stored.",
-        tos4Title: "4. Limitation of Liability &amp; Maintenance",
-        tos4Desc: "AI answers are provided for study reference. Haru Ecosystem reserves the right to upgrade AI models, adjust credit packs, or perform scheduled maintenance when needed.",
-        contactTitle: "Credits &amp; Support Contact",
-        contactAuthor: "Developed by Haruki (<span style=\"color:#a5b4fc;\">@haruki_kino</span>)",
-        contactDesc: "Designed and engineered by Haruki Studio · Part of Haru Ecosystem (HaruBot · HaruMod · Harune · Haquiz). Reach out via the links on the right for payment support, bug reports, or partnerships."
+        navFeat: "Features", navChrome: "Chrome Setup", navKeys: "Shortcuts", navTerms: "Terms", navContact: "Contact",
+        backHome: "Back to Haru Ecosystem",
+        heroTitle: "Solve study questions by hotkey, right on screen.",
+        heroSub: "Supports Math, Physics, Chemistry, English, and 4-part True/False via <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Runs on Windows Desktop &amp; Chrome Extension with <strong>15 free credits</strong> on Google sign-in.",
+        btnDlDesktop: "Desktop (.exe)", btnDlExt: "Extension (.zip)", btnChromeGuide: "Chrome Guide",
+        mockLabel: "VERIFIED ANSWER",
+        featTitle: "Core highlights",
+        f1t: "Multi-Source Cloud AI & 4-Part True/False", f1d: "Runs 24/7 on Haquiz Cloud Edge with multi-provider failover. Solves MCQs, 4-part True/False, short numeric answers, and essays.",
+        f2t: "Smart Noise Filter & Token Analytics", f2d: "Skips timers, headers, and sidebars to save credits. Displays tokens used, balance, confidence %, and latency live.",
+        f3t: "Discrete Overlay & System Tray", f3d: "Unified 3-tab UI (Home · Top-up · Settings) across Desktop and Extension. Compact corner answer pill with instant Alt + H hide.",
+        f4t: "15 Free Credits · SePay & PayPal 24/7", f4d: "One-click Google login grants 15 free credits. Top up automatically via SePay QR or PayPal with instant crediting.",
+        deskTitle: "Desktop Setup (30 seconds)",
+        s1t: "Download", s1d: "Click <strong>Desktop (.exe)</strong> above to get the standalone Windows app.",
+        s2t: "Google Sign-In", s2d: "Open <code>Haquiz-Desktop.exe</code> and sign in with Google to claim <strong>15 free credits</strong>.",
+        s3t: "Press Alt + Q", s3d: "Scan any window with <kbd>Alt + Q</kbd> (Quick) or <kbd>Alt + Shift + Q</kbd> (Detailed).",
+        s4t: "Tray & Top-up", s4d: "Minimize to system tray anytime. Open the <strong>Top-up</strong> tab for 24/7 SePay QR checkout.",
+        chromeTitle: "Chrome Extension Setup (Chrome / Edge / Brave)",
+        c1t: "Download & Extract", c1d: "Download <code>haquiz-extension-v1.2.1.zip</code> and extract it to a permanent folder.",
+        c2t: "Open Extensions", c2d: "Go to <kbd>chrome://extensions</kbd> and turn ON <strong>Developer mode</strong> in the top-right.",
+        c3t: "Load unpacked", c3d: "Click <strong>Load unpacked</strong> in the top-left and select the extracted folder.",
+        c4t: "Pin & Start", c4d: "Pin <strong>Haquiz</strong>, sign in with Google for 15 free credits, and press <kbd>Alt + A</kbd> for full-page scan.",
+        keysTitle: "Default keyboard shortcuts", thKey: "Shortcut", thFunc: "Action",
+        k1: "Quick Solve (1 credit) — Scan screen and show concise answers in the corner",
+        k2: "Detailed Solve (2 credits) — Scan with step-by-step explanations",
+        k3: "Full-Page Scan (Extension) — Solve multiple questions in one pass",
+        k4: "Hide / Show — Instantly toggle the Haquiz answer pill",
+        termsTitle: "Terms of Service & Privacy",
+        t1t: "1. Intended Use", t1d: "Haquiz is an AI study and explanation assistant. Users are responsible for following academic policies at their institution.",
+        t2t: "2. Data Privacy", t2d: "Only sends screenshots/text when you trigger a shortcut. No passwords or personal data beyond your Google email for credit tracking.",
+        t3t: "3. Accounts & Credits", t3d: "Each new account receives up to 15 free credits (anti-abuse protected). SePay/PayPal top-ups are credited automatically 24/7.",
+        t4t: "4. Support & Refunds", t4d: "Spent credits are non-refundable. In case of payment or system issues, our team will verify and restore credits promptly.",
+        contactAuthor: "Developed by Haruki (<span style=\"color:#67e8f9;\">@haruki_kino</span>)",
+        contactDesc: "Designed and engineered by Haruki Studio · Part of Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Reach out on Discord or GitHub for payment support or bug reports."
       }
     };
 
-    function setLang(lang) {
-      const active = lang === "en" ? "en" : "vi";
+    function setLang(l) {
+      const active = l === "en" ? "en" : "vi";
       localStorage.setItem("haruki_lang", active);
       localStorage.setItem("haruki_dash_lang", active);
       document.documentElement.lang = active;
-      document.getElementById("hq-vi").classList.toggle("active", active === "vi");
-      document.getElementById("hq-en").classList.toggle("active", active === "en");
-      document.querySelectorAll("[data-i18n]").forEach(el => {
+      document.getElementById("lang-vi").classList.toggle("active", active === "vi");
+      document.getElementById("lang-en").classList.toggle("active", active === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (DICT[active][k]) el.innerHTML = DICT[active][k];
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en");
+      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
     });
   </script>
 </body>

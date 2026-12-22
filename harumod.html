@@ -1,1618 +1,446 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>HaruMod — Haru Ecosystem</title>
-  <meta name="description" content="HaruMod là bot Discord bảo mật và quản lý máy chủ toàn diện: Anti-Nuke, Honeypot channels, Auto-Mod đa tầng, 36 Action Logs, Ticket panels, Dynamic Voice và Smart Roles.">
-  <meta name="application-name" content="Haru Ecosystem">
-  <meta name="theme-color" content="#070913">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Haru Ecosystem">
-  <meta property="og:title" content="HaruMod — Haru Ecosystem">
-  <meta property="og:image" content="https://haruki070909.github.io/haruki-legal/icons/harumod-shortcut-192.png">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./shared.css?v=5.5">
-  <link rel="icon" type="image/png" href="./harumod-avatar.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HaruMod — Anti-Nuke, Honeypot, 36 Logs &amp; Ticket V2 | Haru Ecosystem</title>
+  <meta name="description" content="HaruMod: Bot bảo mật &amp; kiểm duyệt Discord với Anti-Nuke, Honeypot, Auto-Mod đa tầng, 36 kênh log tách biệt, Greeting/Goodbye, AutoRespond, AFK và Ticket V2." />
+  <meta name="theme-color" content="#080e1a" />
+  <link rel="icon" type="image/png" href="./harumod-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    html {
-      
+    :root {
+      --bg: #080e1a;
+      --surface: #0e1729;
+      --surface-2: #15223a;
+      --line: rgba(91, 200, 250, 0.12);
+      --line-hi: rgba(229, 184, 75, 0.28);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8fa3bd;
+      --accent: #e5b84b;
+      --gold-text: #f3cf72;
+      --holo: #5bc8fa;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
-    #features, #commands, section[id] {
-      scroll-margin-top: 70px !important;
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #24324a transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-      background: rgba(7, 9, 19, 0.85);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-      padding: 14px 0;
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, [role="button"], summary, label[for] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23e5b84b%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      input[type="text"], input[type="search"], textarea { cursor: text; }
     }
-    .navbar-content {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-    .mod-hero {
-      padding: 90px 0 60px 0;
-      text-align: center;
-      position: relative;
-      z-index: 1;
-    }
-    .mod-hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-emerald);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 24px;
-      letter-spacing: 0.06em;
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
-    }
-    .mod-hero-title {
-      font-size: 3.4rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1.18;
-      margin-bottom: 22px;
-    }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 40px;
-    }
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(8, 14, 26, 0.86);
       backdrop-filter: blur(16px);
-      position: relative;
-      overflow: hidden;
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
-    .feature-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: transparent;
-      transition: background 0.3s ease;
-    }
-    .feature-card:hover {
-      border-color: var(--border-glow-emerald);
-      transform: none !important;
-      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.25);
-    }
-    .feature-card:hover::before {
-      background: linear-gradient(90deg, #10b981, #06b6d4);
-    }
-    .feat-icon-badge.emerald {
-      width: 48px !important;
-      height: 48px !important;
-      border-radius: 14px !important;
-      margin-bottom: 20px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.22)) !important;
-      border: 1.5px solid rgba(16, 185, 129, 0.65) !important;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35), inset 0 0 10px rgba(16, 185, 129, 0.15) !important;
-    }
-    .feat-icon-badge.emerald svg {
-      width: 24px !important;
-      height: 24px !important;
-      stroke: #ffffff !important;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) !important;
-    }
-    .feature-card h3 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--text-primary);
-    }
-    .feature-card p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.65;
-    }
-    .cmd-table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      margin-top: 30px;
-      backdrop-filter: blur(16px);
-    }
-    .cmd-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-    .cmd-table th, .cmd-table td {
-      padding: 16px 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .cmd-table th {
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-    .code-badge {
-      font-family: monospace;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    #cyber-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.75;
-    }
-    @media (max-width: 900px) {
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-      .navbar-content {
-        flex-direction: column;
-        gap: 16px;
-      }
-      .mod-hero-title {
-        font-size: 2.4rem;
-      }
-    }
-  
-/* Ultra-Smooth GPU-Accelerated Neon Cyan Wave Ripple (Zero Lag) */
-.neon-click-wave {
-  position: fixed;
-  pointer-events: none;
-  z-index: 999999;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid #00f2fe;
-  box-shadow: 0 0 12px #00f2fe, inset 0 0 8px rgba(0, 242, 254, 0.5);
-  will-change: transform, opacity;
-  transform: translate(-50%, -50%) scale(0.2);
-  animation: neonWaveExpandGPU 0.45s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
-}
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); object-fit: cover; }
+    .nav { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; color: var(--text-2); }
+    .nav a:hover { color: var(--text); }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; }
+    .lang button.active { background: var(--surface-2); color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap; }
+    .btn-accent { background: var(--accent); color: #1a1204; }
+    .btn-accent:hover { background: #f3cf72; }
+    .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-hi); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-sm { padding: 8px 13px; font-size: 0.81rem; border-radius: 8px; }
+    .menu-btn { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); align-items: center; justify-content: center; }
 
-@keyframes neonWaveExpandGPU {
-  0% {
-    transform: translate(-50%, -50%) scale(0.2);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(4.5);
-    opacity: 0;
-  }
-}
+    .mobile-drawer { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 59; background: rgba(8, 14, 26, 0.98); border-bottom: 1px solid var(--line-hi); padding: 16px 24px 22px; backdrop-filter: blur(18px); }
+    .mobile-drawer.open { display: block; }
+    .drawer-links { display: flex; flex-direction: column; gap: 4px; }
+    .drawer-links a { padding: 12px 14px; border-radius: 9px; font-size: 0.95rem; font-weight: 500; color: var(--text-2); }
+    .drawer-links a:hover { background: var(--surface-2); color: var(--text); }
 
+    .hero {
+      position: relative; padding: 74px 0 68px; border-bottom: 1px solid var(--line); overflow: hidden;
+      background:
+        radial-gradient(ellipse 65% 60% at 75% 0%, rgba(91, 200, 250, 0.14), transparent 65%),
+        radial-gradient(ellipse 40% 40% at 15% 10%, rgba(229, 184, 75, 0.08), transparent 65%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.34); font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-text); margin-bottom: 18px; }
+    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-bottom: 18px; }
+    .lead { color: var(--text-2); font-size: 1rem; max-width: 52ch; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Lazy Scroll Reveal - Render & Reveal only when scrolled into view */
-    .scroll-reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-    .scroll-reveal.is-revealed {
-      opacity: 1 !important;
-      transform: translateY(0) !important;
-    }
+    .feed { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
+    .feed-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    .feed-row { display: grid; grid-template-columns: 50px 94px 1fr; gap: 10px; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 0.81rem; }
+    .feed-row:last-child { border-bottom: 0; }
+    .feed-time { font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    .feed-tag { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; text-align: center; background: rgba(91, 200, 250, 0.12); color: #7dd3fc; border: 1px solid rgba(91, 200, 250, 0.32); }
+    .feed-tag.warn { background: rgba(229, 184, 75, 0.14); color: var(--gold-text); border-color: rgba(229, 184, 75, 0.36); }
+    .feed-msg { color: var(--text-2); }
 
-</style>
+    .section { padding: 70px 0; border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .section-head p { color: var(--text-2); font-size: 0.94rem; }
 
-<style>
-.hero-actions {
-  display: flex !important;
-  gap: 16px !important;
-  justify-content: center !important;
-  align-items: center !important;
-  margin-top: 36px !important;
-  margin-bottom: 24px !important;
-  flex-wrap: wrap !important;
-}
-.hero-actions .btn {
-  transform: none !important;
-}
-.hero-actions .btn:hover {
-  transform: none !important;
-  filter: brightness(1.15) !important;
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.5) !important;
-}
-.feature-card:hover {
-  transform: none !important;
-  box-shadow: 0 0 30px rgba(16, 185, 129, 0.3) !important;
-}
-</style>
+    .defense-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .defense { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
+    .d-ico { width: 36px; height: 36px; border-radius: 9px; background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.28); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
+    .defense h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; }
+    .defense p { color: var(--text-2); font-size: 0.88rem; line-height: 1.58; }
 
-<style>
-    /* Single-Row Mobile Navbar & Drawer for HaruMod */
+    .cmd-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .cmd-toolbar { display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px; background: var(--surface-2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
+    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .cmd-tab { background: none; border: 0; color: var(--muted); font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; transition: all 0.14s ease; }
+    .cmd-tab:hover { color: var(--text-2); }
+    .cmd-tab.active { background: var(--bg); color: var(--text); }
+    .cmd-search-wrap { position: relative; min-width: 220px; flex: 0 1 280px; }
+    .cmd-search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
+    .cmd-search { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 8px 34px; color: var(--text); font-size: 0.82rem; outline: none; }
+    .cmd-search:focus { border-color: rgba(229, 184, 75, 0.5); }
+    .cmd-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 580px; }
+    td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    td.cmd { width: 195px; font-family: var(--font-mono); color: #7dd3fc; font-weight: 500; font-size: 0.82rem; white-space: nowrap; }
+    td.desc { color: var(--text-2); }
+    td.perm { width: 115px; text-align: right; }
+    .perm-badge { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: rgba(229, 184, 75, 0.13); color: var(--gold-text); border: 1px solid rgba(229, 184, 75, 0.3); }
+    .perm-badge.all { background: rgba(91, 200, 250, 0.12); color: #7dd3fc; border-color: rgba(91, 200, 250, 0.3); }
+    td.act { width: 92px; text-align: right; }
+    .copy-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--text-2); border-radius: 7px; padding: 5px 10px; font-size: 0.74rem; font-weight: 600; }
+    .copy-btn:hover { border-color: var(--line-hi); color: var(--text); }
+    .copy-btn.done { border-color: rgba(229, 184, 75, 0.6); color: var(--gold-text); }
+    .count-pill { font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-text); background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.34); padding: 4px 11px; border-radius: 999px; }
 
-    @media (min-width: 901px) {
-      .portal-mobile-drawer, .mod-mobile-drawer {
-        display: none !important;
-      }
-    }
+    footer { padding: 34px 0 42px; font-size: 0.84rem; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
 
-    .mobile-menu-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      color: #ffffff;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      padding: 0;
+    @media (max-width: 920px) {
+      .hero-grid, .defense-grid { grid-template-columns: 1fr; }
+      .nav, .nav-dash-desktop { display: none; }
+      .menu-btn { display: inline-flex; }
     }
-    .mobile-menu-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.25);
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 52px 0 46px; }
+      .section { padding: 52px 0; }
+      .feed-row { grid-template-columns: 44px 86px 1fr; gap: 8px; padding: 11px 13px; }
     }
-    .mod-mobile-drawer {
-      display: none;
-      position: fixed;
-      top: 60px;
-      left: 0;
-      right: 0;
-      background: rgba(6, 9, 18, 0.96);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-      padding: 16px 20px 24px 20px;
-      z-index: 999;
-      flex-direction: column;
-      animation: modDrawerSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .mod-mobile-drawer.open {
-      display: flex !important;
-    }
-    @keyframes modDrawerSlide {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .mod-drawer-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mod-drawer-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-    .mod-drawer-link:hover, .mod-drawer-link:active {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-    }
-    .mod-drawer-link svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      color: #10b981;
-    }
-
-    @media (max-width: 900px) {
-      .navbar {
-        height: 60px !important;
-        padding: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-      }
-      .navbar-content {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
-        height: 60px !important;
-        padding: 0 16px !important;
-        gap: 0 !important;
-      }
-      .nav-links {
-        display: none !important;
-      }
-      .mobile-menu-btn {
-        display: inline-flex !important;
-      }
-      #mod-topbar-invite {
-        display: none !important;
-      }
-      #cyber-canvas {
-        display: none !important;
-      }
-    }
-</style>
-<style>
-/* ======================================================== */
-/* LUXURY PC DESKTOP NAVBAR FIX: 100% NO WRAP & CRISP       */
-/* ======================================================== */
-.navbar {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 1000 !important;
-  width: 100% !important;
-  height: 64px !important;
-  padding: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  background: rgba(7, 9, 19, 0.88) !important;
-  backdrop-filter: blur(28px) !important;
-  -webkit-backdrop-filter: blur(28px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5) !important;
-}
-
-.navbar-content {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  width: 100% !important;
-  max-width: 1320px !important;
-  margin: 0 auto !important;
-  padding: 0 24px !important;
-  height: 64px !important;
-  box-sizing: border-box !important;
-}
-
-.brand {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  text-decoration: none !important;
-  flex-shrink: 0 !important;
-  white-space: nowrap !important;
-}
-
-@media (min-width: 901px) {
-  .nav-links {
-    display: flex !important;
-    align-items: center !important;
-    gap: 20px !important;
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    flex-shrink: 0 !important;
-    white-space: nowrap !important;
-  }
-
-  .nav-links li {
-    display: inline-flex !important;
-    align-items: center !important;
-    flex-shrink: 0 !important;
-    white-space: nowrap !important;
-    list-style: none !important;
-  }
-
-  .nav-links a, .nav-link {
-    display: inline-flex !important;
-    align-items: center !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    color: #94a3b8 !important;
-    text-decoration: none !important;
-    font-size: 0.90rem !important;
-    font-weight: 600 !important;
-    letter-spacing: -0.01em !important;
-    transition: all 0.2s ease !important;
-    position: relative !important;
-    padding: 6px 0 !important;
-  }
-
-  .nav-links a:hover, .nav-link:hover {
-    color: #ffffff !important;
-  }
-}
-
-.lang-switch-wrap {
-  display: inline-flex !important;
-  align-items: center !important;
-  flex-shrink: 0 !important;
-  white-space: nowrap !important;
-}
-
-.btn, .btn-sm, .btn-emerald, .btn-secondary, #mod-topbar-invite {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  gap: 8px !important;
-}
-</style>
-<style>
-    /* Mod Command Explorer Styling */
-    .mod-cat-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 8px 14px;
-      color: #94a3b8;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .mod-cat-btn:hover {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
-    .mod-cat-btn.active {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: #ffffff;
-      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
-    }
-    .mod-cmd-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: background 0.2s ease;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .mod-cmd-row:last-child {
-      border-bottom: none;
-    }
-    .mod-cmd-row:hover {
-      background: rgba(16, 185, 129, 0.05);
-    }
-    .mod-cmd-info {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      flex: 1;
-    }
-    .mod-perm-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      letter-spacing: 0.04em;
-    }
-    .mod-perm-admin {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #f87171;
-    }
-    .mod-perm-mod {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
-    .mod-perm-user {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #38bdf8;
-    }
-</style>
-<style id="harumod-responsive-fix">
-@media (max-width: 900px) {
-  html, body {
-    overflow-x: clip !important;
-    max-width: 100vw !important;
-  }
-  .navbar {
-    height: 60px !important;
-  }
-  .navbar-content {
-    padding: 0 14px !important;
-    height: 60px !important;
-    max-width: 100vw !important;
-  }
-  .nav-links,
-  #mod-topbar-invite,
-  .brand-badge {
-    display: none !important;
-  }
-  .mobile-menu-btn {
-    display: inline-flex !important;
-  }
-}
-</style>
+  </style>
 </head>
 <body>
-
-  <!-- Cyber Animated Constellation Canvas Background -->
-  <canvas id="cyber-canvas"></canvas>
-
-  <header class="navbar">
-    <div class="navbar-content">
+  <header class="topbar">
+    <div class="container topbar-inner">
       <a href="./index.html" class="brand">
-        <div class="brand-avatar-box" style="border-color:rgba(16,185,129,0.5); box-shadow:0 0 14px rgba(16,185,129,0.35);">
-          <img src="./harumod-avatar.png" alt="HaruMod Avatar" class="brand-avatar">
-        </div>
-        <span class="brand-name">HARUMOD</span>
-        <span class="brand-badge" style="background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.38);">SECURITY</span>
+        <img src="./harumod-avatar.png" alt="HaruMod" />
+        <span>HaruMod</span>
       </a>
-
-      <ul class="nav-links">
-        <li><a href="./index.html" class="nav-link"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;margin-right:4px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span data-i18n="navBack">Về Portal Chính</span></a></li>
-        <li><a href="#features" class="nav-link" data-i18n="navFeatures">Tính Năng</a></li>
-        <li><a href="#commands" class="nav-link" data-i18n="navCommands">Lệnh Bot</a></li>
-        <li><a href="./dashboard.html" class="nav-link" style="color:#10b981;font-weight:700;"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:15px;height:15px;margin-right:4px;"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span data-i18n="navDashboard">Dashboard</span></a></li>
-        <li><a href="./harumod-terms.html" class="nav-link" data-i18n="navTos">Điều Khoản</a></li>
-        <li><a href="./harumod-privacy.html" class="nav-link" data-i18n="navPrivacy">Bảo Mật</a></li>
-      </ul>
-
-      <div style="display:flex; align-items:center; gap:10px;">
-        <div class="lang-switch-wrap">
-          <button class="lang-btn active" id="mod-lang-vi" onclick="setHaruModLanguage('vi')" type="button">VI</button>
-          <button class="lang-btn" id="mod-lang-en" onclick="setHaruModLanguage('en')" type="button">EN</button>
+      <nav class="nav">
+        <a href="./index.html" data-i18n="navPortal">Portal</a>
+        <a href="#features" data-i18n="navModules">Lớp bảo vệ</a>
+        <a href="#commands" data-i18n="navCommands">Lệnh</a>
+        <a href="./harubot.html">HaruBot</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="lang">
+          <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-
-        <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-emerald btn-sm" id="mod-topbar-invite" style="height:38px;">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="btnInvite">Mời HaruMod</span>
-        </a>
-
-        <!-- Mobile Menu Hamburger Button -->
-        <button id="mod-mobile-menu-btn" class="mobile-menu-btn" onclick="toggleHaruModMobileMenu()" aria-label="Toggle navigation">
-          <svg class="hamburger-bars-icon" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;" viewBox="0 0 24 24">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-          <svg class="hamburger-close-icon" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;display:none;" viewBox="0 0 24 24">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+        <a href="./dashboard.html" class="btn btn-accent btn-sm nav-dash-desktop" data-i18n="btnOpenDash">Mở Dashboard</a>
+        <button class="menu-btn" type="button" aria-label="Menu" onclick="toggleDrawer()">
+          <svg id="ico-bars" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="ico-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mod-mobile-drawer" class="mod-mobile-drawer">
-    <div class="mod-drawer-inner">
-      <a href="./index.html" onclick="toggleHaruModMobileMenu()" class="mod-drawer-link">
-        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        <span data-i18n="navBack">Về Portal Chính</span>
-      </a>
-      <a href="#features" onclick="toggleHaruModMobileMenu()" class="mod-drawer-link">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span data-i18n="navFeatures">Tính Năng</span>
-      </a>
-      <a href="#commands" onclick="toggleHaruModMobileMenu()" class="mod-drawer-link">
-        <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        <span data-i18n="navCommands">Lệnh Bot</span>
-      </a>
-      <a href="./dashboard.html" class="mod-drawer-link" style="color:#10b981;font-weight:700;">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span data-i18n="navDashboard">Web Dashboard</span>
-      </a>
-      <a href="./harumod-terms.html" onclick="toggleHaruModMobileMenu()" class="mod-drawer-link">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        <span data-i18n="navTos">Điều Khoản</span>
-      </a>
-      <a href="./harumod-privacy.html" onclick="toggleHaruModMobileMenu()" class="mod-drawer-link">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span data-i18n="navPrivacy">Bảo Mật</span>
-      </a>
-      <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-emerald btn-sm" style="margin-top:10px;justify-content:center;">
-        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="btnInvite">Mời HaruMod Vào Server</span>
-      </a>
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="drawer-links">
+      <a href="./index.html" data-i18n="navPortal">Portal</a>
+      <a href="#features" onclick="toggleDrawer()" data-i18n="navModules">Lớp bảo vệ</a>
+      <a href="#commands" onclick="toggleDrawer()" data-i18n="navCommands">Lệnh</a>
+      <a href="./dashboard.html" data-i18n="btnOpenDash">Mở Dashboard</a>
+      <a href="./harubot.html">HaruBot</a>
     </div>
   </div>
 
-  <main class="container">
-    <header class="mod-hero">
-      <div class="mod-hero-tag">
-        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span data-i18n="heroTag">DISCORD SERVER SECURITY & MODERATION SUITE</span>
-      </div>
-      <h1 class="mod-hero-title" data-i18n="heroTitle">
-        Lá Chắn An Ninh Toàn Diện Cho <br><span class="gradient-text-emerald">Máy Chủ Discord Của Bạn</span>
-      </h1>
-      <p class="hero-subtitle" data-i18n="heroSubtitle">
-        HaruMod cung cấp cơ chế phòng vệ chủ động với Honeypot bẫy kẻ phá hoại, giám sát Anti-Wizz Staff, tự động hóa kỷ luật đa tầng, ghi nhận 36 sự kiện log độc lập và hệ thống Ticket/Forms chuyên nghiệp.
-      </p>
-      <div class="hero-actions">
-        <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" class="btn btn-emerald" style="height:46px; font-size:0.95rem;">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="btnHeroInvite">Mời HaruMod Vào Server</span>
-        </a>
-        <a href="./dashboard.html" class="btn btn-emerald" style="height:46px; font-size:0.95rem; background:linear-gradient(135deg, #059669, #0d9488); border:1px solid #10b981; box-shadow:0 0 20px rgba(16,185,129,0.4);"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> <span data-i18n="btnHeroDashboard">Web Dashboard</span></a>
-        <a href="./harumod-terms.html" class="btn btn-secondary" style="height:46px; font-size:0.95rem;">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> <span data-i18n="btnTos">Điều Khoản Dịch Vụ</span>
-        </a>
-        <a href="./harumod-privacy.html" class="btn btn-secondary" style="height:46px; font-size:0.95rem;">
-          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.5" fill="#ffffff"/></svg> <span data-i18n="btnPrivacy">Chính Sách Quyền Riêng Tư</span>
-        </a>
-      </div>
-    </header>
-
-    <!-- Key Modules Grid -->
-    <section id="features" class="scroll-reveal">
-      <div class="section-head">
-        <span class="section-tag" style="color:var(--accent-emerald);" data-i18n="secTagFeat">KIẾN TRÚC MODULAR</span>
-        <h2 class="section-title" data-i18n="secTitleFeat">6 Tầng Bảo Mật & Quản Trị Vững Chắc</h2>
-        <p class="section-desc" data-i18n="secDescFeat">Mọi tính năng được vận hành với In-Memory RAM Cache đảm bảo độ trễ bằng 0.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 11-3.5-1.5-7-6-7-11V6l7-4z"/><circle cx="12" cy="11" r="3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-          <h3 data-i18n="f1_title">Honeypot & Anti-Nuke</h3>
-          <p data-i18n="f1_desc">Thiết lập các kênh bẫy tự động kích hoạt hình phạt (Ban/Kick/Mute) và quét xóa tin nhắn ngay lập tức. Giám sát hành vi Admin/Staff để tự động khóa máy chủ nếu phát hiện bất thường.</p>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Discord Bot · Bảo mật &amp; Kiểm duyệt</span>
+          <h1 data-i18n="heroTitle">Bảo vệ server trước raid, spam và phá hoại.</h1>
+          <p class="lead" data-i18n="heroLead">Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.</p>
+          <div class="actions">
+            <a href="./dashboard.html" class="btn btn-accent" data-i18n="btnWebDash">Mở Web Dashboard</a>
+            <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btnInvite">Thêm HaruMod</a>
+            <a href="./harumod-terms.html" class="btn btn-outline" data-i18n="linkTos">Điều khoản</a>
+            <a href="./harumod-privacy.html" class="btn btn-outline" data-i18n="linkPriv">Bảo mật</a>
+          </div>
         </div>
 
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="4"/><line x1="9" y1="14" x2="15" y2="8"/></svg></div>
-          <h3 data-i18n="f2_title">Auto-Mod Filters Đa Tầng</h3>
-          <p data-i18n="f2_desc">Chặn từ cấm (bỏ qua dấu câu chèn giữa), chặn link mời Discord khác (Norole Mode), chống link lừa đảo phishing (Blacklist/Whitelist), giới hạn Caps và tự động xóa các file độc hại (.exe, .bat, .scr).</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
-          <h3 data-i18n="f3_title">Granular Action Logs (36 Sự kiện)</h3>
-          <p data-i18n="f3_desc">Tách luồng thông minh ra 6 kênh chuyên biệt: mod_log, message_log, member_log, join_leave_log, voice_log, server_log kèm file .txt đính kèm khi purge.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/></svg></div>
-          <h3 data-i18n="f4_title">Case Manager & Kỷ Luật</h3>
-          <p data-i18n="f4_desc">Quản lý Case #ID tăng dần tự động, hỗ trợ warn, timeout, mute vĩnh viễn, hardmute (tước toàn bộ role và trả lại sau), kick, ban, tempban, softban và tùy biến DM thông báo.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 12a2 2 0 0 1 2-2 2 2 0 0 1 2 2M22 12a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><line x1="12" y1="6" x2="12" y2="18" stroke-dasharray="2 2"/></svg></div>
-          <h3 data-i18n="f5_title">Ticket & Forms Modal</h3>
-          <p data-i18n="f5_desc">Tạo panel nút bấm mở kênh hỗ trợ 1-1 riêng tư, tự động xuất file HTML/TXT transcript khi đóng ticket. Hỗ trợ biểu mẫu tuyển dụng và khảo sát qua Discord Modal.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feat-icon-badge emerald"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></div>
-          <h3 data-i18n="f6_title">Smart Roles & Temp-Voice</h3>
-          <p data-i18n="f6_desc">Bảng role tương tác qua Buttons/Dropdown, RolePersist (nhớ role cũ khi rejoin), Joinable ranks và hệ sinh thái phòng thoại Join-to-Create tự tạo và tự xóa khi trống.</p>
+        <div class="feed" aria-label="Audit stream preview">
+          <div class="feed-head"><span>AUDIT STREAM · LIVE</span><span style="color:#f3cf72;">ARMED</span></div>
+          <div class="feed-row"><span class="feed-time">13:24</span><span class="feed-tag">ANTI-NUKE</span><span class="feed-msg" data-i18n="ev1">Khóa quyền xóa kênh bất thường · 0ms</span></div>
+          <div class="feed-row"><span class="feed-time">13:19</span><span class="feed-tag warn">HONEYPOT</span><span class="feed-msg" data-i18n="ev2">Chặn bot spam gửi tin vào kênh bẫy</span></div>
+          <div class="feed-row"><span class="feed-time">13:11</span><span class="feed-tag">TICKET V2</span><span class="feed-msg" data-i18n="ev3">Xuất transcript ticket #0428 thành công</span></div>
+          <div class="feed-row"><span class="feed-time">13:02</span><span class="feed-tag">AUTO-MOD</span><span class="feed-msg" data-i18n="ev4">Gỡ link lừa đảo &amp; ghi log #mod-audit</span></div>
+          <div class="feed-row"><span class="feed-time">12:55</span><span class="feed-tag">LOGS</span><span class="feed-msg" data-i18n="ev5">Đồng bộ đủ 36 kênh nhật ký hệ thống</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Commands Cheat-sheet -->
-        <!-- Interactive Hybrid Commands Explorer -->
-    <section id="commands" class="scroll-reveal">
-      <div class="section-head">
-        <span class="section-tag" style="color:var(--accent-emerald);" data-i18n="secTagCmds">HỆ THỐNG LỆNH HYBRID</span>
-        <h2 class="section-title" data-i18n="secTitleCmds">Hỗ Trợ Song Song Prefix <code>h?</code> & Slash <code>/</code></h2>
-        <p class="section-desc" data-i18n="secDescCmds">Tra cứu nhanh toàn bộ lệnh điều hành, thiết lập bảo vệ tự động và quản lý server.</p>
-      </div>
-
-      <!-- Command Search & Category Filters -->
-      <div style="max-width:1200px; margin:0 auto 24px auto;">
-        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:16px;">
-          <div style="position:relative; flex:1; min-width:280px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" style="position:absolute; left:14px; top:50%; transform:translateY(-50%); width:16px; height:16px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="mod-cmd-search" placeholder="Tìm tên lệnh, tham số hoặc chức năng (vd: ban, mute, antiraid)..." style="width:100%; box-sizing:border-box; background:#0b1329; border:1.5px solid rgba(16,185,129,0.35); border-radius:12px; padding:12px 16px 12px 42px; color:#ffffff; font-size:14px; outline:none; transition:all 0.2s ease;">
-          </div>
-          <div id="mod-cmd-tabs" style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="mod-cat-btn active" data-cat="all" onclick="filterModCmdCat('all', this)"><span data-i18n="catAll">Tất cả</span> (<span id="mod-cmd-count">24</span>)</button>
-            <button class="mod-cat-btn" data-cat="security" onclick="filterModCmdCat('security', this)" data-i18n="catSec">Bảo Vệ &amp; Anti-Raid</button>
-            <button class="mod-cat-btn" data-cat="moderation" onclick="filterModCmdCat('moderation', this)" data-i18n="catMod">Kiểm Duyệt &amp; Xử Phạt</button>
-            <button class="mod-cat-btn" data-cat="logs" onclick="filterModCmdCat('logs', this)" data-i18n="catLogs">Audit Logs &amp; Nhật Ký</button>
-            <button class="mod-cat-btn" data-cat="utility" onclick="filterModCmdCat('utility', this)" data-i18n="catUtil">Cấu Hình &amp; Tiện Ích</button>
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="modTitle">Sáu lớp vận hành</h2>
+            <p data-i18n="modDesc">Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.</p>
           </div>
         </div>
+        <div class="defense-grid">
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 data-i18n="m1t">Honeypot &amp; Anti-Nuke</h3><p data-i18n="m1d">Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.</p></div>
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3 data-i18n="m2t">Auto-Mod đa tầng</h3><p data-i18n="m2d">Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.</p></div>
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3 data-i18n="m3t">36 Action Logs</h3><p data-i18n="m3d">Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.</p></div>
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/></svg></div><h3 data-i18n="m4t">Case Manager &amp; Kỷ luật</h3><p data-i18n="m4d">Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.</p></div>
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3 data-i18n="m5t">Ticket V2 &amp; Modal Forms</h3><p data-i18n="m5d">Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.</p></div>
+          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-i18n="m6t">Greeting, AutoRespond &amp; AFK</h3><p data-i18n="m6d">Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.</p></div>
+        </div>
+      </div>
+    </section>
 
-        <div class="cmd-table-wrap" style="box-shadow:0 10px 40px rgba(0,0,0,0.6); border:1px solid rgba(16,185,129,0.25);">
-          <div id="mod-cmd-list-container">
-            <!-- Dynamic Command Rows rendered via JS -->
+    <section class="section" id="commands" style="border-bottom:0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="cmdTitle">Bảng lệnh HaruMod</h2>
+            <p data-i18n="cmdDesc">Hỗ trợ song song Prefix <span class="mono">h?</span> và Slash Commands <span class="mono">/</span>.</p>
+          </div>
+          <span id="cmd-count" class="count-pill">28 lệnh</span>
+        </div>
+
+        <div class="cmd-box">
+          <div class="cmd-toolbar">
+            <div class="cmd-tabs" role="tablist">
+              <button class="cmd-tab active" type="button" data-cat="all" onclick="setCat('all')" data-i18n="catAll">Tất cả</button>
+              <button class="cmd-tab" type="button" data-cat="mod" onclick="setCat('mod')" data-i18n="catMod">Xử phạt</button>
+              <button class="cmd-tab" type="button" data-cat="defense" onclick="setCat('defense')" data-i18n="catDef">Phòng thủ</button>
+              <button class="cmd-tab" type="button" data-cat="roles" onclick="setCat('roles')" data-i18n="catRoles">Role &amp; Tiện ích</button>
+              <button class="cmd-tab" type="button" data-cat="sync" onclick="setCat('sync')" data-i18n="catSync">Đồng bộ &amp; Logs</button>
+            </div>
+            <div class="cmd-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="cmd-search" class="cmd-search" type="search" placeholder="Tìm lệnh (vd: /ban, /honeypot, /ticket)..." oninput="renderCmds()" />
+            </div>
+          </div>
+          <div class="cmd-table-wrap">
+            <table>
+              <tbody id="cmd-tbody"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  
-<!-- HaruMod Command Directory & Security Tools -->
-<section class="section-heading scroll-reveal" id="commands-section" style="margin-top: 56px;">
-  <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="dirEyebrow">BẢNG LỆNH QUẢN TRỊ &amp; BẢO MẬT</span></p>
-  <h2 data-i18n="dirTitle">Tra Cứu Lệnh HaruMod</h2>
-  <p data-i18n="dirDesc">Toàn bộ 24+ lệnh quản trị, anti-raid, honeypot và phân quyền tự động dành cho Moderator &amp; Server Owner.</p>
-</section>
-
-<div class="command-browser" style="max-width: 1200px; margin: 0 auto 60px auto; background: rgba(9, 11, 22, 0.75); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 20px; padding: 24px; box-shadow: 0 16px 40px rgba(0,0,0,0.5);">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
-    <div>
-      <span style="font-size: 11px; font-weight: 800; background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 8px; border-radius: 6px; text-transform: uppercase;">SLASH COMMANDS</span>
-      <h3 style="margin: 6px 0 0 0; font-size: 18px; color: #fff; font-weight: 700;" data-i18n="dirListTitle">Danh Sách Lệnh HaruMod Live</h3>
-    </div>
-    <span id="mod-cmd-count-live" style="font-size: 12px; font-weight: 700; color: #10b981; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 4px 12px; border-radius: 20px;">24 lệnh</span>
-  </div>
-
-  <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
-    <input id="mod-cmd-search-live" type="search" placeholder="Tìm kiếm lệnh (vd: /ban, /honeypot, /automod, /botnick)..." style="flex: 1; min-width: 260px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 11px 16px; color: #fff; font-size: 14px; outline: none;">
-    <select id="mod-cmd-category" style="background: rgba(12, 21, 39, 0.95); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 11px 16px; color: #fff; font-size: 14px; outline: none; cursor: pointer;">
-      <option value="all" data-i18n="optAll">Tất cả nhóm lệnh</option>
-      <option value="mod" data-i18n="optMod">Xử Phạt &amp; Răn Đe (Sanctions)</option>
-      <option value="defense" data-i18n="optDef">Phòng Thủ &amp; Anti-Raid (Defense)</option>
-      <option value="roles" data-i18n="optRoles">Role, Captcha &amp; Tiện Ích (Management)</option>
-      <option value="sync" data-i18n="optSync">Đồng Bộ &amp; Báo Cáo (Sync &amp; Logs)</option>
-    </select>
-  </div>
-
-  <div id="mod-command-list" style="display: flex; flex-direction: column; gap: 8px;">
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/ban" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/ban</code>
-    <span class="command-description" data-vi="Cấm vĩnh viễn hoặc theo thời hạn thành viên vi phạm server." data-en="Ban a member permanently or temporarily." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Cấm vĩnh viễn hoặc theo thời hạn thành viên vi phạm server.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/unban" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/unban</code>
-    <span class="command-description" data-vi="Gỡ lệnh cấm cho người dùng theo User ID." data-en="Unban a user by their Discord ID." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Gỡ lệnh cấm cho người dùng theo User ID.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/kick" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/kick</code>
-    <span class="command-description" data-vi="Trục xuất thành viên ra khỏi server ngay lập tức." data-en="Kick a member from the server." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Trục xuất thành viên ra khỏi server ngay lập tức.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/timeout" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/timeout</code>
-    <span class="command-description" data-vi="Tạm khóa mõm (Mute/Timeout) thành viên từ 60 giây đến 28 ngày." data-en="Timeout a member (60s to 28 days)." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tạm khóa mõm (Mute/Timeout) thành viên từ 60 giây đến 28 ngày.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/untimeout" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/untimeout</code>
-    <span class="command-description" data-vi="Gỡ lệnh timeout sớm cho thành viên." data-en="Remove timeout early." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Gỡ lệnh timeout sớm cho thành viên.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/warn" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/warn</code>
-    <span class="command-description" data-vi="Cảnh cáo thành viên và tự động ghi hồ sơ vi phạm (Case)." data-en="Warn a member and create a Case record." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Cảnh cáo thành viên và tự động ghi hồ sơ vi phạm (Case).</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/warnings" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/warnings</code>
-    <span class="command-description" data-vi="Tra cứu toàn bộ lịch sử cảnh cáo và vi phạm của một thành viên." data-en="View member warning history." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tra cứu toàn bộ lịch sử cảnh cáo và vi phạm của một thành viên.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/clearwarn" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/clearwarn</code>
-    <span class="command-description" data-vi="Xóa các cảnh cáo cũ cho thành viên." data-en="Clear member warnings." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Xóa các cảnh cáo cũ cho thành viên.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="mod" data-cmd="/cases" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/cases</code>
-    <span class="command-description" data-vi="Tra cứu chi tiết một hồ sơ xử phạt theo mã Case ID." data-en="Look up a sanction profile by Case ID." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tra cứu chi tiết một hồ sơ xử phạt theo mã Case ID.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/honeypot" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/honeypot</code>
-    <span class="command-description" data-vi="Thiết lập kênh bẫy ngầm tự động ban bot spam và tài khoản botnet." data-en="Configure honeypot trap channels for botnets." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Thiết lập kênh bẫy ngầm tự động ban bot spam và tài khoản botnet.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/automod" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/automod</code>
-    <span class="command-description" data-vi="Bật/tắt các bộ lọc từ cấm, link lừa đảo Nitro, spam ký tự." data-en="Toggle banned words, phishing links, and spam filters." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Bật/tắt các bộ lọc từ cấm, link lừa đảo Nitro, spam ký tự.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/antiraid" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/antiraid</code>
-    <span class="command-description" data-vi="Kích hoạt khiên phòng chống đột kích ồ ạt nhiều tài khoản." data-en="Activate Anti-Raid shield mode." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Kích hoạt khiên phòng chống đột kích ồ ạt nhiều tài khoản.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/antinuke" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/antinuke</code>
-    <span class="command-description" data-vi="Bảo vệ kênh, role khỏi hành vi xóa hàng loạt trái phép." data-en="Protect channels and roles from mass deletion." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Bảo vệ kênh, role khỏi hành vi xóa hàng loạt trái phép.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/lockdown" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/lockdown</code>
-    <span class="command-description" data-vi="Khóa khẩn cấp toàn bộ quyền gửi tin nhắn của server." data-en="Emergency lockdown of all server channels." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Khóa khẩn cấp toàn bộ quyền gửi tin nhắn của server.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/unlock" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/unlock</code>
-    <span class="command-description" data-vi="Mở khóa lại quyền gửi tin nhắn sau khi xử lý xong sự cố." data-en="Unlock channels after incident resolution." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Mở khóa lại quyền gửi tin nhắn sau khi xử lý xong sự cố.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/purge" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/purge</code>
-    <span class="command-description" data-vi="Xóa nhanh hàng loạt tin nhắn rác trong kênh (tối đa 100 tin)." data-en="Purge bulk messages from a channel." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Xóa nhanh hàng loạt tin nhắn rác trong kênh (tối đa 100 tin).</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="defense" data-cmd="/slowmode" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/slowmode</code>
-    <span class="command-description" data-vi="Đặt thời gian chờ giữa 2 tin nhắn liên tiếp của thành viên." data-en="Set channel message slowmode delay." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Đặt thời gian chờ giữa 2 tin nhắn liên tiếp của thành viên.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="roles" data-cmd="/role" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/role</code>
-    <span class="command-description" data-vi="Gán hoặc thu hồi vai trò (role) cho thành viên an toàn." data-en="Safely assign or remove roles." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Gán hoặc thu hồi vai trò (role) cho thành viên an toàn.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="roles" data-cmd="/autorole" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/autorole</code>
-    <span class="command-description" data-vi="Tự động cấp role mặc định khi người mới gia nhập server." data-en="Automatically assign role to new members." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tự động cấp role mặc định khi người mới gia nhập server.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="roles" data-cmd="/verify" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/verify</code>
-    <span class="command-description" data-vi="Hệ thống xác minh Captcha nút bấm chống tài khoản ảo." data-en="Interactive button Captcha verification." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hệ thống xác minh Captcha nút bấm chống tài khoản ảo.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="roles" data-cmd="/botnick" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/botnick</code>
-    <span class="command-description" data-vi="Đổi biệt danh và danh xưng bot trực tiếp trong server." data-en="Change bot server nickname directly." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Đổi biệt danh và danh xưng bot trực tiếp trong server.</span>
-  </div>
-  <span style="background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">MOD / ADMIN</span>
-</article>
-<article class="mod-cmd-item" data-cat="sync" data-cmd="/logs" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/logs</code>
-    <span class="command-description" data-vi="Xem trạng thái 36 luồng sự kiện an ninh và mod audit." data-en="View 36 security audit event streams." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Xem trạng thái 36 luồng sự kiện an ninh và mod audit.</span>
-  </div>
-  <span style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">ALL</span>
-</article>
-<article class="mod-cmd-item" data-cat="sync" data-cmd="/sync" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/sync</code>
-    <span class="command-description" data-vi="Đồng bộ tức thời các cấu hình từ Web Dashboard về Discord." data-en="Synchronize web settings to Discord in real time." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Đồng bộ tức thời các cấu hình từ Web Dashboard về Discord.</span>
-  </div>
-  <span style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">ALL</span>
-</article>
-<article class="mod-cmd-item" data-cat="sync" data-cmd="/help" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);margin-bottom:8px;transition:all 0.2s ease;">
-  <div style="display:flex;align-items:center;gap:12px;flex:1;overflow:hidden;">
-    <code class="command-name" style="font-family:monospace;font-size:14px;color:#10b981;background:rgba(16,185,129,0.1);padding:4px 8px;border-radius:6px;font-weight:700;white-space:nowrap;">/help</code>
-    <span class="command-description" data-vi="Mở bảng tra cứu toàn bộ lệnh và hướng dẫn HaruMod." data-en="Open HaruMod command directory and help guide." style="font-size:13px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Mở bảng tra cứu toàn bộ lệnh và hướng dẫn HaruMod.</span>
-  </div>
-  <span style="background:rgba(56,189,248,0.15);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-left:8px;">ALL</span>
-</article>
-  </div>
-
-  <p style="margin-top: 18px; font-size: 12px; color: #94a3b8; text-align: center;" data-i18n="dirPermNote">
-    Hầu hết các lệnh trên yêu cầu quyền <code>Administrator</code> hoặc <code>Manage Server</code>. Gõ <code>/help</code> trực tiếp trong Discord để xem chi tiết.
-  </p>
-</div>
-
-<script>
-(function() {
-  function filterModCommands() {
-    var searchInput = document.getElementById("mod-cmd-search-live");
-    var categorySelect = document.getElementById("mod-cmd-category");
-    var countBadge = document.getElementById("mod-cmd-count-live");
-    if (!searchInput) return;
-
-    var query = (searchInput.value || "").trim().toLowerCase();
-    var cat = categorySelect ? categorySelect.value : "all";
-    var isEn = (document.documentElement.lang === "en");
-
-    var items = document.querySelectorAll("#mod-command-list .mod-cmd-item");
-    var matchCount = 0;
-
-    items.forEach(function(item) {
-      var itemCat = item.getAttribute("data-cat") || "";
-      var itemCmd = (item.getAttribute("data-cmd") || "").toLowerCase();
-      var descEl = item.querySelector(".command-description");
-      var descText = descEl ? descEl.textContent.toLowerCase() : "";
-
-      var catMatches = (cat === "all" || !cat || itemCat === cat);
-      var queryMatches = (!query || itemCmd.includes(query) || descText.includes(query));
-
-      if (catMatches && queryMatches) {
-        item.style.display = "flex";
-        matchCount++;
-      } else {
-        item.style.display = "none";
-      }
-    });
-
-    if (countBadge) {
-      countBadge.textContent = matchCount + (isEn ? " commands" : " lệnh");
-    }
-  }
-  window.filterModLiveCommands = filterModCommands;
-
-  document.addEventListener("DOMContentLoaded", function() {
-    var searchInput = document.getElementById("mod-cmd-search-live");
-    var categorySelect = document.getElementById("mod-cmd-category");
-    if (searchInput) searchInput.addEventListener("input", filterModCommands);
-    if (categorySelect) categorySelect.addEventListener("change", filterModCommands);
-    filterModCommands();
-  });
-
-  // Auto-close Mobile Menu Drawer on Scroll
-  window.addEventListener("scroll", function() {
-    var drawer = document.getElementById("mod-mobile-drawer");
-    var btn = document.getElementById("mod-mobile-menu-btn");
-    if (drawer && drawer.classList.contains("open")) {
-      drawer.classList.remove("open");
-      if (btn) {
-        var bars = btn.querySelector(".hamburger-bars-icon");
-        var close = btn.querySelector(".hamburger-close-icon");
-        if (bars) bars.style.display = "block";
-        if (close) close.style.display = "none";
-      }
-    }
-  }, { passive: true });
-})();
-</script>
-
-<footer class="footer">
-    <div class="container footer-content">
-      <div>
-        <a href="./index.html" class="brand" style="margin-bottom:8px;">
-          <div class="brand-avatar-box" style="border-color:rgba(16,185,129,0.5);">
-            <img src="./harumod-avatar.png" alt="HaruMod Avatar" class="brand-avatar">
-          </div>
-          <span class="brand-name">HARUMOD</span>
-          <span class="brand-badge" style="background:rgba(16,185,129,0.12); color:#10b981; border:1px solid rgba(16,185,129,0.35);">SECURITY</span>
-        </a>
-        <p style="color:var(--text-secondary); font-size:0.9rem; max-width:400px; margin-top:8px;" data-i18n="footerDesc">
-          Lá chắn an ninh & công cụ quản trị Discord tối tân. Phát triển bởi Haruki (haruki_kino).
-        </p>
-      </div>
-      <div style="text-align:right;">
-        <p style="color:var(--text-muted); font-size:0.85rem;">
-          &copy; 2026 HaruMod. All rights reserved.
-        </p>
+  <footer style="border-top:1px solid var(--line);">
+    <div class="container foot-inner">
+      <span>HaruMod · Haru Ecosystem (&copy; 2026 Haruki)</span>
+      <div class="foot-links">
+        <a href="./harumod-terms.html" data-i18n="linkTos">Điều khoản</a>
+        <a href="./harumod-privacy.html" data-i18n="linkPriv">Bảo mật</a>
+        <a href="./dashboard.html">Dashboard</a>
+        <a href="./index.html" data-i18n="linkBack">Về Portal</a>
       </div>
     </div>
   </footer>
 
-  <!-- Translation Engine (VI/EN) -->
   <script>
-    const HARUMOD_I18N = {
+    const COMMANDS = [
+      { cat: "mod", cmd: "/ban", vi: "Cấm vĩnh viễn hoặc theo thời hạn thành viên vi phạm server.", en: "Ban a member permanently or temporarily.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/unban", vi: "Gỡ lệnh cấm cho người dùng theo User ID.", en: "Unban a user by their Discord ID.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/kick", vi: "Trục xuất thành viên ra khỏi server ngay lập tức.", en: "Kick a member from the server.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/timeout", vi: "Tạm khóa chat/voice (Timeout) từ 60 giây đến 28 ngày.", en: "Timeout a member (60s to 28 days).", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/untimeout", vi: "Gỡ lệnh timeout sớm cho thành viên.", en: "Remove a timeout early.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/warn", vi: "Cảnh cáo thành viên và tự động ghi hồ sơ Case.", en: "Warn a member and create a Case record.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/warnings", vi: "Tra cứu toàn bộ lịch sử cảnh cáo của thành viên.", en: "View a member's warning history.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/clearwarn", vi: "Xóa các cảnh cáo cũ cho thành viên.", en: "Clear previous warnings for a member.", perm: "MOD / ADMIN" },
+      { cat: "mod", cmd: "/cases", vi: "Tra cứu chi tiết hồ sơ xử phạt theo mã Case ID.", en: "Look up a sanction profile by Case ID.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/honeypot", vi: "Thiết lập kênh bẫy ngầm tự động xử lý bot spam.", en: "Configure honeypot trap channels for botnets.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/automod", vi: "Bật/tắt bộ lọc từ cấm, link lừa đảo và spam.", en: "Toggle banned words, phishing, and spam filters.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/antiraid", vi: "Kích hoạt khiên phòng chống đột kích nhiều tài khoản.", en: "Activate Anti-Raid shield mode.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/antinuke", vi: "Bảo vệ kênh và role khỏi xóa hàng loạt trái phép.", en: "Protect channels and roles from mass deletion.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/lockdown", vi: "Khóa khẩn cấp toàn bộ quyền gửi tin nhắn của server.", en: "Emergency lockdown of server channels.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/unlock", vi: "Mở khóa lại quyền gửi tin nhắn sau sự cố.", en: "Unlock channels after incident resolution.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/purge", vi: "Xóa nhanh hàng loạt tin nhắn rác kèm file log .txt.", en: "Bulk delete messages with .txt log export.", perm: "MOD / ADMIN" },
+      { cat: "defense", cmd: "/slowmode", vi: "Đặt thời gian chờ giữa 2 tin nhắn liên tiếp.", en: "Set channel message slowmode delay.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/role", vi: "Gán hoặc thu hồi role cho thành viên an toàn.", en: "Safely assign or remove roles.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/autorole", vi: "Tự động cấp role mặc định khi người mới vào server.", en: "Auto-assign default roles on join.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/verify", vi: "Hệ thống xác minh Captcha nút bấm chống clone.", en: "Interactive button Captcha verification.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/botnick", vi: "Đổi biệt danh trực tiếp của bot trong server.", en: "Change the bot's server nickname.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/ticket panel", vi: "Gửi bảng tạo Ticket V2 kèm nút phân loại và transcript.", en: "Post a Ticket V2 panel with categories & transcripts.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/greeting", vi: "Cấu hình tin nhắn chào mừng và tạm biệt thành viên.", en: "Configure welcome and goodbye messages.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/autorespond", vi: "Quản lý danh sách phản hồi tự động theo từ khóa.", en: "Manage keyword-based auto-responses.", perm: "MOD / ADMIN" },
+      { cat: "roles", cmd: "/afk", vi: "Đặt trạng thái AFK + lý do (báo 5s khi bị ping).", en: "Set AFK reason (5s notice when pinged).", perm: "ALL" },
+      { cat: "sync", cmd: "/logs", vi: "Xem và thiết lập trạng thái 36 luồng audit log.", en: "View and configure 36 audit log streams.", perm: "ALL" },
+      { cat: "sync", cmd: "/sync", vi: "Đồng bộ tức thời cấu hình từ Web Dashboard về Discord.", en: "Sync Web Dashboard settings to Discord live.", perm: "ALL" },
+      { cat: "sync", cmd: "/help", vi: "Mở bảng tra cứu toàn bộ lệnh và hướng dẫn HaruMod.", en: "Open HaruMod command directory and guide.", perm: "ALL" }
+    ];
+
+    const DICT = {
       vi: {
-        navBack: "Về Portal Chính",
-        navFeatures: "Tính Năng",
-        navCommands: "Lệnh Bot",
-        navTos: "Điều Khoản",
-        navPrivacy: "Bảo Mật",
-        navDashboard: "Dashboard",
-        btnHeroDashboard: "Web Dashboard Quản Trị",
-        btnInvite: "Mời HaruMod",
-        heroTag: "DISCORD SERVER SECURITY & MODERATION SUITE",
-        heroTitle: "Lá Chắn An Ninh Toàn Diện Cho <br><span class=\"gradient-text-emerald\">Máy Chủ Discord Của Bạn</span>",
-        heroSubtitle: "HaruMod cung cấp cơ chế phòng vệ chủ động với Honeypot bẫy kẻ phá hoại, giám sát Anti-Wizz Staff, tự động hóa kỷ luật đa tầng, ghi nhận 36 sự kiện log độc lập và hệ thống Ticket/Forms chuyên nghiệp.",
-        btnHeroInvite: "Mời HaruMod Vào Server",
-        btnTos: "Điều Khoản Dịch Vụ",
-        btnPrivacy: "Chính Sách Quyền Riêng Tư",
-        secTagFeat: "KIẾN TRÚC MODULAR",
-        secTitleFeat: "6 Tầng Bảo Mật & Quản Trị Vững Chắc",
-        secDescFeat: "Mọi tính năng được vận hành với In-Memory RAM Cache đảm bảo độ trễ bằng 0.",
-        f1_title: "Honeypot & Anti-Nuke",
-        f1_desc: "Thiết lập các kênh bẫy tự động kích hoạt hình phạt (Ban/Kick/Mute) và quét xóa tin nhắn ngay lập tức. Giám sát hành vi Admin/Staff để tự động khóa máy chủ nếu phát hiện bất thường.",
-        f2_title: "Auto-Mod Filters Đa Tầng",
-        f2_desc: "Chặn từ cấm (bỏ qua dấu câu chèn giữa), chặn link mời Discord khác (Norole Mode), chống link lừa đảo phishing (Blacklist/Whitelist), giới hạn Caps và tự động xóa các file độc hại (.exe, .bat, .scr).",
-        f3_title: "Granular Action Logs (36 Sự kiện)",
-        f3_desc: "Tách luồng thông minh ra 6 kênh chuyên biệt: mod_log, message_log, member_log, join_leave_log, voice_log, server_log kèm file .txt đính kèm khi purge.",
-        f4_title: "Case Manager & Kỷ Luật",
-        f4_desc: "Quản lý Case #ID tăng dần tự động, hỗ trợ warn, timeout, mute vĩnh viễn, hardmute (tước toàn bộ role và trả lại sau), kick, ban, tempban, softban và tùy biến DM thông báo.",
-        f5_title: "Ticket & Forms Modal",
-        f5_desc: "Tạo panel nút bấm mở kênh hỗ trợ 1-1 riêng tư, tự động xuất file HTML/TXT transcript khi đóng ticket. Hỗ trợ biểu mẫu tuyển dụng và khảo sát qua Discord Modal.",
-        f6_title: "Smart Roles & Temp-Voice",
-        f6_desc: "Bảng role tương tác qua Buttons/Dropdown, RolePersist (nhớ role cũ khi rejoin), Joinable ranks và hệ sinh thái phòng thoại Join-to-Create tự tạo và tự xóa khi trống.",
-        secTagCmds: "HỆ THỐNG LỆNH HYBRID",
-        secTitleCmds: "Hỗ Trợ Song Song Prefix h? & Slash /",
-        secDescCmds: "Chạy mượt mà trên cả máy tính lẫn điện thoại thông qua cùng một logic xử lý.",
-        catAll: "Tất cả",
-        catSec: "Bảo Vệ &amp; Anti-Raid",
-        catMod: "Kiểm Duyệt &amp; Xử Phạt",
-        catLogs: "Audit Logs &amp; Nhật Ký",
-        catUtil: "Cấu Hình &amp; Tiện Ích",
-        dirEyebrow: "BẢNG LỆNH QUẢN TRỊ &amp; BẢO MẬT",
-        dirTitle: "Tra Cứu Lệnh HaruMod",
-        dirDesc: "Toàn bộ 24+ lệnh quản trị, anti-raid, honeypot và phân quyền tự động dành cho Moderator &amp; Server Owner.",
-        dirListTitle: "Danh Sách Lệnh HaruMod Live",
-        optAll: "Tất cả nhóm lệnh",
-        optMod: "Xử Phạt &amp; Răn Đe (Sanctions)",
-        optDef: "Phòng Thủ &amp; Anti-Raid (Defense)",
-        optRoles: "Role, Captcha &amp; Tiện Ích (Management)",
-        optSync: "Đồng Bộ &amp; Báo Cáo (Sync &amp; Logs)",
-        dirPermNote: "Hầu hết các lệnh trên yêu cầu quyền <code>Administrator</code> hoặc <code>Manage Server</code>. Gõ <code>/help</code> trực tiếp trong Discord để xem chi tiết.",
-        thCmd: "Lệnh Prefix / Slash",
-        thArgs: "Tham Số",
-        thDesc: "Mô Tả Chức Năng",
-        thPerms: "Quyền Yêu Cầu",
-        c1: "Cấm thành viên khỏi máy chủ, hỗ trợ cấm tạm thời (tempban)",
-        c2: "Trục xuất thành viên ngay lập tức",
-        c3: "Hạn chế chat/voice thành viên qua Timeout Discord API",
-        c4: "Tước toàn bộ quyền và vai trò, chỉ để lại vai trò Muted cách ly",
-        c5: "Cảnh cáo vi phạm và tự động kích hoạt phạt bậc thang (3 warn = Mute)",
-        c6: "Xóa tin nhắn hàng loạt siêu tốc, tự động xuất file log nội dung vừa xóa",
-        c7: "Khóa kênh chat ngăn chặn spam hoặc raid trong trường hợp khẩn cấp",
-        c8: "Khởi tạo giao diện Ticket Panel tương tác với Embed và Buttons",
-        footerDesc: "Lá chắn an ninh & công cụ quản trị Discord tối tân. Phát triển bởi Haruki (haruki_kino)."
+        navPortal: "Portal", navModules: "Lớp bảo vệ", navCommands: "Lệnh", btnOpenDash: "Mở Dashboard",
+        heroEyebrow: "Discord Bot · Bảo mật & Kiểm duyệt",
+        heroTitle: "Bảo vệ server trước raid, spam và phá hoại.",
+        heroLead: "Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.",
+        btnWebDash: "Mở Web Dashboard", btnInvite: "Thêm HaruMod", linkTos: "Điều khoản", linkPriv: "Bảo mật", linkBack: "Về Portal",
+        ev1: "Khóa quyền xóa kênh bất thường · 0ms",
+        ev2: "Chặn bot spam gửi tin vào kênh bẫy",
+        ev3: "Xuất transcript ticket #0428 thành công",
+        ev4: "Gỡ link lừa đảo & ghi log #mod-audit",
+        ev5: "Đồng bộ đủ 36 kênh nhật ký hệ thống",
+        modTitle: "Sáu lớp vận hành", modDesc: "Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.",
+        m1t: "Honeypot & Anti-Nuke", m1d: "Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.",
+        m2t: "Auto-Mod đa tầng", m2d: "Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.",
+        m3t: "36 Action Logs", m3d: "Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.",
+        m4t: "Case Manager & Kỷ luật", m4d: "Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.",
+        m5t: "Ticket V2 & Modal Forms", m5d: "Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.",
+        m6t: "Greeting, AutoRespond & AFK", m6d: "Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.",
+        cmdTitle: "Bảng lệnh HaruMod", cmdDesc: "Hỗ trợ song song Prefix <span class=\"mono\">h?</span> và Slash Commands <span class=\"mono\">/</span>.",
+        catAll: "Tất cả", catMod: "Xử phạt", catDef: "Phòng thủ", catRoles: "Role & Tiện ích", catSync: "Đồng bộ & Logs",
+        searchPh: "Tìm lệnh (vd: /ban, /honeypot, /ticket)...", copy: "Sao chép", copied: "Đã chép", empty: "Không tìm thấy lệnh phù hợp."
       },
       en: {
-        navBack: "Back to Portal",
-        navFeatures: "Features",
-        navCommands: "Commands",
-        navTos: "Terms",
-        navPrivacy: "Privacy",
-        navDashboard: "Dashboard",
-        btnHeroDashboard: "Web Dashboard",
-        btnInvite: "Invite HaruMod",
-        heroTag: "DISCORD SERVER SECURITY & MODERATION SUITE",
-        heroTitle: "Complete Security Shield For <br><span class=\"gradient-text-emerald\">Your Discord Server</span>",
-        heroSubtitle: "HaruMod provides proactive defense with honeypot trap channels, staff anti-wizz monitor, multi-tiered auto-mod, 36 granular action log streams, and modal ticket forms.",
-        btnHeroInvite: "Add HaruMod to Server",
-        btnTos: "Terms of Service",
-        btnPrivacy: "Privacy Policy",
-        secTagFeat: "MODULAR ARCHITECTURE",
-        secTitleFeat: "6 Tiers of Security & Management",
-        secDescFeat: "All filters run in zero-latency In-Memory RAM Cache.",
-        f1_title: "Honeypot & Anti-Nuke",
-        f1_desc: "Set up bait channels that auto-punish (Ban/Kick/Mute) and purge messages instantly. Monitor staff actions to lock down the server if abnormal bulk actions occur.",
-        f2_title: "Multi-tier Auto-Mod",
-        f2_desc: "Block bad words (bypassing obfuscation), Discord invite links, malicious phishing links, excessive caps, and dangerous executable file attachments (.exe, .bat).",
-        f3_title: "36 Granular Action Logs",
-        f3_desc: "Smart multi-stream routing across 6 distinct channels: mod_log, message_log, member_log, join_leave_log, voice_log, server_log with text transcripts on purge.",
-        f4_title: "Case Management & Sanctions",
-        f4_desc: "Auto-increment Case IDs, warn, timeout, permanent mute, hardmute (strips all roles and restores them), kick, ban, tempban, softban, and customizable user DMs.",
-        f5_title: "Ticket Panels & Modal Forms",
-        f5_desc: "Create interactive 1-on-1 private ticket panels with HTML/TXT transcripts on close. Support staff application forms and surveys via Discord Modals.",
-        f6_title: "Smart Roles & Temp Voice",
-        f6_desc: "Interactive button/dropdown role panels, RolePersist (restores roles on rejoin), Joinable ranks, and dynamic Join-to-Create voice channels that auto-delete when empty.",
-        secTagCmds: "HYBRID COMMAND ARCHITECTURE",
-        secTitleCmds: "Parallel Support for Prefix h? & Slash /",
-        secDescCmds: "Unified execution logic across PC and Mobile Discord clients.",
-        catAll: "All",
-        catSec: "Security &amp; Anti-Raid",
-        catMod: "Moderation &amp; Sanctions",
-        catLogs: "Audit Logs",
-        catUtil: "Config &amp; Utilities",
-        dirEyebrow: "SECURITY &amp; MODERATION COMMANDS",
-        dirTitle: "HaruMod Command Directory",
-        dirDesc: "All 24+ moderation, anti-raid, honeypot, and automated role management commands for Moderators &amp; Server Owners.",
-        dirListTitle: "Live HaruMod Command Directory",
-        optAll: "All Command Categories",
-        optMod: "Moderation &amp; Sanctions",
-        optDef: "Defense &amp; Anti-Raid",
-        optRoles: "Roles, Captcha &amp; Utilities",
-        optSync: "Sync &amp; Logs",
-        dirPermNote: "Most commands above require <code>Administrator</code> or <code>Manage Server</code> permissions. Type <code>/help</code> in Discord for details.",
-        thCmd: "Prefix / Slash Command",
-        thArgs: "Parameters",
-        thDesc: "Description",
-        thPerms: "Required Permissions",
-        c1: "Ban user from server, supports tempban duration",
-        c2: "Kick user immediately from the server",
-        c3: "Mute/Timeout member via Discord native Timeout API",
-        c4: "Strip all roles and assign Muted quarantine role",
-        c5: "Warn member with ladder punishment (3 warns = auto mute)",
-        c6: "Bulk delete messages with attached text transcript",
-        c7: "Lockdown channel to prevent raids or spam",
-        c8: "Initialize interactive ticket panel with embed and buttons",
-        footerDesc: "Modern, secure, and user-first Discord security bot. Developed by Haruki (haruki_kino)."
+        navPortal: "Portal", navModules: "Defense layers", navCommands: "Commands", btnOpenDash: "Open Dashboard",
+        heroEyebrow: "Discord Bot · Security & Moderation",
+        heroTitle: "Defend your server from raids, spam, and nukes.",
+        heroLead: "Every action is recorded across 36 separated audit streams. Manage Anti-Nuke, Honeypot traps, Ticket V2, Greeting/Goodbye, AutoRespond, and AFK live on the web.",
+        btnWebDash: "Open Web Dashboard", btnInvite: "Invite HaruMod", linkTos: "Terms", linkPriv: "Privacy", linkBack: "Back to Portal",
+        ev1: "Blocked mass channel deletion · 0ms",
+        ev2: "Stopped spam bot inside honeypot trap",
+        ev3: "Exported ticket #0428 transcript",
+        ev4: "Removed phishing link & logged #mod-audit",
+        ev5: "Synced all 36 audit log channels",
+        modTitle: "Six defense layers", modDesc: "Tune each protection threshold per server inside the Web Dashboard.",
+        m1t: "Honeypot & Anti-Nuke", m1d: "Stops mass channel/role deletion or bans in seconds; invisible bait channels catch raid bots automatically.",
+        m2t: "Multi-layer Auto-Mod", m2d: "Filters banned words, rogue invites, phishing links, Caps spam, and dangerous files (.exe, .bat, .scr).",
+        m3t: "36 Action Logs", m3d: "Separates message, voice, role, channel, mod, raid, and join/leave logs with .txt purge exports.",
+        m4t: "Case Manager & Sanctions", m4d: "Automatic Case #ID history for warn, timeout, mute, hardmute, kick, ban, tempban, and softban.",
+        m5t: "Ticket V2 & Modal Forms", m5d: "Categorized ticket panels, staff claiming, Modal application forms, and full HTML/TXT transcripts.",
+        m6t: "Greeting, AutoRespond & AFK", m6d: "Welcome/goodbye cards, keyword auto-responses, AFK 5s ping notices, Smart Roles, and Temp-Voice.",
+        cmdTitle: "HaruMod command catalog", cmdDesc: "Dual support for <span class=\"mono\">h?</span> prefix and <span class=\"mono\">/</span> Slash Commands.",
+        catAll: "All", catMod: "Sanctions", catDef: "Defense", catRoles: "Roles & Utils", catSync: "Sync & Logs",
+        searchPh: "Search commands (e.g. /ban, /honeypot, /ticket)...", copy: "Copy", copied: "Copied", empty: "No matching commands found."
       }
     };
 
-    function setHaruModLanguage(lang) {
-      const activeLang = (lang === "en") ? "en" : "vi";
-      const isEn = activeLang === "en";
-      localStorage.setItem("haruki_lang", activeLang);
-      localStorage.setItem("haruki_dash_lang", activeLang);
-      document.documentElement.lang = activeLang;
+    let lang = "vi";
+    let activeCat = "all";
 
-      const viBtn = document.getElementById("mod-lang-vi");
-      const enBtn = document.getElementById("mod-lang-en");
-      if (viBtn && enBtn) {
-        if (activeLang === "vi") {
-          viBtn.classList.add("active");
-          enBtn.classList.remove("active");
-        } else {
-          enBtn.classList.add("active");
-          viBtn.classList.remove("active");
-        }
-      }
+    function toggleDrawer() {
+      const d = document.getElementById("mobile-drawer");
+      const open = d.classList.toggle("open");
+      document.getElementById("ico-bars").style.display = open ? "none" : "block";
+      document.getElementById("ico-close").style.display = open ? "block" : "none";
+    }
 
-      const dict = HARUMOD_I18N[activeLang];
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.innerHTML = dict[key];
-        }
+    function setLang(l) {
+      lang = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", lang);
+      localStorage.setItem("haruki_dash_lang", lang);
+      document.documentElement.lang = lang;
+      document.getElementById("lang-vi").classList.toggle("active", lang === "vi");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (DICT[lang][k]) el.innerHTML = DICT[lang][k];
       });
+      document.getElementById("cmd-search").placeholder = DICT[lang].searchPh;
+      renderCmds();
+    }
 
-      const s1 = document.getElementById("mod-cmd-search");
-      if (s1) {
-        s1.placeholder = isEn
-          ? "Search command, argument or feature (e.g. ban, mute, antiraid)..."
-          : "Tìm tên lệnh, tham số hoặc chức năng (vd: ban, mute, antiraid)...";
-      }
-      const s2 = document.getElementById("mod-cmd-search-live");
-      if (s2) {
-        s2.placeholder = isEn
-          ? "Search commands (e.g. /ban, /honeypot, /automod, /botnick)..."
-          : "Tìm kiếm lệnh (vd: /ban, /honeypot, /automod, /botnick)...";
-      }
-
-      document.querySelectorAll("#mod-command-list .command-description").forEach(el => {
-        const text = isEn ? el.getAttribute("data-en") : el.getAttribute("data-vi");
-        if (text) el.textContent = text;
+    function setCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".cmd-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-cat") === cat);
       });
+      renderCmds();
+    }
 
-      if (typeof renderHaruModCommands === "function") renderHaruModCommands();
-      if (typeof window.filterModLiveCommands === "function") window.filterModLiveCommands();
+    function copyCmd(text, btn) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = DICT[lang].copied;
+        btn.classList.add("done");
+        setTimeout(() => {
+          btn.textContent = DICT[lang].copy;
+          btn.classList.remove("done");
+        }, 1400);
+      });
+    }
+
+    function renderCmds() {
+      const q = (document.getElementById("cmd-search").value || "").trim().toLowerCase();
+      const rows = COMMANDS.filter((c) => {
+        const okCat = activeCat === "all" || c.cat === activeCat;
+        const d = lang === "en" ? c.en : c.vi;
+        const okQ = !q || c.cmd.toLowerCase().includes(q) || d.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      document.getElementById("cmd-count").textContent = rows.length + (lang === "en" ? " commands" : " lệnh");
+      const tbody = document.getElementById("cmd-tbody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:34px;">${DICT[lang].empty}</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map((c) => {
+        const d = lang === "en" ? c.en : c.vi;
+        const cls = c.perm === "ALL" ? "perm-badge all" : "perm-badge";
+        return `<tr>
+          <td class="cmd">${c.cmd}</td>
+          <td class="desc">${d}</td>
+          <td class="perm"><span class="${cls}">${c.perm}</span></td>
+          <td class="act"><button type="button" class="copy-btn" onclick="copyCmd('${c.cmd}', this)">${DICT[lang].copy}</button></td>
+        </tr>`;
+      }).join("");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "en";
-      setHaruModLanguage(saved);
+      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
     });
-  
-    // HaruMod Mobile Drawer Toggle
-    function toggleHaruModMobileMenu() {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (!drawer || !btn) return;
-      const isOpen = drawer.classList.toggle("open");
-      const bars = btn.querySelector(".hamburger-bars-icon");
-      const close = btn.querySelector(".hamburger-close-icon");
-      if (bars && close) {
-        bars.style.display = isOpen ? "none" : "block";
-        close.style.display = isOpen ? "block" : "none";
-      }
-    }
-    document.addEventListener("click", function(e) {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (drawer && drawer.classList.contains("open")) {
-        if (!drawer.contains(e.target) && !btn.contains(e.target)) {
-          toggleHaruModMobileMenu();
-        }
-      }
-    });
-
-</script>
-
-  <!-- Interactive 60fps Starfield Constellation Canvas -->
-  <script>
-    // High-Performance Ambient Cyber Sparks (Batched 1-call draw, 60-120fps Zero Lag)
-    const canvas = document.getElementById("cyber-canvas");
-    if (canvas) {
-      const ctx = canvas.getContext("2d", { alpha: true });
-      let particles = [];
-      let width = window.innerWidth;
-      let height = window.innerHeight;
-      let isVisible = true;
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        initParticles();
-      }
-
-      function initParticles() {
-        particles = [];
-        const count = Math.min(Math.floor((width * height) / 45000), 22);
-        for (let i = 0; i < count; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.3,
-            vy: (Math.random() - 0.5) * 0.3,
-            radius: Math.random() * 1.5 + 1,
-            color: "rgba(16, 185, 129, ",
-            alpha: Math.random() * 0.45 + 0.2
-          });
-        }
-      }
-
-      window.addEventListener("resize", resize, { passive: true });
-      resize();
-
-      let isScrolling = false;
-      let scrollTimer = null;
-      window.addEventListener("scroll", function() {
-        isScrolling = true;
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(function() { isScrolling = false; }, 90);
-      }, { passive: true });
-
-      function animate() {
-        if (!isVisible || isScrolling) {
-          requestAnimationFrame(animate);
-          return;
-        }
-
-        ctx.clearRect(0, 0, width, height);
-
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx = -p.vx;
-          if (p.y < 0 || p.y > height) p.vy = -p.vy;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color + p.alpha + ")";
-          ctx.fill();
-        }
-
-        // Batch all lines into ONE GPU stroke call (O(1) draw call)
-        ctx.beginPath();
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-            if (dx * dx + dy * dy < 6400) { // 80px distance
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-            }
-          }
-        }
-        ctx.strokeStyle = "rgba(16, 185, 129, 0.11)";
-        ctx.lineWidth = 0.65;
-        ctx.stroke();
-
-        requestAnimationFrame(animate);
-      }
-
-      document.addEventListener("visibilitychange", function() {
-        isVisible = !document.hidden;
-      });
-
-      requestAnimationFrame(animate);
-    }
-  
-    // HaruMod Mobile Drawer Toggle
-    function toggleHaruModMobileMenu() {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (!drawer || !btn) return;
-      const isOpen = drawer.classList.toggle("open");
-      const bars = btn.querySelector(".hamburger-bars-icon");
-      const close = btn.querySelector(".hamburger-close-icon");
-      if (bars && close) {
-        bars.style.display = isOpen ? "none" : "block";
-        close.style.display = isOpen ? "block" : "none";
-      }
-    }
-    document.addEventListener("click", function(e) {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (drawer && drawer.classList.contains("open")) {
-        if (!drawer.contains(e.target) && !btn.contains(e.target)) {
-          toggleHaruModMobileMenu();
-        }
-      }
-    });
-
-</script>
-
-  <!-- Smooth Anchor Scrolling with Navbar Offset -->
-  <script>
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (!targetId || targetId === '#' || targetId === '#home') return;
-        const targetEl = document.querySelector(targetId);
-        if (targetEl) {
-          e.preventDefault();
-          const nav = document.querySelector('.navbar');
-          const navHeight = nav ? nav.offsetHeight : 72;
-          const elementPosition = targetEl.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - (navHeight + 25);
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      });
-    });
-  
-    // HaruMod Mobile Drawer Toggle
-    function toggleHaruModMobileMenu() {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (!drawer || !btn) return;
-      const isOpen = drawer.classList.toggle("open");
-      const bars = btn.querySelector(".hamburger-bars-icon");
-      const close = btn.querySelector(".hamburger-close-icon");
-      if (bars && close) {
-        bars.style.display = isOpen ? "none" : "block";
-        close.style.display = isOpen ? "block" : "none";
-      }
-    }
-    document.addEventListener("click", function(e) {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (drawer && drawer.classList.contains("open")) {
-        if (!drawer.contains(e.target) && !btn.contains(e.target)) {
-          toggleHaruModMobileMenu();
-        }
-      }
-    });
-
-</script>
-
-
-  <!-- Ambient Spotlight & Explosive Cyber Sparks System -->
-  <div id="cyber-spotlight"></div>
-  <script>
-    
-
-    
-  // Luxurious Neon Cyan Expanding Wave Ripple Effect on Click
-  
-
-    function toggleHaruModMobileMenu() {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (!drawer || !btn) return;
-      const isOpen = drawer.classList.toggle("open");
-      const bars = btn.querySelector(".hamburger-bars-icon");
-      const close = btn.querySelector(".hamburger-close-icon");
-      if (bars && close) {
-        bars.style.display = isOpen ? "none" : "block";
-        close.style.display = isOpen ? "block" : "none";
-      }
-    }
-    document.addEventListener("click", function(e) {
-      const drawer = document.getElementById("mod-mobile-drawer");
-      const btn = document.getElementById("mod-mobile-menu-btn");
-      if (drawer && drawer.classList.contains("open")) {
-        if (!drawer.contains(e.target) && !btn.contains(e.target)) {
-          toggleHaruModMobileMenu();
-        }
-      }
-    });
-
-</script>
-
-
-<script>
-const HARUMOD_COMMANDS_DATA = [
-  // Security & Anti-Raid
-  { cat: "security", cmd: "h?antiraid", slash: "/antiraid", args: "[on/off] [threshold]", descVi: "Kích hoạt lá chắn khẩn cấp tự động khóa cổng vào khi phát hiện raid bot", descEn: "Emergency anti-raid lockdown defense shield", perm: "Admin", permType: "admin" },
-  { cat: "security", cmd: "h?antispam", slash: "/antispam", args: "[on/off] [max_msgs]", descVi: "Phát hiện spam liên tục, tự động xóa tin nhắn rác và timeout người gửi", descEn: "Auto spam detection, message deletion & timeout", perm: "Admin", permType: "admin" },
-  { cat: "security", cmd: "h?antilink", slash: "/antilink", args: "[on/off] [allow_roles]", descVi: "Tự động chặn và xóa liên kết mời Discord lạ, link scam và phishing", descEn: "Block unauthorized Discord invites and phishing URLs", perm: "Admin", permType: "admin" },
-  { cat: "security", cmd: "h?honeypot", slash: "/honeypot", args: "setup [#channel]", descVi: "Tạo kênh bẫy Honeypot tàng hình; bot/spammer nhắn vào sẽ bị ban vĩnh viễn ngay lập tức", descEn: "Invisible honeypot trap to auto-ban selfbots instantly", perm: "Admin", permType: "admin" },
-  { cat: "security", cmd: "h?lock", slash: "/lock", args: "[#channel] [reason]", descVi: "Khóa quyền gửi tin nhắn trong kênh để kiểm soát tình hình khẩn cấp", descEn: "Lock channel to prevent unauthorized member messages", perm: "Manage Channels", permType: "mod" },
-  { cat: "security", cmd: "h?unlock", slash: "/unlock", args: "[#channel]", descVi: "Mở khóa lại quyền trò chuyện bình thường cho thành viên", descEn: "Unlock channel to restore normal permissions", perm: "Manage Channels", permType: "mod" },
-  
-  // Moderation & Sanctions
-  { cat: "moderation", cmd: "h?ban", slash: "/ban", args: "@user [duration] [reason]", descVi: "Ban thành viên khỏi máy chủ, hỗ trợ tempban và xóa sạch tin nhắn gần nhất", descEn: "Ban user with tempban duration & purge history", perm: "Ban Members", permType: "admin" },
-  { cat: "moderation", cmd: "h?unban", slash: "/unban", args: "userId [reason]", descVi: "Gỡ lệnh cấm tham gia theo User ID", descEn: "Unban user by Discord User ID", perm: "Ban Members", permType: "admin" },
-  { cat: "moderation", cmd: "h?kick", slash: "/kick", args: "@user [reason]", descVi: "Trục xuất thành viên ngay lập tức khỏi máy chủ", descEn: "Kick member immediately from the guild", perm: "Kick Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?mute", slash: "/timeout", args: "@user [duration] [reason]", descVi: "Timeout/Mute thành viên thông qua Discord Timeout API (1m đến 28d)", descEn: "Timeout member via Discord native Timeout API", perm: "Moderate Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?unmute", slash: "/untimeout", args: "@user", descVi: "Gỡ timeout trước hạn cho thành viên", descEn: "Remove timeout before expiration", perm: "Moderate Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?hardmute", slash: "/hardmute", args: "@user [reason]", descVi: "Cách ly hoàn toàn: tước toàn bộ role và gán vai trò Muted cách ly", descEn: "Quarantine member, strip all roles and apply Muted role", perm: "Manage Roles", permType: "admin" },
-  { cat: "moderation", cmd: "h?warn", slash: "/warn", args: "@user [reason]", descVi: "Cảnh cáo vi phạm theo thang điểm (3 cảnh cáo = tự động Mute 1 giờ)", descEn: "Warn member with ladder punishment (3 warns = auto mute)", perm: "Moderate Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?warnings", slash: "/warnings", args: "@user", descVi: "Xem lịch sử vi phạm và tổng số lần bị cảnh cáo của thành viên", descEn: "View user infraction history and warning points", perm: "Moderate Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?clearwarn", slash: "/clearwarn", args: "@user [warn_id]", descVi: "Xóa cảnh cáo vi phạm khỏi hồ sơ kỷ luật", descEn: "Clear infractions or specific warning ID", perm: "Moderate Members", permType: "mod" },
-  { cat: "moderation", cmd: "h?purge", slash: "/purge", args: "[1-100] [@user]", descVi: "Xóa tin nhắn hàng loạt theo số lượng hoặc lọc theo người gửi kèm file log", descEn: "Bulk delete messages with attached text transcript", perm: "Manage Messages", permType: "mod" },
-  { cat: "moderation", cmd: "h?slowmode", slash: "/slowmode", args: "[seconds: 0-21600]", descVi: "Đặt thời gian giãn cách tin nhắn giữa mỗi lần gửi trong kênh", descEn: "Set channel slowmode cooldown between messages", perm: "Manage Channels", permType: "mod" },
-
-  // Audit Logs & Monitoring
-  { cat: "logs", cmd: "h?setlogs", slash: "/setlogs", args: "[#channel]", descVi: "Cấu hình kênh ghi nhận 36 luồng sự kiện Audit Logs thời gian thực", descEn: "Configure destination channel for 36 action audit logs", perm: "Administrator", permType: "admin" },
-  { cat: "logs", cmd: "h?logevents", slash: "/logevents", args: "[all / category]", descVi: "Tùy biến bật/tắt từng nhóm log: Xóa tin, Sửa tin, Đổi Role, Voice, Tham gia", descEn: "Toggle specific audit log streams (Voice, Roles, Messages)", perm: "Administrator", permType: "admin" },
-
-  // Setup & Utility
-  { cat: "utility", cmd: "h?ticket", slash: "/ticket", args: "setup [#channel]", descVi: "Tạo bảng Ticket tương tác với nút bấm hỗ trợ giải đáp thắc mắc", descEn: "Initialize interactive ticket panel with buttons", perm: "Administrator", permType: "admin" },
-  { cat: "utility", cmd: "h?prefix", slash: "/prefix", args: "[new_prefix]", descVi: "Thay đổi tiền tố gọi bot theo ý muốn của server", descEn: "Change custom text command prefix", perm: "Administrator", permType: "admin" },
-  { cat: "utility", cmd: "h?settings", slash: "/settings", args: "", descVi: "Xem bảng tổng hợp toàn bộ trạng thái tính năng bảo vệ của server", descEn: "View overview of all active guild security settings", perm: "Administrator", permType: "admin" },
-  { cat: "utility", cmd: "h?ping", slash: "/ping", args: "", descVi: "Kiểm tra độ trễ mạng và WebSocket heartbeat", descEn: "Check bot latency and gateway heartbeat", perm: "Everyone", permType: "user" }
-];
-
-let currentModCmdCat = "all";
-
-function renderHaruModCommands() {
-  const container = document.getElementById("mod-cmd-list-container");
-  if (!container) return;
-
-  const searchInput = document.getElementById("mod-cmd-search");
-  const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-  const isEn = (document.documentElement.lang === "en");
-
-  const filtered = HARUMOD_COMMANDS_DATA.filter(item => {
-    const matchCat = (currentModCmdCat === "all" || item.cat === currentModCmdCat);
-    const desc = isEn ? item.descEn.toLowerCase() : item.descVi.toLowerCase();
-    const matchQuery = !query || item.cmd.toLowerCase().includes(query) || item.slash.toLowerCase().includes(query) || desc.includes(query) || item.args.toLowerCase().includes(query);
-    return matchCat && matchQuery;
-  });
-
-  const countEl = document.getElementById("mod-cmd-count");
-  if (countEl && currentModCmdCat === "all") countEl.innerText = filtered.length;
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div style="text-align:center;padding:40px;color:#94a3b8;font-size:14px;">${isEn ? "No moderation commands matching your query." : "Không tìm thấy lệnh quản trị nào phù hợp."}</div>`;
-    return;
-  }
-
-  container.innerHTML = filtered.map(item => {
-    const desc = isEn ? item.descEn : item.descVi;
-    return `
-      <div class="mod-cmd-row">
-        <div class="mod-cmd-info">
-          <span class="code-badge" style="font-size:13.5px;padding:6px 12px;">${item.cmd} / ${item.slash}</span>
-          <code style="color:#94a3b8;font-size:12.5px;background:rgba(255,255,255,0.04);padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);">${item.args}</code>
-          <span style="color:#e2e8f0;font-size:13.5px;font-weight:500;">${desc}</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="mod-perm-badge mod-perm-${item.permType}">${item.perm}</span>
-          <button type="button" onclick="copyModCmd('${item.cmd}', this)" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:#94a3b8;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap;transition:all 0.2s ease;">
-            ${isEn ? "Copy" : "Sao chép"}
-          </button>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-function filterModCmdCat(cat, btn) {
-  currentModCmdCat = cat;
-  document.querySelectorAll("#mod-cmd-tabs .mod-cat-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  renderHaruModCommands();
-}
-
-function copyModCmd(cmd, btn) {
-  navigator.clipboard.writeText(cmd).then(() => {
-    const orig = btn.innerText;
-    btn.innerText = "✓ Copied!";
-    btn.style.color = "#10b981";
-    btn.style.borderColor = "#10b981";
-    setTimeout(() => {
-      btn.innerText = orig;
-      btn.style.color = "";
-      btn.style.borderColor = "";
-    }, 1500);
-  });
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  renderHaruModCommands();
-  const searchInput = document.getElementById("mod-cmd-search");
-  if (searchInput) searchInput.addEventListener("input", renderHaruModCommands);
-});
-
-// Re-render when language switches
-const origModLang = window.setAppLanguage;
-window.setAppLanguage = function(lang) {
-  if (typeof origModLang === "function") origModLang(lang);
-  renderHaruModCommands();
-};
-</script>
-
-
-  <!-- High-Performance Neon Wave Ripple on Click (GPU Composited) -->
-  <script>
-    (function() {
-      let lastClickTime = 0;
-      window.addEventListener("click", function(e) {
-        const now = performance.now();
-        if (now - lastClickTime < 50) return;
-        lastClickTime = now;
-
-        const wave = document.createElement("div");
-        wave.className = "neon-click-wave";
-        wave.style.left = e.clientX + "px";
-        wave.style.top = e.clientY + "px";
-        document.body.appendChild(wave);
-
-        wave.addEventListener("animationend", function() {
-          wave.remove();
-        }, { once: true });
-      }, { passive: true });
-    })();
   </script>
-
-
-  <!-- IntersectionObserver: Tới đâu mới tải và hiển thị tới đó (Zero Lag Scroll Reveal) -->
-  <script>
-    (function() {
-      const revealItems = document.querySelectorAll(".scroll-reveal");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-revealed");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, {
-          root: null,
-          rootMargin: "0px 0px -40px 0px",
-          threshold: 0.05
-        });
-        revealItems.forEach(el => observer.observe(el));
-      } else {
-        revealItems.forEach(el => el.classList.add("is-revealed"));
-      }
-    })();
-  </script>
-
-  <script src="./pwa-app.js?v=5" defer></script>
 </body>
 </html>
