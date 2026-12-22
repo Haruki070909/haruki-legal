@@ -2397,10 +2397,14 @@
       }
 
       function startOAuth() {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        const oauthState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
         try {
           sessionStorage.setItem("haru_oauth_return_to", "./harubot-dashboard.html");
+          sessionStorage.setItem("haru_oauth_state", oauthState);
         } catch (_) {}
-        const url = `https://discord.com/api/oauth2/authorize?client_id=${encodeURIComponent(CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify%20guilds`;
+        const url = `https://discord.com/api/oauth2/authorize?client_id=${encodeURIComponent(CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify%20guilds&state=${encodeURIComponent(oauthState)}`;
         window.location.href = url;
       }
 

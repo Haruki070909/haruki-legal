@@ -2093,9 +2093,15 @@
     }
 
     function loginWithDiscord() {
-      try { sessionStorage.setItem("haru_oauth_return_to", "./fishing.html"); } catch (_) {}
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      const oauthState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      try {
+        sessionStorage.setItem("haru_oauth_return_to", "./fishing.html");
+        sessionStorage.setItem("haru_oauth_state", oauthState);
+      } catch (_) {}
       const scope = encodeURIComponent("identify guilds");
-      const url = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=${scope}`;
+      const url = `https://discord.com/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=${scope}&state=${encodeURIComponent(oauthState)}`;
       window.location.href = url;
     }
 
@@ -2273,6 +2279,16 @@
       if (window.location.hash && window.location.hash.includes("access_token=")) {
         const hp = new URLSearchParams(window.location.hash.substring(1));
         const htok = hp.get("access_token");
+        let expectedState = null;
+        try {
+          expectedState = sessionStorage.getItem("haru_oauth_state");
+          sessionStorage.removeItem("haru_oauth_state");
+        } catch (_) {}
+        if (expectedState && hp.get("state") !== expectedState) {
+          window.history.replaceState(null, "", window.location.pathname);
+          render();
+          return;
+        }
         if (htok) {
           localStorage.setItem("discord_access_token", htok);
           APP.token = htok;

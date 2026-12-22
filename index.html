@@ -1320,7 +1320,12 @@
       } else {
         deco.style.display = "none";
       }
-      document.getElementById("discord-name-heading").innerHTML = `${u.global_name || u.username} (<span>@${u.username}</span>)`;
+      const nameEl = document.getElementById("discord-name-heading");
+      nameEl.textContent = (u.global_name || u.username || "Haruki") + " (";
+      const handleSpan = document.createElement("span");
+      handleSpan.textContent = "@" + (u.username || "haruki_kino");
+      nameEl.appendChild(handleSpan);
+      nameEl.appendChild(document.createTextNode(")"));
       const st = d.discord_status || "offline";
       const map = currentLang === "vi"
         ? { online: "Discord: Trực tuyến", idle: "Discord: Treo máy", dnd: "Discord: Không làm phiền", offline: "Discord: Ngoại tuyến" }
@@ -1421,6 +1426,6 @@
       });
     });
   </script>
-  <script src="./pwa-app.js?v=5" defer></script>
+  <script src="./pwa-app.js?v=6" defer></script>
 </body>
 </html>

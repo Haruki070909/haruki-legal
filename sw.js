@@ -1,23 +1,23 @@
-const CACHE_NAME = "haru-ecosystem-v67";
+const CACHE_NAME = "haru-ecosystem-v22";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
   "./harubot.html",
+  "./harubot-dashboard.html",
   "./fishing.html",
   "./fishing-pixel-icons.js?v=2",
   "./fishing-stage-engine.js?v=2",
   "./fishing-minigame.js?v=6",
   "./harumod.html",
   "./dashboard.html",
+  "./hablox/index.html",
+  "./hablox/hablox-logo.svg",
+  "./haquiz/index.html",
+  "./haquiz/haquiz-logo.png?v=2",
   "./shared.css",
-  "./index-D1Nckd2P.js",
-  "./index-Vs_wrV2D.css",
   "./manifest.webmanifest",
   "./fishing-manifest.webmanifest",
   "./pwa-app.js?v=6",
-  "./haru-ecosystem-avatar.jpg",
-  "./haru-ecosystem-logo.png",
-  "./haru-ecosystem-og.jpg",
   "./haru-avatar.webp",
   "./harumod-avatar.png",
   "./icons/haru-app-icon-192.png",
@@ -92,7 +92,6 @@ function updateCacheInBackground(request) {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (!req || req.method !== "GET") return;
-  if (req.headers.has("range") || req.destination === "video" || req.destination === "audio") return;
 
   let reqUrl;
   try {
