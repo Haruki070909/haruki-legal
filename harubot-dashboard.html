@@ -1054,6 +1054,98 @@
       border: 1px solid rgba(245, 158, 11, 0.28); color: #fde68a; font-size: 0.81rem; line-height: 1.48;
     }
     .sync-notice code { font-family: var(--font-mono); font-size: 0.76rem; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 5px; color: #fff; }
+    
+    /* ================= CUSTOM NATIVE-FREE CONTROLS ================= */
+    * { scrollbar-width: thin; scrollbar-color: #24324a transparent; }
+    *::-webkit-scrollbar { width: 6px; height: 6px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb { background: #24324a; border-radius: 999px; }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.6); }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+    input, textarea, button { -webkit-appearance: none; appearance: none; }
+
+    select.select {
+      position: absolute !important; opacity: 0 !important; pointer-events: none !important;
+      width: 0 !important; height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important;
+    }
+
+    .hs-wrap { position: relative; width: 100%; }
+    .hs-trigger {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 9px 12px; font-size: 0.85rem; color: var(--text); cursor: pointer; text-align: left;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .hs-trigger:hover { border-color: rgba(56, 189, 248, 0.34); background: #0c1426; }
+    .hs-wrap.open .hs-trigger, .hs-trigger:focus-visible {
+      outline: none; border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      background: #0d1629;
+    }
+    .hs-trigger-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .hs-trigger-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hs-trigger-label.is-empty { color: var(--muted); }
+    .hs-chevron {
+      width: 15px; height: 15px; color: var(--muted); flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.16s ease;
+    }
+    .hs-wrap.open .hs-chevron { transform: rotate(180deg); color: var(--cyan); }
+
+    .hs-menu {
+      display: none; position: fixed; z-index: 220;
+      background: rgba(9, 14, 26, 0.98);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 12px; padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255,255,255,0.03) inset;
+    }
+    .hs-menu.open { display: flex; flex-direction: column; gap: 4px; animation: hsPop 0.14s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes hsPop { from { opacity: 0; transform: translateY(-4px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .hs-search-wrap { position: relative; padding: 2px 2px 4px; border-bottom: 1px solid var(--border); margin-bottom: 2px; }
+    .hs-search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-56%); width: 13px; height: 13px; color: var(--muted); pointer-events: none; }
+    .hs-search {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px 6px 29px; font-size: 0.79rem; color: var(--text); outline: none;
+    }
+    .hs-search:focus { border-color: var(--cyan); }
+    .hs-list { overflow-y: auto; max-height: 248px; display: flex; flex-direction: column; gap: 2px; padding-right: 2px; }
+    .hs-opt {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; border: 0; background: transparent;
+      color: var(--text-2); font-size: 0.82rem; font-weight: 500; cursor: pointer; text-align: left;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .hs-opt:hover:not(:disabled) { background: rgba(56, 189, 248, 0.12); color: #fff; }
+    .hs-opt.selected { background: rgba(56, 189, 248, 0.16); color: var(--cyan); font-weight: 600; }
+    .hs-opt:disabled { opacity: 0.42; cursor: not-allowed; }
+    .hs-opt-main { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .hs-opt-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hs-opt-meta { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); flex-shrink: 0; }
+    .hs-opt-check { width: 14px; height: 14px; color: var(--cyan); flex-shrink: 0; }
+    .hs-empty { padding: 14px 10px; text-align: center; font-size: 0.78rem; color: var(--muted); }
+
+    .hs-prefix { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--muted); }
+    .hs-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,0.08); }
+
+    .lang-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 34px; height: 24px; padding: 0 7px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .lang-badge.vi { background: rgba(244, 63, 94, 0.13); border-color: rgba(244, 63, 94, 0.36); color: #fda4af; }
+    .lang-badge.en { background: rgba(99, 102, 241, 0.15); border-color: rgba(129, 140, 248, 0.38); color: #c7d2fe; }
+    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+    .status-dot.idle { background: var(--muted); }
+    .status-dot.paused { background: var(--amber); }
+    .status-dot.playing { background: var(--cyan); box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); }
+    .acs-crest { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: -3px; }
+
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -1148,7 +1240,7 @@
   <section class="entrance" id="stage-entrance">
     <div class="entrance-wrap">
       <div>
-        <div class="entrance-kicker">✦ HARU ECOSYSTEM · LIVE SYNC</div>
+        <div class="entrance-kicker"><svg class="ico-svg sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg> HARU ECOSYSTEM · LIVE SYNC</div>
         <h1 data-i18n-html="heroTitle">Điều khiển <span>HaruBot</span> mượt mà như ứng dụng thật.</h1>
         <p class="lead" data-i18n="heroLead">Tùy chỉnh prefix, ngôn ngữ, thông báo Level, gán Role thưởng Level &amp; Ascension (ACS 1–20), điều khiển nhạc 48kHz Studio FX, Radio 24/7, Nối từ, TTS &amp; AFK Voice — đồng bộ trực tiếp theo từng máy chủ Discord.</p>
         <div class="entrance-cta">
@@ -1343,11 +1435,11 @@
             <label data-i18n="genLangLabel">Ngôn ngữ phản hồi của bot</label>
             <div class="lang-cards">
               <div class="lang-card" data-bot-lang="vi" role="button" tabindex="0">
-                <span style="font-size:1.35rem;">🇻🇳</span>
+                <span class="lang-badge vi">VI</span>
                 <div><strong>Tiếng Việt</strong><small>Mặc định cho cộng đồng Việt Nam</small></div>
               </div>
               <div class="lang-card" data-bot-lang="en" role="button" tabindex="0">
-                <span style="font-size:1.35rem;">🇬🇧</span>
+                <span class="lang-badge en">EN</span>
                 <div><strong>English</strong><small>International server responses</small></div>
               </div>
             </div>
@@ -1406,7 +1498,7 @@
           <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
               <strong style="font-size:0.86rem;" data-i18n="xpRatesTitle">Tốc độ nhận XP (Chat &amp; Voice)</strong>
-              <span class="badge badge-amber" id="xp-premium-badge">★ Premium</span>
+              <span class="badge badge-amber" id="xp-premium-badge"><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11Z"/><path d="M4 21h16"/></svg> Premium</span>
             </div>
             <div class="three-col">
               <div class="field"><label for="xp-msg-min" data-i18n="xpMsgMin">Chat XP tối thiểu</label><input class="input num" id="xp-msg-min" type="number" min="1" max="200" /></div>
@@ -1557,7 +1649,7 @@
                 <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg> Radio 24/7 (Top 50 VN)</h3>
                 <p class="panel-desc" data-i18n="radioDesc">Tự động phát playlist Spotify Top 50 Việt Nam 24/7.</p>
               </div>
-              <span class="badge badge-amber">★ Premium</span>
+              <span class="badge badge-amber"><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11Z"/><path d="M4 21h16"/></svg> Premium</span>
             </div>
             <div class="switch-row">
               <div>
@@ -1606,8 +1698,8 @@
             <div class="field">
               <label for="wc-mode" data-i18n="wcModeLabel">Chế độ chơi</label>
               <select class="select" id="wc-mode">
-                <option value="vi">🇻🇳 Nối từ Tiếng Việt</option>
-                <option value="en">🇬🇧 English Wordchain</option>
+                <option value="vi">Nối từ Tiếng Việt</option>
+                <option value="en">English Wordchain</option>
                 <option value="vua">Vua Tiếng Việt</option>
               </select>
             </div>
@@ -1659,7 +1751,7 @@
                 <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> AFK Voice 24/7</h3>
                 <p class="panel-desc" data-i18n="afkDesc">Giữ bot luôn túc trực trong kênh voice kể cả khi server trống.</p>
               </div>
-              <span class="badge badge-amber">★ Premium</span>
+              <span class="badge badge-amber"><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11Z"/><path d="M4 21h16"/></svg> Premium</span>
             </div>
             <div class="field">
               <label for="afk-channel" data-i18n="afkChannelLabel">Kênh voice treo AFK 24/7</label>
@@ -1701,7 +1793,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg> <span data-i18n="statusTitle">Kênh trạng thái (📡・Haru Bot Status)</span></h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg> <span data-i18n="statusTitle">Kênh trạng thái (Haru Bot Status)</span></h3>
                 <p class="panel-desc" data-i18n="statusDesc">Hiển thị ping, uptime và tình trạng hoạt động trên danh sách kênh voice.</p>
               </div>
             </div>
@@ -1740,6 +1832,13 @@
         play: _s('<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>', 'sm'),
         pause: _s('<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>', 'sm'),
         refresh: _s('<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>', 'sm'),
+        hash: _s('<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>', 'sm'),
+        chevron: '<svg class="hs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+        check: '<svg class="hs-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+        search: '<svg class="hs-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        lock: _s('<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', 'sm'),
+        crown: _s('<path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11Z"/><path d="M4 21h16"/>', 'sm'),
+        star: _s('<path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/>', 'sm'),
       };
       const FX_META = {
         off: { shortVi: "Tắt hiệu ứng", shortEn: "Clean Off", descVi: "Âm gốc 48kHz chuẩn", descEn: "Original 48kHz audio" },
@@ -2024,34 +2123,41 @@
       };
 
       const DEMO_ASCENSION_CATALOG = [
-        { tier: 1, name: "Lục Băng Quang", title: "Sơ Ngộ", icon: "🌿", color: "#10b981" },
-        { tier: 2, name: "Lam Ngọc Cơ Khí", title: "Dũng Sĩ", icon: "💎", color: "#06b6d4" },
-        { tier: 3, name: "Thạch Anh Tinh Tú", title: "Chiến Binh", icon: "🔮", color: "#8b5cf6" },
-        { tier: 4, name: "Cực Quang Hoàng Kim", title: "Tinh Anh", icon: "👑", color: "#f59e0b" },
-        { tier: 5, name: "Thần Sứ Seraphim", title: "Huyền Thoại", icon: "🌌", color: "#ec4899" },
-        { tier: 6, name: "Nhật Thực Tôn Chủ", title: "Lôi Thần", icon: "⚡", color: "#eab308" },
-        { tier: 7, name: "Thời Không Chronos", title: "Chúa Tể Thời Gian", icon: "⏳", color: "#ef4444" },
-        { tier: 8, name: "Hư Không Vực Thẳm", title: "U Minh Vương", icon: "🌑", color: "#64748b" },
-        { tier: 9, name: "Valkyrie Hoàng Kim", title: "Bán Thần", icon: "✨", color: "#d946ef" },
-        { tier: 10, name: "Tinh Vân Khởi Nguyên", title: "Tinh Anh Thần Vực", icon: "☄️", color: "#f43f5e" },
-        { tier: 11, name: "Ma Trận Cyber Lục Bảo", title: "Chuyên Viên Ma Trận", icon: "💻", color: "#10b981" },
-        { tier: 12, name: "Phượng Hoàng Hỏa Diệm", title: "Hỏa Thần", icon: "🔥", color: "#ef4444" },
-        { tier: 13, name: "Hàn Băng Thần Long", title: "Băng Long Vương", icon: "🐉", color: "#67e8f9" },
-        { tier: 14, name: "Hào Quang Solaris", title: "Thái Dương Thần", icon: "☀️", color: "#facc15" },
-        { tier: 15, name: "Lăng Kính Tinh Tú", title: "Đại Pháp Sư", icon: "🔮", color: "#a855f7" },
-        { tier: 16, name: "Thiên Sứ Seraph Thần Trị", title: "Tổng Lãnh Thiên Thần", icon: "🪽", color: "#e2e8f0" },
-        { tier: 17, name: "Hư Vô Tinh Cầu Vô Tận", title: "Bất Tử Giả", icon: "♾️", color: "#7c3aed" },
-        { tier: 18, name: "Vương Miện Cực Quang", title: "Đế Vương", icon: "👑", color: "#10b981" },
-        { tier: 19, name: "Kỳ Điểm Thần Thánh Vĩnh Cửu", title: "Chí Cao Vô Thượng", icon: "🔱", color: "#f43f5e" },
-        { tier: 20, name: "Omega Tối Thượng Thần Giới", title: "Thần Giới Tối Cao", icon: "🌟", color: "#ffd700" },
+        { tier: 1, name: "Lục Băng Quang", title: "Sơ Ngộ", color: "#10b981" },
+        { tier: 2, name: "Lam Ngọc Cơ Khí", title: "Dũng Sĩ", color: "#06b6d4" },
+        { tier: 3, name: "Thạch Anh Tinh Tú", title: "Chiến Binh", color: "#8b5cf6" },
+        { tier: 4, name: "Cực Quang Hoàng Kim", title: "Tinh Anh", color: "#f59e0b" },
+        { tier: 5, name: "Thần Sứ Seraphim", title: "Huyền Thoại", color: "#ec4899" },
+        { tier: 6, name: "Nhật Thực Tôn Chủ", title: "Lôi Thần", color: "#eab308" },
+        { tier: 7, name: "Thời Không Chronos", title: "Chúa Tể Thời Gian", color: "#ef4444" },
+        { tier: 8, name: "Hư Không Vực Thẳm", title: "U Minh Vương", color: "#64748b" },
+        { tier: 9, name: "Valkyrie Hoàng Kim", title: "Bán Thần", color: "#d946ef" },
+        { tier: 10, name: "Tinh Vân Khởi Nguyên", title: "Tinh Anh Thần Vực", color: "#f43f5e" },
+        { tier: 11, name: "Ma Trận Cyber Lục Bảo", title: "Chuyên Viên Ma Trận", color: "#10b981" },
+        { tier: 12, name: "Phượng Hoàng Hỏa Diệm", title: "Hỏa Thần", color: "#ef4444" },
+        { tier: 13, name: "Hàn Băng Thần Long", title: "Băng Long Vương", color: "#67e8f9" },
+        { tier: 14, name: "Hào Quang Solaris", title: "Thái Dương Thần", color: "#facc15" },
+        { tier: 15, name: "Lăng Kính Tinh Tú", title: "Đại Pháp Sư", color: "#a855f7" },
+        { tier: 16, name: "Thiên Sứ Seraph Thần Trị", title: "Tổng Lãnh Thiên Thần", color: "#e2e8f0" },
+        { tier: 17, name: "Hư Vô Tinh Cầu Vô Tận", title: "Bất Tử Giả", color: "#7c3aed" },
+        { tier: 18, name: "Vương Miện Cực Quang", title: "Đế Vương", color: "#10b981" },
+        { tier: 19, name: "Kỳ Điểm Thần Thánh Vĩnh Cửu", title: "Chí Cao Vô Thượng", color: "#f43f5e" },
+        { tier: 20, name: "Omega Tối Thượng Thần Giới", title: "Thần Giới Tối Cao", color: "#ffd700" },
       ];
+      function acsCrestSvg(tier, color) {
+        const c = color || "#38bdf8";
+        if (tier >= 18) return `<svg class="acs-crest" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7" stroke="${c}" stroke-width="2" fill="${c}22"/><polygon points="12 6 16 12 12 18 8 12" fill="${c}"/></svg>`;
+        if (tier >= 11) return `<svg class="acs-crest" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12 2 21 12 12 22 3 12" stroke="${c}" stroke-width="2" fill="${c}22"/><circle cx="12" cy="12" r="3.2" fill="${c}"/></svg>`;
+        if (tier >= 5) return `<svg class="acs-crest" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z" stroke="${c}" stroke-width="1.8" fill="${c}26"/></svg>`;
+        return `<svg class="acs-crest" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12 3 20 12 12 21 4 12" stroke="${c}" stroke-width="2" fill="${c}20"/></svg>`;
+      }
 
       function buildDemoGuildData(guildId = "1426554369393954969") {
         return {
           ok: true,
           guild: {
             id: guildId,
-            name: "Garden of Dream ✦ Starlight",
+            name: "Garden of Dream · Starlight",
             icon: "",
             member_count: 1428,
             premium: true,
@@ -2072,9 +2178,9 @@
               { id: "1007", name: "haru-updates", category: "SYSTEM" },
             ],
             voice: [
-              { id: "2001", name: "🎧 Music Lounge", category: "VOICE", members_count: 6 },
-              { id: "2002", name: "🌙 Late Night Chill", category: "VOICE", members_count: 3 },
-              { id: "2003", name: "🎮 Gaming Squad", category: "VOICE", members_count: 0 },
+              { id: "2001", name: "Music Lounge", category: "VOICE", members_count: 6 },
+              { id: "2002", name: "Late Night Chill", category: "VOICE", members_count: 3 },
+              { id: "2003", name: "Gaming Squad", category: "VOICE", members_count: 0 },
             ],
           },
           roles: [
@@ -2111,7 +2217,7 @@
           music: {
             connected: true,
             voice_channel_id: "2001",
-            voice_channel_name: "🎧 Music Lounge",
+            voice_channel_name: "Music Lounge",
             now_playing: {
               title: "Wyw With My Sweetie (Studio Master)",
               requested: "wyw with my sweetie",
@@ -2490,7 +2596,7 @@
       function enterDemoMode() {
         state.demoMode = true;
         state.hubGuilds = [
-          { id: "1426554369393954969", name: "Garden of Dream ✦ Starlight", icon: "", installed: true, member_count: 1428, premium: true, prefix: "h!", language: "vi", music_playing: true, now_playing_title: "Wyw With My Sweetie" },
+          { id: "1426554369393954969", name: "Garden of Dream · Starlight", icon: "", installed: true, member_count: 1428, premium: true, prefix: "h!", language: "vi", music_playing: true, now_playing_title: "Wyw With My Sweetie" },
           { id: "1500000000000000001", name: "Haruki Community Hub", icon: "", installed: true, member_count: 682, premium: false, prefix: "h!", language: "en", music_playing: false, now_playing_title: "" },
           { id: "1500000000000000002", name: "Weekend Gaming Club", icon: "", installed: false, member_count: null, premium: false, prefix: "", language: "", music_playing: false, now_playing_title: "" },
         ];
@@ -2530,10 +2636,10 @@
               </div>
               <div class="guild-badges">
                 ${g.installed ? `<span class="badge badge-emerald">● HaruBot</span>` : `<span class="badge">${state.lang === "en" ? "Not installed" : "Chưa thêm"}</span>`}
-                ${g.premium ? `<span class="badge badge-amber">★ Premium</span>` : ""}
+                ${g.premium ? `<span class="badge badge-amber">${SVG.crown} Premium</span>` : ""}
                 ${g.installed ? `<span class="badge badge-cyan mono">${esc(g.prefix || "h!")}</span>` : ""}
                 ${g.installed ? `<span class="badge">${esc((g.language || "vi").toUpperCase())}</span>` : ""}
-                ${g.music_playing ? `<span class="badge badge-indigo">♪ ${esc((g.now_playing_title || "Playing").slice(0, 22))}</span>` : ""}
+                ${g.music_playing ? `<span class="badge badge-indigo">${SVG.music} ${esc((g.now_playing_title || "Playing").slice(0, 22))}</span>` : ""}
               </div>
               <div>
                 ${g.installed
@@ -2577,16 +2683,143 @@
         }
       }
 
-      function fillSelect(el, items, selectedVal, allowEmpty = true, emptyLabel = null) {
-        const opts = [];
-        if (allowEmpty) {
-          opts.push(`<option value="">${esc(emptyLabel || t("defaultOpt"))}</option>`);
+      /* ================= CUSTOM HARUSELECT (NO NATIVE OS BOX) ================= */
+      const _hsInstances = new WeakMap();
+      let _hsActive = null;
+
+      function _hsCloseAll() {
+        if (!_hsActive) return;
+        _hsActive.wrap.classList.remove("open");
+        _hsActive.menu.classList.remove("open");
+        _hsActive = null;
+      }
+      document.addEventListener("click", (e) => {
+        if (!_hsActive) return;
+        if (!_hsActive.wrap.contains(e.target) && !_hsActive.menu.contains(e.target)) _hsCloseAll();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") _hsCloseAll();
+      });
+      window.addEventListener("scroll", (e) => {
+        if (_hsActive && !_hsActive.menu.contains(e.target)) _hsCloseAll();
+      }, true);
+      window.addEventListener("resize", _hsCloseAll);
+
+      function _hsPrefixHtml(it) {
+        if (!it) return "";
+        if (it.dotColor) return `<span class="hs-dot" style="background:${esc(it.dotColor)}"></span>`;
+        if (it.crestTier) return acsCrestSvg(it.crestTier, it.crestColor);
+        if (it.kind === "text") return `<span class="hs-prefix">${SVG.hash}</span>`;
+        if (it.kind === "voice") return `<span class="hs-prefix">${SVG.volume}</span>`;
+        if (it.badgeText) return `<span class="lang-badge ${esc(it.badgeCls || "")}" style="min-width:26px;height:18px;font-size:0.62rem;">${esc(it.badgeText)}</span>`;
+        return "";
+      }
+
+      function _hsEnsure(el) {
+        if (_hsInstances.has(el)) return _hsInstances.get(el);
+        const wrap = document.createElement("div");
+        wrap.className = "hs-wrap";
+        el.parentNode.insertBefore(wrap, el);
+        wrap.appendChild(el);
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "hs-trigger";
+        trigger.innerHTML = `<span class="hs-trigger-main"><span class="hs-trigger-label"></span></span>${SVG.chevron}`;
+        wrap.appendChild(trigger);
+
+        const menu = document.createElement("div");
+        menu.className = "hs-menu";
+        menu.innerHTML = `<div class="hs-search-wrap hidden">${SVG.search}<input type="text" class="hs-search" autocomplete="off" /></div><div class="hs-list"></div>`;
+        document.body.appendChild(menu);
+
+        const inst = { el, wrap, trigger, menu, items: [], searchInput: menu.querySelector(".hs-search"), searchWrap: menu.querySelector(".hs-search-wrap"), listEl: menu.querySelector(".hs-list") };
+
+        const renderList = (query = "") => {
+          const q = query.trim().toLowerCase();
+          const curVal = String(el.value ?? "");
+          const shown = inst.items.filter((it) => !q || String(it.label || "").toLowerCase().includes(q) || String(it.meta || "").toLowerCase().includes(q));
+          if (!shown.length) {
+            inst.listEl.innerHTML = `<div class="hs-empty">${esc(state.lang === "en" ? "No matching option" : "Không tìm thấy kết quả")}</div>`;
+            return;
+          }
+          inst.listEl.innerHTML = shown.map((it) => {
+            const val = String(it.value ?? "");
+            const sel = val === curVal;
+            const cleanLbl = it.displayLabel != null ? it.displayLabel : it.label;
+            return `<button type="button" class="hs-opt ${sel ? "selected" : ""}" data-hs-val="${esc(val)}" ${it.disabled ? "disabled" : ""}>
+              <span class="hs-opt-main">${_hsPrefixHtml(it)}<span class="hs-opt-text">${esc(cleanLbl)}</span></span>
+              ${it.disabled ? SVG.lock : (it.meta ? `<span class="hs-opt-meta">${esc(it.meta)}</span>` : (sel ? SVG.check : ""))}
+            </button>`;
+          }).join("");
+          inst.listEl.querySelectorAll(".hs-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              if (btn.disabled) return;
+              el.value = btn.dataset.hsVal;
+              _hsSyncTrigger(inst);
+              el.dispatchEvent(new Event("change", { bubbles: true }));
+              _hsCloseAll();
+            });
+          });
+        };
+
+        const openMenu = () => {
+          if (_hsActive && _hsActive !== inst) _hsCloseAll();
+          if (wrap.classList.contains("open")) { _hsCloseAll(); return; }
+          const rect = trigger.getBoundingClientRect();
+          const showSearch = inst.items.length >= 6;
+          inst.searchWrap.classList.toggle("hidden", !showSearch);
+          inst.searchInput.value = "";
+          inst.searchInput.placeholder = state.lang === "en" ? "Search…" : "Tìm nhanh…";
+          renderList("");
+          menu.style.width = `${Math.max(220, rect.width)}px`;
+          menu.classList.add("open");
+          wrap.classList.add("open");
+          const menuH = Math.min(310, menu.scrollHeight || 260);
+          const spaceBelow = window.innerHeight - rect.bottom - 12;
+          const openUp = spaceBelow < menuH && rect.top > menuH;
+          menu.style.left = `${Math.max(8, Math.min(window.innerWidth - Math.max(220, rect.width) - 8, rect.left))}px`;
+          menu.style.top = openUp ? `${Math.max(8, rect.top - menuH - 6)}px` : `${rect.bottom + 6}px`;
+          _hsActive = inst;
+          if (showSearch) setTimeout(() => inst.searchInput.focus(), 10);
+        };
+
+        trigger.addEventListener("click", openMenu);
+        inst.searchInput.addEventListener("input", (e) => renderList(e.target.value));
+        _hsInstances.set(el, inst);
+        return inst;
+      }
+
+      function _hsSyncTrigger(inst) {
+        const curVal = String(inst.el.value ?? "");
+        const matched = inst.items.find((x) => String(x.value ?? "") === curVal);
+        const main = inst.trigger.querySelector(".hs-trigger-main");
+        if (matched) {
+          const cleanLbl = matched.displayLabel != null ? matched.displayLabel : matched.label;
+          main.innerHTML = `${_hsPrefixHtml(matched)}<span class="hs-trigger-label ${curVal === "" ? "is-empty" : ""}">${esc(cleanLbl)}</span>`;
+        } else {
+          main.innerHTML = `<span class="hs-trigger-label is-empty">${esc(t("defaultOpt"))}</span>`;
         }
-        items.forEach((it) => {
-          opts.push(`<option value="${esc(it.value)}" ${it.disabled ? "disabled" : ""}>${esc(it.label)}</option>`);
-        });
-        el.innerHTML = opts.join("");
+      }
+
+      function fillSelect(el, items, selectedVal, allowEmpty = true, emptyLabel = null) {
+        const fullItems = [];
+        if (allowEmpty) {
+          fullItems.push({ value: "", label: emptyLabel || t("defaultOpt"), displayLabel: emptyLabel || t("defaultOpt") });
+        }
+        items.forEach((it) => fullItems.push(it));
+        el.innerHTML = fullItems.map((it) => `<option value="${esc(it.value)}" ${it.disabled ? "disabled" : ""}>${esc(it.label)}</option>`).join("");
         el.value = selectedVal != null ? String(selectedVal) : "";
+        const inst = _hsEnsure(el);
+        inst.items = fullItems;
+        _hsSyncTrigger(inst);
+      }
+
+      // Sync custom trigger whenever value is assigned programmatically (e.g. clicking edit on an ACS card)
+      function setSelectValue(el, val) {
+        el.value = val != null ? String(val) : "";
+        const inst = _hsInstances.get(el);
+        if (inst) _hsSyncTrigger(inst);
       }
 
       function renderAllTabs() {
@@ -2612,19 +2845,19 @@
         $("ov-guild-title").textContent = d.guild.name;
         $("ov-guild-subtitle").textContent = `ID: ${d.guild.id} · ${(d.channels.text || []).length} text · ${(d.channels.voice || []).length} voice`;
         const pBadge = $("ov-premium-badge");
-        pBadge.textContent = d.guild.premium ? "★ PREMIUM" : "FREE TIER";
+        pBadge.innerHTML = d.guild.premium ? `${SVG.crown}<span>PREMIUM</span>` : "FREE TIER";
         pBadge.className = "badge " + (d.guild.premium ? "badge-amber" : "");
 
         $("kpi-members").textContent = (d.guild.member_count || 0).toLocaleString();
         $("kpi-channels").textContent = `${(d.roles || []).length} roles`;
         $("kpi-prefix").textContent = d.general.full_prefix || `${d.general.prefix}!`;
-        $("kpi-lang").textContent = d.general.language === "en" ? "🇬🇧 English" : "🇻🇳 Tiếng Việt";
+        $("kpi-lang").innerHTML = d.general.language === "en" ? `<span class="lang-badge en" style="min-width:26px;height:18px;font-size:0.62rem;">EN</span> English` : `<span class="lang-badge vi" style="min-width:26px;height:18px;font-size:0.62rem;">VI</span> Tiếng Việt`;
         const lrCnt = (d.leveling.level_roles || []).length;
         const arCnt = (d.leveling.ascension_roles || []).length;
         $("kpi-roles").textContent = String(lrCnt + arCnt);
         $("kpi-roles-sub").textContent = `${lrCnt} Level · ${arCnt} ACS`;
         const np = d.music.now_playing;
-        $("kpi-music").textContent = np ? (np.paused ? "⏸ Paused" : "▶ Playing") : "Idle";
+        $("kpi-music").innerHTML = np ? (np.paused ? `<span class="status-dot paused" style="margin-right:6px;"></span>Paused` : `<span class="status-dot playing" style="margin-right:6px;"></span>Playing`) : `<span class="status-dot idle" style="margin-right:6px;"></span>Idle`;
         $("kpi-music-sub").textContent = np ? np.title.slice(0, 32) : `${d.music.queue_count || 0} in queue`;
 
         renderOverviewLeaderboard();
@@ -2696,7 +2929,7 @@
       function renderLeveling() {
         const d = state.guildData;
         const lv = d.leveling;
-        const textItems = d.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` }));
+        const textItems = d.channels.text.map((c) => ({ value: c.id, label: c.name, displayLabel: c.name, kind: "text", meta: c.category || "" }));
         fillSelect($("lvl-channel"), textItems, lv.channel_id || "", true);
         $("lvl-message").value = lv.message || "";
         updateLevelMsgPreview();
@@ -2712,12 +2945,15 @@
         ["xp-msg-min", "xp-msg-max", "xp-msg-cd", "xp-vc-min", "xp-vc-max", "xp-vc-cd"].forEach((id) => {
           $(id).disabled = !canXp;
         });
-        $("xp-premium-badge").textContent = canXp ? "✓ Unlocked" : "★ Premium";
+        $("xp-premium-badge").innerHTML = canXp ? `${SVG.check}<span>Unlocked</span>` : `${SVG.crown}<span>Premium</span>`;
         $("xp-premium-badge").className = "badge " + (canXp ? "badge-emerald" : "badge-amber");
 
         const roleItems = d.roles.map((r) => ({
           value: r.id,
-          label: r.manageable ? `@${r.name}` : `@${r.name} (Bot role too low)`,
+          label: r.name,
+          displayLabel: r.name,
+          dotColor: r.color || "#64748b",
+          meta: r.manageable ? "" : "Bot too low",
           disabled: !r.manageable,
         }));
         fillSelect($("lr-role"), roleItems, "", false);
@@ -2726,7 +2962,7 @@
         const catalog = lv.ascension_catalog || DEMO_ASCENSION_CATALOG;
         fillSelect(
           $("ar-tier"),
-          catalog.map((c) => ({ value: String(c.tier), label: `${c.icon} ACS ${c.tier} · ${c.name}` })),
+          catalog.map((c) => ({ value: String(c.tier), label: `ACS ${c.tier} · ${c.name}`, displayLabel: `ACS ${c.tier} · ${c.name}`, crestTier: c.tier, crestColor: c.color, meta: c.title || "" })),
           "1",
           false
         );
@@ -2787,7 +3023,7 @@
           return `
             <div class="acs-card ${cur ? "configured" : ""}">
               <div class="acs-head">
-                <span class="acs-tier">${tier.icon} ACS ${tier.tier}</span>
+                <span class="acs-tier" style="display:inline-flex;align-items:center;gap:5px;">${acsCrestSvg(tier.tier, tier.color)}ACS ${tier.tier}</span>
                 ${cur ? `<span class="badge badge-indigo mono num">+${Number(cur.rucoin_reward || 0).toLocaleString()}</span>` : `<span class="badge">—</span>`}
               </div>
               <div>
@@ -2808,10 +3044,10 @@
         $("ar-grid").querySelectorAll("[data-pick-acs]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const tier = Number(btn.dataset.pickAcs);
-            $("ar-tier").value = String(tier);
+            setSelectValue($("ar-tier"), String(tier));
             const cur = assigned.get(tier);
             if (cur) {
-              $("ar-role").value = String(cur.role_id);
+              setSelectValue($("ar-role"), String(cur.role_id));
               $("ar-rucoin").value = String(cur.rucoin_reward || 0);
             }
             $("ar-role").focus();
@@ -2842,7 +3078,7 @@
         const m = state.guildData.music;
         const np = m.now_playing;
         $("mus-vc-badge").textContent = m.voice_channel_name ? `Voice: ${m.voice_channel_name}` : "Voice: —";
-        $("mus-status-kicker").textContent = np ? (np.paused ? "❚❚ PAUSED" : "● NOW PLAYING · 48kHz OPUS") : "● IDLE";
+        $("mus-status-kicker").innerHTML = np ? (np.paused ? `<span class="status-dot paused"></span> PAUSED` : `<span class="status-dot playing"></span> NOW PLAYING · 48kHz OPUS`) : `<span class="status-dot idle"></span> IDLE`;
         $("mus-np-title").textContent = np ? np.title : (state.lang === "en" ? "No track playing" : "Chưa có bài nhạc đang phát");
         $("mus-np-meta").textContent = np ? `${np.source || "YouTube"}${np.requested ? ` · ${np.requested}` : ""}` : (state.lang === "en" ? "Use h!p <song> in Discord to play" : "Dùng lệnh h!p <tên bài> trên Discord để bắt đầu");
         $("mus-loop-badge").textContent = `Loop: ${(m.loop || "off").toUpperCase()}`;
@@ -2893,8 +3129,8 @@
         $("radio-status-sub").textContent = radio.enabled
           ? (state.lang === "en" ? `Active (${radio.tracks_count || 50} tracks loaded)` : `Đang bật (${radio.tracks_count || 50} bài sẵn sàng)`)
           : (state.lang === "en" ? "Stopped" : "Đang tắt");
-        fillSelect($("radio-vc"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name })), radio.voice_channel_id || "", true);
-        fillSelect($("radio-tc"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), radio.text_channel_id || "", true);
+        fillSelect($("radio-vc"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name, kind: "voice", meta: c.category || "" })), radio.voice_channel_id || "", true);
+        fillSelect($("radio-tc"), state.guildData.channels.text.map((c) => ({ value: c.id, label: c.name, kind: "text", meta: c.category || "" })), radio.text_channel_id || "", true);
 
         clearInterval(state.musicTickTimer);
         if (np && !np.paused && np.duration > 0) {
@@ -2940,7 +3176,12 @@
 
       function renderGames() {
         const g = state.guildData.games;
-        fillSelect($("wc-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), "", false);
+        fillSelect($("wc-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: c.name, kind: "text", meta: c.category || "" })), "", false);
+        fillSelect($("wc-mode"), [
+          { value: "vi", label: state.lang === "en" ? "Vietnamese Wordchain" : "Nối từ Tiếng Việt", badgeText: "VI", badgeCls: "vi" },
+          { value: "en", label: "English Wordchain", badgeText: "EN", badgeCls: "en" },
+          { value: "vua", label: "Vua Tiếng Việt", badgeText: "VN", badgeCls: "" },
+        ], $("wc-mode").value || "vi", false);
         const list = g.wordchain_channels || [];
         $("wc-list").innerHTML = list.length
           ? `<table><tbody>${list.map((it) => {
@@ -2987,16 +3228,16 @@
 
       function renderVoice() {
         const vu = state.guildData.voice_utilities;
-        fillSelect($("tts-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), vu.tts_channel_id || "", true);
-        fillSelect($("afk-channel"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name })), vu.afk_voice_channel_id || "", true);
+        fillSelect($("tts-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: c.name, kind: "text", meta: c.category || "" })), vu.tts_channel_id || "", true);
+        fillSelect($("afk-channel"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name, kind: "voice", meta: c.category || "" })), vu.afk_voice_channel_id || "", true);
         $("afk-premium-note").textContent = vu.has_voice_premium
-          ? (state.lang === "en" ? "✓ Server/VIP eligible" : "✓ Đủ điều kiện Premium/VIP")
+          ? (state.lang === "en" ? "Server/VIP eligible" : "Đủ điều kiện Premium/VIP")
           : (state.lang === "en" ? "Requires server Premium or VIP" : "Yêu cầu Premium server hoặc VIP");
       }
 
       function renderSystem() {
         const sys = state.guildData.system;
-        fillSelect($("sys-upd-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), sys.update_channel_id || "", true);
+        fillSelect($("sys-upd-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: c.name, kind: "text", meta: c.category || "" })), sys.update_channel_id || "", true);
         $("sys-upd-hint").textContent = state.guildData.guild.is_bot_owner
           ? (state.lang === "en" ? "Owner access: can update global changelog channel." : "Quyền Owner: có thể đổi kênh thông báo cập nhật hệ thống.")
           : (state.lang === "en" ? "Read-only for non-owner accounts." : "Chỉ chủ sở hữu HaruBot mới có quyền thay đổi.");
