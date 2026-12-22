@@ -1042,6 +1042,18 @@
     .toast.error { border-color: rgba(244, 63, 94, 0.5); color: #fecdd3; }
     .toast.ok { border-color: rgba(16, 185, 129, 0.5); color: #d1fae5; }
 
+    .ico-svg { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
+    .ico-svg.sm { width: 13px; height: 13px; vertical-align: -1.5px; }
+    .ico-svg.lg { width: 16px; height: 16px; }
+    .sb-item .ico { display: inline-flex; align-items: center; justify-content: center; width: 18px; flex-shrink: 0; }
+    .ep-icon { color: var(--cyan); }
+    .panel-title .ico-svg { color: var(--cyan); margin-right: 1px; }
+    .sync-notice {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; margin-bottom: 18px;
+      border-radius: var(--radius-sm); background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28); color: #fde68a; font-size: 0.81rem; line-height: 1.48;
+    }
+    .sync-notice code { font-family: var(--font-mono); font-size: 0.76rem; background: rgba(0,0,0,0.35); padding: 2px 6px; border-radius: 5px; color: #fff; }
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -1093,7 +1105,7 @@
   <!-- TOPBAR -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn mobile-sidebar-btn hidden" id="mobile-sidebar-btn" type="button" aria-label="Menu">☰</button>
+      <button class="icon-btn mobile-sidebar-btn hidden" id="mobile-sidebar-btn" type="button" aria-label="Menu"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <a class="brand" id="brand-home" href="./harubot-dashboard.html">
         <img src="./haru-avatar.webp" alt="HaruBot" />
         <div class="brand-text">
@@ -1147,34 +1159,34 @@
           <button class="btn btn-secondary" id="demo-btn" type="button" data-i18n="tryPreview">Xem thử Dashboard (Preview)</button>
         </div>
         <div class="entrance-meta">
-          <span>🔒 <span data-i18n="metaSso">Chung phiên SSO với HaruMod &amp; Fishing RPG</span></span>
-          <span>⚡ <span data-i18n="metaSync">Đồng bộ thời gian thực qua VibeHost</span></span>
+          <span><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="metaSso">Chung phiên SSO với HaruMod &amp; Fishing RPG</span></span>
+          <span><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span data-i18n="metaSync">Đồng bộ thời gian thực qua VibeHost</span></span>
         </div>
       </div>
 
       <div class="entrance-preview" aria-hidden="true">
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">⚙️</div><span data-i18n="prevGeneral">Prefix &amp; Ngôn ngữ server</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span data-i18n="prevGeneral">Prefix &amp; Ngôn ngữ server</span></div>
           <span class="ep-tag">h! · VI/EN</span>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">✨</div><span data-i18n="prevRoles">Role Level &amp; Ascension</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></div><span data-i18n="prevRoles">Role Level &amp; Ascension</span></div>
           <span class="ep-tag">ACS 1–20</span>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">🎵</div><span data-i18n="prevMusic">Nhạc 48kHz &amp; Studio FX</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span data-i18n="prevMusic">Nhạc 48kHz &amp; Studio FX</span></div>
           <span class="ep-tag">14 Presets</span>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">📻</div><span>Radio 24/7 Top 50 VN</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg></div><span>Radio 24/7 Top 50 VN</span></div>
           <span class="ep-tag">Spotify</span>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">🎮</div><span data-i18n="prevGames">Nối từ &amp; Top 1 nhiều chuyện</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></svg></div><span data-i18n="prevGames">Nối từ &amp; Top 1 nhiều chuyện</span></div>
           <span class="ep-tag">VI / EN / Vua</span>
         </div>
         <div class="ep-row">
-          <div class="ep-label"><div class="ep-icon">🔊</div><span data-i18n="prevVoice">TTS &amp; AFK Voice 24/7</span></div>
+          <div class="ep-label"><div class="ep-icon"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div><span data-i18n="prevVoice">TTS &amp; AFK Voice 24/7</span></div>
           <span class="ep-tag">Live Control</span>
         </div>
       </div>
@@ -1188,9 +1200,13 @@
         <h1 data-i18n="hubTitle">Chọn máy chủ Discord</h1>
         <p data-i18n="hubDesc">Chỉ hiển thị các server bạn có quyền Quản lý Server (Manage Server) hoặc Quản trị viên.</p>
       </div>
-      <button class="btn btn-secondary btn-sm" id="hub-refresh-btn" type="button" data-i18n="refresh">↻ Làm mới</button>
+      <button class="btn btn-secondary btn-sm" id="hub-refresh-btn" type="button" data-i18n="refresh">Làm mới</button>
     </div>
 
+    <div class="sync-notice hidden" id="sync-notice-banner">
+      <svg class="ico-svg lg" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div id="sync-notice-text"></div>
+    </div>
     <div class="hub-controls">
       <input class="search-input" id="guild-search" type="search" data-i18n-placeholder="searchGuild" placeholder="Tìm tên server hoặc ID…" />
       <div class="filter-tabs" role="tablist">
@@ -1217,22 +1233,22 @@
 
       <nav class="sb-nav">
         <div class="sb-label" data-i18n="sbCore">Cơ bản</div>
-        <button class="sb-item active" data-tab="overview" type="button"><span class="ico">📊</span><span data-i18n="tabOverview">Tổng quan</span></button>
-        <button class="sb-item" data-tab="general" type="button"><span class="ico">⚙️</span><span data-i18n="tabGeneral">Cài đặt chung</span></button>
+        <button class="sb-item active" data-tab="overview" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/></svg></span><span data-i18n="tabOverview">Tổng quan</span></button>
+        <button class="sb-item" data-tab="general" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span data-i18n="tabGeneral">Cài đặt chung</span></button>
 
         <div class="sb-label" data-i18n="sbEngage">Cấp độ &amp; Cộng đồng</div>
-        <button class="sb-item" data-tab="leveling" type="button"><span class="ico">✨</span><span data-i18n="tabLeveling">Level &amp; ACS Roles</span></button>
-        <button class="sb-item" data-tab="games" type="button"><span class="ico">🎮</span><span data-i18n="tabGames">Mini-Games &amp; Top</span></button>
+        <button class="sb-item" data-tab="leveling" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg></span><span data-i18n="tabLeveling">Level &amp; ACS Roles</span></button>
+        <button class="sb-item" data-tab="games" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></svg></span><span data-i18n="tabGames">Mini-Games &amp; Top</span></button>
 
         <div class="sb-label" data-i18n="sbAudio">Âm thanh</div>
-        <button class="sb-item" data-tab="music" type="button"><span class="ico">🎵</span><span data-i18n="tabMusic">Nhạc &amp; Studio FX</span></button>
-        <button class="sb-item" data-tab="voice" type="button"><span class="ico">🔊</span><span data-i18n="tabVoice">Voice &amp; TTS</span></button>
+        <button class="sb-item" data-tab="music" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span data-i18n="tabMusic">Nhạc &amp; Studio FX</span></button>
+        <button class="sb-item" data-tab="voice" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span><span data-i18n="tabVoice">Voice &amp; TTS</span></button>
 
         <div class="sb-label" data-i18n="sbSys">Hệ thống</div>
-        <button class="sb-item" data-tab="system" type="button"><span class="ico">📡</span><span data-i18n="tabSystem">Thông báo &amp; Status</span></button>
+        <button class="sb-item" data-tab="system" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg></span><span data-i18n="tabSystem">Thông báo &amp; Status</span></button>
       </nav>
 
-      <button class="btn btn-ghost btn-sm sb-back" id="back-to-hub-btn" type="button" data-i18n="backHub">← Đổi server khác</button>
+      <button class="btn btn-ghost btn-sm sb-back" id="back-to-hub-btn" type="button" data-i18n="backHub">Đổi server khác</button>
     </aside>
 
     <main class="main" id="cockpit-main">
@@ -1245,7 +1261,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <span class="badge" id="ov-premium-badge">FREE</span>
-            <button class="btn btn-secondary btn-sm" id="cockpit-refresh-btn" type="button" data-i18n="refreshLive">↻ Đồng bộ trực tiếp</button>
+            <button class="btn btn-secondary btn-sm" id="cockpit-refresh-btn" type="button" data-i18n="refreshLive">Đồng bộ trực tiếp</button>
           </div>
         </div>
 
@@ -1276,7 +1292,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">🏆 <span data-i18n="lbTitle">Bảng xếp hạng hoạt động</span></h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2M6 4h12v5a6 6 0 0 1-12 0Z"/><path d="M12 15v5M8 20h8"/></svg> <span data-i18n="lbTitle">Bảng xếp hạng hoạt động</span></h3>
                 <p class="panel-desc" data-i18n="lbDesc">Top 5 thành viên nổi bật nhất trong server này.</p>
               </div>
               <div class="seg-tabs">
@@ -1291,7 +1307,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">⚡ <span data-i18n="quickTitle">Tình trạng tính năng</span></h3>
+                <h3 class="panel-title"><svg class="ico-svg sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> <span data-i18n="quickTitle">Tình trạng tính năng</span></h3>
                 <p class="panel-desc" data-i18n="quickDesc">Nhấn vào từng mục để cấu hình chi tiết.</p>
               </div>
             </div>
@@ -1350,16 +1366,16 @@
             <h2 data-i18n="lvlTitle">Cấp độ &amp; Thăng hoa (ACS 1–20)</h2>
             <p data-i18n="lvlDesc">Tùy chỉnh thông báo lên cấp, tốc độ XP và gán Role thưởng cho cả Level &amp; Ascension.</p>
           </div>
-          <button class="btn btn-secondary btn-sm" id="sync-roles-btn" type="button" data-i18n="syncAllRoles">⚡ Đồng bộ Role toàn server</button>
+          <button class="btn btn-secondary btn-sm" id="sync-roles-btn" type="button" data-i18n="syncAllRoles">Đồng bộ Role toàn server</button>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">📣 <span data-i18n="lvlAnnTitle">Thông báo lên cấp</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> <span data-i18n="lvlAnnTitle">Thông báo lên cấp</span></h3>
               <p class="panel-desc" data-i18n="lvlAnnDesc">Chọn kênh và soạn mẫu tin nhắn chúc mừng tự động.</p>
             </div>
-            <button class="btn btn-ghost btn-sm" id="test-level-btn" type="button" data-i18n="sendTest">📨 Gửi tin nhắn thử</button>
+            <button class="btn btn-ghost btn-sm" id="test-level-btn" type="button" data-i18n="sendTest">Gửi tin nhắn thử</button>
           </div>
           <div class="two-col">
             <div class="field">
@@ -1370,7 +1386,7 @@
             <div class="field">
               <label data-i18n="lvlPreviewLabel">Xem trước tin nhắn Discord</label>
               <div class="discord-preview">
-                <div class="dp-title">✨ HaruBot • Level Up</div>
+                <div class="dp-title">HaruBot • Level Up</div>
                 <div id="lvl-msg-preview"></div>
               </div>
             </div>
@@ -1410,12 +1426,12 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">🎭 <span data-i18n="rolesMgrTitle">Quản lý Role thưởng hợp nhất</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg> <span data-i18n="rolesMgrTitle">Quản lý Role thưởng hợp nhất</span></h3>
               <p class="panel-desc" data-i18n="rolesMgrDesc">Đồng bộ song song với lệnh /levelrole trên Discord — giữ 1 role Level cao nhất và 1 role ACS cao nhất.</p>
             </div>
             <div class="seg-tabs">
-              <button class="seg-tab active" data-roletab="level" type="button" data-i18n="roleTabLevel">🏠 Server Level</button>
-              <button class="seg-tab" data-roletab="acs" type="button" data-i18n="roleTabAcs">✨ Ascension (ACS 1–20)</button>
+              <button class="seg-tab active" data-roletab="level" type="button" data-i18n="roleTabLevel">Server Level</button>
+              <button class="seg-tab" data-roletab="acs" type="button" data-i18n="roleTabAcs">Ascension (ACS 1–20)</button>
             </div>
           </div>
 
@@ -1434,7 +1450,7 @@
                 <label for="lr-rucoin" data-i18n="colRucoin">Thưởng RuCoin</label>
                 <input class="input num" id="lr-rucoin" type="number" min="0" max="10000000" value="0" />
               </div>
-              <button class="btn btn-primary" id="lr-add-btn" type="button" data-i18n="btnAddUpdate">+ Lưu mốc</button>
+              <button class="btn btn-primary" id="lr-add-btn" type="button" ><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8" opacity="0.55"/><path d="M12 8v8M8 12h8" stroke-width="2.3"/></svg> <span data-i18n="btnAddUpdate">Lưu mốc</span></button>
             </div>
             <div class="table-wrap">
               <table>
@@ -1469,7 +1485,7 @@
                 <label for="ar-rucoin" data-i18n="colRucoin">Thưởng RuCoin</label>
                 <input class="input num" id="ar-rucoin" type="number" min="0" max="50000000" value="5000" />
               </div>
-              <button class="btn btn-primary" id="ar-add-btn" type="button" data-i18n="btnAddUpdate">+ Lưu mốc</button>
+              <button class="btn btn-primary" id="ar-add-btn" type="button" ><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8" opacity="0.55"/><path d="M12 8v8M8 12h8" stroke-width="2.3"/></svg> <span data-i18n="btnAddUpdate">Lưu mốc</span></button>
             </div>
             <div class="acs-grid" id="ar-grid"></div>
             <div style="display:flex;justify-content:flex-end;margin-top:12px;">
@@ -1501,20 +1517,20 @@
           <div class="progress-bar"><div class="progress-fill" id="mus-progress-fill"></div></div>
           <div class="progress-times"><span id="mus-time-cur">0:00</span><span id="mus-time-dur">0:00</span></div>
           <div class="transport">
-            <button class="btn btn-primary btn-sm" id="mus-playpause-btn" type="button">⏯ Pause</button>
-            <button class="btn btn-secondary btn-sm" data-mus-op="seek" data-delta="-15" type="button">⏪ -15s</button>
-            <button class="btn btn-secondary btn-sm" data-mus-op="seek" data-delta="15" type="button">⏩ +15s</button>
-            <button class="btn btn-secondary btn-sm" data-mus-op="skip" type="button">⏭ Skip</button>
-            <button class="btn btn-secondary btn-sm" data-mus-op="loop" type="button">🔁 Loop</button>
-            <button class="btn btn-secondary btn-sm" data-mus-op="shuffle" type="button">🔀 Shuffle</button>
-            <button class="btn btn-danger btn-sm" data-mus-op="stop" type="button">⏹ Stop</button>
+            <button class="btn btn-primary btn-sm" id="mus-playpause-btn" type="button">Pause</button>
+            <button class="btn btn-secondary btn-sm" data-mus-op="seek" data-delta="-15" type="button">-15s</button>
+            <button class="btn btn-secondary btn-sm" data-mus-op="seek" data-delta="15" type="button">+15s</button>
+            <button class="btn btn-secondary btn-sm" data-mus-op="skip" type="button">Skip</button>
+            <button class="btn btn-secondary btn-sm" data-mus-op="loop" type="button">Loop</button>
+            <button class="btn btn-secondary btn-sm" data-mus-op="shuffle" type="button">Shuffle</button>
+            <button class="btn btn-danger btn-sm" data-mus-op="stop" type="button">Stop</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">🎛️ <span data-i18n="fxTitle">Haruki Music Studio FX</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg> <span data-i18n="fxTitle">Haruki Music Studio FX</span></h3>
               <p class="panel-desc" data-i18n="fxDesc">Chọn hiệu ứng và cường độ để áp dụng trực tiếp vào luồng âm thanh 48kHz.</p>
             </div>
             <div class="seg-tabs" id="fx-strength-tabs">
@@ -1529,7 +1545,7 @@
         <div class="two-col">
           <div class="panel">
             <div class="panel-head">
-              <h3 class="panel-title">📜 <span data-i18n="queueTitle">Hàng chờ phát</span> <span class="badge num" id="queue-count-badge">0</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span data-i18n="queueTitle">Hàng chờ phát</span> <span class="badge num" id="queue-count-badge">0</span></h3>
               <button class="btn btn-ghost btn-sm" data-mus-op="clear_queue" type="button" data-i18n="clearQueue">Xóa hàng chờ</button>
             </div>
             <div id="queue-list"></div>
@@ -1538,7 +1554,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">📻 Radio 24/7 (Top 50 VN)</h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg> Radio 24/7 (Top 50 VN)</h3>
                 <p class="panel-desc" data-i18n="radioDesc">Tự động phát playlist Spotify Top 50 Việt Nam 24/7.</p>
               </div>
               <span class="badge badge-amber">★ Premium</span>
@@ -1578,7 +1594,7 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">🔤 <span data-i18n="wcTitle">Kênh Nối từ &amp; Vua Tiếng Việt</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></svg> <span data-i18n="wcTitle">Kênh Nối từ &amp; Vua Tiếng Việt</span></h3>
               <p class="panel-desc" data-i18n="wcDesc">Thành viên chỉ cần nhắn trực tiếp vào kênh đã chọn để bắt đầu ván chơi.</p>
             </div>
           </div>
@@ -1592,10 +1608,10 @@
               <select class="select" id="wc-mode">
                 <option value="vi">🇻🇳 Nối từ Tiếng Việt</option>
                 <option value="en">🇬🇧 English Wordchain</option>
-                <option value="vua">👑 Vua Tiếng Việt</option>
+                <option value="vua">Vua Tiếng Việt</option>
               </select>
             </div>
-            <button class="btn btn-primary" id="wc-add-btn" type="button" data-i18n="btnAddChannel">+ Thêm kênh</button>
+            <button class="btn btn-primary" id="wc-add-btn" type="button" ><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8" opacity="0.55"/><path d="M12 8v8M8 12h8" stroke-width="2.3"/></svg> <span data-i18n="btnAddChannel">Thêm kênh</span></button>
           </div>
           <div id="wc-list"></div>
         </div>
@@ -1603,7 +1619,7 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <h3 class="panel-title">👑 <span data-i18n="dailyTitle">Top 1 nhiều chuyện (Hằng ngày)</span></h3>
+              <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18l2-11 5 4 3-6 3 6 5-4 2 11Z"/><path d="M4 21h16"/></svg> <span data-i18n="dailyTitle">Top 1 nhiều chuyện (Hằng ngày)</span></h3>
               <p class="panel-desc" id="daily-date-sub">—</p>
             </div>
             <span class="badge badge-amber" id="daily-holder-badge">—</span>
@@ -1625,7 +1641,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">🗣️ TTS (Text-to-Speech)</h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg> TTS (Text-to-Speech)</h3>
                 <p class="panel-desc" data-i18n="ttsDesc">HaruBot tự động đọc tin nhắn trong kênh đã chọn vào phòng voice.</p>
               </div>
               <span class="badge badge-emerald">FREE</span>
@@ -1640,7 +1656,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">🌙 AFK Voice 24/7</h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> AFK Voice 24/7</h3>
                 <p class="panel-desc" data-i18n="afkDesc">Giữ bot luôn túc trực trong kênh voice kể cả khi server trống.</p>
               </div>
               <span class="badge badge-amber">★ Premium</span>
@@ -1670,7 +1686,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">🛠️ <span data-i18n="updTitle">Kênh thông báo cập nhật Bot</span></h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> <span data-i18n="updTitle">Kênh thông báo cập nhật Bot</span></h3>
                 <p class="panel-desc" data-i18n="updDesc">HaruBot tự động gửi tóm tắt thay đổi mỗi khi deploy phiên bản mới.</p>
               </div>
             </div>
@@ -1685,7 +1701,7 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <h3 class="panel-title">📡 <span data-i18n="statusTitle">Kênh trạng thái (📡・Haru Bot Status)</span></h3>
+                <h3 class="panel-title"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg> <span data-i18n="statusTitle">Kênh trạng thái (📡・Haru Bot Status)</span></h3>
                 <p class="panel-desc" data-i18n="statusDesc">Hiển thị ping, uptime và tình trạng hoạt động trên danh sách kênh voice.</p>
               </div>
             </div>
@@ -1707,21 +1723,39 @@
       const REDIRECT_URI = "https://haruki070909.github.io/haruki-legal/dashboard.html";
       const DEFAULT_BOT_ID = "1559612562008572084";
       const GATEWAY_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/dashboard";
+            const _s = (d, cls = "") => `<svg class="ico-svg ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      const SVG = {
+        plus: _s('<path d="M12 5v14M5 12h14"/>', 'lg'),
+        plusBox: _s('<rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8" opacity="0.55"/><path d="M12 8v8M8 12h8" stroke-width="2.3"/>'),
+        sliders: _s('<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>'),
+        grid: _s('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>'),
+        overview: _s('<path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/>'),
+        general: _s('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'),
+        sparkles: _s('<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>'),
+        gamepad: _s('<rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r=".7" fill="currentColor"/><circle cx="18" cy="13" r=".7" fill="currentColor"/>'),
+        music: _s('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+        volume: _s('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'),
+        edit: _s('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>', 'sm'),
+        close: _s('<path d="M18 6L6 18M6 6l12 12"/>', 'sm'),
+        play: _s('<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>', 'sm'),
+        pause: _s('<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>', 'sm'),
+        refresh: _s('<path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>', 'sm'),
+      };
       const FX_META = {
-        off: { icon: "⏹️", shortVi: "Tắt hiệu ứng", shortEn: "Clean Off", descVi: "Âm gốc 48kHz chuẩn", descEn: "Original 48kHz audio" },
-        studio: { icon: "💎", shortVi: "Studio Hi-Fi", shortEn: "Studio Hi-Fi", descVi: "Phòng thu cân bằng động", descEn: "Dynamic studio master" },
-        bass: { icon: "🔊", shortVi: "Bass Thường", shortEn: "Warm Bass", descVi: "Trầm ấm tự nhiên", descEn: "Tight low-end boost" },
-        bass_boost: { icon: "💥", shortVi: "Mega Bass", shortEn: "Mega Bass", descVi: "Siêu trầm chống rè", descEn: "Heavy punch + limiter" },
-        "8d": { icon: "🎧", shortVi: "8D Surround", shortEn: "8D Surround", descVi: "Xoay vòng 360°", descEn: "360° panning orbit" },
-        nightcore: { icon: "⚡", shortVi: "Nightcore", shortEn: "Nightcore", descVi: "Nhanh + cao tông", descEn: "Speed + pitch up" },
-        vaporwave: { icon: "🌙", shortVi: "Vaporwave", shortEn: "Vaporwave", descVi: "Slowed + Reverb", descEn: "Slowed nostalgic vibe" },
-        vocal: { icon: "🎤", shortVi: "Vocal Clarity", shortEn: "Vocal Clarity", descVi: "Làm sáng giọng hát", descEn: "Crisp voice presence" },
-        treble: { icon: "✨", shortVi: "Treble Boost", shortEn: "Treble Boost", descVi: "Tăng dải âm cao", descEn: "Bright airy highs" },
-        lofi: { icon: "☕", shortVi: "Chill Lo-Fi", shortEn: "Chill Lo-Fi", descVi: "Màu radio cổ điển", descEn: "Warm vintage radio" },
-        echo: { icon: "🌌", shortVi: "Stereo Echo", shortEn: "Stereo Echo", descVi: "Vang vọng không gian", descEn: "Spacious stereo delay" },
-        karaoke: { icon: "🎶", shortVi: "Karaoke", shortEn: "Karaoke", descVi: "Giảm giọng ca sĩ", descEn: "Mid vocal reduction" },
-        tremolo: { icon: "🌊", shortVi: "Tremolo", shortEn: "Tremolo", descVi: "Rung ngân sóng biển", descEn: "Smooth wave modulation" },
-        bass_vocal: { icon: "🔥", shortVi: "Bass + Vocal", shortEn: "Bass + Vocal", descVi: "Trầm chắc & lời rõ", descEn: "Punchy bass & vocals" },
+        off: { shortVi: "Tắt hiệu ứng", shortEn: "Clean Off", descVi: "Âm gốc 48kHz chuẩn", descEn: "Original 48kHz audio" },
+        studio: { shortVi: "Studio Hi-Fi", shortEn: "Studio Hi-Fi", descVi: "Phòng thu cân bằng động", descEn: "Dynamic studio master" },
+        bass: { shortVi: "Bass Thường", shortEn: "Warm Bass", descVi: "Trầm ấm tự nhiên", descEn: "Tight low-end boost" },
+        bass_boost: { shortVi: "Mega Bass", shortEn: "Mega Bass", descVi: "Siêu trầm chống rè", descEn: "Heavy punch + limiter" },
+        "8d": { shortVi: "8D Surround", shortEn: "8D Surround", descVi: "Xoay vòng 360°", descEn: "360° panning orbit" },
+        nightcore: { shortVi: "Nightcore", shortEn: "Nightcore", descVi: "Nhanh + cao tông", descEn: "Speed + pitch up" },
+        vaporwave: { shortVi: "Vaporwave", shortEn: "Vaporwave", descVi: "Slowed + Reverb", descEn: "Slowed nostalgic vibe" },
+        vocal: { shortVi: "Vocal Clarity", shortEn: "Vocal Clarity", descVi: "Làm sáng giọng hát", descEn: "Crisp voice presence" },
+        treble: { shortVi: "Treble Boost", shortEn: "Treble Boost", descVi: "Tăng dải âm cao", descEn: "Bright airy highs" },
+        lofi: { shortVi: "Chill Lo-Fi", shortEn: "Chill Lo-Fi", descVi: "Màu radio cổ điển", descEn: "Warm vintage radio" },
+        echo: { shortVi: "Stereo Echo", shortEn: "Stereo Echo", descVi: "Vang vọng không gian", descEn: "Spacious stereo delay" },
+        karaoke: { shortVi: "Karaoke", shortEn: "Karaoke", descVi: "Giảm giọng ca sĩ", descEn: "Mid vocal reduction" },
+        tremolo: { shortVi: "Tremolo", shortEn: "Tremolo", descVi: "Rung ngân sóng biển", descEn: "Smooth wave modulation" },
+        bass_vocal: { shortVi: "Bass + Vocal", shortEn: "Bass + Vocal", descVi: "Trầm chắc & lời rõ", descEn: "Punchy bass & vocals" },
       };
 
       const I18N = {
@@ -1742,13 +1776,13 @@
           prevVoice: "TTS & AFK Voice 24/7",
           hubTitle: "Chọn máy chủ Discord",
           hubDesc: "Chỉ hiển thị các server bạn có quyền Quản lý Server (Manage Server) hoặc Quản trị viên.",
-          refresh: "↻ Làm mới",
+          refresh: "Làm mới",
           searchGuild: "Tìm tên server hoặc ID…",
           filterAll: "Tất cả",
           filterInstalled: "Đã có HaruBot",
           filterMissing: "Chưa có bot",
-          manageBtn: "⚙️ Quản lý server",
-          inviteBtn: "➕ Mời HaruBot",
+          manageBtn: "Quản lý server",
+          inviteBtn: "Mời HaruBot",
           membersWord: "thành viên",
           sbCore: "Cơ bản",
           sbEngage: "Cấp độ & Cộng đồng",
@@ -1761,8 +1795,8 @@
           tabMusic: "Nhạc & Studio FX",
           tabVoice: "Voice & TTS",
           tabSystem: "Thông báo & Status",
-          backHub: "← Đổi server khác",
-          refreshLive: "↻ Đồng bộ trực tiếp",
+          backHub: "Đổi server khác",
+          refreshLive: "Đồng bộ trực tiếp",
           kpiMembers: "Thành viên",
           kpiPrefix: "Prefix hiện tại",
           kpiRoles: "Role thưởng",
@@ -1785,10 +1819,10 @@
           saveChanges: "Lưu thay đổi",
           lvlTitle: "Cấp độ & Thăng hoa (ACS 1–20)",
           lvlDesc: "Tùy chỉnh thông báo lên cấp, tốc độ XP và gán Role thưởng cho cả Level & Ascension.",
-          syncAllRoles: "⚡ Đồng bộ Role toàn server",
+          syncAllRoles: "Đồng bộ Role toàn server",
           lvlAnnTitle: "Thông báo lên cấp",
           lvlAnnDesc: "Chọn kênh và soạn mẫu tin nhắn chúc mừng tự động.",
-          sendTest: "📨 Gửi tin nhắn thử",
+          sendTest: "Gửi tin nhắn thử",
           lvlChannelLabel: "Kênh gửi thông báo",
           lvlChannelHint: "Để mặc định nếu muốn gửi ngay tại kênh thành viên vừa nhắn.",
           lvlPreviewLabel: "Xem trước tin nhắn Discord",
@@ -1803,14 +1837,14 @@
           saveLeveling: "Lưu cài đặt Level",
           rolesMgrTitle: "Quản lý Role thưởng hợp nhất",
           rolesMgrDesc: "Đồng bộ song song với lệnh /levelrole trên Discord — giữ 1 role Level cao nhất và 1 role ACS cao nhất.",
-          roleTabLevel: "🏠 Server Level",
-          roleTabAcs: "✨ Ascension (ACS 1–20)",
+          roleTabLevel: "Server Level",
+          roleTabAcs: "Ascension (ACS 1–20)",
           colMilestone: "Mốc Level",
           colAcsTier: "Bậc Ascension (1–20)",
           colRole: "Role Discord",
           colRucoin: "Thưởng RuCoin",
           colActions: "Thao tác",
-          btnAddUpdate: "+ Lưu mốc",
+          btnAddUpdate: "Lưu mốc",
           btnClearAll: "Xóa tất cả mốc",
           btnClearAllAcs: "Xóa tất cả role ACS",
           musTitle: "Nhạc 48kHz & Studio FX",
@@ -1832,7 +1866,7 @@
           wcTitle: "Kênh Nối từ & Vua Tiếng Việt",
           wcDesc: "Thành viên chỉ cần nhắn trực tiếp vào kênh đã chọn để bắt đầu ván chơi.",
           wcModeLabel: "Chế độ chơi",
-          btnAddChannel: "+ Thêm kênh",
+          btnAddChannel: "Thêm kênh",
           dailyTitle: "Top 1 nhiều chuyện (Hằng ngày)",
           vcTitle: "Voice & Tiện ích",
           vcDesc: "Cấu hình đọc tin nhắn TTS và treo Voice AFK 24/7 tự động kết nối lại.",
@@ -1846,7 +1880,7 @@
           sysDesc: "Theo dõi kênh trạng thái bot và kênh thông báo phiên bản mới.",
           updTitle: "Kênh thông báo cập nhật Bot",
           updDesc: "HaruBot tự động gửi tóm tắt thay đổi mỗi khi deploy phiên bản mới.",
-          statusTitle: "Kênh trạng thái (📡・Haru Bot Status)",
+          statusTitle: "Kênh trạng thái (Haru Bot Status)",
           statusDesc: "Hiển thị ping, uptime và tình trạng hoạt động trên danh sách kênh voice.",
           defaultOpt: "— Mặc định / Tắt —",
           noData: "Chưa có dữ liệu.",
@@ -1873,13 +1907,13 @@
           prevVoice: "TTS & AFK Voice 24/7",
           hubTitle: "Select a Discord Server",
           hubDesc: "Showing servers where you hold Manage Server or Administrator permissions.",
-          refresh: "↻ Refresh",
+          refresh: "Refresh",
           searchGuild: "Search server name or ID…",
           filterAll: "All",
           filterInstalled: "Has HaruBot",
           filterMissing: "Not added",
-          manageBtn: "⚙️ Manage Server",
-          inviteBtn: "➕ Invite HaruBot",
+          manageBtn: "Manage Server",
+          inviteBtn: "Invite HaruBot",
           membersWord: "members",
           sbCore: "Core",
           sbEngage: "Leveling & Community",
@@ -1892,8 +1926,8 @@
           tabMusic: "Music & Studio FX",
           tabVoice: "Voice & TTS",
           tabSystem: "Updates & Status",
-          backHub: "← Switch server",
-          refreshLive: "↻ Sync live",
+          backHub: "Switch server",
+          refreshLive: "Sync live",
           kpiMembers: "Members",
           kpiPrefix: "Active prefix",
           kpiRoles: "Reward roles",
@@ -1916,10 +1950,10 @@
           saveChanges: "Save changes",
           lvlTitle: "Leveling & Ascension (ACS 1–20)",
           lvlDesc: "Configure level-up announcements, XP rates, and both Level & Ascension role rewards.",
-          syncAllRoles: "⚡ Sync All Server Roles",
+          syncAllRoles: "Sync All Server Roles",
           lvlAnnTitle: "Level-up Announcement",
           lvlAnnDesc: "Pick a channel and customize the congratulatory message template.",
-          sendTest: "📨 Send Test Message",
+          sendTest: "Send Test Message",
           lvlChannelLabel: "Announcement channel",
           lvlChannelHint: "Leave default to announce in the channel where the user leveled up.",
           lvlPreviewLabel: "Discord Message Preview",
@@ -1934,14 +1968,14 @@
           saveLeveling: "Save Level Settings",
           rolesMgrTitle: "Unified Role Rewards Manager",
           rolesMgrDesc: "Mirrors /levelrole on Discord — keeps only the highest earned Level role and highest ACS role.",
-          roleTabLevel: "🏠 Server Level",
-          roleTabAcs: "✨ Ascension (ACS 1–20)",
+          roleTabLevel: "Server Level",
+          roleTabAcs: "Ascension (ACS 1–20)",
           colMilestone: "Level Milestone",
           colAcsTier: "Ascension Tier (1–20)",
           colRole: "Discord Role",
           colRucoin: "RuCoin Bonus",
           colActions: "Actions",
-          btnAddUpdate: "+ Save Reward",
+          btnAddUpdate: "Save Reward",
           btnClearAll: "Clear All Level Roles",
           btnClearAllAcs: "Clear All ACS Roles",
           musTitle: "48kHz Music & Studio FX",
@@ -1963,7 +1997,7 @@
           wcTitle: "Wordchain & Vua Tiếng Việt Channels",
           wcDesc: "Members simply type directly in a configured channel to start playing.",
           wcModeLabel: "Game mode",
-          btnAddChannel: "+ Add channel",
+          btnAddChannel: "Add channel",
           dailyTitle: "Daily Top Chatter (Top 1 nhiều chuyện)",
           vcTitle: "Voice & Utilities",
           vcDesc: "Configure TTS message reading and 24/7 auto-reconnect AFK voice.",
@@ -1977,7 +2011,7 @@
           sysDesc: "Check bot status channels and automatic update notifications.",
           updTitle: "Bot Update Notification Channel",
           updDesc: "HaruBot posts a changelog summary automatically after each new deployment.",
-          statusTitle: "Status Channels (📡・Haru Bot Status)",
+          statusTitle: "Status Channels (Haru Bot Status)",
           statusDesc: "Displays live ping, uptime, and status indicators in voice channel names.",
           defaultOpt: "— Default / Disabled —",
           noData: "No data yet.",
@@ -2356,7 +2390,9 @@
           });
 
           let liveMap = new Map();
+          state.needsBotUpdate = false;
           if (state.bridgeOnline) {
+            let needFallback = false;
             try {
               const lr = await rpc("dash_list_guilds");
               if (lr.bot_id) state.botId = String(lr.bot_id);
@@ -2364,7 +2400,48 @@
                 state.botGuildIds = new Set(lr.bot_guild_ids.map(String));
               }
               (lr.guilds || []).forEach((lg) => liveMap.set(String(lg.id), lg));
-            } catch (_) {}
+              if (liveMap.size === 0 && state.botGuildIds.size === 0) needFallback = true;
+            } catch (dashErr) {
+              needFallback = true;
+              if (String(dashErr && dashErr.message || "").toLowerCase().includes("unknown action")) {
+                state.needsBotUpdate = true;
+              }
+            }
+            if (needFallback) {
+              try {
+                const gs = await rpc("get_state");
+                const legacyGuilds = (gs && gs.context && Array.isArray(gs.context.guilds)) ? gs.context.guilds : [];
+                legacyGuilds.forEach((lg) => {
+                  const lid = String(lg.id);
+                  state.botGuildIds.add(lid);
+                  if (!liveMap.has(lid)) {
+                    liveMap.set(lid, {
+                      id: lid,
+                      name: lg.name || lid,
+                      icon: "",
+                      member_count: null,
+                      premium: false,
+                      prefix: "h!",
+                      language: "vi",
+                      music_playing: false,
+                      now_playing_title: "",
+                    });
+                  }
+                });
+              } catch (_) {}
+            }
+          }
+          const noticeEl = $("sync-notice-banner");
+          const noticeTxt = $("sync-notice-text");
+          if (noticeEl && noticeTxt) {
+            if (state.needsBotUpdate) {
+              noticeEl.classList.remove("hidden");
+              noticeTxt.innerHTML = state.lang === "en"
+                ? "Detected HaruBot servers via the live bridge! To unlock full per-server live editing, run <code>CapNhat_DonDep_VibeHost.ps1</code> and Restart HaruBot on VibeHost."
+                : "Đã quét được server có HaruBot qua cầu nối trực tiếp! Để mở khóa chỉnh sửa live từng server, hãy chạy <code>CapNhat_DonDep_VibeHost.ps1</code> rồi Restart HaruBot trên VibeHost.";
+            } else {
+              noticeEl.classList.add("hidden");
+            }
           }
 
           state.hubGuilds = manageable.map((g) => {
@@ -2460,8 +2537,8 @@
               </div>
               <div>
                 ${g.installed
-                  ? `<button class="btn btn-primary btn-sm" style="width:100%;" data-open-guild="${esc(g.id)}" type="button">${esc(t("manageBtn"))}</button>`
-                  : `<a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(inviteUrl)}" target="_blank" rel="noopener">${esc(t("inviteBtn"))}</a>`}
+                  ? `<button class="btn btn-primary btn-sm" style="width:100%;" data-open-guild="${esc(g.id)}" type="button">${SVG.sliders}<span>${esc(t("manageBtn"))}</span></button>`
+                  : `<a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(inviteUrl)}" target="_blank" rel="noopener">${SVG.plusBox}<span>${esc(t("inviteBtn"))}</span></a>`}
               </div>
             </article>`;
         }).join("");
@@ -2489,7 +2566,14 @@
           showStage("cockpit");
           renderAllTabs();
         } catch (err) {
-          toast("Không mở được server: " + err.message, "error");
+          const msg = String(err && err.message || "");
+          if (msg.toLowerCase().includes("unknown action")) {
+            toast(state.lang === "en"
+              ? "HaruBot on VibeHost needs to be updated. Run CapNhat_DonDep_VibeHost.ps1 and Restart bot."
+              : "HaruBot trên VibeHost đang chạy bản cũ. Hãy chạy CapNhat_DonDep_VibeHost.ps1 rồi Restart bot để mở khóa cấu hình live!", "error");
+          } else {
+            toast("Không mở được server: " + msg, "error");
+          }
         }
       }
 
@@ -2546,11 +2630,11 @@
         renderOverviewLeaderboard();
 
         const quickItems = [
-          { tab: "general", ico: "⚙️", title: t("tabGeneral"), val: `${d.general.full_prefix} · ${d.general.language.toUpperCase()}`, cls: "badge-cyan" },
-          { tab: "leveling", ico: "✨", title: t("tabLeveling"), val: `${lrCnt} Level / ${arCnt} ACS`, cls: "badge-indigo" },
-          { tab: "music", ico: "🎵", title: "Music Studio FX", val: d.music.fx_effect.toUpperCase(), cls: "badge-cyan" },
-          { tab: "games", ico: "🎮", title: "Wordchain", val: `${(d.games.wordchain_channels || []).length} ch`, cls: "badge-emerald" },
-          { tab: "voice", ico: "🔊", title: "TTS / AFK 24/7", val: `${d.voice_utilities.tts_channel_id ? "TTS ✓" : "TTS –"} · ${d.voice_utilities.afk_voice_channel_id ? "AFK ✓" : "AFK –"}`, cls: "" },
+          { tab: "general", ico: SVG.general, title: t("tabGeneral"), val: `${d.general.full_prefix} · ${d.general.language.toUpperCase()}`, cls: "badge-cyan" },
+          { tab: "leveling", ico: SVG.sparkles, title: t("tabLeveling"), val: `${lrCnt} Level / ${arCnt} ACS`, cls: "badge-indigo" },
+          { tab: "music", ico: SVG.music, title: "Music Studio FX", val: d.music.fx_effect.toUpperCase(), cls: "badge-cyan" },
+          { tab: "games", ico: SVG.gamepad, title: "Wordchain", val: `${(d.games.wordchain_channels || []).length} ch`, cls: "badge-emerald" },
+          { tab: "voice", ico: SVG.volume, title: "TTS / AFK 24/7", val: `${d.voice_utilities.tts_channel_id ? "TTS ON" : "TTS OFF"} · ${d.voice_utilities.afk_voice_channel_id ? "AFK ON" : "AFK OFF"}`, cls: "" },
         ];
         $("ov-quick-list").innerHTML = quickItems.map((q) => `
           <div class="ep-row" style="cursor:pointer;" data-jump-tab="${q.tab}">
@@ -2669,7 +2753,7 @@
               <td><span class="role-pill"><span class="role-dot" style="background:${esc(r ? r.color : "#64748b")}"></span>${esc(r ? `@${r.name}` : `ID:${item.role_id}`)}</span></td>
               <td class="mono num">${Number(item.rucoin_reward || 0).toLocaleString()} RC</td>
               <td style="text-align:right;">
-                <button class="btn btn-danger btn-sm" data-del-lr="${item.level}:${item.ascension || 0}" type="button">✕</button>
+                <button class="btn btn-danger btn-sm" data-del-lr="${item.level}:${item.ascension || 0}" type="button" aria-label="Remove">${SVG.close}</button>
               </td>
             </tr>`;
         }).join("");
@@ -2715,8 +2799,8 @@
                   ? `<span class="role-pill" style="max-width:150px;overflow:hidden;"><span class="role-dot" style="background:${esc(r ? r.color : "#818cf8")}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r ? `@${r.name}` : cur.role_id)}</span></span>`
                   : `<span style="font-size:0.72rem;color:var(--muted);">${state.lang === "en" ? "Unassigned" : "Chưa gán"}</span>`}
                 <div style="display:flex;gap:4px;">
-                  <button class="btn btn-ghost btn-sm" style="padding:3px 7px;" data-pick-acs="${tier.tier}" type="button">✎</button>
-                  ${cur ? `<button class="btn btn-danger btn-sm" style="padding:3px 7px;" data-del-acs="${tier.tier}" type="button">✕</button>` : ""}
+                  <button class="btn btn-ghost btn-sm" style="padding:3px 7px;" data-pick-acs="${tier.tier}" type="button" aria-label="Edit">${SVG.edit}</button>
+                  ${cur ? `<button class="btn btn-danger btn-sm" style="padding:3px 7px;" data-del-acs="${tier.tier}" type="button" aria-label="Remove">${SVG.close}</button>` : ""}
                 </div>
               </div>
             </div>`;
@@ -2757,12 +2841,12 @@
       function renderMusic() {
         const m = state.guildData.music;
         const np = m.now_playing;
-        $("mus-vc-badge").textContent = m.voice_channel_name ? `🔊 ${m.voice_channel_name}` : "Voice: —";
+        $("mus-vc-badge").textContent = m.voice_channel_name ? `Voice: ${m.voice_channel_name}` : "Voice: —";
         $("mus-status-kicker").textContent = np ? (np.paused ? "❚❚ PAUSED" : "● NOW PLAYING · 48kHz OPUS") : "● IDLE";
         $("mus-np-title").textContent = np ? np.title : (state.lang === "en" ? "No track playing" : "Chưa có bài nhạc đang phát");
         $("mus-np-meta").textContent = np ? `${np.source || "YouTube"}${np.requested ? ` · ${np.requested}` : ""}` : (state.lang === "en" ? "Use h!p <song> in Discord to play" : "Dùng lệnh h!p <tên bài> trên Discord để bắt đầu");
         $("mus-loop-badge").textContent = `Loop: ${(m.loop || "off").toUpperCase()}`;
-        $("mus-playpause-btn").textContent = np && np.paused ? "▶ Resume" : "⏸ Pause";
+        $("mus-playpause-btn").innerHTML = np && np.paused ? `${SVG.play}<span>Resume</span>` : `${SVG.pause}<span>Pause</span>`;
         $("mus-time-cur").textContent = np ? fmtDur(np.position) : "0:00";
         $("mus-time-dur").textContent = np ? fmtDur(np.duration) : "0:00";
         const pct = np && np.duration > 0 ? Math.min(100, (np.position / np.duration) * 100) : 0;
@@ -2779,7 +2863,7 @@
           const desc = state.lang === "en" ? meta.descEn : meta.descVi;
           return `
             <button class="fx-btn ${m.fx_effect === id ? "active" : ""}" data-fx-id="${id}" type="button">
-              <strong>${meta.icon} ${esc(label)}</strong>
+              <strong>${esc(label)}</strong>
               <small>${esc(desc)}</small>
             </button>`;
         }).join("");
@@ -2797,7 +2881,7 @@
                   <div class="q-title">${esc(it.title)}</div>
                   <div class="q-meta">${esc(it.source || "YouTube")} · ${fmtDur(it.duration)}</div>
                 </div>
-                <button class="btn btn-ghost btn-sm" data-rm-q="${it.index}" type="button">✕</button>
+                <button class="btn btn-ghost btn-sm" data-rm-q="${it.index}" type="button" aria-label="Remove">${SVG.close}</button>
               </div>`).join("")
           : `<div class="empty-state">${esc(t("noData"))}</div>`;
         $("queue-list").querySelectorAll("[data-rm-q]").forEach((btn) => {
@@ -2809,7 +2893,7 @@
         $("radio-status-sub").textContent = radio.enabled
           ? (state.lang === "en" ? `Active (${radio.tracks_count || 50} tracks loaded)` : `Đang bật (${radio.tracks_count || 50} bài sẵn sàng)`)
           : (state.lang === "en" ? "Stopped" : "Đang tắt");
-        fillSelect($("radio-vc"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: `🔊 ${c.name}` })), radio.voice_channel_id || "", true);
+        fillSelect($("radio-vc"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name })), radio.voice_channel_id || "", true);
         fillSelect($("radio-tc"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), radio.text_channel_id || "", true);
 
         clearInterval(state.musicTickTimer);
@@ -2860,12 +2944,12 @@
         const list = g.wordchain_channels || [];
         $("wc-list").innerHTML = list.length
           ? `<table><tbody>${list.map((it) => {
-              const modeBadge = it.mode === "en" ? "🇬🇧 English" : (it.mode === "vua" ? "👑 Vua Tiếng Việt" : "🇻🇳 Tiếng Việt");
+              const modeBadge = it.mode === "en" ? "EN · Wordchain" : (it.mode === "vua" ? "Vua Tiếng Việt" : "VI · Nối từ");
               return `
                 <tr>
                   <td style="font-weight:600;">#${esc(it.channel_name)}</td>
                   <td><span class="badge badge-cyan">${esc(modeBadge)}</span></td>
-                  <td style="text-align:right;"><button class="btn btn-danger btn-sm" data-rm-wc="${esc(it.channel_id)}" type="button">✕</button></td>
+                  <td style="text-align:right;"><button class="btn btn-danger btn-sm" data-rm-wc="${esc(it.channel_id)}" type="button" aria-label="Remove">${SVG.close}</button></td>
                 </tr>`;
             }).join("")}</tbody></table>`
           : `<div class="empty-state">${esc(t("noData"))}</div>`;
@@ -2889,7 +2973,7 @@
 
         const daily = g.daily_top_chat || {};
         $("daily-date-sub").textContent = daily.today_date ? `Date: ${daily.today_date}` : "";
-        $("daily-holder-badge").textContent = daily.current_holder_name ? `👑 ${daily.current_holder_name}` : "—";
+        $("daily-holder-badge").textContent = daily.current_holder_name ? `Top 1: ${daily.current_holder_name}` : "—";
         const top = daily.today_top || [];
         $("daily-top-body").innerHTML = top.length
           ? `<table><tbody>${top.map((r, i) => `
@@ -2904,7 +2988,7 @@
       function renderVoice() {
         const vu = state.guildData.voice_utilities;
         fillSelect($("tts-channel"), state.guildData.channels.text.map((c) => ({ value: c.id, label: `#${c.name}` })), vu.tts_channel_id || "", true);
-        fillSelect($("afk-channel"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: `🔊 ${c.name}` })), vu.afk_voice_channel_id || "", true);
+        fillSelect($("afk-channel"), state.guildData.channels.voice.map((c) => ({ value: c.id, label: c.name })), vu.afk_voice_channel_id || "", true);
         $("afk-premium-note").textContent = vu.has_voice_premium
           ? (state.lang === "en" ? "✓ Server/VIP eligible" : "✓ Đủ điều kiện Premium/VIP")
           : (state.lang === "en" ? "Requires server Premium or VIP" : "Yêu cầu Premium server hoặc VIP");
