@@ -87,11 +87,18 @@
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-left, .topbar-right {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+      overflow: hidden;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
     .brand {
       display: inline-flex;
@@ -783,7 +790,36 @@
     .seg-tab.active { background: var(--cyan-soft); color: var(--cyan); }
 
     /* ================= TABLES & LISTS ================= */
-    .table-wrap { overflow-x: auto; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+    .lr-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .lr-note svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; color: var(--cyan); }
+    .lr-def-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      margin-left: 5px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      vertical-align: middle;
+    }
+    .row-actions { display: inline-flex; align-items: center; gap: 5px; justify-content: flex-end; }
     table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th {
       text-align: left;
@@ -1184,11 +1220,36 @@
       .user-chip span { display: none; }
       .user-chip { padding: 3px; }
     }
+    @media (max-width: 640px) {
+      .topbar { padding: 8px 12px; gap: 8px; }
+      .topbar-left { gap: 8px; }
+      .topbar-right { gap: 6px; }
+      .brand { gap: 8px; flex-shrink: 1; min-width: 0; }
+      .brand img { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; }
+      .brand-title { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-title .badge, .brand-sub { display: none; }
+      .bridge-pill { padding: 6px; gap: 0; }
+      .lang-toggle { padding: 2px; }
+      .lang-btn { padding: 4px 6px; font-size: 0.68rem; }
+      .icon-btn { padding: 6px 8px; font-size: 0.74rem; }
+      #logout-btn { padding: 6px 9px; font-size: 0.73rem; }
+      .user-chip { padding: 2px; }
+      .user-chip img { width: 24px; height: 24px; }
+    }
+    @media (max-width: 560px) {
+      th { font-size: 0.65rem; padding: 8px 6px; }
+      td { font-size: 0.76rem; padding: 9px 6px; }
+      .role-pill { max-width: 128px; padding: 3px 7px; font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    }
     @media (max-width: 480px) {
-      .topbar { padding: 9px 12px; }
-      .brand-sub { display: none; }
+      .panel { padding: 15px 13px; }
+      .seg-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .seg-tab { text-align: center; padding: 8px 8px; font-size: 0.76rem; }
       .kpi-grid { grid-template-columns: 1fr; }
       .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 359px) {
+      .user-chip { display: none; }
     }
     @media (hover: hover) and (pointer: fine) {
       html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto !important; }
@@ -1549,6 +1610,7 @@
               </div>
               <button class="btn btn-primary" id="lr-add-btn" type="button" ><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.8" opacity="0.55"/><path d="M12 8v8M8 12h8" stroke-width="2.3"/></svg> <span data-i18n="btnAddUpdate">Lưu mốc</span></button>
             </div>
+            <div id="lr-default-note" class="lr-note hidden"></div>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -2986,27 +3048,54 @@
 
       function renderLevelRolesTable() {
         const list = state.guildData.leveling.level_roles || [];
+        const src = state.guildData.leveling.level_roles_source || (list.some((x) => x.is_default) ? "default_preset" : (list.length ? "custom" : "none"));
+        const noteEl = $("lr-default-note");
+        if (noteEl) {
+          if (src === "default_preset" && list.length) {
+            noteEl.classList.remove("hidden");
+            noteEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>${esc(state.lang === "en" ? "Auto-scanned from this server's active default Level Roles. Editing, adding, or removing any milestone will save them as custom milestones without losing the others." : "Đang hiển thị các role Level mặc định được quét tự động từ server này. Khi bạn sửa, thêm hoặc xóa 1 mốc, hệ thống sẽ tự chuyển toàn bộ thành mốc tùy chỉnh mà không làm mất các mốc còn lại.")}</span>`;
+          } else {
+            noteEl.classList.add("hidden");
+            noteEl.innerHTML = "";
+          }
+        }
         if (!list.length) {
           $("lr-tbody").innerHTML = `<tr><td colspan="4" class="empty-state">${esc(t("noData"))}</td></tr>`;
           return;
         }
         $("lr-tbody").innerHTML = list.map((item) => {
           const r = roleById(item.role_id);
+          const defTag = item.is_default ? `<span class="lr-def-tag">${esc(state.lang === "en" ? "Default" : "Mặc định")}</span>` : "";
           return `
             <tr>
-              <td class="mono num" style="font-weight:700;color:var(--cyan);">Lv.${item.level}${item.ascension ? ` (ACS ${item.ascension})` : ""}</td>
-              <td><span class="role-pill"><span class="role-dot" style="background:${esc(r ? r.color : "#64748b")}"></span>${esc(r ? `@${r.name}` : `ID:${item.role_id}`)}</span></td>
-              <td class="mono num">${Number(item.rucoin_reward || 0).toLocaleString()} RC</td>
-              <td style="text-align:right;">
-                <button class="btn btn-danger btn-sm" data-del-lr="${item.level}:${item.ascension || 0}" type="button" aria-label="Remove">${SVG.close}</button>
+              <td class="mono num" style="font-weight:700;color:var(--cyan);white-space:nowrap;">Lv.${item.level}${item.ascension ? ` (ACS ${item.ascension})` : ""}${defTag}</td>
+              <td><span class="role-pill" title="${esc(r ? `@${r.name}` : `ID:${item.role_id}`)}"><span class="role-dot" style="background:${esc(r ? r.color : "#64748b")}"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r ? `@${r.name}` : `ID:${item.role_id}`)}</span></span></td>
+              <td class="mono num" style="white-space:nowrap;">${Number(item.rucoin_reward || 0).toLocaleString()} RC</td>
+              <td style="text-align:right;white-space:nowrap;">
+                <span class="row-actions">
+                  <button class="btn btn-ghost btn-sm" style="padding:4px 7px;" data-edit-lr="${item.level}:${item.ascension || 0}" type="button" aria-label="Edit">${SVG.edit}</button>
+                  <button class="btn btn-danger btn-sm" style="padding:4px 7px;" data-del-lr="${item.level}:${item.ascension || 0}" type="button" aria-label="Remove">${SVG.close}</button>
+                </span>
               </td>
             </tr>`;
         }).join("");
+        $("lr-tbody").querySelectorAll("[data-edit-lr]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const [lvl, acs] = btn.dataset.editLr.split(":").map(Number);
+            const cur = list.find((x) => x.level === lvl && (x.ascension || 0) === acs);
+            if (!cur) return;
+            $("lr-level").value = String(cur.level);
+            setSelectValue($("lr-role"), String(cur.role_id));
+            $("lr-rucoin").value = String(cur.rucoin_reward || 0);
+            $("lr-level").focus();
+          });
+        });
         $("lr-tbody").querySelectorAll("[data-del-lr]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const [lvl, acs] = btn.dataset.delLr.split(":").map(Number);
             if (state.demoMode) {
-              state.guildData.leveling.level_roles = state.guildData.leveling.level_roles.filter((x) => !(x.level === lvl && (x.ascension || 0) === acs));
+              state.guildData.leveling.level_roles = state.guildData.leveling.level_roles.filter((x) => !(x.level === lvl && (x.ascension || 0) === acs)).map((x) => ({ ...x, is_default: false }));
+              state.guildData.leveling.level_roles_source = state.guildData.leveling.level_roles.length ? "custom" : "none";
               renderLevelRolesTable();
               renderOverview();
               toast(t("demoSaved"));
@@ -3015,6 +3104,7 @@
             try {
               const res = await rpc("dash_level_role_delete", { guild_id: state.guildId, level: lvl, ascension: acs });
               state.guildData.leveling.level_roles = res.level_roles || [];
+              state.guildData.leveling.level_roles_source = res.level_roles_source || "custom";
               renderLevelRolesTable();
               renderOverview();
               toast(t("savedOk"), "ok");
@@ -3407,10 +3497,11 @@
         const rc = Number($("lr-rucoin").value || 0);
         if (!rid) { toast("Vui lòng chọn role.", "error"); return; }
         if (state.demoMode) {
-          const arr = state.guildData.leveling.level_roles.filter((x) => !(x.level === lvl && !x.ascension));
-          arr.push({ level: lvl, ascension: 0, role_id: rid, rucoin_reward: rc });
+          const arr = state.guildData.leveling.level_roles.filter((x) => !(x.level === lvl && !x.ascension)).map((x) => ({ ...x, is_default: false }));
+          arr.push({ level: lvl, ascension: 0, role_id: rid, rucoin_reward: rc, is_default: false });
           arr.sort((a, b) => a.level - b.level);
           state.guildData.leveling.level_roles = arr;
+          state.guildData.leveling.level_roles_source = "custom";
           renderLevelRolesTable();
           renderOverview();
           toast(t("demoSaved"));
@@ -3419,6 +3510,7 @@
         try {
           const res = await rpc("dash_level_role_upsert", { guild_id: state.guildId, level: lvl, role_id: rid, rucoin_reward: rc, ascension: 0 });
           state.guildData.leveling.level_roles = res.level_roles || [];
+          state.guildData.leveling.level_roles_source = res.level_roles_source || "custom";
           renderLevelRolesTable();
           renderOverview();
           toast(t("savedOk"), "ok");
@@ -3426,10 +3518,11 @@
       });
 
       $("lr-clear-btn").addEventListener("click", async () => {
-        if (state.demoMode) { state.guildData.leveling.level_roles = []; renderLevelRolesTable(); renderOverview(); toast(t("demoSaved")); return; }
+        if (state.demoMode) { state.guildData.leveling.level_roles = []; state.guildData.leveling.level_roles_source = "none"; renderLevelRolesTable(); renderOverview(); toast(t("demoSaved")); return; }
         try {
-          await rpc("dash_level_role_clear", { guild_id: state.guildId });
-          state.guildData.leveling.level_roles = [];
+          const res = await rpc("dash_level_role_clear", { guild_id: state.guildId });
+          state.guildData.leveling.level_roles = res.level_roles || [];
+          state.guildData.leveling.level_roles_source = res.level_roles_source || "none";
           renderLevelRolesTable();
           renderOverview();
           toast(t("savedOk"), "ok");
