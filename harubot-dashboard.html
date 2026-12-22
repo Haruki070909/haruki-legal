@@ -1941,7 +1941,10 @@
           prevGames: "Nối từ & Top 1 nhiều chuyện",
           prevVoice: "TTS & AFK Voice 24/7",
           hubTitle: "Chọn máy chủ Discord",
-          hubDesc: "Chỉ hiển thị các server bạn có quyền Quản lý Server (Manage Server) hoặc Quản trị viên.",
+          hubDesc: "Chỉ hiển thị các server bạn tham gia đã có HaruBot. Cần role Quản trị viên (Administrator) để điều chỉnh.",
+          hubDescOwner: "Chế độ Bot Owner: hiển thị toàn bộ server có HaruBot.",
+          adminRequired: "Cần quyền Admin",
+          adminsOnlyBtn: "Chỉ Admin được điều chỉnh",
           refresh: "Làm mới",
           searchGuild: "Tìm tên server hoặc ID…",
           filterAll: "Tất cả",
@@ -2072,7 +2075,10 @@
           prevGames: "Wordchain & Daily Top Chat",
           prevVoice: "TTS & AFK Voice 24/7",
           hubTitle: "Select a Discord Server",
-          hubDesc: "Showing servers where you hold Manage Server or Administrator permissions.",
+          hubDesc: "Showing only your servers where HaruBot is installed. An Administrator role is required to edit settings.",
+          hubDescOwner: "Bot Owner mode: showing all servers with HaruBot.",
+          adminRequired: "Admin required",
+          adminsOnlyBtn: "Admins only",
           refresh: "Refresh",
           searchGuild: "Search server name or ID…",
           filterAll: "All",
@@ -2375,6 +2381,7 @@
         botName: "HaruBot",
         bridgeOnline: false,
         botGuildIds: new Set(),
+        isBotOwner: false,
         user: null,
         hubGuilds: [],
         hubFilter: "all",
@@ -2531,6 +2538,23 @@
         return data;
       }
 
+      function isDiscordAdmin(g) {
+        if (!g) return false;
+        if (g.owner) return true;
+        try {
+          return (BigInt(g.permissions || "0") & 0x8n) !== 0n;
+        } catch (_) {
+          return (Number(g.permissions || 0) & 0x8) !== 0;
+        }
+      }
+
+      function updateHubFilterVisibility() {
+        const tabs = document.querySelector(".filter-tabs");
+        if (tabs) tabs.classList.toggle("hidden", !state.isBotOwner);
+        const descEl = document.querySelector('[data-i18n="hubDesc"]');
+        if (descEl) descEl.textContent = state.isBotOwner ? t("hubDescOwner") : t("hubDesc");
+      }
+
       async function loadHubWithDiscord() {
         showStage("hub");
         $("guild-grid").innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${esc(state.lang === "en" ? "Loading your Discord servers…" : "Đang tải danh sách server Discord…")}</div>`;
@@ -2545,7 +2569,8 @@
             return;
           }
           const user = await uResp.json();
-          const allGuilds = await gResp.json();
+          const allGuildsRaw = await gResp.json();
+          const allGuilds = Array.isArray(allGuildsRaw) ? allGuildsRaw : [];
           state.user = user;
           $("user-name").textContent = user.global_name || user.username || "User";
           $("user-avatar").src = user.avatar
@@ -2554,17 +2579,8 @@
           $("user-chip").classList.remove("hidden");
           $("logout-btn").classList.remove("hidden");
 
-          // Filter servers where user is Owner or has Admin (0x8) or Manage Server (0x20)
-          const manageable = (Array.isArray(allGuilds) ? allGuilds : []).filter((g) => {
-            if (g.owner) return true;
-            try {
-              const p = BigInt(g.permissions || "0");
-              return (p & 0x8n) !== 0n || (p & 0x20n) !== 0n;
-            } catch (_) {
-              const n = Number(g.permissions || 0);
-              return (n & 0x8) !== 0 || (n & 0x20) !== 0;
-            }
-          });
+          const BOT_OWNER_ID = "1028500296059596961";
+          state.isBotOwner = String(user.id || "") === BOT_OWNER_ID;
 
           let liveMap = new Map();
           state.needsBotUpdate = false;
@@ -2573,11 +2589,12 @@
             try {
               const lr = await rpc("dash_list_guilds");
               if (lr.bot_id) state.botId = String(lr.bot_id);
+              if (typeof lr.is_bot_owner === "boolean") state.isBotOwner = lr.is_bot_owner || state.isBotOwner;
               if (Array.isArray(lr.bot_guild_ids)) {
                 state.botGuildIds = new Set(lr.bot_guild_ids.map(String));
               }
               (lr.guilds || []).forEach((lg) => liveMap.set(String(lg.id), lg));
-              if (liveMap.size === 0 && state.botGuildIds.size === 0) needFallback = true;
+              if (state.isBotOwner && liveMap.size === 0 && state.botGuildIds.size === 0) needFallback = true;
             } catch (dashErr) {
               needFallback = true;
               if (String(dashErr && dashErr.message || "").toLowerCase().includes("unknown action")) {
@@ -2590,19 +2607,23 @@
                 const legacyGuilds = (gs && gs.context && Array.isArray(gs.context.guilds)) ? gs.context.guilds : [];
                 legacyGuilds.forEach((lg) => {
                   const lid = String(lg.id);
-                  state.botGuildIds.add(lid);
-                  if (!liveMap.has(lid)) {
-                    liveMap.set(lid, {
-                      id: lid,
-                      name: lg.name || lid,
-                      icon: "",
-                      member_count: null,
-                      premium: false,
-                      prefix: "h!",
-                      language: "vi",
-                      music_playing: false,
-                      now_playing_title: "",
-                    });
+                  if (state.isBotOwner || allGuilds.some((ug) => String(ug.id) === lid)) {
+                    state.botGuildIds.add(lid);
+                    if (!liveMap.has(lid)) {
+                      const ug = allGuilds.find((x) => String(x.id) === lid);
+                      liveMap.set(lid, {
+                        id: lid,
+                        name: lg.name || lid,
+                        icon: "",
+                        member_count: null,
+                        premium: false,
+                        can_manage: state.isBotOwner || isDiscordAdmin(ug),
+                        prefix: "h!",
+                        language: "vi",
+                        music_playing: false,
+                        now_playing_title: "",
+                      });
+                    }
                   }
                 });
               } catch (_) {}
@@ -2614,50 +2635,110 @@
             if (state.needsBotUpdate) {
               noticeEl.classList.remove("hidden");
               noticeTxt.innerHTML = state.lang === "en"
-                ? "Detected HaruBot servers via the live bridge! To unlock full per-server live editing, run <code>CapNhat_DonDep_VibeHost.ps1</code> and Restart HaruBot on VibeHost."
-                : "Đã quét được server có HaruBot qua cầu nối trực tiếp! Để mở khóa chỉnh sửa live từng server, hãy chạy <code>CapNhat_DonDep_VibeHost.ps1</code> rồi Restart HaruBot trên VibeHost.";
+                ? "Detected HaruBot servers via the live bridge! To unlock full per-server live editing, run <code>vibehost_sync_and_clean.py</code> and Restart HaruBot on VibeHost."
+                : "Đã quét được server có HaruBot qua cầu nối trực tiếp! Để mở khóa chỉnh sửa live từng server, hãy chạy <code>vibehost_sync_and_clean.py</code> rồi Restart HaruBot trên VibeHost.";
             } else {
               noticeEl.classList.add("hidden");
             }
           }
 
-          state.hubGuilds = manageable.map((g) => {
-            const gid = String(g.id);
-            const live = liveMap.get(gid);
-            const icon = g.icon
-              ? `https://cdn.discordapp.com/icons/${gid}/${g.icon}.png?size=128`
-              : (live && live.icon) || "";
-            return {
-              id: gid,
-              name: g.name,
-              icon,
-              installed: Boolean(live || state.botGuildIds.has(gid)),
-              member_count: live ? live.member_count : null,
-              premium: Boolean(live && live.premium),
-              prefix: live ? live.prefix : "h!",
-              language: live ? live.language : "vi",
-              music_playing: Boolean(live && live.music_playing),
-              now_playing_title: live ? live.now_playing_title : "",
-            };
-          });
-          // Also include bot-owner guilds returned by live bridge that might not be in filtered list
-          liveMap.forEach((lg, gid) => {
-            if (!state.hubGuilds.some((x) => x.id === gid)) {
-              state.hubGuilds.push({
+          const userGuildMap = new Map(allGuilds.map((ug) => [String(ug.id), ug]));
+          const built = [];
+
+          if (state.isBotOwner) {
+            // Bot owner sees ALL servers HaruBot is in + owner's unadded servers for easy invite
+            liveMap.forEach((lg, gid) => {
+              const ug = userGuildMap.get(gid);
+              const icon = (ug && ug.icon)
+                ? `https://cdn.discordapp.com/icons/${gid}/${ug.icon}.png?size=128`
+                : (lg.icon || "");
+              built.push({
                 id: gid,
-                name: lg.name,
-                icon: lg.icon || "",
+                name: lg.name || (ug && ug.name) || gid,
+                icon,
                 installed: true,
+                can_manage: true,
                 member_count: lg.member_count,
                 premium: Boolean(lg.premium),
-                prefix: lg.prefix,
-                language: lg.language,
+                prefix: lg.prefix || "h!",
+                language: lg.language || "vi",
                 music_playing: Boolean(lg.music_playing),
                 now_playing_title: lg.now_playing_title || "",
               });
-            }
-          });
-          state.hubGuilds.sort((a, b) => (Number(b.installed) - Number(a.installed)) || (Number(b.premium) - Number(a.premium)) || a.name.localeCompare(b.name));
+            });
+            allGuilds.forEach((ug) => {
+              const gid = String(ug.id);
+              if (built.some((x) => x.id === gid)) return;
+              const installed = state.botGuildIds.has(gid);
+              if (!installed && !isDiscordAdmin(ug)) return;
+              built.push({
+                id: gid,
+                name: ug.name,
+                icon: ug.icon ? `https://cdn.discordapp.com/icons/${gid}/${ug.icon}.png?size=128` : "",
+                installed,
+                can_manage: true,
+                member_count: null,
+                premium: false,
+                prefix: installed ? "h!" : "",
+                language: installed ? "vi" : "",
+                music_playing: false,
+                now_playing_title: "",
+              });
+            });
+          } else {
+            // Regular users ONLY see servers they belong to where HaruBot is ALREADY installed
+            state.hubFilter = "installed";
+            const seenIds = new Set();
+            liveMap.forEach((lg, gid) => {
+              const ug = userGuildMap.get(gid);
+              if (!ug) return; // Never expose servers the user is not in
+              seenIds.add(gid);
+              const canManage = (typeof lg.can_manage === "boolean") ? lg.can_manage : isDiscordAdmin(ug);
+              const icon = ug.icon
+                ? `https://cdn.discordapp.com/icons/${gid}/${ug.icon}.png?size=128`
+                : (lg.icon || "");
+              built.push({
+                id: gid,
+                name: lg.name || ug.name,
+                icon,
+                installed: true,
+                can_manage: Boolean(canManage),
+                member_count: lg.member_count,
+                premium: Boolean(lg.premium),
+                prefix: canManage ? (lg.prefix || "h!") : "",
+                language: canManage ? (lg.language || "vi") : "",
+                music_playing: canManage ? Boolean(lg.music_playing) : false,
+                now_playing_title: canManage ? (lg.now_playing_title || "") : "",
+              });
+            });
+            allGuilds.forEach((ug) => {
+              const gid = String(ug.id);
+              if (seenIds.has(gid) || !state.botGuildIds.has(gid)) return;
+              const canManage = isDiscordAdmin(ug);
+              built.push({
+                id: gid,
+                name: ug.name,
+                icon: ug.icon ? `https://cdn.discordapp.com/icons/${gid}/${ug.icon}.png?size=128` : "",
+                installed: true,
+                can_manage: Boolean(canManage),
+                member_count: null,
+                premium: false,
+                prefix: canManage ? "h!" : "",
+                language: canManage ? "vi" : "",
+                music_playing: false,
+                now_playing_title: "",
+              });
+            });
+          }
+
+          state.hubGuilds = built;
+          state.hubGuilds.sort((a, b) =>
+            (Number(b.installed) - Number(a.installed)) ||
+            (Number(Boolean(b.can_manage)) - Number(Boolean(a.can_manage))) ||
+            (Number(b.premium) - Number(a.premium)) ||
+            a.name.localeCompare(b.name)
+          );
+          updateHubFilterVisibility();
           renderGuildGrid();
         } catch (err) {
           toast("Không tải được danh sách server: " + err.message, "error");
@@ -2666,14 +2747,16 @@
 
       function enterDemoMode() {
         state.demoMode = true;
+        state.isBotOwner = false;
+        state.hubFilter = "installed";
         state.hubGuilds = [
-          { id: "1426554369393954969", name: "Garden of Dream · Starlight", icon: "", installed: true, member_count: 1428, premium: true, prefix: "h!", language: "vi", music_playing: true, now_playing_title: "Wyw With My Sweetie" },
-          { id: "1500000000000000001", name: "Haruki Community Hub", icon: "", installed: true, member_count: 682, premium: false, prefix: "h!", language: "en", music_playing: false, now_playing_title: "" },
-          { id: "1500000000000000002", name: "Weekend Gaming Club", icon: "", installed: false, member_count: null, premium: false, prefix: "", language: "", music_playing: false, now_playing_title: "" },
+          { id: "1426554369393954969", name: "Garden of Dream · Starlight", icon: "", installed: true, can_manage: true, member_count: 1428, premium: true, prefix: "h!", language: "vi", music_playing: true, now_playing_title: "Wyw With My Sweetie" },
+          { id: "1500000000000000001", name: "Haruki Community Hub", icon: "", installed: true, can_manage: false, member_count: 682, premium: false, prefix: "", language: "", music_playing: false, now_playing_title: "" },
         ];
         updateBridgePill();
         showStage("hub");
         $("preview-banner-text").innerHTML = t("previewModeBanner");
+        updateHubFilterVisibility();
         renderGuildGrid();
       }
 
@@ -2707,15 +2790,19 @@
               </div>
               <div class="guild-badges">
                 ${g.installed ? `<span class="badge badge-emerald">● HaruBot</span>` : `<span class="badge">${state.lang === "en" ? "Not installed" : "Chưa thêm"}</span>`}
+                ${g.installed && g.can_manage ? `<span class="badge badge-cyan">${state.isBotOwner ? "Owner" : "Admin"}</span>` : ""}
+                ${g.installed && !g.can_manage ? `<span class="badge badge-amber">${esc(t("adminRequired"))}</span>` : ""}
                 ${g.premium ? `<span class="badge badge-amber">${SVG.crown} Premium</span>` : ""}
-                ${g.installed ? `<span class="badge badge-cyan mono">${esc(g.prefix || "h!")}</span>` : ""}
-                ${g.installed ? `<span class="badge">${esc((g.language || "vi").toUpperCase())}</span>` : ""}
-                ${g.music_playing ? `<span class="badge badge-indigo">${SVG.music} ${esc((g.now_playing_title || "Playing").slice(0, 22))}</span>` : ""}
+                ${g.installed && g.can_manage && g.prefix ? `<span class="badge badge-cyan mono">${esc(g.prefix)}</span>` : ""}
+                ${g.installed && g.can_manage && g.language ? `<span class="badge">${esc(g.language.toUpperCase())}</span>` : ""}
+                ${g.music_playing && g.can_manage ? `<span class="badge badge-indigo">${SVG.music} ${esc((g.now_playing_title || "Playing").slice(0, 22))}</span>` : ""}
               </div>
               <div>
                 ${g.installed
-                  ? `<button class="btn btn-primary btn-sm" style="width:100%;" data-open-guild="${esc(g.id)}" type="button">${SVG.sliders}<span>${esc(t("manageBtn"))}</span></button>`
-                  : `<a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(inviteUrl)}" target="_blank" rel="noopener">${SVG.plusBox}<span>${esc(t("inviteBtn"))}</span></a>`}
+                  ? (g.can_manage
+                      ? `<button class="btn btn-primary btn-sm" style="width:100%;" data-open-guild="${esc(g.id)}" type="button">${SVG.sliders}<span>${esc(t("manageBtn"))}</span></button>`
+                      : `<button class="btn btn-secondary btn-sm" style="width:100%;opacity:0.55;cursor:not-allowed;" disabled type="button">${esc(t("adminsOnlyBtn"))}</button>`)
+                  : `<a class="btn btn-secondary btn-sm" style="width:100%;" href="${esc(inviteUrl)}" target="_blank" rel="noopener noreferrer">${SVG.plusBox}<span>${esc(t("inviteBtn"))}</span></a>`}
               </div>
             </article>`;
         }).join("");
@@ -2725,7 +2812,15 @@
       }
 
       async function openGuild(guildId) {
-        state.guildId = String(guildId);
+        const gidStr = String(guildId);
+        const hubEntry = state.hubGuilds.find((x) => x.id === gidStr);
+        if (!state.isBotOwner && (!hubEntry || !hubEntry.can_manage)) {
+          toast(state.lang === "en"
+            ? "Only members with an Administrator role can modify HaruBot settings."
+            : "Chỉ thành viên có role Quản trị viên (Administrator) mới được điều chỉnh.", "error");
+          return;
+        }
+        state.guildId = gidStr;
         if (state.demoMode) {
           state.guildData = buildDemoGuildData(guildId);
           showStage("cockpit");
