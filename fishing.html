@@ -1924,9 +1924,10 @@
         }
       }
       ["placeholder", "title", "aria-label"].forEach(attr => {
+        const dk = "fishOrig_" + attr.replace(/-/g, "_");
         root.querySelectorAll("[" + attr + "]").forEach(el => {
-          if (el.dataset["fishOrig_" + attr] === undefined) el.dataset["fishOrig_" + attr] = el.getAttribute(attr) || "";
-          const o = el.dataset["fishOrig_" + attr];
+          if (el.dataset[dk] === undefined) el.dataset[dk] = el.getAttribute(attr) || "";
+          const o = el.dataset[dk];
           if (APP.lang === "en") {
             const en = translateFishingStr(o);
             if (en && en !== o) el.setAttribute(attr, en);
