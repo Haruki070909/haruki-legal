@@ -3,295 +3,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Haru Ecosystem — Live Robux Stock</title>
+  <title>Haru Ecosystem — Live Robux Showroom</title>
   <meta name="description" content="Live Robux stock &amp; USD/VNĐ rates by Haru Store. Select any package to preview and notify an Admin via HaruBot.">
-  <meta name="theme-color" content="#080c15">
+  <meta name="theme-color" content="#060912">
   <link rel="icon" type="image/png" href="./robux-logo.png">
   <link rel="stylesheet" href="./shared.css?v=5.6">
   <style>
     :root {
-      --bg: #080c15;
-      --panel: rgba(15, 22, 36, 0.88);
-      --panel-elev: rgba(19, 27, 44, 0.94);
+      --bg: #060912;
+      --bg-elev: #0b1120;
+      --panel: rgba(14, 21, 36, 0.84);
+      --panel-elev: rgba(17, 25, 43, 0.92);
       --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
       --gold: #f5c451;
-      --gold-light: #ffd978;
-      --gold-soft: rgba(245, 196, 81, 0.14);
+      --gold-light: #ffe08a;
+      --gold-soft: rgba(245, 196, 81, 0.13);
+      --gold-border: rgba(245, 196, 81, 0.34);
       --teal: #2dd4bf;
+      --blue: #60a5fa;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --dim: #64748b;
     }
-    html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); }
-    .glow-bg { position: fixed; border-radius: 50%; filter: blur(150px); pointer-events: none; z-index: 0; opacity: 0.2; }
-    .glow-gold { width: 520px; height: 520px; top: -180px; left: -120px; background: radial-gradient(circle, #f5c451, transparent 70%); }
-    .glow-blue { width: 460px; height: 460px; bottom: -160px; right: -80px; background: radial-gradient(circle, #3b82f6, transparent 70%); opacity: 0.16; }
 
+    * { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle dot-grid luxury atmosphere + ambient glows */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(245, 196, 81, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+    }
+    .glow-bg { position: fixed; border-radius: 50%; filter: blur(155px); pointer-events: none; z-index: 0; }
+    .glow-gold { width: 560px; height: 560px; top: -210px; left: -120px; background: radial-gradient(circle, rgba(245,196,81,0.32), transparent 70%); }
+    .glow-blue { width: 520px; height: 520px; bottom: -180px; right: -100px; background: radial-gradient(circle, rgba(59,130,246,0.24), transparent 70%); }
+
+    /* Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(8, 12, 21, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(6, 9, 18, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-bottom: 1px solid var(--line);
-      padding: 14px 0;
+      padding: 13px 0;
     }
-    .nav-inner { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.12rem; min-width: 0; }
-    .brand-logo { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #161a24; border: 1px solid rgba(245,196,81,0.45); flex-shrink: 0; }
+    .nav-inner { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.08rem; min-width: 0; letter-spacing: -0.015em; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(145deg, #1b2234, #111622);
+      border: 1px solid rgba(245,196,81,0.48);
+      box-shadow: 0 0 20px rgba(245,196,81,0.18);
+    }
     .brand-logo img { width: 22px; height: 24px; display: block; }
-    .brand-badge { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); background: var(--gold-soft); border: 1px solid rgba(245,196,81,0.35); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .brand-badge {
+      font-size: 0.64rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--gold-light); background: var(--gold-soft); border: 1px solid rgba(245,196,81,0.36);
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    }
     .nav-right { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.89rem; font-weight: 600; transition: color 0.18s; }
     .nav-links a:hover, .nav-links a.active { color: #fff; }
     .nav-links a.active { position: relative; padding-bottom: 4px; }
     .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; }
 
-    /* Currency & Region Switcher */
     .curr-switch {
-      display: inline-flex; align-items: center; gap: 3px;
-      padding: 3px; border-radius: 999px;
-      background: rgba(15, 22, 36, 0.92);
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 999px;
+      background: rgba(14, 21, 36, 0.92); border: 1px solid rgba(245,196,81,0.36);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
     }
     .curr-btn {
-      border: 0; border-radius: 999px; padding: 6px 12px;
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em;
-      cursor: pointer; background: transparent; color: var(--muted);
+      border: 0; border-radius: 999px; padding: 6px 12px; font-size: 0.77rem; font-weight: 800;
+      letter-spacing: 0.02em; cursor: pointer; background: transparent; color: var(--muted);
       transition: all 0.18s ease; white-space: nowrap;
     }
     .curr-btn:hover { color: #fff; }
     .curr-btn.active {
-      background: linear-gradient(135deg, #f5c451, #eab308);
-      color: #111827;
-      box-shadow: 0 2px 10px rgba(245, 196, 81, 0.35);
+      background: linear-gradient(135deg, #ffe08a, #f5c451 55%, #eab308);
+      color: #111827; box-shadow: 0 2px 12px rgba(245,196,81,0.38);
     }
 
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 56px; position: relative; z-index: 1; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 26px 24px 64px; position: relative; z-index: 1; }
 
-    /* Hero */
+    /* Hero Showroom Banner */
     .hero {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-      padding: 24px 28px; border-radius: 22px;
-      background: linear-gradient(135deg, rgba(22, 26, 38, 0.94), rgba(14, 20, 34, 0.94));
-      border: 1px solid rgba(245, 196, 81, 0.28);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; gap: 22px;
+      padding: 28px 30px;
+      border-radius: 24px;
+      background:
+        radial-gradient(640px 260px at 0% 0%, rgba(245,196,81,0.12), transparent 65%),
+        radial-gradient(500px 240px at 100% 100%, rgba(96,165,250,0.10), transparent 65%),
+        linear-gradient(145deg, rgba(18, 25, 42, 0.94), rgba(11, 16, 29, 0.96));
+      border: 1px solid rgba(245,196,81,0.3);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);
       margin-bottom: 24px;
     }
+    .hero::before {
+      content: "";
+      position: absolute; top: 0; left: 10%; right: 10%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .hero-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
     .hero-emblem {
-      width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center; flex-shrink: 0;
-      background: #141925; border: 1px solid rgba(245,196,81,0.45);
-      box-shadow: 0 0 32px rgba(245,196,81,0.16);
+      width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; flex-shrink: 0;
+      background: linear-gradient(155deg, #1b2234, #0f1420);
+      border: 1px solid rgba(245,196,81,0.52);
+      box-shadow: 0 0 36px rgba(245,196,81,0.22), inset 0 1px 0 rgba(255,255,255,0.12);
     }
-    .hero-emblem img { width: 42px; height: 46px; display: block; }
+    .hero-emblem img { width: 44px; height: 48px; display: block; }
+    .badges-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 7px;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: #99f6e4; background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.38);
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #99f6e4; background: rgba(45,212,191,0.12); border: 1px solid rgba(45,212,191,0.42);
+      padding: 3px 11px; border-radius: 999px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); animation: pulseLive 1.8s infinite; }
-    @keyframes pulseLive { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
-    .hero h1 { font-size: 1.82rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
-    .hero p { color: var(--muted); font-size: 0.9rem; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); animation: pulseLive 1.8s infinite; }
+    @keyframes pulseLive { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .store-pill {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--gold-light); background: var(--gold-soft); border: 1px solid rgba(245,196,81,0.38);
+      padding: 3px 11px; border-radius: 999px;
+    }
+    .hero h1 { font-size: 1.92rem; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 5px; line-height: 1.15; }
+    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 660px; }
 
-    .kpi-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .kpi { min-width: 138px; padding: 12px 18px; border-radius: 14px; background: rgba(9, 13, 22, 0.72); border: 1px solid var(--line); }
-    .kpi .lbl { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-    .kpi .val { font-size: 1.26rem; font-weight: 800; color: var(--gold-light); margin-top: 2px; }
+    /* 4-KPI Luxury Deck */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi {
+      position: relative; overflow: hidden;
+      padding: 13px 16px; border-radius: 15px;
+      background: rgba(8, 12, 22, 0.72);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .kpi:hover { border-color: rgba(245,196,81,0.32); transform: translateY(-1px); }
+    .kpi.accent { border-color: rgba(245,196,81,0.32); }
+    .kpi.accent::before { content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .kpi .lbl { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+    .kpi .val { font-size: 1.32rem; font-weight: 800; color: var(--gold-light); margin-top: 3px; }
+    .kpi .val.mint { color: #5eead4; }
 
     /* Main 2-column */
-    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 24px; align-items: start; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 24px; align-items: start; }
     .grid > * { min-width: 0; }
 
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Smart Filter & Search Controls */
+    .controls-bar {
+      display: flex; flex-direction: column; gap: 11px;
+      padding: 14px 16px; border-radius: 18px; margin-bottom: 16px;
+      background: var(--panel); border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
     .tab {
-      padding: 8px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--muted);
+      padding: 7px 14px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--line); color: var(--muted);
+      transition: all 0.18s;
     }
-    .tab.active { background: var(--gold-soft); border-color: rgba(245,196,81,0.5); color: var(--gold-light); }
-    .toolbar-right { display: flex; gap: 8px; align-items: center; }
+    .tab:hover { color: #fff; border-color: var(--line-strong); }
+    .tab.active {
+      background: var(--gold-soft); border-color: rgba(245,196,81,0.52); color: var(--gold-light);
+      box-shadow: 0 2px 12px rgba(245,196,81,0.14);
+    }
+    .toolbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .sort-select, .refresh-btn {
-      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
-      background: var(--panel); border: 1px solid var(--line); color: var(--text);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      background: rgba(8,12,22,0.85); border: 1px solid var(--line-strong); color: var(--text);
+      transition: border-color 0.18s, color 0.18s;
     }
-    .refresh-btn:hover { border-color: rgba(245,196,81,0.45); color: var(--gold-light); }
+    .refresh-btn:hover, .sort-select:hover { border-color: rgba(245,196,81,0.48); color: var(--gold-light); }
 
+    .search-input {
+      flex: 1; min-width: 170px;
+      padding: 8px 13px; border-radius: 10px; font-size: 0.83rem; font-weight: 600;
+      background: rgba(8,12,22,0.85); border: 1px solid var(--line-strong); color: var(--text);
+      outline: none; transition: border-color 0.18s;
+    }
+    .search-input::placeholder { color: var(--dim); }
+    .search-input:focus { border-color: rgba(245,196,81,0.55); }
+
+    .range-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .rpill {
+      padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); color: var(--muted);
+      transition: all 0.16s;
+    }
+    .rpill:hover { color: #fff; }
+    .rpill.active { background: rgba(96,165,250,0.14); border-color: rgba(96,165,250,0.48); color: #bfdbfe; }
+
+    /* Luxury Account Cards */
     .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-      padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
-      transition: transform 0.2s, border-color 0.2s;
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, rgba(17, 25, 43, 0.92), rgba(11, 16, 29, 0.95));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 13px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(245,196,81,0.42); }
-    .card.pl { border-color: rgba(245, 196, 81, 0.26); }
-    .card.buyable { border-color: rgba(45, 212, 191, 0.36); }
-    .card.buyable:hover { border-color: rgba(45, 212, 191, 0.72); }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245,196,81,0.48);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.42), 0 0 24px rgba(245,196,81,0.08);
+    }
+    .card.pl { border-color: rgba(245,196,81,0.28); }
+    .card.best { border-color: rgba(245,196,81,0.5); }
+    .card.best::before {
+      content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .head-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .cat {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px;
-      color: #e2e8f0; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 999px;
+      color: #bfdbfe; background: rgba(96,165,250,0.12); border: 1px solid rgba(96,165,250,0.32);
     }
-    .pl .cat { color: var(--gold-light); background: var(--gold-soft); border-color: rgba(245,196,81,0.34); }
-    .rate-pill { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-    .rbx-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .rbx-row img { width: 28px; height: 30px; flex-shrink: 0; }
-    .rbx-amt { font-size: 1.48rem; font-weight: 800; letter-spacing: -0.02em; }
-    .qty-chip { font-size: 0.72rem; color: var(--muted); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); }
-    .qty-chip.right { margin-left: auto; }
-    .mode-pill { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
-    .mode-pill.buy { color: #99f6e4; background: rgba(45,212,191,0.13); border: 1px solid rgba(45,212,191,0.45); }
-    .mode-pill.view { color: #cbd5e1; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.32); }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
-    .price-main { font-size: 1.18rem; font-weight: 800; color: var(--gold-light); }
-    .card.buyable .price-main { color: #5eead4; }
+    .pl .cat { color: var(--gold-light); background: var(--gold-soft); border-color: rgba(245,196,81,0.38); }
+    .best-tag {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.07em; padding: 3px 8px; border-radius: 999px;
+      color: #111827; background: linear-gradient(135deg, #ffe08a, #f5c451);
+      box-shadow: 0 2px 8px rgba(245,196,81,0.3);
+    }
+    .rate-pill { font-size: 0.77rem; font-weight: 700; color: var(--muted); }
+    .rbx-row { display: flex; align-items: center; gap: 10px; }
+    .rbx-row img { width: 30px; height: 32px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(245,196,81,0.22)); }
+    .rbx-amt { font-size: 1.54rem; font-weight: 800; letter-spacing: -0.025em; }
+    .qty-chip {
+      font-size: 0.72rem; font-weight: 700; color: #cbd5e1; margin-left: auto;
+      padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .price-main { font-size: 1.22rem; font-weight: 800; color: var(--gold-light); letter-spacing: -0.015em; }
     .buy-btn {
-      border: 0; border-radius: 10px; padding: 9px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
-      background: linear-gradient(135deg, #f5c451, #eab308); color: #111827; white-space: nowrap;
-      transition: filter 0.18s;
+      border: 0; border-radius: 10px; padding: 9px 15px; font-size: 0.81rem; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #ffe08a, #f5c451 55%, #eab308);
+      color: #111827; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(245,196,81,0.24);
+      transition: transform 0.16s, filter 0.16s;
     }
-    .buy-btn.instant {
-      background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e;
+    .buy-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+    .load-more-wrap { display: flex; justify-content: center; margin-top: 18px; }
+    .load-more-btn {
+      padding: 11px 26px; border-radius: 12px; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      background: var(--panel-elev); border: 1px solid var(--gold-border); color: var(--gold-light);
+      transition: all 0.18s;
     }
-    .buy-btn.viewonly {
-      background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.34);
-    }
-    .buy-btn:hover { filter: brightness(1.08); }
-    .tab.tab-buy.active { background: rgba(45,212,191,0.16); border-color: rgba(45,212,191,0.55); color: #99f6e4; }
-    .tab.tab-view.active { background: rgba(148,163,184,0.18); border-color: rgba(148,163,184,0.48); color: #f1f5f9; }
+    .load-more-btn:hover { background: var(--gold-soft); border-color: rgba(245,196,81,0.62); }
+
     .empty-state {
-      grid-column: 1 / -1; text-align: center; padding: 36px 20px; border-radius: 16px;
-      background: var(--panel); border: 1px dashed rgba(255,255,255,0.14); color: var(--muted);
+      grid-column: 1 / -1; text-align: center; padding: 42px 20px; border-radius: 18px;
+      background: var(--panel); border: 1px dashed rgba(255,255,255,0.16); color: var(--muted);
     }
 
     /* Right Sticky VIA Estimator */
     .calc {
       position: sticky; top: 82px;
-      background: var(--panel-elev);
-      border: 1px solid rgba(245,196,81,0.3);
-      border-radius: 20px; padding: 22px;
-      box-shadow: 0 18px 46px rgba(0,0,0,0.45);
+      background:
+        radial-gradient(320px 180px at 100% 0%, rgba(245,196,81,0.09), transparent 70%),
+        linear-gradient(160deg, rgba(17, 25, 43, 0.94), rgba(11, 16, 29, 0.96));
+      border: 1px solid var(--gold-border);
+      border-radius: 22px; padding: 24px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
     }
-    .calc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .calc-head img { width: 22px; height: 24px; }
-    .calc h2 { font-size: 1.16rem; font-weight: 800; }
-    .calc .sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; }
+    .calc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+    .calc-head img { width: 24px; height: 26px; }
+    .calc h2 { font-size: 1.18rem; font-weight: 800; }
+    .calc .sub { font-size: 0.83rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45; }
     .svc-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
     .svc-opt {
-      padding: 11px 10px; border-radius: 12px; text-align: center; cursor: pointer;
+      padding: 12px 10px; border-radius: 13px; text-align: center; cursor: pointer;
       background: rgba(255,255,255,0.03); border: 1px solid var(--line);
-      font-size: 0.78rem; font-weight: 700; color: var(--muted);
+      font-size: 0.77rem; font-weight: 700; color: var(--muted); transition: all 0.16s;
     }
-    .svc-opt strong { display: block; font-size: 0.96rem; color: #fff; margin-top: 3px; }
-    .svc-opt.active { background: var(--gold-soft); border-color: rgba(245,196,81,0.52); color: var(--gold-light); }
-    .lbl-sm { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; }
+    .svc-opt strong { display: block; font-size: 0.98rem; color: #fff; margin-top: 3px; }
+    .svc-opt.active { background: var(--gold-soft); border-color: rgba(245,196,81,0.55); color: var(--gold-light); }
+    .lbl-sm { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: block; }
     .method-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
     .mpill {
       padding: 8px 4px; border-radius: 9px; text-align: center; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--muted);
+      background: rgba(255,255,255,0.035); border: 1px solid var(--line); color: var(--muted);
     }
-    .mpill.active { background: rgba(245,196,81,0.16); border-color: rgba(245,196,81,0.45); color: var(--gold-light); }
+    .mpill.active { background: rgba(245,196,81,0.16); border-color: rgba(245,196,81,0.48); color: var(--gold-light); }
     .input-wrap {
-      display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
-      background: rgba(8, 12, 21, 0.85); border: 1px solid rgba(255,255,255,0.14);
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 13px; margin-bottom: 10px;
+      background: rgba(6, 9, 18, 0.88); border: 1px solid var(--line-strong);
     }
     .input-wrap img { width: 20px; height: 22px; flex-shrink: 0; }
     .input-wrap input {
       width: 100%; background: transparent; border: 0; outline: none; color: #fff;
-      font-size: 1.15rem; font-weight: 800;
+      font-size: 1.18rem; font-weight: 800;
     }
     .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
     .qbtn {
-      padding: 6px 0; border-radius: 8px; text-align: center; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: #cbd5e1;
+      padding: 7px 0; border-radius: 9px; text-align: center; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--line); color: #cbd5e1;
     }
-    .qbtn.active { border-color: rgba(245,196,81,0.5); color: var(--gold-light); background: var(--gold-soft); }
-    .summary { padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; background: rgba(8, 12, 21, 0.72); border: 1px solid rgba(245,196,81,0.24); }
+    .qbtn.active { border-color: rgba(245,196,81,0.52); color: var(--gold-light); background: var(--gold-soft); }
+    .summary { padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; background: rgba(6, 9, 18, 0.76); border: 1px solid rgba(245,196,81,0.24); }
     .sum-line { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
     .sum-total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 9px; border-top: 1px solid var(--line); }
     .sum-total span { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; }
-    .sum-total strong { font-size: 1.42rem; font-weight: 800; color: var(--gold-light); }
+    .sum-total strong { font-size: 1.44rem; font-weight: 800; color: var(--gold-light); }
     .cta-primary {
       width: 100%; border: 0; border-radius: 12px; padding: 13px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
-      background: linear-gradient(135deg, #f5c451, #eab308); color: #111827; margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffe08a, #f5c451 55%, #eab308); color: #111827; margin-bottom: 8px;
+      box-shadow: 0 6px 20px rgba(245,196,81,0.24);
+      transition: filter 0.18s;
     }
+    .cta-primary:hover { filter: brightness(1.06); }
+    .cta-primary:disabled { opacity: 0.65; cursor: wait; }
     .cta-secondary {
       width: 100%; border-radius: 12px; padding: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: #cbd5e1;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--line); color: #cbd5e1;
     }
 
-    /* Inquiry Modal */
+    /* Preview Inquiry Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(3, 6, 12, 0.78);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; z-index: 100; background: rgba(2, 5, 11, 0.8);
+      backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop[hidden] { display: none; }
     .modal {
-      width: 100%; max-width: 440px; border-radius: 20px; padding: 24px;
-      background: #101726; border: 1px solid rgba(245,196,81,0.38);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+      width: 100%; max-width: 446px; border-radius: 22px; padding: 24px;
+      background: linear-gradient(165deg, #131c31, #0b1120);
+      border: 1px solid rgba(245,196,81,0.42);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.08);
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .modal-head h3 { font-size: 1.15rem; font-weight: 800; }
-    .modal-close { background: rgba(255,255,255,0.06); border: 0; color: #cbd5e1; width: 32px; height: 32px; border-radius: 9px; font-size: 1.1rem; cursor: pointer; }
-    .modal-pkg { padding: 12px 14px; border-radius: 12px; background: rgba(245,196,81,0.1); border: 1px solid rgba(245,196,81,0.28); font-size: 0.88rem; margin-bottom: 14px; color: var(--gold-light); font-weight: 700; }
+    .modal-head h3 { font-size: 1.16rem; font-weight: 800; }
+    .modal-close { background: rgba(255,255,255,0.07); border: 0; color: #cbd5e1; width: 32px; height: 32px; border-radius: 9px; font-size: 1.1rem; cursor: pointer; }
+    .modal-pkg { padding: 12px 14px; border-radius: 12px; background: rgba(245,196,81,0.11); border: 1px solid rgba(245,196,81,0.3); font-size: 0.88rem; margin-bottom: 14px; color: var(--gold-light); font-weight: 700; }
     .m-input, .m-textarea {
       width: 100%; padding: 11px 13px; border-radius: 11px; margin-bottom: 12px;
-      background: rgba(7, 11, 20, 0.9); border: 1px solid rgba(255,255,255,0.14); color: #fff; font-size: 0.92rem;
+      background: rgba(6, 9, 18, 0.92); border: 1px solid var(--line-strong); color: #fff; font-size: 0.92rem;
     }
     .m-textarea { min-height: 76px; resize: vertical; font-family: inherit; }
     .m-status { font-size: 0.84rem; margin-top: 10px; padding: 10px 12px; border-radius: 10px; }
-    .m-status.ok { background: rgba(45,212,191,0.14); border: 1px solid rgba(45,212,191,0.4); color: #99f6e4; }
-    .m-status.err { background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
+    .m-status.ok { background: rgba(45,212,191,0.14); border: 1px solid rgba(45,212,191,0.42); color: #99f6e4; }
+    .m-status.err { background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.42); color: #fda4af; }
     .m-links { display: flex; gap: 8px; margin-top: 10px; }
     .m-links a { flex: 1; text-align: center; text-decoration: none; font-size: 0.8rem; font-weight: 700; padding: 9px; border-radius: 10px; background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--line); }
-    .modal.teal { border-color: rgba(45, 212, 191, 0.48); max-width: 470px; max-height: 92vh; overflow-y: auto; }
-    .modal-pkg.teal { background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.34); color: #99f6e4; }
-    .cta-teal {
-      width: 100%; border: 0; border-radius: 12px; padding: 13px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
-      background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; margin-bottom: 8px;
-    }
-    .cta-teal:disabled { opacity: 0.6; cursor: wait; }
-    .ord-hint { font-size: 0.75rem; color: var(--muted); margin: -6px 0 12px; line-height: 1.4; }
-    .qr-box { text-align: center; background: #fff; padding: 12px; border-radius: 14px; margin: 10px auto 12px; max-width: 248px; }
-    .qr-box img { width: 100%; height: auto; display: block; border-radius: 8px; }
-    .pay-info { background: rgba(7,11,20,0.85); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 0.84rem; }
-    .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pay-row span { color: var(--muted); }
-    .pay-row strong { color: #f8fafc; font-weight: 800; text-align: right; word-break: break-all; }
-    .pay-row.code strong { color: #5eead4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; }
-    .mini-copy { border: 1px solid rgba(45,212,191,0.38); background: rgba(45,212,191,0.12); color: #99f6e4; border-radius: 7px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-    .pay-poll { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; background: rgba(245,196,81,0.12); border: 1px solid rgba(245,196,81,0.36); color: var(--gold-light); }
-    .pay-poll.paid { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.48); color: #6ee7b7; }
-    .pay-poll.cancelled { background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.4); color: #fda4af; }
-    .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .nav-links { display: none; }
       .nav-inner { padding: 0 12px; gap: 8px; }
       .brand { font-size: 0.96rem; gap: 8px; }
       .brand-badge { display: none; }
       .curr-btn { padding: 5px 10px; font-size: 0.74rem; }
-      .wrap { padding: 16px 14px 44px; }
-      .hero { padding: 16px; flex-direction: column; align-items: stretch; }
-      .hero-emblem { width: 52px; height: 52px; border-radius: 14px; }
+      .wrap { padding: 16px 14px 48px; }
+      .hero { padding: 18px 16px; }
+      .hero-emblem { width: 54px; height: 54px; border-radius: 15px; }
       .hero-emblem img { width: 32px; height: 35px; }
-      .hero h1 { font-size: 1.35rem; }
-      .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .kpi { min-width: 0; padding: 10px; }
-      .kpi .lbl { font-size: 0.62rem; }
-      .kpi .val { font-size: 0.98rem; }
+      .hero h1 { font-size: 1.38rem; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kpi { padding: 10px 12px; }
+      .kpi .val { font-size: 1.08rem; }
       .grid { grid-template-columns: minmax(0, 1fr); }
       .calc { position: static; }
       .cards { grid-template-columns: minmax(0, 1fr); gap: 11px; }
       .card { padding: 15px 16px; }
-      .rbx-amt { font-size: 1.32rem; }
+      .rbx-amt { font-size: 1.36rem; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
   <div class="glow-bg glow-gold"></div>
   <div class="glow-bg glow-blue"></div>
 
@@ -320,16 +418,22 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="hero-left">
-        <div class="hero-emblem"><img src="./robux-logo.png" alt="Robux Official"></div>
-        <div>
-          <div class="live-pill"><span class="dot"></span> <span id="syncText">Live Inventory</span></div>
-          <h1 id="heroTitle">Live Robux Stock — Haru Store</h1>
-          <p id="heroSub">View-only stock &amp; USD rates · Select any package to preview and notify an Admin via Discord DM</p>
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="hero-emblem"><img src="./robux-logo.png" alt="Robux Official"></div>
+          <div>
+            <div class="badges-row">
+              <div class="live-pill"><span class="dot"></span> <span id="syncText">Live Inventory</span></div>
+              <span class="store-pill">HARU STORE</span>
+            </div>
+            <h1 id="heroTitle">Live Robux Showroom</h1>
+            <p id="heroSub">Real-time view-only stock &amp; USD rates · Select any package so an Admin verifies availability via Discord DM</p>
+          </div>
         </div>
       </div>
       <div class="kpi-row">
-        <div class="kpi"><div class="lbl" id="kAccsLbl">Ready Stock</div><div class="val" id="kAccs">--</div></div>
+        <div class="kpi accent"><div class="lbl" id="kAccsLbl">Ready Stock</div><div class="val" id="kAccs">--</div></div>
+        <div class="kpi accent"><div class="lbl" id="kBestLbl">Best Acc Rate</div><div class="val mint" id="kBest">--</div></div>
         <div class="kpi"><div class="lbl">VIA In-game</div><div class="val" id="kIngame">--</div></div>
         <div class="kpi"><div class="lbl">VIA Plus</div><div class="val" id="kPlus">--</div></div>
       </div>
@@ -337,22 +441,36 @@
 
     <section class="grid">
       <div>
-        <div class="toolbar">
-          <div class="tabs" id="catTabs">
-            <button type="button" class="tab active" data-cat="ALL">All</button>
+        <div class="controls-bar">
+          <div class="toolbar-row">
+            <div class="tabs" id="catTabs">
+              <button type="button" class="tab active" data-cat="ALL">All</button>
+            </div>
+            <div class="toolbar-right">
+              <select id="sortSelect" class="sort-select" aria-label="Sort stock">
+                <option value="rateAsc" id="optRateAsc">Rate: Low → High</option>
+                <option value="priceAsc" id="optPriceAsc">Price: Low → High</option>
+                <option value="robuxDesc" id="optRobuxDesc">Robux: High → Low</option>
+                <option value="robuxAsc" id="optRobuxAsc">Robux: Low → High</option>
+              </select>
+              <button type="button" id="refreshBtn" class="refresh-btn">Refresh</button>
+            </div>
           </div>
-          <div class="toolbar-right">
-            <select id="sortSelect" class="sort-select" aria-label="Sort stock">
-              <option value="rateAsc" id="optRateAsc">Rate: Low → High</option>
-              <option value="priceAsc" id="optPriceAsc">Price: Low → High</option>
-              <option value="robuxDesc" id="optRobuxDesc">Robux: High → Low</option>
-              <option value="robuxAsc" id="optRobuxAsc">Robux: Low → High</option>
-            </select>
-            <button type="button" id="refreshBtn" class="refresh-btn">Refresh</button>
+          <div class="toolbar-row">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search Robux amount or rate (e.g. 5000, 155)..." autocomplete="off">
+            <div class="range-pills" id="rangePills">
+              <button type="button" class="rpill active" data-range="ALL" id="rngAll">All R$</button>
+              <button type="button" class="rpill" data-range="LOW">&lt; 5K</button>
+              <button type="button" class="rpill" data-range="MID">5K–15K</button>
+              <button type="button" class="rpill" data-range="HIGH">15K+</button>
+            </div>
           </div>
         </div>
         <div class="cards" id="cardGrid">
           <div class="empty-state" id="loadingState">Loading the latest live Robux stock…</div>
+        </div>
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="load-more-btn" id="loadMoreBtn">Load more</button>
         </div>
       </div>
 
@@ -361,7 +479,7 @@
           <img src="./robux-logo.png" alt="Robux">
           <h2 id="calcTitle">VIA Rate Estimator</h2>
         </div>
-        <p class="sub" id="calcSub">Estimate USD cost &amp; notify an Admin for assistance (no order or checkout created)</p>
+        <p class="sub" id="calcSub">Estimate cost &amp; notify an Admin to check availability (no order or checkout created)</p>
         <div class="svc-toggle" id="svcToggle">
           <button type="button" class="svc-opt active" data-svc="ingame">VIA In-game<strong id="sIngame">--</strong></button>
           <button type="button" class="svc-opt" data-svc="plus">VIA Plus<strong id="sPlus">--</strong></button>
@@ -394,43 +512,6 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="orderModal" hidden>
-    <div class="modal teal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3 id="ordTitle">Instant Robux Checkout</h3>
-        <button type="button" class="modal-close" id="ordClose" aria-label="Close">×</button>
-      </div>
-      <div id="ordFormPane">
-        <div class="modal-pkg teal" id="ordPkgText">--</div>
-        <label class="lbl-sm" for="ordContact" id="ordContactLbl">Your Discord User ID or Username</label>
-        <input id="ordContact" class="m-input" type="text" placeholder="e.g. 1028500296059596961 or haruki_kino" maxlength="80">
-        <div class="ord-hint" id="ordHint">Tip: Enter your numeric Discord User ID to also receive the QR in DM &amp; sync order history.</div>
-        <label class="lbl-sm" for="ordNote" id="ordNoteLbl">Optional Note</label>
-        <textarea id="ordNote" class="m-textarea" placeholder="e.g. Any delivery notes..." maxlength="350"></textarea>
-        <button type="button" class="cta-teal" id="ordSubmitBtn">Create Order &amp; Show VietQR</button>
-        <button type="button" class="cta-secondary" id="ordAskFirstBtn">Ask Admin First (No Order)</button>
-        <div id="ordStatus" hidden></div>
-      </div>
-      <div id="ordQrPane" hidden>
-        <div class="modal-pkg teal" id="ordQrSummary">--</div>
-        <div class="qr-box"><img id="ordQrImg" alt="VietQR Payment Code" src=""></div>
-        <div class="pay-info">
-          <div class="pay-row"><span id="payBankLbl">Bank</span><strong id="payBank">--</strong></div>
-          <div class="pay-row"><span id="payAccLbl">Account No</span><strong id="payAcc">--</strong><button type="button" class="mini-copy" id="copyAccBtn">Copy</button></div>
-          <div class="pay-row"><span id="payNameLbl">Holder</span><strong id="payHolder">--</strong></div>
-          <div class="pay-row"><span id="payAmtLbl">Amount</span><strong id="payAmt">--</strong><button type="button" class="mini-copy" id="copyAmtBtn">Copy</button></div>
-          <div class="pay-row code"><span id="payCodeLbl">Transfer Code</span><strong id="payCode">--</strong><button type="button" class="mini-copy" id="copyCodeBtn">Copy</button></div>
-        </div>
-        <div class="pay-poll" id="ordPayPoll">⏳ Waiting for SePay confirmation…</div>
-        <div class="pay-actions">
-          <button type="button" class="cta-teal" id="ordCheckBtn" style="margin-bottom:0;">Check Now</button>
-          <button type="button" class="cta-secondary" id="ordDoneBtn">Close</button>
-        </div>
-        <div id="ordDmHint" class="ord-hint" style="margin:10px 0 0;text-align:center;"></div>
-      </div>
-    </div>
-  </div>
-
   <div class="modal-backdrop" id="inqModal" hidden>
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -441,7 +522,7 @@
       <label class="lbl-sm" for="inqContact" id="inqContactLbl">Your Discord Username or User ID</label>
       <input id="inqContact" class="m-input" type="text" placeholder="e.g. haruki_kino or 1028500296059596961" maxlength="80">
       <label class="lbl-sm" for="inqNote" id="inqNoteLbl">Optional Note</label>
-      <textarea id="inqNote" class="m-textarea" placeholder="e.g. I'd like to check this account's details or delivery ETA..." maxlength="350"></textarea>
+      <textarea id="inqNote" class="m-textarea" placeholder="e.g. I'd like to check this account's availability or details..." maxlength="350"></textarea>
       <button type="button" class="cta-primary" id="inqSend">Send Request to Admin</button>
       <div id="inqStatus" hidden></div>
       <div class="m-links">
@@ -458,6 +539,9 @@
     ];
     let API_BASE = "";
     const REFRESH_SECONDS = 30;
+    const PAGE_SIZE = 24;
+    const DEFAULT_FX = 25500;
+    const CURR_KEY = "haru_robux_currency";
 
     async function resolveApiBase(force = false) {
       if (API_BASE && !force) return API_BASE;
@@ -480,8 +564,6 @@
       API_BASE = FALLBACK_API_BASE;
       return API_BASE;
     }
-    const DEFAULT_FX = 25500;
-    const CURR_KEY = "haru_robux_currency";
 
     const I18N = {
       USD: {
@@ -490,51 +572,28 @@
         syncLive: "Live Inventory",
         syncRefresh: "Refreshing…",
         syncReconnect: "Reconnecting…",
-        heroTitle: "Live Robux Stock — Haru Store",
-        heroSub: "Teal = Instant Buy (Direct VietQR) · Slate = View-Only (Notify Admin via Discord DM)",
+        heroTitle: "Live Robux Showroom",
+        heroSub: "Real-time view-only stock & USD rates · Select any package so an Admin verifies availability via Discord DM",
         kAccsLbl: "Ready Stock",
+        kBestLbl: "Best Acc Rate",
         allTab: total => `All (${total})`,
-        buyTab: total => `🛒 Instant Buy (${total})`,
-        viewTab: total => `👀 View Only (${total})`,
+        catTab: (name, qty) => `${name} (${qty})`,
         accsWord: n => n === 1 ? "acc" : "accs",
         optRateAsc: "Rate: Low → High",
         optPriceAsc: "Price: Low → High",
         optRobuxDesc: "Robux: High → Low",
         optRobuxAsc: "Robux: Low → High",
         refreshBtn: "Refresh",
+        searchPh: "Search Robux amount or rate (e.g. 5000, 6.10)...",
+        rngAll: "All R$",
         loading: "Loading the latest live Robux stock…",
-        empty: "Currently out of ready accounts in this category. Use the VIA Rate Estimator on the right to notify an Admin!",
+        empty: "No accounts match your filter right now. Try clearing filters or use the VIA Estimator!",
         qtyLeft: q => `${q} left`,
-        previewBtn: "View Only · Ask Admin",
-        buyBtn: "Buy Now · QR",
-        tagBuy: "Instant Buy",
-        tagView: "View Only",
-        ordTitle: "Instant Robux Checkout",
-        ordContactLbl: "Your Discord User ID or Username",
-        ordContactPh: "e.g. 1028500296059596961 or haruki_kino",
-        ordHint: "Tip: Enter your numeric Discord User ID to also receive the QR in DM & sync order history.",
-        ordNoteLbl: "Optional Note",
-        ordNotePh: "e.g. Any delivery notes...",
-        ordSubmit: "Create Order & Show VietQR",
-        ordCreating: "Creating order & generating VietQR…",
-        ordAskFirst: "Ask Admin First (No Order)",
-        payBankLbl: "Bank",
-        payAccLbl: "Account No",
-        payNameLbl: "Holder",
-        payAmtLbl: "Exact Amount",
-        payCodeLbl: "Transfer Code",
-        copyShort: "Copy",
-        copiedShort: "Copied",
-        pollWait: "⏳ Waiting for SePay confirmation (auto-checks every 5s)…",
-        pollPaid: "✅ Payment confirmed! Admin received your order & will deliver Acc/PW/2FA via Discord DM.",
-        pollCancel: "❌ This order was cancelled.",
-        checkNow: "Check Now",
-        checking: "Checking…",
-        closeBtn: "Close",
-        dmSentNote: "📬 Also sent this VietQR invoice to your Discord DM!",
-        dmWebNote: "Keep this exact Transfer Code — SePay confirms automatically in 10–30s.",
+        bestTag: "BEST RATE",
+        previewBtn: "Preview Account",
+        loadMore: rem => `Load more (${rem} remaining)`,
         calcTitle: "VIA Rate Estimator",
-        calcSub: "Estimate USD cost & notify an Admin for assistance (no order or checkout created)",
+        calcSub: "Estimate cost & notify an Admin to check availability (no order or checkout created)",
         methodLbl: "Delivery Method",
         amountLbl: "Robux Amount",
         sumRateLbl: "Applied Rate",
@@ -548,12 +607,12 @@
         inqContactLbl: "Your Discord Username or User ID",
         inqContactPh: "e.g. haruki_kino or 1028500296059596961",
         inqNoteLbl: "Optional Note",
-        inqNotePh: "e.g. I'd like to check this account's details or delivery ETA...",
+        inqNotePh: "e.g. I'd like to check this account's availability or details...",
         inqSend: "Send Request to Admin",
         inqDirect: "Message Admin on Discord",
         inqMissing: "Please enter your Discord username or User ID so an Admin can contact you.",
         inqSending: "Notifying an Admin via HaruBot…",
-        inqOk: "Admin notified via HaruBot! You'll receive a DM shortly.",
+        inqOk: "Admin notified via HaruBot! We'll check live stock and DM you shortly.",
         inqFail: "Package details copied! Click 'Message Admin on Discord' below and paste to reach us immediately.",
         estPrefix: "Est.",
       },
@@ -564,50 +623,27 @@
         syncRefresh: "Đang làm mới…",
         syncReconnect: "Đang kết nối lại…",
         heroTitle: "Kho Robux Live — Haru Store",
-        heroSub: "Teal = Mua ngay (Tạo mã VietQR tự động) · Slate = Chỉ xem (Báo Admin qua Discord DM)",
+        heroSub: "Bảng giá & stock trực tiếp (chỉ xem) · Chọn gói muốn xem để Admin kiểm tra acc còn sẵn qua Discord DM",
         kAccsLbl: "Kho sẵn",
+        kBestLbl: "Rate acc tốt nhất",
         allTab: total => `Tất cả (${total})`,
-        buyTab: total => `🛒 Mua được (${total})`,
-        viewTab: total => `👀 Chỉ xem (${total})`,
+        catTab: (name, qty) => `${name} (${qty})`,
         accsWord: () => "acc",
         optRateAsc: "Rate thấp → cao",
         optPriceAsc: "Giá thấp → cao",
         optRobuxDesc: "Robux cao → thấp",
         optRobuxAsc: "Robux thấp → cao",
         refreshBtn: "Làm mới",
+        searchPh: "Tìm số Robux hoặc rate (VD: 5000, 155)...",
+        rngAll: "Mọi mức",
         loading: "Đang tải dữ liệu kho Robux mới nhất…",
-        empty: "Hiện tạm hết tài khoản trong mục này. Bạn có thể ước tính & hỏi dịch vụ VIA ở bên cạnh!",
+        empty: "Không có gói nào khớp bộ lọc hiện tại. Thử xóa lọc hoặc hỏi dịch vụ VIA bên cạnh!",
         qtyLeft: q => `Còn ${q}`,
-        previewBtn: "Chỉ xem · Hỏi Admin",
-        buyBtn: "Mua ngay · QR",
-        tagBuy: "Mua được",
-        tagView: "Chỉ xem",
-        ordTitle: "Đặt Mua Robux Nhanh (VietQR)",
-        ordContactLbl: "Discord User ID hoặc Tên Discord của bạn",
-        ordContactPh: "VD: 1028500296059596961 hoặc haruki_kino",
-        ordHint: "Mẹo: Nhập Discord User ID dạng số để bot gửi thêm QR vào DM và cộng tích lũy hồ sơ.",
-        ordNoteLbl: "Ghi chú thêm (không bắt buộc)",
-        ordNotePh: "VD: Lưu ý thêm cho Admin...",
-        ordSubmit: "Tạo đơn & Hiện mã VietQR",
-        ordCreating: "Đang tạo đơn & xuất mã VietQR…",
-        ordAskFirst: "Hỏi Admin trước (Không tạo đơn)",
-        payBankLbl: "Ngân hàng",
-        payAccLbl: "Số tài khoản",
-        payNameLbl: "Chủ tài khoản",
-        payAmtLbl: "Số tiền",
-        payCodeLbl: "Nội dung CK",
-        copyShort: "Copy",
-        copiedShort: "Đã copy",
-        pollWait: "⏳ Đang chờ SePay xác nhận thanh toán (tự kiểm tra mỗi 5s)…",
-        pollPaid: "✅ Đã nhận thanh toán! Admin đã thấy đơn và sẽ gửi Acc/MK/2FA qua Discord DM.",
-        pollCancel: "❌ Đơn hàng đã bị hủy.",
-        checkNow: "Kiểm tra ngay",
-        checking: "Đang check…",
-        closeBtn: "Đóng",
-        dmSentNote: "📬 Bot cũng đã gửi hóa đơn VietQR này vào DM Discord của bạn!",
-        dmWebNote: "Giữ nguyên nội dung chuyển khoản — SePay tự duyệt sau 10–30 giây.",
+        bestTag: "RATE TỐT",
+        previewBtn: "Xem thử acc này",
+        loadMore: rem => `Xem thêm (còn ${rem} gói)`,
         calcTitle: "Ước Tính Giá Robux VIA",
-        calcSub: "Tính nhanh chi phí & gửi yêu cầu xem/tư vấn cho Admin (không tự tạo đơn mua)",
+        calcSub: "Tính nhanh chi phí & gửi yêu cầu cho Admin kiểm tra (không tự tạo đơn mua)",
         methodLbl: "Hình thức nhận",
         amountLbl: "Số lượng Robux",
         sumRateLbl: "Đơn giá áp dụng",
@@ -617,17 +653,17 @@
         askViaBtn: "Gửi yêu cầu cho Admin",
         copyViaBtn: "Sao chép thông tin gói",
         copiedBtn: "Đã sao chép!",
-        inqTitle: "Báo Admin xem thử gói này",
+        inqTitle: "Báo Admin kiểm tra gói này",
         inqContactLbl: "Tên Discord hoặc User ID của bạn",
         inqContactPh: "VD: haruki_kino hoặc 1028500296059596961",
         inqNoteLbl: "Ghi chú thêm (không bắt buộc)",
-        inqNotePh: "VD: Mình muốn xem thông tin acc / hỏi thời gian giao...",
+        inqNotePh: "VD: Mình muốn hỏi acc này còn hàng không...",
         inqSend: "Gửi thông báo tới Admin",
         inqDirect: "Nhắn thẳng Admin Discord",
         inqMissing: "Vui lòng nhập Tên Discord hoặc User ID để Admin liên hệ lại.",
         inqSending: "Đang gửi thông báo tới Admin…",
-        inqOk: "Đã báo Admin thành công qua HaruBot! Admin sẽ nhắn tin hỗ trợ bạn sớm nhất.",
-        inqFail: "Đã tự sao chép thông tin gói! Hãy bấm nút 'Nhắn thẳng Admin Discord' bên dưới và dán gửi cho Admin nhé.",
+        inqOk: "Đã báo Admin qua HaruBot! Admin sẽ kiểm tra stock và nhắn DM cho bạn sớm nhất.",
+        inqFail: "Đã tự sao chép thông tin gói! Hãy bấm nút 'Nhắn thẳng Admin Discord' bên dưới và dán gửi nhé.",
         estPrefix: "Ước tính",
       },
     };
@@ -650,14 +686,14 @@
       curr: detectInitialCurrency(),
       data: null,
       cat: "ALL",
+      range: "ALL",
+      query: "",
       sort: "rateAsc",
+      visibleCount: PAGE_SIZE,
       svc: "ingame",
       method: "In-game",
       qty: 1000,
       pendingPkg: null,
-      orderPkg: null,
-      activeOrder: null,
-      pollTimer: null,
     };
 
     const $ = id => document.getElementById(id);
@@ -674,35 +710,48 @@
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
     function normalizeStock(json) {
-      const packs = (json.packs || []).map(p => {
+      // Merge identical (category, robux, rate) rows cleanly so view-only showroom never duplicates cards
+      const merged = new Map();
+      for (const p of (json.packs || [])) {
         const rbx = Number(p.robux || 0);
+        if (rbx <= 0) continue;
+        const cat = String(p.category || "RANDOM PLUS").toUpperCase();
         const rVnd = Number(p.sell_rate_vnd || p.sell_rate || 0) || usdToApproxVnd(p.sell_rate_usd || 0);
         const rUsd = Number(p.sell_rate_usd || 0) || toUsd1k(rVnd);
-        const totVnd = Number(p.sell_vnd || 0) || Math.round(rbx * rVnd);
-        const totUsd = Number(p.sell_usd || 0) || calcUsdTotal(rbx, rUsd);
-        return {
-          category: String(p.category || "RANDOM PLUS"),
-          robux: rbx,
-          qty: Number(p.qty || 1),
-          purchasable: p.purchasable === true,
-          sell_rate_usd: rUsd,
-          sell_usd: totUsd,
-          sell_rate_vnd: rVnd,
-          sell_vnd: totVnd,
-        };
-      });
+        const qty = Number(p.qty || 1);
+        const key = `${cat}|${rbx}|${rUsd.toFixed(2)}|${rVnd.toFixed(2)}`;
+        const prev = merged.get(key);
+        if (prev) {
+          prev.qty += qty;
+        } else {
+          merged.set(key, {
+            category: cat,
+            robux: rbx,
+            qty,
+            sell_rate_usd: rUsd,
+            sell_usd: Number(p.sell_usd || 0) || calcUsdTotal(rbx, rUsd),
+            sell_rate_vnd: rVnd,
+            sell_vnd: Number(p.sell_vnd || 0) || Math.round(rbx * rVnd),
+          });
+        }
+      }
+      const packs = Array.from(merged.values()).sort((a, b) => a.sell_rate_usd - b.sell_rate_usd || a.robux - b.robux);
+      const cats = [];
+      for (const pref of ["RANDOM PLUS", "PLUS"]) {
+        if (packs.some(p => p.category === pref)) cats.push(pref);
+      }
+      for (const p of packs) {
+        if (!cats.includes(p.category)) cats.push(p.category);
+      }
       const services = (json.services || []).map(s => {
         const rVnd = Number(s.sell_rate_vnd || s.sell_rate || 0) || usdToApproxVnd(s.sell_rate_usd || 0);
         const rUsd = Number(s.sell_rate_usd || 0) || toUsd1k(rVnd);
-        return {
-          id: String(s.id || ""),
-          title: String(s.title || "VIA"),
-          sell_rate_usd: rUsd,
-          sell_rate_vnd: rVnd,
-        };
+        return { id: String(s.id || ""), title: String(s.title || "VIA"), sell_rate_usd: rUsd, sell_rate_vnd: rVnd };
       });
       return {
         ...json,
+        total_accounts: packs.reduce((sum, p) => sum + p.qty, 0),
+        categories: cats,
         packs,
         services,
       };
@@ -727,6 +776,22 @@
         sell_rate_usd: id === "ingame" ? 5.70 : 8.45,
         sell_rate_vnd: id === "ingame" ? 145 : 215,
       };
+    }
+
+    function renderKpis() {
+      if (!state.data) return;
+      const total = state.data.total_accounts || 0;
+      $("kAccs").textContent = `${total} ${t().accsWord(total)}`;
+      const packs = state.data.packs || [];
+      if (!packs.length) {
+        $("kBest").textContent = "--";
+      } else if (state.curr === "VND") {
+        const minR = Math.min(...packs.map(p => p.sell_rate_vnd));
+        $("kBest").textContent = `${fmtR(minR)}đ/R$`;
+      } else {
+        const minR = Math.min(...packs.map(p => p.sell_rate_usd));
+        $("kBest").textContent = `${fmtUsd(minR)}/1K`;
+      }
     }
 
     function renderCalc() {
@@ -754,22 +819,22 @@
       const packs = (state.data && state.data.packs) || [];
       const cats = (state.data && state.data.categories) || [];
       const total = (state.data && state.data.total_accounts) || 0;
-      const buyCount = packs.reduce((sum, p) => sum + (p.purchasable ? p.qty : 0), 0);
-      const viewCount = packs.reduce((sum, p) => sum + (!p.purchasable ? p.qty : 0), 0);
       const wrap = $("catTabs");
       const tabs = [
-        { key: "ALL", label: t().allTab(total), cls: "" },
-        { key: "BUY", label: t().buyTab(buyCount), cls: " tab-buy" },
-        { key: "VIEW", label: t().viewTab(viewCount), cls: " tab-view" },
-        ...cats.map(c => ({ key: c, label: c, cls: "" })),
+        { key: "ALL", label: t().allTab(total) },
+        ...cats.map(c => ({
+          key: c,
+          label: t().catTab(c, packs.filter(p => p.category === c).reduce((s, p) => s + p.qty, 0)),
+        })),
       ];
       wrap.innerHTML = tabs.map(tb => {
         const active = state.cat === tb.key ? " active" : "";
-        return `<button type="button" class="tab${tb.cls}${active}" data-cat="${esc(tb.key)}">${esc(tb.label)}</button>`;
+        return `<button type="button" class="tab${active}" data-cat="${esc(tb.key)}">${esc(tb.label)}</button>`;
       }).join("");
       wrap.querySelectorAll(".tab").forEach(btn => {
         btn.addEventListener("click", () => {
           state.cat = btn.dataset.cat;
+          state.visibleCount = PAGE_SIZE;
           renderTabs();
           renderCards();
         });
@@ -778,23 +843,41 @@
 
     function renderCards() {
       const grid = $("cardGrid");
+      const lmWrap = $("loadMoreWrap");
       if (!state.data) {
         grid.innerHTML = `<div class="empty-state">${esc(t().loading)}</div>`;
+        lmWrap.hidden = true;
         return;
       }
-      const packs = (state.data.packs || []).filter(p => {
-        if (state.cat === "ALL") return true;
-        if (state.cat === "BUY") return p.purchasable === true;
-        if (state.cat === "VIEW") return p.purchasable !== true;
-        return p.category === state.cat;
+      const allPacks = state.data.packs || [];
+      const bestByCat = {};
+      for (const p of allPacks) {
+        const val = state.curr === "VND" ? p.sell_rate_vnd : p.sell_rate_usd;
+        if (bestByCat[p.category] == null || val < bestByCat[p.category]) {
+          bestByCat[p.category] = val;
+        }
+      }
+
+      const q = state.query.trim().toLowerCase().replace(/,/g, "");
+      const packs = allPacks.filter(p => {
+        if (state.cat !== "ALL" && p.category !== state.cat) return false;
+        if (state.range === "LOW" && p.robux >= 5000) return false;
+        if (state.range === "MID" && (p.robux < 5000 || p.robux > 15000)) return false;
+        if (state.range === "HIGH" && p.robux <= 15000) return false;
+        if (q) {
+          const hay = `${p.category} ${p.robux} ${p.sell_rate_usd.toFixed(2)} ${p.sell_rate_vnd} ${p.sell_usd.toFixed(2)} ${p.sell_vnd}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
+
       if (!packs.length) {
         grid.innerHTML = `<div class="empty-state">${esc(t().empty)}</div>`;
+        lmWrap.hidden = true;
         return;
       }
+
       const sorted = [...packs].sort((a, b) => {
-        const modeDiff = (b.purchasable ? 1 : 0) - (a.purchasable ? 1 : 0);
-        if (state.cat === "ALL" && modeDiff !== 0) return modeDiff;
         if (state.sort === "priceAsc") {
           return (state.curr === "VND" ? a.sell_vnd - b.sell_vnd : a.sell_usd - b.sell_usd) || a.robux - b.robux;
         }
@@ -802,35 +885,48 @@
         if (state.sort === "robuxAsc") return a.robux - b.robux;
         return (state.curr === "VND" ? a.sell_rate_vnd - b.sell_rate_vnd : a.sell_rate_usd - b.sell_rate_usd) || a.robux - b.robux;
       });
-      grid.innerHTML = sorted.map((p, idx) => {
-        const cls = String(p.category).toUpperCase() === "PLUS" ? "pl" : "rp";
-        const isBuy = p.purchasable === true;
+
+      const shown = sorted.slice(0, state.visibleCount);
+      grid.innerHTML = shown.map((p, idx) => {
+        const isPlus = p.category === "PLUS";
+        const curRateVal = state.curr === "VND" ? p.sell_rate_vnd : p.sell_rate_usd;
+        const isBest = Math.abs(curRateVal - bestByCat[p.category]) < 1e-6;
         const qtyTag = p.qty > 1 ? `<span class="qty-chip">${esc(t().qtyLeft(p.qty))}</span>` : "";
-        const modeTag = `<span class="mode-pill ${isBuy ? 'buy' : 'view'}">${esc(isBuy ? t().tagBuy : t().tagView)}</span>`;
+        const bestTag = isBest ? `<span class="best-tag">${esc(t().bestTag)}</span>` : "";
         return `
-          <article class="card ${cls} ${isBuy ? 'buyable' : ''}">
+          <article class="card ${isPlus ? 'pl' : 'rp'} ${isBest ? 'best' : ''}">
             <div class="card-head">
-              <span class="cat">${esc(p.category)}</span>
+              <div class="head-badges">
+                <span class="cat">${esc(p.category)}</span>
+                ${bestTag}
+              </div>
               <span class="rate-pill">${esc(fmtPackRate(p))}</span>
             </div>
             <div class="rbx-row">
               <img src="./robux-logo.png" alt="Robux">
               <span class="rbx-amt">${Number(p.robux).toLocaleString("en-US")} R$</span>
               ${qtyTag}
-              ${modeTag}
             </div>
             <div class="card-foot">
               <span class="price-main">${esc(fmtPackTotal(p))}</span>
-              <button type="button" class="buy-btn ${isBuy ? 'instant' : 'viewonly'}" data-idx="${idx}">${esc(isBuy ? t().buyBtn : t().previewBtn)}</button>
+              <button type="button" class="buy-btn" data-idx="${idx}">${esc(t().previewBtn)}</button>
             </div>
           </article>
         `;
       }).join("");
 
+      const rem = sorted.length - shown.length;
+      if (rem > 0) {
+        lmWrap.hidden = false;
+        $("loadMoreBtn").textContent = t().loadMore(rem);
+      } else {
+        lmWrap.hidden = true;
+      }
+
       grid.querySelectorAll(".buy-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const p = sorted[Number(btn.dataset.idx)];
-          const pkg = {
+          const p = shown[Number(btn.dataset.idx)];
+          openInquiry({
             pack_title: `[${p.category}] ${Number(p.robux).toLocaleString("en-US")} R$ (${fmtUsd(p.sell_rate_usd)}/1K)`,
             category: p.category,
             service_id: "",
@@ -839,12 +935,7 @@
             sell_usd: p.sell_usd,
             sell_rate_vnd: p.sell_rate_vnd,
             sell_vnd: p.sell_vnd,
-          };
-          if (p.purchasable === true) {
-            openOrderModal(pkg);
-          } else {
-            openInquiry(pkg);
-          }
+          });
         });
       });
     }
@@ -862,14 +953,14 @@
       $("heroTitle").textContent = s.heroTitle;
       $("heroSub").textContent = s.heroSub;
       $("kAccsLbl").textContent = s.kAccsLbl;
-      if (state.data) {
-        $("kAccs").textContent = `${state.data.total_accounts} ${s.accsWord(state.data.total_accounts)}`;
-      }
+      $("kBestLbl").textContent = s.kBestLbl;
       $("optRateAsc").textContent = s.optRateAsc;
       $("optPriceAsc").textContent = s.optPriceAsc;
       $("optRobuxDesc").textContent = s.optRobuxDesc;
       $("optRobuxAsc").textContent = s.optRobuxAsc;
       $("refreshBtn").textContent = s.refreshBtn;
+      $("searchInput").placeholder = s.searchPh;
+      $("rngAll").textContent = s.rngAll;
       $("calcTitle").textContent = s.calcTitle;
       $("calcSub").textContent = s.calcSub;
       $("methodLbl").textContent = s.methodLbl;
@@ -887,96 +978,15 @@
       $("inqNote").placeholder = s.inqNotePh;
       $("inqSend").textContent = s.inqSend;
       $("inqDirectLink").textContent = s.inqDirect;
-      $("ordTitle").textContent = s.ordTitle;
-      $("ordContactLbl").textContent = s.ordContactLbl;
-      $("ordContact").placeholder = s.ordContactPh;
-      $("ordHint").textContent = s.ordHint;
-      $("ordNoteLbl").textContent = s.ordNoteLbl;
-      $("ordNote").placeholder = s.ordNotePh;
-      $("ordSubmitBtn").textContent = s.ordSubmit;
-      $("ordAskFirstBtn").textContent = s.ordAskFirst;
-      $("payBankLbl").textContent = s.payBankLbl;
-      $("payAccLbl").textContent = s.payAccLbl;
-      $("payNameLbl").textContent = s.payNameLbl;
-      $("payAmtLbl").textContent = s.payAmtLbl;
-      $("payCodeLbl").textContent = s.payCodeLbl;
-      $("ordCheckBtn").textContent = s.checkNow;
-      $("ordDoneBtn").textContent = s.closeBtn;
-      $("copyAccBtn").textContent = s.copyShort;
-      $("copyAmtBtn").textContent = s.copyShort;
-      $("copyCodeBtn").textContent = s.copyShort;
 
       if (state.pendingPkg && !$("inqModal").hidden) {
         const priceTxt = state.curr === "VND" ? fmtVnd(state.pendingPkg.sell_vnd) : fmtUsd(state.pendingPkg.sell_usd);
         $("inqPkgText").textContent = `${state.pendingPkg.pack_title} — ${s.estPrefix} ${priceTxt}`;
       }
-      if (state.orderPkg && !$("orderModal").hidden && !$("ordFormPane").hidden) {
-        $("ordPkgText").textContent = `${state.orderPkg.pack_title} — ${fmtUsd(state.orderPkg.sell_usd)} (${fmtVnd(state.orderPkg.sell_vnd)})`;
-      }
+      renderKpis();
       renderTabs();
       renderCards();
       renderCalc();
-    }
-
-    function stopOrderPolling() {
-      if (state.pollTimer) {
-        clearInterval(state.pollTimer);
-        state.pollTimer = null;
-      }
-    }
-
-    function closeOrderModal() {
-      stopOrderPolling();
-      $("orderModal").hidden = true;
-    }
-
-    function openOrderModal(pkg) {
-      stopOrderPolling();
-      state.orderPkg = pkg;
-      state.activeOrder = null;
-      $("ordPkgText").textContent = `${pkg.pack_title} — ${fmtUsd(pkg.sell_usd)} (${fmtVnd(pkg.sell_vnd)})`;
-      $("ordStatus").hidden = true;
-      $("ordSubmitBtn").disabled = false;
-      $("ordSubmitBtn").textContent = t().ordSubmit;
-      $("ordFormPane").hidden = false;
-      $("ordQrPane").hidden = true;
-      $("orderModal").hidden = false;
-      $("ordContact").focus();
-    }
-
-    async function pollOrderStatus(code, manual = false) {
-      if (!code) return;
-      const pollEl = $("ordPayPoll");
-      if (manual) {
-        $("ordCheckBtn").disabled = true;
-        $("ordCheckBtn").textContent = t().checking;
-      }
-      try {
-        if (!API_BASE) await resolveApiBase(false);
-        const res = await fetch(`${API_BASE}/order/${encodeURIComponent(code)}`, { cache: "no-store" });
-        const out = await res.json();
-        if (out && out.ok) {
-          const st = String(out.status || "PENDING").toUpperCase();
-          if (st === "PAID" || st === "CONFIRMED" || st === "DELIVERED") {
-            pollEl.className = "pay-poll paid";
-            pollEl.textContent = t().pollPaid;
-            stopOrderPolling();
-          } else if (st === "CANCELLED") {
-            pollEl.className = "pay-poll cancelled";
-            pollEl.textContent = t().pollCancel;
-            stopOrderPolling();
-          } else {
-            pollEl.className = "pay-poll";
-            pollEl.textContent = t().pollWait;
-          }
-        }
-      } catch (_) {
-      } finally {
-        if (manual) {
-          $("ordCheckBtn").disabled = false;
-          $("ordCheckBtn").textContent = t().checkNow;
-        }
-      }
     }
 
     function openInquiry(pkg) {
@@ -991,8 +1001,8 @@
 
     function applyStockData(json) {
       state.data = normalizeStock(json);
-      $("kAccs").textContent = `${state.data.total_accounts} ${t().accsWord(state.data.total_accounts)}`;
       $("syncText").textContent = t().syncLive;
+      renderKpis();
       renderTabs();
       renderCards();
       renderCalc();
@@ -1063,15 +1073,7 @@
                   const rUsd = toUsd1k(sr);
                   const key = cur + "|" + rUsd.toFixed(2) + "|" + rbx;
                   const nextQty = (map.get(key)?.qty || 0) + qty;
-                  map.set(key, {
-                    category: cur,
-                    robux: rbx,
-                    qty: nextQty,
-                    sell_rate_usd: rUsd,
-                    sell_usd: calcTotal(rbx, rUsd),
-                    sell_rate_vnd: sr,
-                    sell_vnd: Math.round(rbx * sr),
-                  });
+                  map.set(key, { category: cur, robux: rbx, qty: nextQty, sell_rate_usd: rUsd, sell_usd: calcTotal(rbx, rUsd), sell_rate_vnd: sr, sell_vnd: Math.round(rbx * sr) });
                 }
               }
               const packs = Array.from(map.values()).sort((a, b) => a.sell_rate_usd - b.sell_rate_usd || a.robux - b.robux);
@@ -1140,8 +1142,21 @@
     document.querySelectorAll(".curr-btn").forEach(btn => {
       btn.addEventListener("click", () => applyCurrency(btn.dataset.curr));
     });
-    $("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderCards(); });
+    $("sortSelect").addEventListener("change", e => { state.sort = e.target.value; state.visibleCount = PAGE_SIZE; renderCards(); });
     $("refreshBtn").addEventListener("click", () => { $("syncText").textContent = t().syncRefresh; loadStock(true); });
+    $("searchInput").addEventListener("input", e => { state.query = e.target.value || ""; state.visibleCount = PAGE_SIZE; renderCards(); });
+    $("rangePills").querySelectorAll(".rpill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.range = btn.dataset.range;
+        state.visibleCount = PAGE_SIZE;
+        $("rangePills").querySelectorAll(".rpill").forEach(b => b.classList.toggle("active", b === btn));
+        renderCards();
+      });
+    });
+    $("loadMoreBtn").addEventListener("click", () => {
+      state.visibleCount += PAGE_SIZE;
+      renderCards();
+    });
     $("viaAmount").addEventListener("input", renderCalc);
 
     $("svcToggle").querySelectorAll(".svc-opt").forEach(btn => {
@@ -1195,80 +1210,6 @@
       setTimeout(() => b.textContent = t().copyViaBtn, 1600);
     });
 
-    $("ordClose").addEventListener("click", closeOrderModal);
-    $("ordDoneBtn").addEventListener("click", closeOrderModal);
-    $("orderModal").addEventListener("click", e => { if (e.target === $("orderModal")) closeOrderModal(); });
-    $("ordAskFirstBtn").addEventListener("click", () => {
-      const pkg = state.orderPkg;
-      closeOrderModal();
-      if (pkg) openInquiry(pkg);
-    });
-    $("ordCheckBtn").addEventListener("click", () => {
-      if (state.activeOrder && state.activeOrder.order_code) {
-        pollOrderStatus(state.activeOrder.order_code, true);
-      }
-    });
-    const bindCopyBtn = (btnId, getter) => {
-      $(btnId).addEventListener("click", () => {
-        const val = getter();
-        if (!val) return;
-        try { navigator.clipboard && navigator.clipboard.writeText(String(val)); } catch (_) {}
-        const b = $(btnId);
-        b.textContent = t().copiedShort;
-        setTimeout(() => b.textContent = t().copyShort, 1400);
-      });
-    };
-    bindCopyBtn("copyAccBtn", () => state.activeOrder && state.activeOrder.account_no);
-    bindCopyBtn("copyAmtBtn", () => state.activeOrder && state.activeOrder.amount_vnd);
-    bindCopyBtn("copyCodeBtn", () => state.activeOrder && state.activeOrder.order_code);
-
-    $("ordSubmitBtn").addEventListener("click", async () => {
-      const contact = $("ordContact").value.trim();
-      const note = $("ordNote").value.trim();
-      const statusEl = $("ordStatus");
-      if (!contact) {
-        statusEl.className = "m-status err";
-        statusEl.textContent = t().inqMissing;
-        statusEl.hidden = false;
-        return;
-      }
-      $("ordSubmitBtn").disabled = true;
-      statusEl.className = "m-status";
-      statusEl.textContent = t().ordCreating;
-      statusEl.hidden = false;
-      try {
-        if (!API_BASE) await resolveApiBase(false);
-        const res = await fetch(`${API_BASE}/order`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...state.orderPkg, contact, note }),
-        });
-        const out = await res.json();
-        if (!res.ok || !out || !out.ok) {
-          throw new Error((out && out.error) || "Order failed");
-        }
-        state.activeOrder = out;
-        $("ordQrSummary").textContent = `#${out.order_code} · [${out.category}] ${Number(out.robux).toLocaleString("en-US")} R$ · ${fmtVnd(out.amount_vnd)} (${fmtUsd(out.sell_usd)})`;
-        $("ordQrImg").src = out.vietqr_url;
-        $("payBank").textContent = out.bank_id || "MBBank";
-        $("payAcc").textContent = out.account_no || "--";
-        $("payHolder").textContent = out.account_name || "--";
-        $("payAmt").textContent = fmtVnd(out.amount_vnd);
-        $("payCode").textContent = out.order_code;
-        $("ordPayPoll").className = "pay-poll";
-        $("ordPayPoll").textContent = t().pollWait;
-        $("ordDmHint").textContent = out.dm_sent ? t().dmSentNote : t().dmWebNote;
-        $("ordFormPane").hidden = true;
-        $("ordQrPane").hidden = false;
-        stopOrderPolling();
-        state.pollTimer = setInterval(() => pollOrderStatus(out.order_code, false), 5000);
-      } catch (err) {
-        statusEl.className = "m-status err";
-        statusEl.textContent = (err && err.message) ? err.message : t().inqFail;
-        $("ordSubmitBtn").disabled = false;
-      }
-    });
-
     $("inqClose").addEventListener("click", () => { $("inqModal").hidden = true; });
     $("inqModal").addEventListener("click", e => { if (e.target === $("inqModal")) $("inqModal").hidden = true; });
 
@@ -1312,9 +1253,7 @@
       }
     });
 
-    // Silent background auto-refresh every 30s
     setInterval(() => loadStock(false), REFRESH_SECONDS * 1000);
-
     applyCurrency(state.curr);
     loadStock(false);
   </script>
