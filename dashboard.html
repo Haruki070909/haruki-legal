@@ -7061,6 +7061,183 @@
       box-sizing: border-box !important;
     }
   }
+
+  /* =====================================================================
+     HARUECOSYSTEM, MODGUARD & VOICE NOTIFY UI (OBSIDIAN EMERALD SYSTEM)
+     ===================================================================== */
+  .hm-new-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.88) 55%, rgba(56, 189, 248, 0.08));
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .hm-new-hero-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .hm-new-icon {
+    width: 44px; height: 44px; border-radius: 12px; flex: 0 0 44px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+  }
+  .hm-new-icon.is-cyan { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8; }
+  .hm-new-icon.is-amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); color: #fbbf24; }
+  .hm-new-icon svg { width: 22px; height: 22px; }
+  .hm-new-title { font-size: 1.08rem; font-weight: 700; color: #f8fafc; margin: 0 0 3px; letter-spacing: -0.01em; }
+  .hm-new-sub { font-size: 0.82rem; color: #94a3b8; margin: 0; line-height: 1.45; }
+  .hm-new-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+    background: rgba(16, 185, 129, 0.14); color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+  .hm-new-badge.is-off { background: rgba(100, 116, 139, 0.18); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.28); }
+  .hm-new-badge.is-warn { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border-color: rgba(245, 158, 11, 0.34); }
+  .hm-new-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  .hm-new-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .hm-new-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .hm-new-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .hm-new-card:hover { border-color: rgba(16, 185, 129, 0.28); background: rgba(15, 23, 42, 0.86); }
+  .hm-new-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .hm-new-card-title { font-size: 0.92rem; font-weight: 700; color: #f1f5f9; display: flex; align-items: center; gap: 8px; }
+  .hm-new-card-title svg { width: 16px; height: 16px; color: #34d399; flex-shrink: 0; }
+  .hm-new-card-desc { font-size: 0.79rem; color: #94a3b8; line-height: 1.48; margin: 0 0 12px; }
+
+  .hm-new-toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 12px 14px; border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    margin-bottom: 9px;
+  }
+  .hm-new-toggle-row:last-child { margin-bottom: 0; }
+  .hm-new-toggle-title { font-size: 0.86rem; font-weight: 600; color: #f1f5f9; margin-bottom: 2px; }
+  .hm-new-toggle-sub { font-size: 0.76rem; color: #94a3b8; line-height: 1.4; }
+
+  .hm-new-switch { position: relative; display: inline-flex; width: 42px; height: 24px; flex: 0 0 42px; cursor: pointer; }
+  .hm-new-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .hm-new-switch span {
+    position: absolute; inset: 0; border-radius: 999px;
+    background: rgba(71, 85, 105, 0.55); border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .hm-new-switch span::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #e2e8f0; transition: transform 0.18s ease;
+  }
+  .hm-new-switch input:checked + span { background: #10b981; border-color: #34d399; }
+  .hm-new-switch input:checked + span::after { transform: translateX(18px); background: #04130e; }
+
+  .hm-new-slider-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .hm-new-slider { flex: 1; accent-color: #10b981; height: 5px; cursor: pointer; }
+  .hm-new-slider-val {
+    min-width: 68px; text-align: center; font-variant-numeric: tabular-nums;
+    padding: 4px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+    background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28);
+  }
+
+  .hm-chip-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hm-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+    background: rgba(16, 185, 129, 0.14); color: #d1fae5;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+  .hm-chip.is-protected { background: rgba(245, 158, 11, 0.14); color: #fef3c7; border-color: rgba(245, 158, 11, 0.35); }
+  .hm-chip button {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    width: 14px; height: 14px; border-radius: 50%; color: inherit; opacity: 0.75;
+  }
+  .hm-chip button:hover { opacity: 1; background: rgba(255, 255, 255, 0.15); }
+  .hm-chip-add-row { display: flex; gap: 8px; margin-top: 8px; }
+  .hm-chip-add-row select, .hm-chip-add-row input { flex: 1; min-width: 0; }
+
+  .hm-btn-inline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 9px; font-size: 0.79rem; font-weight: 600;
+    border: 1px solid rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+    cursor: pointer; white-space: nowrap; transition: background 0.16s ease, transform 0.12s ease;
+  }
+  .hm-btn-inline:hover { background: rgba(16, 185, 129, 0.24); }
+  .hm-btn-inline.is-ghost { border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: #e2e8f0; }
+  .hm-btn-inline.is-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+  .hm-btn-inline svg { width: 14px; height: 14px; }
+
+  /* Live Discord Embed Mockup Preview */
+  .hm-dc-preview {
+    background: #1e1f22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .hm-dc-preview-tag {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #94a3b8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+  }
+  .hm-dc-embed {
+    background: #2b2d31;
+    border-left: 4px solid #f59e0b;
+    border-radius: 4px 8px 8px 4px;
+    padding: 12px 14px;
+    color: #dbdee1;
+    font-size: 0.8rem;
+    line-height: 1.48;
+  }
+  .hm-dc-embed.is-emerald { border-left-color: #10b981; }
+  .hm-dc-embed.is-rose { border-left-color: #f43f5e; }
+  .hm-dc-embed-title { font-size: 0.88rem; font-weight: 700; color: #f2f3f5; margin-bottom: 6px; }
+  .hm-dc-quote {
+    margin-top: 8px; padding: 6px 10px; border-left: 3px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.08); border-radius: 0 6px 6px 0; color: #fde68a; font-size: 0.76rem;
+  }
+  .hm-dc-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .hm-dc-btn {
+    padding: 6px 13px; border-radius: 5px; font-size: 0.76rem; font-weight: 600;
+    color: #fff; background: #da373c; border: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .hm-dc-btn.is-sec { background: #4e5058; }
+  .hm-dc-btn.is-ok { background: #248046; }
+  .hm-trust-bar {
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 7px 0 10px;
+  }
+  .hm-trust-bar i { height: 7px; border-radius: 3px; background: rgba(255, 255, 255, 0.1); display: block; }
+  .hm-trust-bar i.on { background: linear-gradient(90deg, #10b981, #34d399); }
+  .hm-dc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  .hm-dc-field-label { font-size: 0.71rem; font-weight: 700; color: #f2f3f5; margin-bottom: 2px; }
+  .hm-dc-field-val { font-size: 0.75rem; color: #b5bac1; font-variant-numeric: tabular-nums; }
+  .hm-cmd-table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .hm-cmd-item {
+    padding: 9px 11px; border-radius: 9px; background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .hm-cmd-item code { color: #34d399; font-size: 0.76rem; font-weight: 600; display: block; margin-bottom: 3px; }
+  .hm-cmd-item span { color: #94a3b8; font-size: 0.73rem; line-height: 1.35; display: block; }
+  .hm-tier-legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .hm-tier-pill {
+    padding: 6px 8px; border-radius: 8px; text-align: center; font-size: 0.71rem; font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.025); color: #cbd5e1;
+  }
+  .hm-tier-pill strong { display: block; font-size: 0.74rem; color: #f8fafc; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 960px) {
+    .hm-new-split { grid-template-columns: 1fr; }
+    .hm-new-grid-2 { grid-template-columns: 1fr; }
+    .hm-cmd-table { grid-template-columns: 1fr; }
+    .hm-tier-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -7900,6 +8077,32 @@
             <span data-i18n="sideTickets">Ticket System v2</span>
           </span>
           <span class="nav-status-pill is-off" id="nav-st-tickets">OFF</span>
+        </button>
+      </div>
+
+      <!-- GROUP 3B: ECOSYSTEM & GUARD -->
+      <div class="dyno-nav-group">
+        <div class="dyno-nav-heading">ECOSYSTEM &amp; GUARD</div>
+        <button class="dyno-nav-item" id="cfg-btn-modguard" onclick="switchConfigTab('modguard')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>ModGuard &amp; Quyền</span>
+          </span>
+          <span class="nav-status-pill is-on" id="nav-st-modguard">ON</span>
+        </button>
+        <button class="dyno-nav-item" id="cfg-btn-ecosystem" onclick="switchConfigTab('ecosystem')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>HaruEcosystem Link</span>
+          </span>
+          <span class="nav-status-pill is-on" id="nav-st-ecosystem">ON</span>
+        </button>
+        <button class="dyno-nav-item" id="cfg-btn-voicenotify" onclick="switchConfigTab('voicenotify')">
+          <span class="nav-item-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>Voice Notify &amp; Tools</span>
+          </span>
+          <span class="nav-status-pill is-off" id="nav-st-voicenotify">OFF</span>
         </button>
       </div>
 
@@ -10029,6 +10232,351 @@
       </div>
     </div>
 
+    <!-- TAB: MODGUARD & PERMISSION HARDENING -->
+    <div id="cfg-pane-modguard" class="tab-pane">
+      <div class="hm-new-hero">
+        <div class="hm-new-hero-left">
+          <div class="hm-new-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3 class="hm-new-title">ModGuard &amp; Phân Quyền Chặt Chẽ</h3>
+            <p class="hm-new-sub">Ngăn chặn lạm quyền Discord: bắt buộc xác nhận khi Admin Kick, bảo vệ Staff cấp cao và giới hạn tốc độ xử phạt của từng Moderator.</p>
+          </div>
+        </div>
+        <span class="hm-new-badge" id="mg-hero-badge"><span class="dot"></span>Bảo vệ đang bật</span>
+      </div>
+
+      <div class="hm-new-split">
+        <div>
+          <div class="hm-new-card" style="margin-bottom:14px;">
+            <div class="hm-new-card-title" style="margin-bottom:12px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Cơ chế bảo vệ lõi
+            </div>
+            <div class="hm-new-toggle-row">
+              <div>
+                <div class="hm-new-toggle-title">Chế độ chặt (Strict Mode)</div>
+                <div class="hm-new-toggle-sub">Chỉ thành viên giữ HaruMod Admin/Mod Role mới dùng được lệnh quản trị (bỏ qua quyền Discord thuần).</div>
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="mg-strict" onchange="onModGuardFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div>
+                <div class="hm-new-toggle-title">Xác nhận khi Admin dùng Kick</div>
+                <div class="hm-new-toggle-sub">Hiện bảng hỏi kèm 2 nút Xác nhận / Hủy bỏ khi Admin kick thành viên hoặc kick Staff.</div>
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="mg-confirm-kick" checked onchange="onModGuardFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div>
+                <div class="hm-new-toggle-title">Xác nhận các lệnh nặng</div>
+                <div class="hm-new-toggle-sub">Yêu cầu bấm xác nhận cho ban, tempban, softban, massban, hardmute và lockdown.</div>
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="mg-confirm-danger" checked onchange="onModGuardFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div>
+                <div class="hm-new-toggle-title">Owner-Only Security</div>
+                <div class="hm-new-toggle-sub">Chỉ Chủ server được sửa guard, security, reset, massban. Admin thường chỉ xem được status.</div>
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="mg-owner-sec" checked onchange="onModGuardFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div>
+                <div class="hm-new-toggle-title">Bảo vệ Admin &amp; Staff</div>
+                <div class="hm-new-toggle-sub">Chặn Admin này kick/ban/mute/warn Admin khác — chỉ Chủ server mới thao tác được.</div>
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="mg-protect-staff" checked onchange="onModGuardFieldChange()"><span></span></label>
+            </div>
+          </div>
+
+          <div class="hm-new-card" style="margin-bottom:14px;">
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              Giới hạn tốc độ xử phạt (Anti-Abuse)
+            </div>
+            <p class="hm-new-card-desc">Nếu 1 Staff vượt ngưỡng hành động kỷ luật/phút, bot tự khóa quyền kỷ luật 5 phút và DM cảnh báo thẳng cho Chủ server. Đặt 0 để tắt.</p>
+            <div class="hm-new-slider-row">
+              <input type="range" min="0" max="30" value="5" class="hm-new-slider" id="mg-rate-slider" oninput="onModGuardRateInput(this.value)">
+              <span class="hm-new-slider-val" id="mg-rate-val">5 / phút</span>
+            </div>
+          </div>
+
+          <div class="hm-new-card">
+            <div class="hm-new-card-title" style="margin-bottom:8px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Danh sách Vai trò &amp; Miễn trừ ModGuard
+            </div>
+            <div style="margin-bottom:12px;">
+              <div class="hm-new-toggle-title">HaruMod Admin Roles</div>
+              <div class="hm-chip-picker" id="mg-admin-roles-chips"></div>
+              <div class="hm-chip-add-row">
+                <select class="form-input" id="mg-admin-role-pick"></select>
+                <button type="button" class="hm-btn-inline" onclick="addModGuardRole('adminRoleIds', 'mg-admin-role-pick')">Thêm</button>
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <div class="hm-new-toggle-title">HaruMod Mod Roles</div>
+              <div class="hm-chip-picker" id="mg-mod-roles-chips"></div>
+              <div class="hm-chip-add-row">
+                <select class="form-input" id="mg-mod-role-pick"></select>
+                <button type="button" class="hm-btn-inline" onclick="addModGuardRole('modRoleIds', 'mg-mod-role-pick')">Thêm</button>
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <div class="hm-new-toggle-title">Vai trò được bảo vệ (Protected Roles)</div>
+              <div class="hm-chip-picker" id="mg-prot-roles-chips"></div>
+              <div class="hm-chip-add-row">
+                <select class="form-input" id="mg-prot-role-pick"></select>
+                <button type="button" class="hm-btn-inline is-ghost" onclick="addModGuardRole('protectedRoleIds', 'mg-prot-role-pick')">Bảo vệ</button>
+              </div>
+            </div>
+            <div>
+              <div class="hm-new-toggle-title">User ID được bảo vệ (Protected Users)</div>
+              <div class="hm-chip-picker" id="mg-prot-users-chips"></div>
+              <div class="hm-chip-add-row">
+                <input type="text" class="form-input" id="mg-prot-user-input" placeholder="Nhập Discord User ID...">
+                <button type="button" class="hm-btn-inline is-ghost" onclick="addModGuardProtectedUser()">Thêm ID</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hm-dc-preview">
+          <div class="hm-dc-preview-tag">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Xem trước hộp xác nhận Kick trên Discord
+          </div>
+          <div class="hm-dc-embed" id="mg-preview-embed">
+            <div class="hm-dc-embed-title">Xác Nhận Kick Thành Viên</div>
+            <div>Bạn có chắc chắn muốn <strong>kick</strong> thành viên <strong>@ThanhVien</strong> khỏi server?</div>
+            <div style="margin-top:4px;color:#b5bac1;">ID: <code>1028500296059596961</code> &bull; Lý do: Spam kênh chat</div>
+            <div class="hm-dc-quote">Bạn đang dùng lệnh Kick với vai trò Quản trị viên (Admin) — vui lòng xác nhận để tránh bấm nhầm.</div>
+            <div class="hm-dc-btns" id="mg-preview-btns">
+              <span class="hm-dc-btn">Xác nhận Kick</span>
+              <span class="hm-dc-btn is-sec">Hủy bỏ</span>
+            </div>
+          </div>
+          <div style="margin-top:12px;font-size:0.75rem;color:#94a3b8;line-height:1.45;">
+            Lệnh cấu hình nhanh trên Discord: <code style="color:#34d399;">h?guard status</code> (có hàng nút bật/tắt trực tiếp cho Chủ server).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: HARUECOSYSTEM LINK (HARUBOT <-> HARUMOD) -->
+    <div id="cfg-pane-ecosystem" class="tab-pane">
+      <div class="hm-new-hero">
+        <div class="hm-new-hero-left">
+          <div class="hm-new-icon is-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div>
+            <h3 class="hm-new-title">HaruEcosystem — Liên Kết Trực Tiếp VibeHost</h3>
+            <p class="hm-new-sub">Kết nối thẳng HaruBot và HaruMod không qua Render: tự mở Ticket đơn hàng, khóa kinh tế chống scam, TempVoice làm Music DJ và Hộ Chiếu Hợp Nhất.</p>
+          </div>
+        </div>
+        <span class="hm-new-badge" id="eco-hero-badge"><span class="dot"></span>VibeHost Hub v2</span>
+      </div>
+
+      <div class="hm-new-card" style="margin-bottom:16px;">
+        <div class="hm-new-card-head">
+          <div>
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Cổng Hub VibeHost của HaruMod
+            </div>
+            <p class="hm-new-card-desc" style="margin-bottom:0;">Nhập địa chỉ Hub HaruMod (lấy từ console sau khi Restart trên VibeHost) để test ping và copy lệnh liên kết cho HaruBot.</p>
+          </div>
+          <span class="hm-new-badge is-off" id="eco-ping-status"><span class="dot"></span>Chưa test</span>
+        </div>
+        <div class="hm-chip-add-row" style="flex-wrap:wrap;">
+          <input type="text" class="form-input" id="eco-hub-url" placeholder="http://hcm3.vibehost.vn:<PORT>" value="http://hcm3.vibehost.vn:" oninput="onEcosystemFieldChange()">
+          <button type="button" class="hm-btn-inline" onclick="testHaruModEcoHubPing()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Test Ping
+          </button>
+          <button type="button" class="hm-btn-inline is-ghost" onclick="copyEcoSetCommand()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy h!ecoset
+          </button>
+        </div>
+      </div>
+
+      <div class="hm-new-grid-2">
+        <div class="hm-new-card">
+          <div class="hm-new-card-head">
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              1. Haru Store sang Ticket v2
+            </div>
+            <label class="hm-new-switch"><input type="checkbox" id="eco-shop-ticket" checked onchange="onEcosystemFieldChange()"><span></span></label>
+          </div>
+          <p class="hm-new-card-desc">Đơn hàng thanh toán thành công bên HaruBot sẽ tự mở kênh ticket riêng tư <code>order-&lt;mã&gt;</code> và xuất Transcript HTML khi đóng.</p>
+          <label style="font-size:0.75rem;color:#94a3b8;display:block;margin-bottom:5px;">Danh mục chứa Ticket đơn hàng</label>
+          <select class="form-input" id="eco-shop-category" onchange="onEcosystemFieldChange()"></select>
+        </div>
+
+        <div class="hm-new-card">
+          <div class="hm-new-card-head">
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              2. Đóng băng RuCoin / Game (Trust Freeze)
+            </div>
+            <label class="hm-new-switch"><input type="checkbox" id="eco-freeze-enabled" checked onchange="onEcosystemFieldChange()"><span></span></label>
+          </div>
+          <p class="hm-new-card-desc">Tự chặn <code>/gift</code>, <code>/blackjack</code>, <code>/coinflip</code>, <code>/taixiu</code> bên HaruBot khi Điểm Uy Tín dưới ngưỡng hoặc đang bị Mute/Hardmute.</p>
+          <div class="hm-new-slider-row">
+            <input type="range" min="10" max="90" value="50" class="hm-new-slider" id="eco-freeze-threshold" oninput="onEcosystemThresholdInput(this.value)">
+            <span class="hm-new-slider-val" id="eco-freeze-val">&lt; 50 đ</span>
+          </div>
+          <div class="hm-tier-legend">
+            <div class="hm-tier-pill"><strong>90–100</strong>Rất Uy Tín</div>
+            <div class="hm-tier-pill"><strong>70–89</strong>Tốt</div>
+            <div class="hm-tier-pill"><strong>45–69</strong>Cảnh Báo</div>
+            <div class="hm-tier-pill"><strong>0–44</strong>Rủi Ro Cao</div>
+          </div>
+        </div>
+
+        <div class="hm-new-card">
+          <div class="hm-new-card-head">
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              3. TempVoice sang Music DJ
+            </div>
+            <span class="hm-new-badge"><span class="dot"></span>Tự động</span>
+          </div>
+          <p class="hm-new-card-desc" style="margin-bottom:0;">Chủ phòng thoại tạm do HaruMod tạo tự động có quyền DJ điều khiển nhạc (skip, pause, MusicFX, stop) của HaruBot ngay trong phòng đó mà không cần xin role DJ.</p>
+        </div>
+
+        <div class="hm-new-card">
+          <div class="hm-new-card-head">
+            <div class="hm-new-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+              4. RolePersist &amp; Chống Lách Án Mute
+            </div>
+            <label class="hm-new-switch"><input type="checkbox" id="eco-rolepersist" onchange="onEcosystemFieldChange()"><span></span></label>
+          </div>
+          <p class="hm-new-card-desc" style="margin-bottom:0;">Khôi phục nguyên Role Level / Ascension / VIP của HaruBot khi thành viên rời rồi vào lại. Chống lách án Mute/Hardmute luôn hoạt động 24/7.</p>
+        </div>
+      </div>
+
+      <div class="hm-dc-preview">
+        <div class="hm-dc-preview-tag">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          Xem trước thẻ HaruEcosystem Passport (h?passport)
+        </div>
+        <div class="hm-dc-embed is-emerald">
+          <div class="hm-dc-embed-title">Passport: Haruki • HaruEcosystem</div>
+          <div class="hm-dc-fields">
+            <div>
+              <div class="hm-dc-field-label">Điểm Uy Tín (HaruMod)</div>
+              <div class="hm-dc-field-val">95 / 100 &bull; Rất Uy Tín</div>
+              <div class="hm-trust-bar">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              </div>
+            </div>
+            <div>
+              <div class="hm-dc-field-label">Trạng thái Kinh tế</div>
+              <div class="hm-dc-field-val">Bình thường (Ngưỡng khóa: <span id="eco-preview-thr">&lt; 50</span>)</div>
+            </div>
+            <div>
+              <div class="hm-dc-field-label">Cấp độ (HaruBot)</div>
+              <div class="hm-dc-field-val">Level 42 &bull; ASC 3 &bull; 128,450 EXP</div>
+            </div>
+            <div>
+              <div class="hm-dc-field-label">Ví &amp; Haru Store</div>
+              <div class="hm-dc-field-val">245,000 RuCoin &bull; MVP &bull; 4 đơn</div>
+            </div>
+          </div>
+          <div class="hm-dc-btns">
+            <span class="hm-dc-btn is-sec">Làm mới hồ sơ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: VOICE NOTIFY, GHOST-PING & NEW MOD TOOLS -->
+    <div id="cfg-pane-voicenotify" class="tab-pane">
+      <div class="hm-new-hero">
+        <div class="hm-new-hero-left">
+          <div class="hm-new-icon is-amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </div>
+          <div>
+            <h3 class="hm-new-title">Voice Notify, Ghost-Ping &amp; Công Cụ Mới</h3>
+            <p class="hm-new-sub">Thông báo gọn khi có thành viên vào/rời/chuyển phòng thoại, tự phát hiện tag rồi xóa (Ghost Ping) và bảng tra cứu nhanh 12 lệnh mới.</p>
+          </div>
+        </div>
+        <span class="hm-new-badge is-off" id="vn-hero-badge"><span class="dot"></span>Đang tắt</span>
+      </div>
+
+      <div class="hm-new-split">
+        <div>
+          <div class="hm-new-card" style="margin-bottom:14px;">
+            <div class="hm-new-card-head">
+              <div class="hm-new-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                Cấu hình Voice Notify
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="vn-enabled" onchange="onVoiceNotifyFieldChange()"><span></span></label>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="font-size:0.76rem;color:#94a3b8;display:block;margin-bottom:5px;">Kênh nhận thông báo</label>
+              <select class="form-input" id="vn-channel" onchange="onVoiceNotifyFieldChange()"></select>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label style="font-size:0.76rem;color:#94a3b8;display:block;margin-bottom:5px;">User ID được ping khi có ai vào voice (để trống = tắt)</label>
+              <input type="text" class="form-input" id="vn-ping-user" placeholder="VD: 1028500296059596961" oninput="onVoiceNotifyFieldChange()">
+            </div>
+            <div class="hm-new-toggle-row">
+              <div><div class="hm-new-toggle-title">Thông báo khi vào kênh thoại</div></div>
+              <label class="hm-new-switch"><input type="checkbox" id="vn-join" checked onchange="onVoiceNotifyFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div><div class="hm-new-toggle-title">Thông báo khi rời kênh thoại</div></div>
+              <label class="hm-new-switch"><input type="checkbox" id="vn-leave" checked onchange="onVoiceNotifyFieldChange()"><span></span></label>
+            </div>
+            <div class="hm-new-toggle-row">
+              <div><div class="hm-new-toggle-title">Thông báo khi chuyển kênh thoại</div></div>
+              <label class="hm-new-switch"><input type="checkbox" id="vn-move" checked onchange="onVoiceNotifyFieldChange()"><span></span></label>
+            </div>
+          </div>
+
+          <div class="hm-new-card">
+            <div class="hm-new-card-head">
+              <div class="hm-new-card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Anti-Ghost-Ping (Tự động phát hiện)
+              </div>
+              <label class="hm-new-switch"><input type="checkbox" id="vn-ghostping" onchange="onVoiceNotifyFieldChange()"><span></span></label>
+            </div>
+            <p class="hm-new-card-desc" style="margin-bottom:0;">Khi thành viên tag người khác hoặc role rồi xóa tin trong vòng 15 giây, HaruMod tự báo ngay người gửi, người bị tag và nội dung đã xóa.</p>
+          </div>
+        </div>
+
+        <div class="hm-new-card">
+          <div class="hm-new-card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Bộ lệnh quản trị mới trên HaruMod (58 lệnh)
+          </div>
+          <p class="hm-new-card-desc">Tất cả đều hỗ trợ cả Prefix (<code>h?</code>) lẫn Slash (<code>/</code>).</p>
+          <div class="hm-cmd-table">
+            <div class="hm-cmd-item"><code>h?voice-notify on [#kênh]</code><span>Bật thông báo voice kèm nút bấm nhanh</span></div>
+            <div class="hm-cmd-item"><code>h?unwarn / h?clearwarns</code><span>Gỡ cảnh cáo theo Case ID hoặc xóa sạch</span></div>
+            <div class="hm-cmd-item"><code>h?lockdown / h?unlockdown</code><span>Khóa/mở toàn server khi bị raid</span></div>
+            <div class="hm-cmd-item"><code>h?note add|list|remove</code><span>Ghi chú nội bộ Staff (tích hợp h?user)</span></div>
+            <div class="hm-cmd-item"><code>h?voicemod kick|mute|move</code><span>Quản lý thoại và moveall nhanh</span></div>
+            <div class="hm-cmd-item"><code>h?snipe / h?editsnipe</code><span>Xem lại 10 tin nhắn vừa xóa hoặc sửa</span></div>
+            <div class="hm-cmd-item"><code>h?nick @user &lt;tên|reset&gt;</code><span>Đổi hoặc xóa biệt danh thành viên</span></div>
+            <div class="hm-cmd-item"><code>h?serverinfo</code><span>Thống kê server &amp; trạng thái HaruMod</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB 7: SIMULATOR -->
         <div id="cfg-pane-sim" class="tab-pane">
       <div class="panel-card">
@@ -10532,7 +11080,7 @@
         if (token) {
           localStorage.setItem("discord_access_token", token);
           try {
-            const ALLOWED_RETURNS = ["./harubot-dashboard.html", "./fishing.html", "./dashboard.html"];
+            const ALLOWED_RETURNS = ["./harubot-dashboard.html", "./fishing.html", "./dashboard.html", "./index.html", "./shop.html", "./shop.html?tab=robux"];
             const ret = sessionStorage.getItem("haru_oauth_return_to");
             sessionStorage.removeItem("haru_oauth_return_to");
             if (ret && ALLOWED_RETURNS.includes(ret)) {
@@ -12846,6 +13394,9 @@
       autoresponder: "Autoresponder & AFK",
       embeds: "Embed Builder & Gửi Embed",
       tickets: "Hệ Thống Ticket v2",
+      modguard: "ModGuard & Phân Quyền",
+      ecosystem: "HaruEcosystem Link",
+      voicenotify: "Voice Notify & Ghost-Ping",
       roles: "Quản lý Role & Quyền",
       reactionroles: "Reaction Roles",
       logs: "Action Log",
@@ -13159,6 +13710,9 @@
       if (tabKey === "autoresponder" && typeof renderAutorespondersUI === "function") renderAutorespondersUI();
       if (tabKey === "embeds" && typeof renderEmbedBuilderUI === "function") renderEmbedBuilderUI();
       if (tabKey === "tickets" && typeof renderTicketV2UI === "function") renderTicketV2UI();
+      if (tabKey === "modguard" && typeof renderModGuardUI === "function") renderModGuardUI();
+      if (tabKey === "ecosystem" && typeof renderEcosystemUI === "function") renderEcosystemUI();
+      if (tabKey === "voicenotify" && typeof renderVoiceNotifyUI === "function") renderVoiceNotifyUI();
       if (tabKey === "variables" && typeof renderVariablesGuide === "function") renderVariablesGuide();
       if (typeof applyGlobalDomTranslation === "function") applyGlobalDomTranslation(activeLang);
 
@@ -13571,6 +14125,10 @@
         },
         reactionRoles: typeof getReactionRolesForSave === "function" ? getReactionRolesForSave() : [],
         roleManagement: typeof getRoleManagementConfigForSave === "function" ? getRoleManagementConfigForSave() : null,
+        modGuard: typeof getModGuardConfigForSave === "function" ? getModGuardConfigForSave() : null,
+        ecosystem: typeof getEcosystemConfigForSave === "function" ? getEcosystemConfigForSave() : null,
+        voiceNotify: typeof getVoiceNotifyConfigForSave === "function" ? getVoiceNotifyConfigForSave() : null,
+        ghostPingEnabled: typeof getGhostPingForSave === "function" ? getGhostPingForSave() : false,
         statsBoard: typeof getStatsBoardConfigForSave === "function" ? getStatsBoardConfigForSave() : null,
         savedAt: new Date().toISOString()
       };
@@ -13755,6 +14313,15 @@
         }
         if (typeof applyRoleManagementConfigToUI === "function") {
           applyRoleManagementConfigToUI(cfg.roleManagement);
+        }
+        if (typeof applyModGuardConfigToUI === "function") {
+          applyModGuardConfigToUI(cfg.modGuard);
+        }
+        if (typeof applyEcosystemConfigToUI === "function") {
+          applyEcosystemConfigToUI(cfg.ecosystem);
+        }
+        if (typeof applyVoiceNotifyConfigToUI === "function") {
+          applyVoiceNotifyConfigToUI(cfg.voiceNotify, cfg.ghostPingEnabled);
         }
         if (typeof updateSidebarStatusIndicators === "function") {
           updateSidebarStatusIndicators();
@@ -14452,6 +15019,9 @@
         autoresponder: "Autoresponder & AFK",
         embeds: "Embed Builder & Gửi Embed",
         tickets: "Hệ Thống Ticket v2",
+      modguard: "ModGuard & Phân Quyền",
+      ecosystem: "HaruEcosystem Link",
+      voicenotify: "Voice Notify & Ghost-Ping",
         variables: "Danh Sách Biến Tự Động ({...})",
         sim: "Live Filter Tester",
         sync: "Đồng bộ Discord Real-time"
@@ -14475,6 +15045,9 @@
         autoresponder: "Autoresponder & AFK",
         embeds: "Embed Builder",
         tickets: "Ticket System v2",
+        modguard: "ModGuard & Permissions",
+        ecosystem: "HaruEcosystem Link",
+        voicenotify: "Voice Notify & Ghost-Ping",
         variables: "Variables & Placeholders ({...})",
         sim: "Live Filter Tester",
         sync: "Discord Real-time Sync"
@@ -15083,6 +15656,9 @@
       setPill("nav-st-autoresponder", arOn);
       setPill("nav-st-embeds", embOn);
       setPill("nav-st-tickets", tkOn);
+      setPill("nav-st-modguard", typeof modGuardState !== "undefined" ? Boolean(modGuardState.strictMode || modGuardState.confirmAdminKick || modGuardState.protectStaff || modGuardState.ownerOnlySecurity) : true);
+      setPill("nav-st-ecosystem", typeof ecosystemState !== "undefined" ? Boolean(ecosystemState.shopTicketEnabled || ecosystemState.economyFreezeEnabled || ecosystemState.rolePersistEnabled) : true);
+      setPill("nav-st-voicenotify", typeof voiceNotifyState !== "undefined" ? Boolean(voiceNotifyState.enabled || voiceNotifyState.ghostPingEnabled) : false);
 
       if (document.getElementById("cfg-automod-active")) document.getElementById("cfg-automod-active").checked = amOn;
       if (document.getElementById("cfg-honeypot-active")) document.getElementById("cfg-honeypot-active").checked = Boolean(honeypotConfig.enabled);
@@ -20489,6 +21065,374 @@
         bootHaruSelect();
       }
     })();
+  </script>
+
+  <script>
+    /* =====================================================================
+       HARUMOD: MODGUARD, ECOSYSTEM & VOICE NOTIFY UI CONTROLLER
+       ===================================================================== */
+    var modGuardState = {
+      strictMode: false,
+      confirmAdminKick: true,
+      confirmDangerous: true,
+      ownerOnlySecurity: true,
+      protectStaff: true,
+      maxActionsPerMinute: 5,
+      adminRoleIds: [],
+      modRoleIds: [],
+      protectedRoleIds: [],
+      protectedUserIds: []
+    };
+    var ecosystemState = {
+      hubUrl: "",
+      shopTicketEnabled: true,
+      shopTicketCategoryId: "",
+      economyFreezeEnabled: true,
+      freezeThreshold: 50,
+      rolePersistEnabled: false
+    };
+    var voiceNotifyState = {
+      enabled: false,
+      channelId: "",
+      pingUserId: "",
+      notifyJoin: true,
+      notifyLeave: true,
+      notifyMove: true,
+      ghostPingEnabled: false
+    };
+
+    function _hmMarkDirty() {
+      if (typeof markConfigDirty === "function") markConfigDirty();
+      else if (typeof setHasUnsavedChanges === "function") setHasUnsavedChanges(true);
+      else if (typeof hasUnsavedChanges !== "undefined") hasUnsavedChanges = true;
+      if (typeof updateSidebarStatusIndicators === "function") updateSidebarStatusIndicators();
+    }
+
+    function _hmGetRolesList() {
+      return (typeof cachedRoles !== "undefined" && Array.isArray(cachedRoles) && cachedRoles.length > 0)
+        ? cachedRoles
+        : [];
+    }
+
+    function _hmGetChannelsList() {
+      return (typeof cachedChannels !== "undefined" && Array.isArray(cachedChannels) && cachedChannels.length > 0)
+        ? cachedChannels
+        : [];
+    }
+
+    function _hmRoleName(id) {
+      const found = _hmGetRolesList().find(r => String(r.id) === String(id));
+      return found ? "@" + found.name : "Role #" + String(id).slice(-4);
+    }
+
+    function _hmRenderRoleChips(containerId, listKey, isProtected) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      const arr = Array.isArray(modGuardState[listKey]) ? modGuardState[listKey] : [];
+      if (!arr.length) {
+        box.innerHTML = `<span style="font-size:0.75rem;color:#64748b;">Chưa chọn vai trò nào</span>`;
+        return;
+      }
+      box.innerHTML = arr.map(id =>
+        `<span class="hm-chip${isProtected ? " is-protected" : ""}">` +
+          `<span>${_hmRoleName(id)}</span>` +
+          `<button type="button" aria-label="Remove" onclick="removeModGuardItem('${listKey}','${id}')">&times;</button>` +
+        `</span>`
+      ).join("");
+    }
+
+    function _hmRenderUserChips() {
+      const box = document.getElementById("mg-prot-users-chips");
+      if (!box) return;
+      const arr = Array.isArray(modGuardState.protectedUserIds) ? modGuardState.protectedUserIds : [];
+      if (!arr.length) {
+        box.innerHTML = `<span style="font-size:0.75rem;color:#64748b;">Chưa có User ID nào</span>`;
+        return;
+      }
+      box.innerHTML = arr.map(id =>
+        `<span class="hm-chip is-protected">` +
+          `<span>${id}</span>` +
+          `<button type="button" aria-label="Remove" onclick="removeModGuardItem('protectedUserIds','${id}')">&times;</button>` +
+        `</span>`
+      ).join("");
+    }
+
+    function _hmPopulateRoleSelect(selectId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const roles = _hmGetRolesList();
+      if (!roles.length) {
+        sel.innerHTML = `<option value="">-- Tải server để lấy danh sách Role --</option>`;
+        return;
+      }
+      sel.innerHTML = `<option value="">-- Chọn Role --</option>` +
+        roles.map(r => `<option value="${r.id}">@${String(r.name).replace(/</g, "&lt;")}</option>`).join("");
+    }
+
+    function renderModGuardUI() {
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setChk("mg-strict", modGuardState.strictMode);
+      setChk("mg-confirm-kick", modGuardState.confirmAdminKick);
+      setChk("mg-confirm-danger", modGuardState.confirmDangerous);
+      setChk("mg-owner-sec", modGuardState.ownerOnlySecurity);
+      setChk("mg-protect-staff", modGuardState.protectStaff);
+
+      const slider = document.getElementById("mg-rate-slider");
+      const valEl = document.getElementById("mg-rate-val");
+      const rate = Math.max(0, Math.min(30, parseInt(modGuardState.maxActionsPerMinute, 10) || 0));
+      if (slider) slider.value = String(rate);
+      if (valEl) valEl.textContent = rate === 0 ? "Tắt" : `${rate} / phút`;
+
+      _hmPopulateRoleSelect("mg-admin-role-pick");
+      _hmPopulateRoleSelect("mg-mod-role-pick");
+      _hmPopulateRoleSelect("mg-prot-role-pick");
+      _hmRenderRoleChips("mg-admin-roles-chips", "adminRoleIds", false);
+      _hmRenderRoleChips("mg-mod-roles-chips", "modRoleIds", false);
+      _hmRenderRoleChips("mg-prot-roles-chips", "protectedRoleIds", true);
+      _hmRenderUserChips();
+
+      const badge = document.getElementById("mg-hero-badge");
+      if (badge) {
+        const active = modGuardState.strictMode || modGuardState.confirmAdminKick || modGuardState.protectStaff || modGuardState.ownerOnlySecurity;
+        badge.className = `hm-new-badge${active ? "" : " is-off"}`;
+        badge.innerHTML = `<span class="dot"></span>${modGuardState.strictMode ? "Strict Mode" : (active ? "Bảo vệ đang bật" : "Đã tắt")}`;
+      }
+      const prevBtns = document.getElementById("mg-preview-btns");
+      if (prevBtns) {
+        prevBtns.style.opacity = modGuardState.confirmAdminKick ? "1" : "0.35";
+      }
+    }
+
+    function onModGuardFieldChange() {
+      modGuardState.strictMode = Boolean(document.getElementById("mg-strict")?.checked);
+      modGuardState.confirmAdminKick = Boolean(document.getElementById("mg-confirm-kick")?.checked);
+      modGuardState.confirmDangerous = Boolean(document.getElementById("mg-confirm-danger")?.checked);
+      modGuardState.ownerOnlySecurity = Boolean(document.getElementById("mg-owner-sec")?.checked);
+      modGuardState.protectStaff = Boolean(document.getElementById("mg-protect-staff")?.checked);
+      renderModGuardUI();
+      _hmMarkDirty();
+    }
+
+    function onModGuardRateInput(val) {
+      modGuardState.maxActionsPerMinute = Math.max(0, Math.min(30, parseInt(val, 10) || 0));
+      const valEl = document.getElementById("mg-rate-val");
+      if (valEl) valEl.textContent = modGuardState.maxActionsPerMinute === 0 ? "Tắt" : `${modGuardState.maxActionsPerMinute} / phút`;
+      _hmMarkDirty();
+    }
+
+    function addModGuardRole(listKey, selectId) {
+      const sel = document.getElementById(selectId);
+      const id = sel ? String(sel.value || "").trim() : "";
+      if (!id) return;
+      if (!Array.isArray(modGuardState[listKey])) modGuardState[listKey] = [];
+      if (!modGuardState[listKey].includes(id)) modGuardState[listKey].push(id);
+      renderModGuardUI();
+      _hmMarkDirty();
+    }
+
+    function addModGuardProtectedUser() {
+      const inp = document.getElementById("mg-prot-user-input");
+      const id = inp ? String(inp.value || "").trim().replace(/[^0-9]/g, "") : "";
+      if (id.length < 15) {
+        if (typeof showToast === "function") showToast("Vui lòng nhập Discord User ID hợp lệ!", "warning");
+        return;
+      }
+      if (!modGuardState.protectedUserIds.includes(id)) modGuardState.protectedUserIds.push(id);
+      if (inp) inp.value = "";
+      renderModGuardUI();
+      _hmMarkDirty();
+    }
+
+    function removeModGuardItem(listKey, id) {
+      if (!Array.isArray(modGuardState[listKey])) return;
+      modGuardState[listKey] = modGuardState[listKey].filter(x => String(x) !== String(id));
+      renderModGuardUI();
+      _hmMarkDirty();
+    }
+
+    function getModGuardConfigForSave() {
+      return JSON.parse(JSON.stringify(modGuardState));
+    }
+
+    function applyModGuardConfigToUI(cfg) {
+      if (cfg && typeof cfg === "object") {
+        modGuardState = {
+          strictMode: Boolean(cfg.strictMode),
+          confirmAdminKick: cfg.confirmAdminKick !== false,
+          confirmDangerous: cfg.confirmDangerous !== false,
+          ownerOnlySecurity: cfg.ownerOnlySecurity !== false,
+          protectStaff: cfg.protectStaff !== false,
+          maxActionsPerMinute: Math.max(0, Math.min(30, parseInt(cfg.maxActionsPerMinute ?? 5, 10) || 0)),
+          adminRoleIds: Array.isArray(cfg.adminRoleIds) ? [...cfg.adminRoleIds] : [],
+          modRoleIds: Array.isArray(cfg.modRoleIds) ? [...cfg.modRoleIds] : [],
+          protectedRoleIds: Array.isArray(cfg.protectedRoleIds) ? [...cfg.protectedRoleIds] : [],
+          protectedUserIds: Array.isArray(cfg.protectedUserIds) ? [...cfg.protectedUserIds] : []
+        };
+      }
+      renderModGuardUI();
+    }
+
+    function renderEcosystemUI() {
+      const urlEl = document.getElementById("eco-hub-url");
+      if (urlEl && ecosystemState.hubUrl) urlEl.value = ecosystemState.hubUrl;
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setChk("eco-shop-ticket", ecosystemState.shopTicketEnabled);
+      setChk("eco-freeze-enabled", ecosystemState.economyFreezeEnabled);
+      setChk("eco-rolepersist", ecosystemState.rolePersistEnabled);
+
+      const thr = Math.max(10, Math.min(90, parseInt(ecosystemState.freezeThreshold, 10) || 50));
+      const thrEl = document.getElementById("eco-freeze-threshold");
+      const thrVal = document.getElementById("eco-freeze-val");
+      const prevThr = document.getElementById("eco-preview-thr");
+      if (thrEl) thrEl.value = String(thr);
+      if (thrVal) thrVal.textContent = `< ${thr} đ`;
+      if (prevThr) prevThr.textContent = `< ${thr}`;
+
+      const catSel = document.getElementById("eco-shop-category");
+      if (catSel) {
+        const cats = _hmGetChannelsList().filter(c => c.type === 4);
+        catSel.innerHTML = `<option value="">-- Mặc định của Ticket v2 --</option>` +
+          cats.map(c => `<option value="${c.id}"${String(c.id) === String(ecosystemState.shopTicketCategoryId) ? " selected" : ""}>${String(c.name).replace(/</g, "&lt;")}</option>`).join("");
+      }
+    }
+
+    function onEcosystemFieldChange() {
+      ecosystemState.hubUrl = String(document.getElementById("eco-hub-url")?.value || "").trim();
+      ecosystemState.shopTicketEnabled = Boolean(document.getElementById("eco-shop-ticket")?.checked);
+      ecosystemState.shopTicketCategoryId = String(document.getElementById("eco-shop-category")?.value || "");
+      ecosystemState.economyFreezeEnabled = Boolean(document.getElementById("eco-freeze-enabled")?.checked);
+      ecosystemState.rolePersistEnabled = Boolean(document.getElementById("eco-rolepersist")?.checked);
+      _hmMarkDirty();
+    }
+
+    function onEcosystemThresholdInput(val) {
+      const thr = Math.max(10, Math.min(90, parseInt(val, 10) || 50));
+      ecosystemState.freezeThreshold = thr;
+      const thrVal = document.getElementById("eco-freeze-val");
+      const prevThr = document.getElementById("eco-preview-thr");
+      if (thrVal) thrVal.textContent = `< ${thr} đ`;
+      if (prevThr) prevThr.textContent = `< ${thr}`;
+      _hmMarkDirty();
+    }
+
+    async function testHaruModEcoHubPing() {
+      const badge = document.getElementById("eco-ping-status");
+      const raw = String(document.getElementById("eco-hub-url")?.value || "").trim().replace(/\/+$/, "");
+      if (!raw || raw.endsWith(":")) {
+        if (typeof showToast === "function") showToast("Vui lòng nhập đầy đủ cổng Hub (VD: http://hcm3.vibehost.vn:25565)", "warning");
+        return;
+      }
+      const target = raw.toLowerCase().endsWith("/api/ecosystem") ? `${raw}/health` : `${raw}/api/ecosystem/health`;
+      if (badge) { badge.className = "hm-new-badge is-warn"; badge.innerHTML = `<span class="dot"></span>Đang ping...`; }
+      const t0 = performance.now();
+      try {
+        const res = await fetch(target, { method: "GET", cache: "no-store" });
+        const ms = Math.max(1, Math.round(performance.now() - t0));
+        if (res.ok) {
+          if (badge) { badge.className = "hm-new-badge"; badge.innerHTML = `<span class="dot"></span>Online • ${ms}ms`; }
+          if (typeof showToast === "function") showToast(`HaruMod VibeHost Hub đang online (${ms}ms)!`, "success");
+        } else {
+          if (badge) { badge.className = "hm-new-badge is-off"; badge.innerHTML = `<span class="dot"></span>HTTP ${res.status}`; }
+        }
+      } catch {
+        if (badge) { badge.className = "hm-new-badge is-warn"; badge.innerHTML = `<span class="dot"></span>Không phản hồi / CORS`; }
+        if (typeof showToast === "function") showToast("Chưa kết nối được từ trình duyệt — bạn có thể test bằng lệnh h!ecoset trực tiếp trên Discord.", "warning");
+      }
+    }
+
+    function copyEcoSetCommand() {
+      const raw = String(document.getElementById("eco-hub-url")?.value || "http://hcm3.vibehost.vn:<PORT>").trim();
+      const cmd = `h!ecoset ${raw}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cmd).then(() => {
+          if (typeof showToast === "function") showToast(`Đã copy: ${cmd}`, "success");
+        }).catch(() => {});
+      }
+    }
+
+    function getEcosystemConfigForSave() {
+      return JSON.parse(JSON.stringify(ecosystemState));
+    }
+
+    function applyEcosystemConfigToUI(cfg) {
+      if (cfg && typeof cfg === "object") {
+        ecosystemState = {
+          hubUrl: String(cfg.hubUrl || ""),
+          shopTicketEnabled: cfg.shopTicketEnabled !== false,
+          shopTicketCategoryId: String(cfg.shopTicketCategoryId || ""),
+          economyFreezeEnabled: cfg.economyFreezeEnabled !== false,
+          freezeThreshold: Math.max(10, Math.min(90, parseInt(cfg.freezeThreshold ?? 50, 10) || 50)),
+          rolePersistEnabled: Boolean(cfg.rolePersistEnabled)
+        };
+      }
+      renderEcosystemUI();
+    }
+
+    function renderVoiceNotifyUI() {
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setChk("vn-enabled", voiceNotifyState.enabled);
+      setChk("vn-join", voiceNotifyState.notifyJoin);
+      setChk("vn-leave", voiceNotifyState.notifyLeave);
+      setChk("vn-move", voiceNotifyState.notifyMove);
+      setChk("vn-ghostping", voiceNotifyState.ghostPingEnabled);
+      const pingEl = document.getElementById("vn-ping-user");
+      if (pingEl) pingEl.value = voiceNotifyState.pingUserId || "";
+
+      const chSel = document.getElementById("vn-channel");
+      if (chSel) {
+        const textChs = _hmGetChannelsList().filter(c => c.type === 0 || c.type === 5);
+        chSel.innerHTML = `<option value="">Khung chat tích hợp trong kênh thoại (Mặc định)</option>` +
+          textChs.map(c => `<option value="${c.id}"${String(c.id) === String(voiceNotifyState.channelId) ? " selected" : ""}>#${String(c.name).replace(/</g, "&lt;")}</option>`).join("");
+      }
+
+      const badge = document.getElementById("vn-hero-badge");
+      if (badge) {
+        badge.className = `hm-new-badge${voiceNotifyState.enabled ? "" : " is-off"}`;
+        badge.innerHTML = `<span class="dot"></span>${voiceNotifyState.enabled ? "Đang bật" : "Đang tắt"}`;
+      }
+    }
+
+    function onVoiceNotifyFieldChange() {
+      voiceNotifyState.enabled = Boolean(document.getElementById("vn-enabled")?.checked);
+      voiceNotifyState.channelId = String(document.getElementById("vn-channel")?.value || "");
+      voiceNotifyState.pingUserId = String(document.getElementById("vn-ping-user")?.value || "").replace(/[^0-9]/g, "");
+      voiceNotifyState.notifyJoin = Boolean(document.getElementById("vn-join")?.checked);
+      voiceNotifyState.notifyLeave = Boolean(document.getElementById("vn-leave")?.checked);
+      voiceNotifyState.notifyMove = Boolean(document.getElementById("vn-move")?.checked);
+      voiceNotifyState.ghostPingEnabled = Boolean(document.getElementById("vn-ghostping")?.checked);
+      renderVoiceNotifyUI();
+      _hmMarkDirty();
+    }
+
+    function getVoiceNotifyConfigForSave() {
+      return {
+        enabled: voiceNotifyState.enabled,
+        channelId: voiceNotifyState.channelId || null,
+        pingUserId: voiceNotifyState.pingUserId || null,
+        notifyJoin: voiceNotifyState.notifyJoin,
+        notifyLeave: voiceNotifyState.notifyLeave,
+        notifyMove: voiceNotifyState.notifyMove
+      };
+    }
+
+    function getGhostPingForSave() {
+      return Boolean(voiceNotifyState.ghostPingEnabled);
+    }
+
+    function applyVoiceNotifyConfigToUI(vnCfg, ghostPingEnabled) {
+      if (vnCfg && typeof vnCfg === "object") {
+        voiceNotifyState.enabled = Boolean(vnCfg.enabled);
+        voiceNotifyState.channelId = String(vnCfg.channelId || "");
+        voiceNotifyState.pingUserId = String(vnCfg.pingUserId || "");
+        voiceNotifyState.notifyJoin = vnCfg.notifyJoin !== false;
+        voiceNotifyState.notifyLeave = vnCfg.notifyLeave !== false;
+        voiceNotifyState.notifyMove = vnCfg.notifyMove !== false;
+      }
+      if (typeof ghostPingEnabled === "boolean") {
+        voiceNotifyState.ghostPingEnabled = ghostPingEnabled;
+      }
+      renderVoiceNotifyUI();
+    }
   </script>
 
   <script src="./pwa-app.js?v=5" defer></script>

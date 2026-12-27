@@ -211,7 +211,7 @@
     /* ==================== HERO & LOOKUP ==================== */
     .store-hero {
       position: relative;
-      padding: 44px 0 30px;
+      padding: 28px 0 22px; border-bottom: 1px solid var(--line);
       background:
         radial-gradient(ellipse 46% 72% at 82% 8%, rgba(245, 196, 81, 0.09) 0%, transparent 64%),
         radial-gradient(ellipse 46% 66% at 14% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 62%);
@@ -316,7 +316,7 @@
     .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
 
     /* ==================== UNIFIED CATALOG SWITCHER ==================== */
-    .catalog-sec { padding: 36px 0 76px; scroll-margin-top: 66px; }
+    .catalog-sec { padding: 24px 0 72px; scroll-margin-top: 66px; }
     .mode-bar {
       display: flex;
       align-items: center;
@@ -384,8 +384,7 @@
       height: 38px; padding: 0 12px; border-radius: 10px;
       border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); font-size: 0.81rem; outline: none;
     }
-    .cat-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding-top: 2px; }
     .cat-pill {
       display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px;
       border: 1px solid var(--line); background: var(--surface); color: var(--text-2);
@@ -396,7 +395,7 @@
     .cat-pill.active { background: #ffffff; color: #09090b; border-color: #ffffff; }
     .cat-pill.gold-pill { border-color: var(--gold-line); color: var(--gold-hi); background: var(--gold-soft); }
     .cat-pill.gold-pill:hover { background: rgba(245, 196, 81, 0.22); color: #ffffff; border-color: rgba(245, 196, 81, 0.65); }
-    .cat-pill img { width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+    .cat-pill img { width: 15px; height: 15px; max-width: 15px; max-height: 15px; border-radius: 3px; object-fit: contain; flex-shrink: 0; }
     .cat-pill .cat-n { font-family: var(--font-mono); font-size: 0.69rem; opacity: 0.72; }
 
     .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -418,10 +417,11 @@
     .pc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .pc-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .pc-logo {
-      width: 40px; height: 40px; border-radius: 11px; padding: 6px;
-      background: var(--surface-2); border: 1px solid var(--line-hi); display: grid; place-items: center; flex-shrink: 0;
+      width: 42px; height: 42px; min-width: 42px; min-height: 42px; border-radius: 11px; padding: 7px;
+      background: var(--surface-2); border: 1px solid var(--line-hi);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
     }
-    .pc-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
+    .pc-logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block; border-radius: 3px; }
     .pc-cat { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
     .pc-stock {
       display: inline-flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600;
@@ -607,7 +607,12 @@
       padding: 16px 20px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.015);
     }
     .modal-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .modal-title-wrap img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; background: var(--surface-2); padding: 4px; border: 1px solid var(--line-hi); }
+    .modal-logo-box {
+      width: 38px; height: 38px; min-width: 38px; min-height: 38px; border-radius: 10px; padding: 6px;
+      background: var(--surface-2); border: 1px solid var(--line-hi);
+      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .modal-logo-box img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
     .modal-title { font-size: 0.98rem; font-weight: 700; color: #ffffff; line-height: 1.25; }
     .modal-sub { font-size: 0.74rem; color: var(--muted); }
     .modal-close {
@@ -672,6 +677,59 @@
     }
     .toast.show { display: inline-flex; }
 
+
+    /* ==================== DISCORD OAUTH2 USER MENU ==================== */
+    .discord-auth-wrap { position: relative; display: inline-flex; align-items: center; }
+    .discord-login-btn {
+      display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px;
+      background: rgba(88, 101, 242, 0.16); border: 1px solid rgba(88, 101, 242, 0.44); color: #c7d2fe;
+      font-size: 0.79rem; font-weight: 600; white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+    }
+    .discord-login-btn:hover { background: rgba(88, 101, 242, 0.28); border-color: rgba(129, 140, 248, 0.72); color: #ffffff; transform: translateY(-1px); }
+    .discord-user-btn {
+      display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 11px 0 5px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line-hi); color: #ffffff; font-size: 0.79rem; font-weight: 600;
+      max-width: 175px; transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .discord-user-btn:hover { border-color: rgba(88, 101, 242, 0.58); background: var(--surface-3); }
+    .discord-user-btn img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.16); }
+    .discord-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .discord-menu {
+      position: absolute; top: calc(100% + 8px); right: 0; width: 248px; z-index: 80;
+      background: #0d0f16; border: 1px solid var(--line-hi); border-radius: 14px; padding: 10px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: none; flex-direction: column; gap: 4px;
+    }
+    .discord-menu.open { display: flex; }
+    .dm-profile { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: var(--recess); border: 1px solid var(--line); margin-bottom: 4px; }
+    .dm-profile img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .dm-name { font-size: 0.85rem; font-weight: 700; color: #ffffff; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm-handle { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dm-item {
+      display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 9px; border: 0; background: transparent;
+      color: var(--text-2); font-size: 0.8rem; font-weight: 500; text-align: left; width: 100%;
+    }
+    .dm-item:hover { background: var(--surface-2); color: #ffffff; }
+    .dm-item.danger { color: #fca5a5; }
+    .dm-item.danger:hover { background: rgba(248, 113, 113, 0.12); color: #fecaca; }
+    .dm-sep { height: 1px; background: var(--line); margin: 4px 2px; }
+    .auth-verified-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 9px;
+      background: rgba(88, 101, 242, 0.12); border: 1px solid rgba(88, 101, 242, 0.34); color: #c7d2fe;
+      font-size: 0.74rem; font-weight: 600; margin-top: 2px;
+    }
+    .auth-verified-chip img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+    .auth-inline-link { border: 0; background: transparent; color: #818cf8; font-size: 0.73rem; font-weight: 600; padding: 0; display: inline-flex; align-items: center; gap: 5px; }
+    .auth-inline-link:hover { color: #c7d2fe; text-decoration: underline; }
+    .rbx-ref-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 11px 15px; border-radius: 12px; margin-bottom: 16px;
+      background: rgba(245, 196, 81, 0.07); border: 1px solid rgba(245, 196, 81, 0.28);
+      color: #fde68a; font-size: 0.8rem;
+    }
+    @media (max-width: 900px) { .discord-auth-wrap { display: none; } }
+
     @media (max-width: 1040px) {
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -715,10 +773,31 @@
           <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
         </div>
-        <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="nav-cta">
-          <i class="fa-brands fa-discord fa-ico"></i>
-          <span data-i18n="navSupport">Hỗ trợ</span>
-        </a>
+        <div id="discordAuthWrap" class="discord-auth-wrap">
+          <button id="discordLoginBtn" type="button" class="discord-login-btn" onclick="haruDiscordLogin()">
+            <i class="fa-brands fa-discord fa-ico"></i>
+            <span data-i18n="btnLoginDiscord">Đăng nhập</span>
+          </button>
+          <button id="discordUserBtn" type="button" class="discord-user-btn" style="display:none;" onclick="toggleDiscordMenu(event)">
+            <img id="discordUserAvatar" src="./haru-avatar.webp" alt="Avatar" />
+            <span id="discordUserName" class="discord-user-name">User</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:0.65rem;opacity:0.7;"></i>
+          </button>
+          <div id="discordMenu" class="discord-menu">
+            <div class="dm-profile">
+              <img id="dmAvatar" src="./haru-avatar.webp" alt="Avatar" />
+              <div style="min-width:0;">
+                <div id="dmName" class="dm-name">Discord User</div>
+                <div id="dmHandle" class="dm-handle">@user</div>
+              </div>
+            </div>
+            <button type="button" class="dm-item" onclick="copyDiscordUserId()"><i class="fa-regular fa-id-badge fa-ico"></i><span id="dmCopyIdTxt">Sao chép User ID</span></button>
+            <a href="./harubot-dashboard.html" class="dm-item"><i class="fa-solid fa-sliders fa-ico"></i><span>HaruBot Dashboard</span></a>
+            <a href="./dashboard.html" class="dm-item"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod Dashboard</span></a>
+            <div class="dm-sep"></div>
+            <button type="button" class="dm-item danger" onclick="haruDiscordLogout()"><i class="fa-solid fa-right-from-bracket fa-ico"></i><span data-i18n="btnLogout">Đăng xuất</span></button>
+          </div>
+        </div>
         <button id="mobile-menu-btn" class="menu-btn" type="button" aria-label="Menu" onclick="toggleMobileMenu()">
           <i id="ico-bars" class="fa-solid fa-bars"></i>
           <i id="ico-close" class="fa-solid fa-xmark" style="display:none;"></i>
@@ -733,7 +812,8 @@
       <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span>Dịch vụ HaruBot (27 gói)</span></button>
       <button type="button" onclick="closeMobileMenu();switchStoreTab('robux', true)"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></button>
       <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
-      <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord fa-ico"></i><span>Garden of Dream Support</span></a>
+      <button type="button" id="mobileDiscordBtn" onclick="closeMobileMenu();haruDiscordLogin()"><i class="fa-brands fa-discord fa-ico" style="color:#818cf8;"></i><span id="mobileDiscordTxt">Đăng nhập Discord</span></button>
+      <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream Support</span></a>
     </div>
   </div>
 
@@ -764,58 +844,7 @@
       </div>
     </section>
 
-    <!-- 4-Card Interactive Shimmering Pixel-Matrix Quick Switcher -->
-    <section class="matrix-strip-sec" aria-label="Nhóm sản phẩm nổi bật">
-      <div class="container">
-        <div class="matrix-grid">
-          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="245,196,81" data-fx-alt="253,230,138" style="--fx-rgb:245,196,81;" onclick="switchStoreTab('robux', true)">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">ROBUX</span>
-            <i class="fa-solid fa-gem matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title">Robux Live 24/7</div>
-              <div class="matrix-sub" id="robux-live-sub">Kho Acc &amp; VIA · Rate Live</div>
-            </div>
-          </button>
-
-          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="139,92,246" data-fx-alt="244,114,182" style="--fx-rgb:139,92,246;" onclick="jumpToGroup('discord')">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">DISCORD</span>
-            <i class="fa-brands fa-discord matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title">Nitro &amp; Boost</div>
-              <div class="matrix-sub" data-i18n="mxDiscordSub">7 gói · Log In &amp; Boost Server</div>
-            </div>
-          </button>
-
-          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="29,185,84" data-fx-alt="239,68,68" style="--fx-rgb:29,185,84;" onclick="jumpToGroup('media')">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">STREAM</span>
-            <i class="fa-solid fa-film matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title" data-i18n="mxMediaTitle">Giải Trí 4K</div>
-              <div class="matrix-sub" data-i18n="mxMediaSub">9 gói · Netflix, Spotify, YouTube</div>
-            </div>
-          </button>
-
-          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="56,189,248" data-fx-alt="45,212,191" style="--fx-rgb:56,189,248;" onclick="jumpToGroup('apps')">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">APPS</span>
-            <i class="fa-solid fa-wand-magic-sparkles matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title" data-i18n="mxAppsTitle">Sáng Tạo &amp; App</div>
-              <div class="matrix-sub" data-i18n="mxAppsSub">11 gói · Canva, CapCut, Locket, Tinder</div>
-            </div>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- UNIFIED CATALOG WORKSPACE (SERVICES + ROBUX LIVE) -->
+<!-- UNIFIED CATALOG WORKSPACE (SERVICES + ROBUX LIVE) -->
     <section class="catalog-sec" id="catalog">
       <div class="container">
         <div class="mode-bar">
@@ -868,8 +897,17 @@
           <div id="productGrid" class="product-grid"></div>
         </div>
 
-        <!-- PANEL B: ROBUX LIVE SHOWROOM + VIA ESTIMATOR (INTEGRATED) -->
+        <!-- PANEL B: ROBUX LIVE SHOWROOM + VIA ESTIMATOR (VIEW-ONLY REFERENCE) -->
         <div id="panelRobux" hidden>
+          <div class="rbx-ref-banner">
+            <span style="display:inline-flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-circle-info fa-ico"></i>
+              <span data-i18n="rbxRefBanner">Kho Acc Robux Live &amp; bảng tính VIA chỉ mang tính tham khảo trực tiếp — chọn gói bất kỳ để báo Admin kiểm tra kho thực tế qua Discord DM.</span>
+            </span>
+            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" style="color:#ffffff;font-weight:700;white-space:nowrap;">
+              <i class="fa-brands fa-discord fa-ico" style="margin-right:4px;"></i>@haruki_kino
+            </a>
+          </div>
           <div class="rbx-top-bar">
             <div class="rbx-kpi hi"><div class="rbx-kpi-lbl" data-i18n="rkStock">Kho sẵn</div><div id="rbxKAccs" class="rbx-kpi-val">--</div></div>
             <div class="rbx-kpi hi"><div class="rbx-kpi-lbl" data-i18n="rkBest">Rate acc tốt nhất</div><div id="rbxKBest" class="rbx-kpi-val mint">--</div></div>
@@ -949,17 +987,12 @@
                 <div class="via-total"><span data-i18n="viaEstLbl">Ước tính</span><strong id="viaSumTotal">--</strong></div>
               </div>
 
-              <button id="btnBuyViaQr" type="button" class="btn btn-gold-solid" style="width:100%;margin-bottom:8px;" onclick="openViaCheckout()">
-                <i class="fa-solid fa-qrcode fa-ico"></i><span data-i18n="btnBuyViaQr">Thanh toán SePay QR</span>
+              <button id="btnAskVia" type="button" class="btn btn-gold-solid" style="width:100%;margin-bottom:8px;">
+                <i class="fa-solid fa-paper-plane fa-ico"></i><span data-i18n="btnNotifyAdmin">Gửi yêu cầu cho Admin</span>
               </button>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button id="btnAskVia" type="button" class="btn btn-secondary btn-sm">
-                  <i class="fa-solid fa-paper-plane fa-ico"></i><span data-i18n="btnAskShort">Hỏi Admin</span>
-                </button>
-                <button id="btnCopyVia" type="button" class="btn btn-secondary btn-sm">
-                  <i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopyShort">Sao chép</span>
-                </button>
-              </div>
+              <button id="btnCopyVia" type="button" class="btn btn-secondary btn-sm" style="width:100%;">
+                <i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopyVia">Sao chép thông tin gói</span>
+              </button>
             </aside>
           </div>
         </div>
@@ -972,7 +1005,7 @@
     <div class="modal-card">
       <div class="modal-head">
         <div class="modal-title-wrap">
-          <img id="modalLogo" src="./shop_logos/nitro.png" alt="" />
+          <div class="modal-logo-box"><img id="modalLogo" src="./shop_logos/nitro.png" alt="" /></div>
           <div>
             <div id="modalProdName" class="modal-title">Sản phẩm</div>
             <div id="modalProdCat" class="modal-sub">Haru Store</div>
@@ -996,9 +1029,10 @@
           <div class="field-grp">
             <label class="field-lbl" for="inputContact">
               <span data-i18n="lblContact">Discord Username hoặc User ID của bạn</span>
-              <span class="field-req" data-i18n="lblReq">Bắt buộc</span>
+              <button id="modalDiscordQuickLogin" type="button" class="auth-inline-link" onclick="haruDiscordLogin()"><i class="fa-brands fa-discord"></i><span data-i18n="btnQuickDiscord">Đăng nhập tự điền</span></button>
             </label>
             <input id="inputContact" class="recess-input" type="text" placeholder="VD: haruki_kino hoặc 1028500296059596961" maxlength="80" autocomplete="username" />
+            <div id="modalDiscordVerified" class="auth-verified-chip" style="display:none;"></div>
             <span class="field-help" data-i18n="helpContact">Shop sẽ gửi tài khoản hoặc liên hệ giao hàng qua tài khoản Discord này ngay khi đơn được xác nhận.</span>
           </div>
 
@@ -1082,7 +1116,7 @@
     <div class="modal-card" style="max-width:460px;">
       <div class="modal-head">
         <div class="modal-title-wrap">
-          <img src="./robux-logo.png" alt="Robux" />
+          <div class="modal-logo-box"><img src="./robux-logo.png" alt="Robux" /></div>
           <div>
             <div id="rbxModalTitle" class="modal-title" data-i18n="inqTitle">Báo Admin kiểm tra gói Robux</div>
             <div class="modal-sub">Haru Store · Robux Live</div>
@@ -1093,8 +1127,12 @@
       <div class="modal-body">
         <div id="rbxPkgSummary" class="order-summary-strip" style="border-color:var(--gold-line);background:rgba(245,196,81,0.08);color:var(--gold-hi);font-weight:700;font-size:0.86rem;">--</div>
         <div class="field-grp">
-          <label class="field-lbl" for="rbxInqContact"><span data-i18n="lblContact">Discord Username hoặc User ID của bạn</span><span class="field-req" data-i18n="lblReq">Bắt buộc</span></label>
+          <label class="field-lbl" for="rbxInqContact">
+            <span data-i18n="lblContact">Discord Username hoặc User ID của bạn</span>
+            <button id="rbxDiscordQuickLogin" type="button" class="auth-inline-link" onclick="haruDiscordLogin()"><i class="fa-brands fa-discord"></i><span data-i18n="btnQuickDiscord">Đăng nhập tự điền</span></button>
+          </label>
           <input id="rbxInqContact" class="recess-input" type="text" placeholder="VD: haruki_kino hoặc 1028500296059596961" maxlength="80" />
+          <div id="rbxDiscordVerified" class="auth-verified-chip" style="display:none;"></div>
         </div>
         <div class="field-grp">
           <label class="field-lbl" for="rbxInqNote"><span data-i18n="lblNote">Ghi chú thêm (không bắt buộc)</span></label>
@@ -1153,6 +1191,10 @@
         navServices: "Dịch vụ",
         navLookup: "Tra cứu",
         navSupport: "Hỗ trợ",
+        btnLoginDiscord: "Đăng nhập",
+        btnLogout: "Đăng xuất",
+        btnQuickDiscord: "Đăng nhập tự điền",
+        rbxRefBanner: "Kho Acc Robux Live & bảng tính VIA chỉ mang tính tham khảo trực tiếp — chọn gói bất kỳ để báo Admin kiểm tra kho thực tế qua Discord DM.",
         syncLive: "SePay VietQR 24/7 · Robux Live & 27 gói",
         warrantySub: "Bảo hành uy tín · Đồng bộ trực tiếp HaruBot",
         heroTitle: "Haru Store — Robux & Dịch vụ tại một nơi.",
@@ -1232,6 +1274,10 @@
         navServices: "Services",
         navLookup: "Track",
         navSupport: "Support",
+        btnLoginDiscord: "Sign in",
+        btnLogout: "Log out",
+        btnQuickDiscord: "Sign in to autofill",
+        rbxRefBanner: "Live Robux accounts & VIA estimator are view-only references — select any package so Admin verifies live stock via Discord DM.",
         syncLive: "SePay VietQR 24/7 · Robux Live & 27 plans",
         warrantySub: "Full warranty · Synced with HaruBot",
         heroTitle: "Haru Store — Robux & Services in one place.",
@@ -1334,6 +1380,134 @@
       viaMethod: "In-game",
       pendingRbxPkg: null
     };
+
+
+    /* ==================== DISCORD OAUTH2 SSO (ECOSYSTEM SHARED) ==================== */
+    const HARU_DISCORD_CLIENT_ID = "1573727590538289283";
+    const HARU_DISCORD_REDIRECT_URI = "https://haruki070909.github.io/haruki-legal/dashboard.html";
+    let haruDiscordUser = null;
+
+    function locEta(s) {
+      if (state.lang !== "en") return s;
+      return String(s || "")
+        .replace(/Dự kiến:\s*Trong\s*/i, "Est. ")
+        .replace(/Dự kiến:\s*/i, "Est. ")
+        .replace(/1-2 ngày/i, "1-2 days");
+    }
+    function locWarranty(s) {
+      if (state.lang !== "en") return s;
+      const v = String(s || "").toLowerCase();
+      if (v.includes("trọn hạn")) return "Full-term warranty";
+      if (v.includes("1 năm")) return "1-year warranty";
+      if (v.includes("bảo hành")) return "Warranty included";
+      return s;
+    }
+
+    function getDiscordAvatarUrl(u) {
+      if (!u || !u.id) return "./haru-avatar.webp";
+      if (u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=128`;
+      return `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`;
+    }
+
+    function haruDiscordLogin() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      const oauthState = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      const retPath = state.activeTab === "robux" ? "./shop.html?tab=robux" : "./shop.html";
+      try {
+        sessionStorage.setItem("haru_oauth_return_to", retPath);
+        sessionStorage.setItem("haru_oauth_state", oauthState);
+      } catch (_) {}
+      const scope = encodeURIComponent("identify guilds");
+      window.location.href = `https://discord.com/oauth2/authorize?client_id=${HARU_DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(HARU_DISCORD_REDIRECT_URI)}&response_type=token&scope=${scope}&state=${encodeURIComponent(oauthState)}`;
+    }
+
+    function haruDiscordLogout() {
+      localStorage.removeItem("discord_access_token");
+      haruDiscordUser = null;
+      const m = document.getElementById("discordMenu");
+      if (m) m.classList.remove("open");
+      renderDiscordAuthUi();
+      showToast(state.lang === "vi" ? "Đã đăng xuất tài khoản Discord." : "Signed out of Discord.");
+    }
+
+    function toggleDiscordMenu(e) {
+      if (e) e.stopPropagation();
+      const m = document.getElementById("discordMenu");
+      if (m) m.classList.toggle("open");
+    }
+
+    function copyDiscordUserId() {
+      if (haruDiscordUser && haruDiscordUser.id) copyRaw(haruDiscordUser.id);
+      const m = document.getElementById("discordMenu");
+      if (m) m.classList.remove("open");
+    }
+
+    function getVerifiedDiscordContact() {
+      return haruDiscordUser ? `${haruDiscordUser.username} (${haruDiscordUser.id})` : "";
+    }
+
+    function renderDiscordAuthUi() {
+      const loginBtn = document.getElementById("discordLoginBtn");
+      const userBtn = document.getElementById("discordUserBtn");
+      const mobTxt = document.getElementById("mobileDiscordTxt");
+      const qLogin1 = document.getElementById("modalDiscordQuickLogin");
+      const qVer1 = document.getElementById("modalDiscordVerified");
+      const qLogin2 = document.getElementById("rbxDiscordQuickLogin");
+      const qVer2 = document.getElementById("rbxDiscordVerified");
+
+      if (haruDiscordUser) {
+        const av = getDiscordAvatarUrl(haruDiscordUser);
+        const disp = haruDiscordUser.global_name || haruDiscordUser.username || "User";
+        if (loginBtn) loginBtn.style.display = "none";
+        if (userBtn) userBtn.style.display = "inline-flex";
+        document.getElementById("discordUserAvatar").src = av;
+        document.getElementById("discordUserName").textContent = disp;
+        document.getElementById("dmAvatar").src = av;
+        document.getElementById("dmName").textContent = disp;
+        document.getElementById("dmHandle").textContent = `@${haruDiscordUser.username} · ${haruDiscordUser.id}`;
+        document.getElementById("dmCopyIdTxt").textContent = (state.lang === "vi" ? "Sao chép ID: " : "Copy ID: ") + haruDiscordUser.id;
+        if (mobTxt) mobTxt.textContent = `${disp} (@${haruDiscordUser.username})`;
+        const verHtml = `<img src="${esc(av)}" alt="" /><span>${state.lang === "vi" ? "Đã đăng nhập Discord:" : "Signed in as:"} <strong>@${esc(haruDiscordUser.username)}</strong> (${esc(haruDiscordUser.id)})</span>`;
+        if (qLogin1) qLogin1.style.display = "none";
+        if (qVer1) { qVer1.innerHTML = verHtml; qVer1.style.display = "inline-flex"; }
+        if (qLogin2) qLogin2.style.display = "none";
+        if (qVer2) { qVer2.innerHTML = verHtml; qVer2.style.display = "inline-flex"; }
+      } else {
+        if (loginBtn) loginBtn.style.display = "inline-flex";
+        if (userBtn) userBtn.style.display = "none";
+        if (mobTxt) mobTxt.textContent = state.lang === "vi" ? "Đăng nhập Discord" : "Sign in with Discord";
+        if (qLogin1) qLogin1.style.display = "inline-flex";
+        if (qVer1) qVer1.style.display = "none";
+        if (qLogin2) qLogin2.style.display = "inline-flex";
+        if (qVer2) qVer2.style.display = "none";
+      }
+    }
+
+    async function initHaruDiscordAuth() {
+      document.addEventListener("click", e => {
+        const wrap = document.getElementById("discordAuthWrap");
+        const menu = document.getElementById("discordMenu");
+        if (wrap && menu && !wrap.contains(e.target)) menu.classList.remove("open");
+      });
+      const tok = localStorage.getItem("discord_access_token") || "";
+      if (!tok) { renderDiscordAuthUi(); return; }
+      try {
+        const r = await fetch("https://discord.com/api/v10/users/@me", {
+          headers: { Authorization: "Bearer " + tok }
+        });
+        if (r.ok) {
+          const u = await r.json();
+          if (u && u.id) {
+            haruDiscordUser = u;
+            localStorage.setItem("haru_store_contact", getVerifiedDiscordContact());
+          }
+        } else if (r.status === 401) {
+          localStorage.removeItem("discord_access_token");
+        }
+      } catch (_) {}
+      renderDiscordAuthUi();
+    }
 
     function t(k) { return (STORE_I18N[state.lang] && STORE_I18N[state.lang][k]) || STORE_I18N.vi[k] || k; }
     function fmtVnd(n) { return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
@@ -1537,8 +1711,8 @@
             <h3 class="pc-name">${esc(it.name)}</h3>
             <p class="pc-desc">${esc(it.description)}</p>
             <div class="pc-meta">
-              <span class="meta-tag"><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);"></i>${esc(it.eta_pill)}</span>
-              <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(it.warranty_pill)}</span>
+              <span class="meta-tag"><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);"></i>${esc(locEta(it.eta_pill))}</span>
+              <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(locWarranty(it.warranty_pill))}</span>
             </div>
           </div>
           <div class="pc-foot">
@@ -1617,7 +1791,7 @@
       const total = state.rbxData.total_accounts || 0;
       const packs = state.rbxData.packs || [];
       document.getElementById("rbxCountBadge").textContent = `${total} acc`;
-      document.getElementById("robux-live-sub").textContent = state.lang === "vi" ? `${total} acc sẵn · Rate Live` : `${total} accs ready · Live Rate`;
+      const rSub = document.getElementById("robux-live-sub"); if (rSub) rSub.textContent = state.lang === "vi" ? `${total} acc sẵn · Rate Live` : `${total} accs ready · Live Rate`;
       document.getElementById("rbxKAccs").textContent = `${total} acc`;
       if (!packs.length) {
         document.getElementById("rbxKBest").textContent = "--";
@@ -1735,14 +1909,9 @@
             </div>
             <div class="rbx-card-foot">
               <span class="rbx-price">${esc(rbxPackTotal(p))}</span>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <button type="button" class="btn btn-secondary btn-sm" style="padding:0 10px;" title="${esc(t("rbxPreviewBtn"))}" onclick="openRobuxPackInquiry(${idx})">
-                  <i class="fa-regular fa-comment-dots fa-ico"></i><span>${esc(t("rbxAskBtn"))}</span>
-                </button>
-                <button type="button" class="btn btn-gold-solid btn-sm" onclick="openRobuxPackCheckout(${idx})">
-                  <i class="fa-solid fa-qrcode fa-ico"></i><span>${esc(t("rbxBuyQr"))}</span>
-                </button>
-              </div>
+              <button type="button" class="btn btn-gold-solid btn-sm" onclick="openRobuxPackInquiry(${idx})">
+                <i class="fa-regular fa-eye fa-ico"></i><span>${esc(t("rbxPreviewBtn"))}</span>
+              </button>
             </div>
           </article>
         `;
@@ -1915,7 +2084,7 @@
       state.pendingRbxPkg = pkg;
       const priceTxt = state.rbxCurr === "VND" ? fmtVnd(pkg.sell_vnd) : fmtUsd(pkg.sell_usd);
       document.getElementById("rbxPkgSummary").textContent = `${pkg.pack_title} — ${priceTxt}`;
-      document.getElementById("rbxInqContact").value = localStorage.getItem("haru_store_contact") || "";
+      document.getElementById("rbxInqContact").value = getVerifiedDiscordContact() || localStorage.getItem("haru_store_contact") || ""; renderDiscordAuthUi();
       document.getElementById("rbxInqNote").value = "";
       document.getElementById("rbxInqOk").classList.remove("show");
       document.getElementById("rbxInqErr").classList.remove("show");
@@ -2056,7 +2225,7 @@
       document.getElementById("sumEta").textContent = `${it.eta_pill} · ${it.warranty_pill}`;
       document.getElementById("sumDesc").textContent = it.description;
       document.getElementById("sumPrice").textContent = fmtVnd(it.price);
-      document.getElementById("inputContact").value = localStorage.getItem("haru_store_contact") || "";
+      document.getElementById("inputContact").value = getVerifiedDiscordContact() || localStorage.getItem("haru_store_contact") || ""; renderDiscordAuthUi();
       document.getElementById("inputDelivery").value = "";
       document.getElementById("inputNote").value = "";
       document.getElementById("formErr").classList.remove("show");
@@ -2328,6 +2497,7 @@
       document.getElementById("optRbxPriceAsc").textContent = state.lang === "vi" ? "Giá thấp → cao" : "Price: Low → High";
       document.getElementById("optRbxDesc").textContent = state.lang === "vi" ? "Robux cao → thấp" : "Robux: High → Low";
       document.getElementById("optRbxAsc").textContent = state.lang === "vi" ? "Robux thấp → cao" : "Robux: Low → High";
+      renderDiscordAuthUi();
       renderCategories();
       renderCatalog();
       if (state.rbxData) renderRobuxAll();
@@ -2453,6 +2623,7 @@
       setStoreLang(state.lang);
       renderRecentOrders();
       initFx();
+      initHaruDiscordAuth();
 
       // Services listeners
       document.getElementById("searchInput").addEventListener("input", e => { state.query = e.target.value; renderCatalog(); });
