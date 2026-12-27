@@ -100,6 +100,7 @@
       object-fit: cover;
     }
     .nav {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -108,7 +109,24 @@
       background: var(--surface);
       border: 1px solid var(--line);
     }
+    .nav-pill-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px -2px rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 140ms ease;
+    }
     .nav a {
+      position: relative;
+      z-index: 1;
       font-size: 0.82rem;
       color: var(--text-2);
       font-weight: 500;
@@ -117,13 +135,19 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      transition: color 0.16s ease, background-color 0.15s ease;
     }
-    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
     .nav a.nav-active {
       background: #ffffff;
       color: #09090b;
       font-weight: 600;
+    }
+    .nav.has-slider a.nav-active,
+    .nav.has-slider a.nav-active:hover {
+      background: transparent;
+      color: #09090b;
     }
     .topbar-right {
       display: flex;
@@ -730,6 +754,7 @@
     .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
 
     /* ==================== SECTIONS & CATALOG ==================== */
+    .section, .infra { scroll-margin-top: 72px; }
     .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
     .section-head {
       display: flex;
@@ -757,7 +782,8 @@
       line-height: 1.16;
     }
     .filters {
-      display: flex;
+      position: relative;
+      display: inline-flex;
       flex-wrap: wrap;
       gap: 3px;
       background: var(--surface);
@@ -765,7 +791,23 @@
       padding: 4px;
       border-radius: 999px;
     }
+    .filter-pill-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                  width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                  height 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 140ms ease;
+    }
     .filter {
+      position: relative;
+      z-index: 1;
       background: transparent;
       border: 0;
       padding: 7px 14px;
@@ -773,10 +815,12 @@
       font-size: 0.79rem;
       font-weight: 600;
       color: var(--muted);
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
     .filter:hover { color: var(--text-2); }
     .filter.active { background: #ffffff; color: #09090b; }
+    .filters.has-slider .filter.active { background: transparent; color: #09090b; }
 
     /* Spotlight Hover Surface for Cards */
     .spot-card {
@@ -1132,12 +1176,13 @@
         <span>Haru Ecosystem</span>
       </a>
 
-      <nav class="nav" aria-label="Điều hướng chính">
-        <a href="#products" class="nav-active"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
-        <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
-        <a href="#watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
-        <a href="#about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
-        <a href="#legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
+      <nav id="topNavDock" class="nav" aria-label="Điều hướng chính">
+        <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
+        <a href="#products" data-nav-sec="products" class="nav-active"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
+        <a href="./hablox/" data-nav-sec="rublox"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
+        <a href="#watcher" data-nav-sec="watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
+        <a href="#about" data-nav-sec="about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
+        <a href="#legal" data-nav-sec="legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
       </nav>
 
       <div class="topbar-right">
@@ -1343,7 +1388,8 @@
             <span class="kicker"><i class="fa-solid fa-grip fa-ico"></i><span data-i18n="prodKicker">Danh mục sản phẩm</span></span>
             <h2 data-i18n="prodTitle">Chọn đúng công cụ bạn cần</h2>
           </div>
-          <div class="filters" role="tablist" aria-label="Filter products">
+          <div id="ecoFilterBar" class="filters" role="tablist" aria-label="Filter products">
+            <span id="filterPillSlider" class="filter-pill-slider" aria-hidden="true"></span>
             <button class="filter active" type="button" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="tabAll">Tất cả (5)</button>
             <button class="filter" type="button" data-eco-tab="bots" onclick="filterEcoCategory('bots')" data-i18n="tabBots">Discord Bots (2)</button>
             <button class="filter" type="button" data-eco-tab="apps" onclick="filterEcoCategory('apps')" data-i18n="tabApps">Desktop &amp; Web (2)</button>
@@ -1852,12 +1898,127 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
       if (lastLanyard) renderPresence(lastLanyard);
+      requestAnimationFrame(() => {
+        positionPillSlider("topNavDock", "navPillSlider", "a.nav-active");
+        positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active");
+      });
+    }
+
+    function positionPillSlider(containerId, sliderId, activeSel, instant = false) {
+      const wrap = document.getElementById(containerId);
+      const slider = document.getElementById(sliderId);
+      if (!wrap || !slider) return;
+      const active = wrap.querySelector(activeSel);
+      if (!active) {
+        slider.style.opacity = "0";
+        return;
+      }
+      const wRect = wrap.getBoundingClientRect();
+      const aRect = active.getBoundingClientRect();
+      if (aRect.width <= 0 || aRect.height <= 0) {
+        slider.style.opacity = "0";
+        return;
+      }
+      const x = aRect.left - wRect.left - wrap.clientLeft;
+      const y = aRect.top - wRect.top - wrap.clientTop;
+      if (instant) slider.style.transition = "none";
+      wrap.classList.add("has-slider");
+      slider.style.width = aRect.width.toFixed(1) + "px";
+      slider.style.height = aRect.height.toFixed(1) + "px";
+      slider.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      slider.style.opacity = "1";
+      if (instant) {
+        void slider.offsetWidth;
+        slider.style.transition = "";
+      }
+    }
+
+    let navScrollLockUntil = 0;
+
+    function setActiveTopNav(secId) {
+      const dock = document.getElementById("topNavDock");
+      if (!dock) return;
+      const links = dock.querySelectorAll("a[data-nav-sec]");
+      let matched = null;
+      links.forEach((a) => {
+        const isMatch = a.getAttribute("data-nav-sec") === secId;
+        a.classList.toggle("nav-active", isMatch);
+        if (isMatch) matched = a;
+      });
+      if (matched) positionPillSlider("topNavDock", "navPillSlider", "a.nav-active");
+    }
+
+    function initTopNavDock() {
+      const dock = document.getElementById("topNavDock");
+      if (!dock) return;
+      const sectionIds = ["products", "watcher", "about", "legal"];
+
+      dock.querySelectorAll("a[data-nav-sec]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const sec = a.getAttribute("data-nav-sec");
+          setActiveTopNav(sec);
+          const href = a.getAttribute("href") || "";
+          if (href.startsWith("#")) {
+            const target = document.getElementById(href.slice(1));
+            if (target) {
+              e.preventDefault();
+              navScrollLockUntil = Date.now() + 750;
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              history.replaceState(null, "", href);
+            }
+          }
+        });
+      });
+
+      const syncFromScroll = () => {
+        if (Date.now() < navScrollLockUntil) return;
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+        if (nearBottom) {
+          setActiveTopNav("legal");
+          return;
+        }
+        const probeY = window.scrollY + 150;
+        let current = "products";
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= probeY) current = id;
+        }
+        setActiveTopNav(current);
+      };
+
+      let scrollRaf = 0;
+      window.addEventListener("scroll", () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          syncFromScroll();
+        });
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        positionPillSlider("topNavDock", "navPillSlider", "a.nav-active", true);
+        positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active", true);
+      });
+
+      const initialHash = (location.hash || "").replace("#", "");
+      if (sectionIds.includes(initialHash)) setActiveTopNav(initialHash);
+      requestAnimationFrame(() => {
+        positionPillSlider("topNavDock", "navPillSlider", "a.nav-active", true);
+        positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active", true);
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          positionPillSlider("topNavDock", "navPillSlider", "a.nav-active", true);
+          positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active", true);
+        });
+      }
     }
 
     function filterEcoCategory(cat) {
       document.querySelectorAll("[data-eco-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-eco-tab") === cat);
       });
+      positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active");
       document.querySelectorAll("[data-cat]").forEach((item) => {
         const show = cat === "all" || item.getAttribute("data-cat") === cat;
         item.classList.toggle("hidden", !show);
@@ -2116,6 +2277,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const saved = localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi";
       setPortalLang(saved);
+      initTopNavDock();
       initInteractivePortalFx();
 
       fetch("https://sepay-webhook-p0o1.onrender.com/api/harubot/dashboard/health", { cache: "no-store" })
