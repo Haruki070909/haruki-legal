@@ -730,6 +730,44 @@
     }
     @media (max-width: 900px) { .discord-auth-wrap { display: none; } }
 
+
+    .nav-cnt {
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700;
+      padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); color: var(--text-2);
+    }
+    .nav .nav-active .nav-cnt { background: rgba(9, 9, 11, 0.14); color: #09090b; }
+    .rbx-util-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .pc-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .detail-sec {
+      padding: 13px 15px; border-radius: 12px; background: var(--recess); border: 1px solid var(--line);
+    }
+    .detail-sec-title {
+      font-size: 0.78rem; font-weight: 700; color: #ffffff; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .detail-highlights { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .dh-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; color: #dbeafe;
+      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .steps-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .steps-list li {
+      display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; color: var(--text-2); line-height: 1.5;
+    }
+    .step-num {
+      width: 20px; height: 20px; min-width: 20px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .rules-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 0.78rem; color: var(--text-2); line-height: 1.48; }
+    .rules-list li i { color: var(--aqua); font-size: 0.74rem; margin-top: 4px; flex-shrink: 0; }
+
     @media (max-width: 1040px) {
       .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -759,16 +797,17 @@
         <span class="brand-tag">STORE</span>
       </a>
 
-      <nav id="topNavDock" class="nav" aria-label="Điều hướng cửa hàng">
+      <nav id="topNavDock" class="nav" aria-label="Khu vực cửa hàng">
         <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
-        <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navHome">Trang chủ</span></a>
-        <button type="button" id="navBtnServices" class="nav-active" onclick="switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="navServices">Dịch vụ</span></button>
-        <button type="button" id="navBtnRobux" onclick="switchStoreTab('robux', true)"><span class="nav-dot-gold"></span><span>Robux Live</span></button>
-        <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
-        <a href="#lookup-box"><i class="fa-solid fa-receipt fa-ico"></i><span data-i18n="navLookup">Tra cứu</span></a>
+        <button type="button" id="navBtnServices" class="nav-active" onclick="switchStoreTab('services', false)"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="navServices">Dịch vụ</span><span id="svcCountBadge" class="nav-cnt">27</span></button>
+        <button type="button" id="navBtnRobux" onclick="switchStoreTab('robux', false)"><span class="nav-dot-gold"></span><span>Robux Live</span><span id="rbxCountBadge" class="nav-cnt">Live</span></button>
       </nav>
 
       <div class="topbar-right">
+        <a href="./index.html" class="nav-cta" title="Quay về Haru Ecosystem">
+          <i class="fa-solid fa-arrow-left fa-ico"></i>
+          <span data-i18n="navBackEco">Ecosystem</span>
+        </a>
         <div class="lang" role="group" aria-label="Language switch">
           <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
@@ -847,23 +886,13 @@
 <!-- UNIFIED CATALOG WORKSPACE (SERVICES + ROBUX LIVE) -->
     <section class="catalog-sec" id="catalog">
       <div class="container">
-        <div class="mode-bar">
-          <div class="mode-seg" role="tablist" aria-label="Chuyển khu vực cửa hàng">
-            <button id="tabBtnServices" type="button" class="mode-btn active" onclick="switchStoreTab('services', false)">
-              <i class="fa-solid fa-bag-shopping fa-ico"></i>
-              <span data-i18n="tabServices">Dịch vụ HaruBot</span>
-              <span id="svcCountBadge" class="mode-pill-count">27</span>
-            </button>
-            <button id="tabBtnRobux" type="button" class="mode-btn" onclick="switchStoreTab('robux', false)">
-              <img src="./robux-logo.png" alt="Robux" />
-              <span>Robux Live 24/7</span>
-              <span id="rbxCountBadge" class="mode-pill-count">Live</span>
-            </button>
-          </div>
-
-          <!-- Currency switch shown cleanly whenever Robux Live tab is active -->
-          <div id="rbxModeActions" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;">
+        <!-- Robux live utility strip (shown only when Robux Live tab is active) -->
+        <div id="rbxModeActions" class="rbx-util-bar" style="display:none;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <span id="rbxSyncBadge" class="status-pill" style="font-size:0.7rem;"><span class="dot-live"></span><span id="rbxSyncText">Kho trực tiếp</span></span>
+            <span style="font-size:0.8rem;color:var(--text-2);" data-i18n="rbxUtilHint">Chuyển đổi đơn vị tiền tệ VNĐ / USD hoặc làm mới kho trực tiếp</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <div class="curr-switch" role="group" aria-label="Tiền tệ Robux">
               <button type="button" class="curr-btn active" data-curr="VND" onclick="setRobuxCurrency('VND')">VNĐ</button>
               <button type="button" class="curr-btn" data-curr="USD" onclick="setRobuxCurrency('USD')">USD</button>
@@ -999,6 +1028,59 @@
       </div>
     </section>
   </main>
+
+
+  <!-- MODAL 0: DETAILED PRODUCT INTRODUCTION & STEP-BY-STEP HOW TO USE -->
+  <div id="itemDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dtlTitle">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div class="modal-logo-box"><img id="dtlLogo" src="./shop_logos/nitro.png" alt="" /></div>
+          <div>
+            <div id="dtlTitle" class="modal-title">Chi tiết sản phẩm</div>
+            <div id="dtlCat" class="modal-sub">Haru Store</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeItemDetail()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="order-summary-strip">
+          <div>
+            <div id="dtlPills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <span style="font-size:0.68rem;color:var(--muted);display:block;" data-i18n="priceLbl">Giá niêm yết</span>
+            <span id="dtlPrice" class="mono" style="font-size:1.25rem;font-weight:800;color:#ffffff;">0đ</span>
+          </div>
+        </div>
+
+        <div class="detail-sec">
+          <div class="detail-sec-title"><i class="fa-solid fa-circle-info fa-ico" style="color:var(--accent);"></i><span data-i18n="dtlIntroTitle">Giới thiệu sản phẩm</span></div>
+          <p id="dtlDesc" style="font-size:0.83rem;color:var(--text-2);line-height:1.58;"></p>
+          <div id="dtlHighlights" class="detail-highlights"></div>
+        </div>
+
+        <div class="detail-sec">
+          <div class="detail-sec-title"><i class="fa-solid fa-list-check fa-ico" style="color:var(--gold);"></i><span data-i18n="dtlHowTitle">Cách mua &amp; hướng dẫn sử dụng</span></div>
+          <ol id="dtlSteps" class="steps-list"></ol>
+        </div>
+
+        <div id="dtlRulesWrap" class="detail-sec">
+          <div class="detail-sec-title"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i><span data-i18n="dtlWarrantyTitle">Lưu ý &amp; chính sách bảo hành</span></div>
+          <ul id="dtlRules" class="rules-list"></ul>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="dtlBuyBtn" type="button" class="btn btn-primary" style="flex:1;">
+            <i class="fa-solid fa-bag-shopping fa-ico"></i><span id="dtlBuyLbl">Mua ngay</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="closeItemDetail()">
+            <span data-i18n="btnClose">Đóng</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL 1: HARUBOT SERVICE SEPAY VIETQR CHECKOUT -->
   <div id="checkoutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalProdName">
@@ -1188,6 +1270,13 @@
     const STORE_I18N = {
       vi: {
         navHome: "Trang chủ",
+        navBackEco: "Ecosystem",
+        rbxUtilHint: "Chuyển đổi đơn vị tiền tệ VNĐ / USD hoặc làm mới kho trực tiếp",
+        btnLearnMore: "Xem thêm",
+        dtlIntroTitle: "Giới thiệu sản phẩm",
+        dtlHowTitle: "Cách mua & hướng dẫn sử dụng",
+        dtlWarrantyTitle: "Lưu ý & chính sách bảo hành",
+        btnClose: "Đóng",
         navServices: "Dịch vụ",
         navLookup: "Tra cứu",
         navSupport: "Hỗ trợ",
@@ -1271,6 +1360,13 @@
       },
       en: {
         navHome: "Home",
+        navBackEco: "Ecosystem",
+        rbxUtilHint: "Switch VNĐ / USD currency or refresh live Robux stock",
+        btnLearnMore: "Details",
+        dtlIntroTitle: "Product Overview",
+        dtlHowTitle: "How to Buy & Use",
+        dtlWarrantyTitle: "Rules & Warranty Policy",
+        btnClose: "Close",
         navServices: "Services",
         navLookup: "Track",
         navSupport: "Support",
@@ -1543,8 +1639,8 @@
       document.getElementById("panelRobux").hidden = !isRbx;
       document.getElementById("rbxModeActions").style.display = isRbx ? "flex" : "none";
 
-      document.getElementById("tabBtnServices").className = "mode-btn" + (isRbx ? "" : " active");
-      document.getElementById("tabBtnRobux").className = "mode-btn" + (isRbx ? " active-gold" : "");
+      const tbS = document.getElementById("tabBtnServices"); if (tbS) tbS.className = "mode-btn" + (isRbx ? "" : " active");
+      const tbR = document.getElementById("tabBtnRobux"); if (tbR) tbR.className = "mode-btn" + (isRbx ? " active-gold" : "");
       document.getElementById("navBtnServices").classList.toggle("nav-active", !isRbx);
       document.getElementById("navBtnRobux").classList.toggle("nav-active", isRbx);
       requestAnimationFrame(() => positionTopNavSlider(false));
@@ -1720,9 +1816,14 @@
               <span class="pc-price-lbl">${esc(t("priceLbl"))}</span>
               <span class="pc-price">${fmtVnd(it.price)}</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout(${it.id})">
-              <i class="fa-solid fa-bag-shopping fa-ico"></i><span>${esc(t("buyNow"))}</span>
-            </button>
+            <div class="pc-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openItemDetail(${it.id})">
+                <i class="fa-regular fa-file-lines fa-ico"></i><span>${esc(t("btnLearnMore"))}</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout(${it.id})">
+                <i class="fa-solid fa-bag-shopping fa-ico"></i><span>${esc(t("buyNow"))}</span>
+              </button>
+            </div>
           </div>
         </article>
       `).join("");
@@ -2208,6 +2309,124 @@
       });
     }
 
+
+    /* ==================== PRODUCT DETAIL GUIDE & HOW-TO-USE ==================== */
+    const PRODUCT_GUIDES = {
+      nitro: {
+        highlights: ["2 Server Boosts miễn phí", "Emoji động & Sticker mọi server", "Tải file 500MB · Stream 4K 60fps", "Tùy biến banner & hồ sơ Discord"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord Username/ID (hoặc đăng nhập Discord tự điền) rồi quét mã SePay VietQR.",
+          "Giữ nguyên nội dung chuyển khoản HARU... để hệ thống tự động xác nhận trong 5–15 giây.",
+          "Vì bảo mật, bạn KHÔNG nhập mật khẩu trên web. Sau khi đơn xác nhận, Owner @haruki_kino sẽ nhắn riêng qua Discord/Ticket để nhận thông tin Log In & 4–5 mã dự phòng 2FA.",
+          "Sau khi Nitro kích hoạt thành công (thường trong ngày, tối đa 48h), bạn nên đổi lại mật khẩu Discord để an toàn tuyệt đối."
+        ]
+      },
+      boost: {
+        highlights: ["Nâng cấp Server Level 1 / Level 3", "Âm thanh 384kbps & Banner Server", "Không ảnh hưởng quyền quản trị", "Bảo hành đủ 30 ngày"],
+        steps: [
+          "Tạo một link mời Discord Server không hết hạn (Never Expire) và tắt tạm Anti-Raid / Anti-Alt nếu có.",
+          "Bấm 'Mua ngay', nhập Discord của bạn và dán Link mời Server vào ô nhận hàng.",
+          "Quét mã SePay VietQR để hệ thống tự xác nhận đơn hàng.",
+          "Tài khoản Boost của shop sẽ vào server và nâng cấp tự động trong ngày (tối đa 48h). Không kick/ban các acc Boost để giữ bảo hành."
+        ]
+      },
+      spotify: {
+        highlights: ["Nghe nhạc Lossless 320kbps", "Không quảng cáo · Chuyển bài vô hạn", "Tải nhạc nghe Offline", "Dùng mượt PC, iOS & Android"],
+        steps: [
+          "Bấm 'Mua ngay' và nhập tài khoản Discord nhận hàng rồi quét SePay VietQR.",
+          "Với gói Cấp Sẵn: Shop gửi tài khoản & mật khẩu Spotify Premium qua Discord sau khi xác nhận.",
+          "Với gói Chính Chủ: Bạn nhập Gmail/tài khoản Spotify cá nhân, sau đó mở email chấp nhận lời mời nhóm Family để giữ nguyên toàn bộ Playlist.",
+          "Đăng nhập và thưởng thức nhạc không quảng cáo (không đổi email/mật khẩu với gói cấp sẵn)."
+        ]
+      },
+      netflix: {
+        highlights: ["Độ phân giải 4K Ultra HD + HDR", "Âm thanh Dolby Atmos", "Profile riêng kèm mã PIN", "Phụ đề tiếng Việt chuẩn"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord nhận hàng và quét mã SePay VietQR tự động.",
+          "Sau khi thanh toán xác nhận, shop gửi Email, Mật khẩu, tên Profile riêng và mã PIN qua Discord.",
+          "Mở ứng dụng Netflix trên TV/PC/Điện thoại, đăng nhập và chọn đúng Profile có PIN của riêng bạn.",
+          "Không đổi mật khẩu, không đổi email và không vào Profile của người khác để được bảo hành trọn hạn."
+        ]
+      },
+      youtube: {
+        highlights: ["Xem video 0 quảng cáo", "Phát nhạc nền khi tắt màn hình", "Tặng kèm YouTube Music Premium", "Nâng thẳng trên Gmail chính chủ"],
+        steps: [
+          "Chuẩn bị một địa chỉ Gmail chưa tham gia nhóm Google Family khác trong 12 tháng gần đây.",
+          "Bấm 'Mua ngay', nhập Discord liên hệ và điền chính xác Gmail cần nâng cấp.",
+          "Quét mã SePay VietQR để hệ thống tự động đối soát thanh toán.",
+          "Mở hộp thư Gmail (kiểm tra cả mục Quảng cáo/Spam), bấm 'Chấp nhận lời mời Family' từ shop là lên YouTube Premium ngay lập tức."
+        ]
+      },
+      canva: {
+        highlights: ["Mở khóa kho Template Pro/Edu", "Xóa nền ảnh bằng AI 1 chạm", "Kho font & ảnh không watermark", "Dùng được trên Web, PC & Mobile"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord nhận hàng và hoàn tất thanh toán SePay VietQR.",
+          "Shop xử lý đơn (nhanh nhất trong ngày, tối đa 1–2 ngày) và gửi thông tin tài khoản Canva Education qua Discord.",
+          "Đăng nhập tại canva.com hoặc ứng dụng Canva trên điện thoại để sử dụng đầy đủ tính năng thiết kế Pro/Edu.",
+          "Với gói Vĩnh Viễn có phí duy trì hằng năm 150.000đ/tài khoản, được bảo hành uy tín suốt thời gian dùng."
+        ]
+      },
+      capcut: {
+        highlights: ["Mở khóa toàn bộ hiệu ứng Pro/VIP", "Xóa phông AI & phụ đề tự động", "Xuất video 4K 60FPS không watermark", "Dùng trên CapCut PC & Mobile"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord của bạn và quét SePay VietQR tự động.",
+          "Sau khi thanh toán thành công, shop gửi thông tin đăng nhập tài khoản CapCut Pro qua Discord.",
+          "Mở CapCut trên PC hoặc điện thoại, đăng nhập bằng tài khoản được cấp và bắt đầu dựng video không watermark.",
+          "Không đổi mật khẩu hoặc chia sẻ quá số thiết bị quy định để giữ bảo hành trọn hạn."
+        ]
+      },
+      locket: {
+        highlights: ["Lên Locket Gold cho iPhone", "Gửi ảnh/video chất lượng cao", "Huy hiệu Gold & bỏ giới hạn", "Bảo hành đầy đủ theo gói"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord của bạn và quét mã SePay VietQR.",
+          "Shop gửi mã CDK kích hoạt + hướng dẫn chi tiết qua Discord (thường trong 24h).",
+          "Trên iPhone, mở link cài đặt shop gửi bằng trình duyệt Safari (không dùng Chrome), bấm Tải hồ sơ DNS Locket Gold -> Cho phép.",
+          "Vào Cài đặt -> Đã tải về hồ sơ -> Cài đặt -> tiếp tục vào Cài đặt chung -> Giới thiệu -> Cài đặt tin cậy chứng chỉ -> bật tin cậy Locket rồi tắt mở lại app là lên Gold."
+        ]
+      },
+      tinder: {
+        highlights: ["Xem ngay ai đã thích bạn", "Passport toàn cầu đổi vị trí", "Lượt Like vô hạn & 5 Super Likes/tuần", "Platinum: nhắn tin trước khi Match"],
+        steps: [
+          "Bấm 'Mua ngay', nhập Discord của bạn và hoàn tất thanh toán SePay VietQR.",
+          "Shop bàn giao trực tiếp thông tin đăng nhập tài khoản Tinder Gold/Platinum cấp sẵn qua Discord (trong 24h).",
+          "Đăng nhập vào ứng dụng Tinder bằng thông tin shop gửi và sử dụng đầy đủ quyền lợi trong 6 tháng.",
+          "Tuyệt đối không thay đổi Email, Số điện thoại hay Mật khẩu tài khoản để được bảo hành trọn hạn."
+        ]
+      }
+    };
+
+    function openItemDetail(itemId) {
+      const it = state.items.find(x => x.id === Number(itemId));
+      if (!it) return;
+      const guide = PRODUCT_GUIDES[it.profile_key] || {
+        highlights: ["Kích hoạt chính hãng", "Thanh toán SePay tự động 24/7", "Bảo hành uy tín tại Haru Store"],
+        steps: [
+          "Bấm 'Mua ngay' và nhập Discord Username hoặc User ID của bạn.",
+          "Quét mã SePay VietQR và giữ nguyên nội dung HARU... để xác nhận tự động.",
+          "Nhận thông tin tài khoản / dịch vụ trực tiếp qua Discord từ Owner @haruki_kino."
+        ]
+      };
+      document.getElementById("dtlLogo").src = it.logo;
+      document.getElementById("dtlTitle").textContent = it.name;
+      document.getElementById("dtlCat").textContent = it.category;
+      document.getElementById("dtlPrice").textContent = fmtVnd(it.price);
+      document.getElementById("dtlPills").innerHTML = `
+        <span class="meta-tag"><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);"></i>${esc(locEta(it.eta_pill))}</span>
+        <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(locWarranty(it.warranty_pill))}</span>
+        <span class="pc-stock"><i class="fa-solid fa-check" style="font-size:0.75em;"></i>${esc(t("inStock"))}</span>
+      `;
+      document.getElementById("dtlDesc").textContent = it.description;
+      document.getElementById("dtlHighlights").innerHTML = guide.highlights.map(h => `<span class="dh-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${esc(h)}</span>`).join("");
+      document.getElementById("dtlSteps").innerHTML = guide.steps.map((s, idx) => `<li><span class="step-num">${idx + 1}</span><span>${esc(s)}</span></li>`).join("");
+      const rules = (it.delivery_notes || []).filter(Boolean);
+      document.getElementById("dtlRulesWrap").style.display = rules.length ? "block" : "none";
+      document.getElementById("dtlRules").innerHTML = rules.map(r => `<li><i class="fa-solid fa-shield-halved"></i><span>${esc(r)}</span></li>`).join("");
+      document.getElementById("dtlBuyLbl").textContent = `${t("buyNow")} — ${fmtVnd(it.price)}`;
+      document.getElementById("dtlBuyBtn").onclick = () => { closeItemDetail(); openCheckout(it.id); };
+      document.getElementById("itemDetailModal").classList.add("open");
+    }
+    function closeItemDetail() { document.getElementById("itemDetailModal").classList.remove("open"); }
+
     function openCheckout(itemId) {
       const it = state.items.find(x => x.id === Number(itemId));
       if (!it) return;
@@ -2630,6 +2849,7 @@
       document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderCatalog(); });
       document.getElementById("lookupInput").addEventListener("keydown", e => { if (e.key === "Enter") lookupOrderCode(); });
       document.getElementById("checkoutModal").addEventListener("click", e => { if (e.target.id === "checkoutModal") closeCheckoutModal(); });
+      document.getElementById("itemDetailModal").addEventListener("click", e => { if (e.target.id === "itemDetailModal") closeItemDetail(); });
       document.getElementById("rbxModal").addEventListener("click", e => { if (e.target.id === "rbxModal") closeRbxModal(); });
 
       // Integrated Robux Live listeners
@@ -2693,7 +2913,7 @@
           e.preventDefault();
           (state.activeTab === "robux" ? document.getElementById("rbxSearchInput") : document.getElementById("searchInput")).focus();
         }
-        if (e.key === "Escape") { closeCheckoutModal(); closeRbxModal(); }
+        if (e.key === "Escape") { closeCheckoutModal(); closeRbxModal(); closeItemDetail(); }
       });
       window.addEventListener("resize", () => positionTopNavSlider(true));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => positionTopNavSlider(true));
