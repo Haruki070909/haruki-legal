@@ -2891,7 +2891,7 @@
           `;
           return;
         }
-        grid.innerHTML = packs.map(p => {
+        grid.innerHTML = packs.map((p, rIdx) => {
           const priceTxt = isEn ? ("$" + Number(p.sell_usd || 0).toFixed(2)) : fmtVndHome(p.sell_vnd || Math.round(p.robux * p.sell_rate_vnd));
           const rateTxt = isEn ? ("$" + Number(p.sell_rate_usd || 0).toFixed(2) + "/1K") : ("Rate " + p.sell_rate_vnd + "đ");
           return `
@@ -2911,9 +2911,9 @@
               </div>
               <div class="sc-foot">
                 <span class="sc-price" style="color:#fde68a;">${escHome(priceTxt)}</span>
-                <a href="./shop.html?tab=robux" class="btn btn-gold btn-sm">
-                  <i class="fa-solid fa-gem fa-ico"></i><span>${isEn ? "View" : "Xem gói"}</span>
-                </a>
+                <button type="button" class="btn btn-gold btn-sm" onclick="openHomeRobuxCheckout(${rIdx})">
+                  <i class="fa-solid fa-qrcode fa-ico"></i><span>${isEn ? "Buy QR" : "Mua QR"}</span>
+                </button>
               </div>
             </article>
           `;
@@ -3017,9 +3017,36 @@
       return { ok: false, data: { ok: false, error: lastErr || "Không kết nối được máy chủ thanh toán." } };
     }
 
+    function openHomeRobuxCheckout(rIdx) {
+      const p = (homeRobuxStock.packs || [])[rIdx];
+      if (!p) return;
+      const rVnd = Number(p.sell_rate_vnd || 0);
+      const amtVnd = Number(p.sell_vnd || Math.round(Number(p.robux || 0) * rVnd));
+      openHomeCheckoutItem({
+        _isRobux: true,
+        kind: "pack",
+        id: 0,
+        category: p.category || "RANDOM PLUS",
+        name: `Acc Robux [${p.category}] ${Number(p.robux).toLocaleString("en-US")} R$`,
+        price: amtVnd,
+        robux: Number(p.robux),
+        sell_rate_vnd: rVnd,
+        sell_rate_usd: Number(p.sell_rate_usd || 0),
+        logo: "./robux-logo.png",
+        input_mode: "robux_pack",
+        eta_pill: "Giao nhanh trong ngày",
+        warranty_pill: `Rate ${rVnd}đ`,
+        description: `Tài khoản Robux sẵn ${Number(p.robux).toLocaleString("en-US")} R$ (${p.category}). Thanh toán tự động qua SePay VietQR.`
+      });
+    }
+
     function openHomeCheckout(itemId) {
       const it = homeShopItems.find(x => x.id === Number(itemId));
       if (!it) return;
+      openHomeCheckoutItem(it);
+    }
+
+    function openHomeCheckoutItem(it) {
       if (homePollTimer) { clearInterval(homePollTimer); homePollTimer = null; }
       homeSelectedItem = it;
       window._homeActiveOrder = null;
@@ -3102,11 +3129,39 @@
       const btn = document.getElementById("hsmSubmitBtn");
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin fa-ico"></i><span>Đang tạo mã QR SePay...</span>';
-      const res = await homeShopFetch("/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ item_id: it.id, contact, delivery_input: deliveryInput, note })
-      }, 9000);
+      let res;
+      if (it._isRobux) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 11000);
+          const r = await fetch(HOME_RENDER_ROBUX + "/order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              kind: it.kind || "pack",
+              category: it.category || "",
+              robux: it.robux || 0,
+              sell_rate_vnd: it.sell_rate_vnd || 0,
+              sell_rate_usd: it.sell_rate_usd || 0,
+              contact,
+              delivery_input: deliveryInput,
+              note
+            })
+          });
+          clearTimeout(tm);
+          const data = await r.json().catch(() => null);
+          res = { ok: r.ok && !!(data && data.ok), data };
+        } catch (e) {
+          res = { ok: false, data: { ok: false, error: (e && e.message) || "Không kết nối được máy chủ SePay." } };
+        }
+      } else {
+        res = await homeShopFetch("/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ item_id: it.id, contact, delivery_input: deliveryInput, note })
+        }, 9000);
+      }
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-qrcode fa-ico"></i><span>Tạo mã QR thanh toán SePay</span>';
       if (!res.ok || !res.data || !res.data.ok) {

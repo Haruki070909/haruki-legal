@@ -949,12 +949,17 @@
                 <div class="via-total"><span data-i18n="viaEstLbl">Ước tính</span><strong id="viaSumTotal">--</strong></div>
               </div>
 
-              <button id="btnAskVia" type="button" class="btn btn-gold-solid" style="width:100%;margin-bottom:8px;">
-                <i class="fa-solid fa-paper-plane fa-ico"></i><span data-i18n="btnNotifyAdmin">Gửi yêu cầu cho Admin</span>
+              <button id="btnBuyViaQr" type="button" class="btn btn-gold-solid" style="width:100%;margin-bottom:8px;" onclick="openViaCheckout()">
+                <i class="fa-solid fa-qrcode fa-ico"></i><span data-i18n="btnBuyViaQr">Thanh toán SePay QR</span>
               </button>
-              <button id="btnCopyVia" type="button" class="btn btn-secondary btn-sm" style="width:100%;">
-                <i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopyVia">Sao chép thông tin gói</span>
-              </button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button id="btnAskVia" type="button" class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-paper-plane fa-ico"></i><span data-i18n="btnAskShort">Hỏi Admin</span>
+                </button>
+                <button id="btnCopyVia" type="button" class="btn btn-secondary btn-sm">
+                  <i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopyShort">Sao chép</span>
+                </button>
+              </div>
             </aside>
           </div>
         </div>
@@ -1176,8 +1181,13 @@
         viaSupportLbl: "Hỗ trợ giao dịch",
         viaSupportVal: "Trực tiếp qua Admin DM",
         viaEstLbl: "Ước tính",
+        btnBuyViaQr: "Thanh toán SePay QR",
+        btnAskShort: "Hỏi Admin",
+        btnCopyShort: "Sao chép",
         btnNotifyAdmin: "Gửi yêu cầu cho Admin",
         btnCopyVia: "Sao chép thông tin gói",
+        rbxBuyQr: "Mua QR",
+        rbxAskBtn: "Hỏi",
         inqTitle: "Báo Admin kiểm tra gói Robux",
         btnSendInq: "Gửi thông báo tới Admin",
         btnDirectAdmin: "Nhắn thẳng Admin Discord",
@@ -1250,8 +1260,13 @@
         viaSupportLbl: "Support",
         viaSupportVal: "Direct Admin DM",
         viaEstLbl: "Estimated Total",
+        btnBuyViaQr: "Pay via SePay QR",
+        btnAskShort: "Ask Admin",
+        btnCopyShort: "Copy",
         btnNotifyAdmin: "Notify Admin",
         btnCopyVia: "Copy Details",
+        rbxBuyQr: "Buy QR",
+        rbxAskBtn: "Ask",
         inqTitle: "Request Robux Account Check",
         btnSendInq: "Send Request to Admin",
         btnDirectAdmin: "Message Admin on Discord",
@@ -1720,9 +1735,14 @@
             </div>
             <div class="rbx-card-foot">
               <span class="rbx-price">${esc(rbxPackTotal(p))}</span>
-              <button type="button" class="btn btn-gold-solid btn-sm" onclick="openRobuxPackInquiry(${idx})">
-                <i class="fa-solid fa-eye fa-ico"></i><span>${esc(t("rbxPreviewBtn"))}</span>
-              </button>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:0 10px;" title="${esc(t("rbxPreviewBtn"))}" onclick="openRobuxPackInquiry(${idx})">
+                  <i class="fa-regular fa-comment-dots fa-ico"></i><span>${esc(t("rbxAskBtn"))}</span>
+                </button>
+                <button type="button" class="btn btn-gold-solid btn-sm" onclick="openRobuxPackCheckout(${idx})">
+                  <i class="fa-solid fa-qrcode fa-ico"></i><span>${esc(t("rbxBuyQr"))}</span>
+                </button>
+              </div>
             </div>
           </article>
         `;
@@ -1951,9 +1971,81 @@
     }
 
     /* ==================== HARUBOT SHOP SEPAY CHECKOUT ==================== */
+    function openRobuxPackCheckout(idx) {
+      const p = (window._rbxShownPacks || [])[idx];
+      if (!p) return;
+      const rVnd = Number(p.sell_rate_vnd || 0);
+      const totalVnd = Number(p.sell_vnd || Math.round(Number(p.robux || 0) * rVnd));
+      openCheckoutItem({
+        _isRobux: true,
+        kind: "pack",
+        id: 0,
+        category: p.category || "RANDOM PLUS",
+        name: `Acc Robux [${p.category}] ${Number(p.robux).toLocaleString("en-US")} R$`,
+        price: totalVnd,
+        robux: Number(p.robux),
+        sell_rate_vnd: rVnd,
+        sell_rate_usd: Number(p.sell_rate_usd || 0),
+        logo: "./robux-logo.png",
+        input_mode: "robux_pack",
+        eta_pill: state.lang === "vi" ? "Giao nhanh trong ngày" : "Same-day delivery",
+        warranty_pill: state.lang === "vi" ? `Rate ${fmtR(rVnd)}đ (${fmtUsd(p.sell_rate_usd)}/1K)` : `${fmtUsd(p.sell_rate_usd)}/1K (Rate ${fmtR(rVnd)}đ)`,
+        description: state.lang === "vi"
+          ? `Tài khoản Robux sẵn ${Number(p.robux).toLocaleString("en-US")} R$ (${p.category}). Quét SePay VietQR tự động xác nhận và nhận acc qua Discord.`
+          : `Ready account with ${Number(p.robux).toLocaleString("en-US")} R$ (${p.category}). Pay via automated SePay VietQR and receive via Discord.`,
+        delivery_notes: [
+          "Kiểm tra kỹ số dư Robux và thông tin tài khoản vừa nhận ngay sau khi đăng nhập.",
+          "Đổi mật khẩu và bật bảo mật 2 lớp (2FA) ngay sau khi nhận tài khoản để an toàn tuyệt đối.",
+          "Đơn thanh toán tự động đối soát qua SePay trong 5–15 giây và báo ngay cho Owner giao hàng."
+        ]
+      });
+    }
+
+    function openViaCheckout() {
+      const cur = getViaService(state.viaSvc);
+      const qty = Math.max(0, parseInt(document.getElementById("viaAmount").value || "0", 10) || 0);
+      if (qty < 100 || qty > 500000) {
+        showToast(state.lang === "vi" ? "Số lượng Robux VIA phải từ 100 đến 500,000 R$." : "VIA Robux amount must be between 100 and 500,000 R$.");
+        document.getElementById("viaAmount").focus();
+        return;
+      }
+      const rVnd = Number(cur.sell_rate_vnd || (state.viaSvc === "plus" ? 210 : 145));
+      const totalVnd = Math.round(qty * rVnd);
+      const mLabel = state.viaSvc === "ingame" ? ` (${state.viaMethod})` : "";
+      openCheckoutItem({
+        _isRobux: true,
+        kind: "via",
+        service_id: cur.id || state.viaSvc,
+        delivery_method: state.viaSvc === "ingame" ? state.viaMethod : "Plus",
+        id: 0,
+        category: "Robux VIA",
+        name: `Robux ${cur.title}${mLabel} — ${qty.toLocaleString("en-US")} R$`,
+        price: totalVnd,
+        robux: qty,
+        sell_rate_vnd: rVnd,
+        sell_rate_usd: Number(cur.sell_rate_usd || 0),
+        logo: "./robux-logo.png",
+        input_mode: state.viaSvc === "ingame" ? "robux_via_ingame" : "robux_via_plus",
+        eta_pill: state.lang === "vi" ? "Xử lý nhanh trong ngày" : "Fast same-day processing",
+        warranty_pill: state.lang === "vi" ? `Rate ${fmtR(rVnd)}đ (${fmtUsd(cur.sell_rate_usd)}/1K)` : `${fmtUsd(cur.sell_rate_usd)}/1K`,
+        description: state.lang === "vi"
+          ? `Đặt mua ${qty.toLocaleString("en-US")} R$ qua hình thức ${cur.title}${mLabel}. Tự động xác nhận thanh toán SePay VietQR 24/7.`
+          : `Order ${qty.toLocaleString("en-US")} R$ via ${cur.title}${mLabel}. Automated 24/7 SePay VietQR confirmation.`,
+        delivery_notes: [
+          "Nhập đúng tên tài khoản Roblox hoặc link Gamepass/Shirt (nếu chọn VIA In-game).",
+          "Sau khi SePay xác nhận thanh toán, Owner Haruki sẽ tiến hành chuyển Robux và báo lại qua Discord.",
+          "Mọi đơn hàng đều lưu mã HARU để tra cứu trạng thái trực tiếp trên Haru Store."
+        ]
+      });
+    }
+
     function openCheckout(itemId) {
       const it = state.items.find(x => x.id === Number(itemId));
       if (!it) return;
+      openCheckoutItem(it);
+    }
+
+    function openCheckoutItem(it) {
       stopOrderPoll();
       state.selectedItem = it;
       state.activeOrder = null;
@@ -1994,6 +2086,21 @@
         secTxt.textContent = state.lang === "vi"
           ? "Vì bảo mật tài khoản, bạn KHÔNG cần nhập mật khẩu trên web. Sau khi quét QR thành công, Owner @haruki_kino sẽ nhắn riêng qua Discord hoặc Ticket Garden of Dream để nhận thông tin kích hoạt Nitro an toàn."
           : "For your security, never enter your Discord password on the web. After QR confirmation, @haruki_kino will contact you privately on Discord to safely activate Nitro.";
+      } else if (it.input_mode === "robux_via_ingame") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = state.lang === "vi" ? `Tên Roblox / Link ${it.delivery_method || "Gamepass"}` : `Roblox Username / ${it.delivery_method || "Gamepass"} Link`;
+        delInp.placeholder = state.lang === "vi" ? "VD: username_roblox hoặc link gamepass..." : "e.g. roblox_username or gamepass URL...";
+        delHelp.textContent = state.lang === "vi" ? "Shop dùng thông tin này để chuyển đúng Robux ngay khi SePay xác nhận." : "Used to deliver your VIA Robux right after SePay confirms.";
+      } else if (it.input_mode === "robux_via_plus") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = state.lang === "vi" ? "Tên tài khoản Roblox nhận VIA Plus" : "Roblox Username for VIA Plus";
+        delInp.placeholder = state.lang === "vi" ? "VD: username_roblox" : "e.g. roblox_username";
+        delHelp.textContent = state.lang === "vi" ? "Owner sẽ liên hệ qua Discord của bạn ngay sau khi thanh toán xác nhận." : "Owner will contact you on Discord right after payment confirms.";
+      } else if (it.input_mode === "robux_pack") {
+        secCall.style.display = "flex";
+        secTxt.textContent = state.lang === "vi"
+          ? "Tài khoản Robux sẵn kho — sau khi SePay xác nhận chuyển khoản, Owner @haruki_kino giao trực tiếp thông tin đăng nhập qua Discord bạn đã nhập."
+          : "Ready-stock Robux account — right after SePay confirms your transfer, @haruki_kino delivers login details via your Discord.";
       } else {
         secCall.style.display = "flex";
         secTxt.textContent = state.lang === "vi"
@@ -2034,17 +2141,51 @@
         errEl.textContent = state.lang === "vi" ? "Vui lòng dán link mời Discord Server cần Boost." : "Please paste your Discord Server invite link.";
         errEl.classList.add("show"); return;
       }
+      if ((it.input_mode === "robux_via_ingame" || it.input_mode === "robux_via_plus") && deliveryInput.length < 2) {
+        errEl.textContent = state.lang === "vi" ? "Vui lòng nhập Tên Roblox hoặc link nhận Robux." : "Please enter your Roblox username or Gamepass link.";
+        errEl.classList.add("show"); return;
+      }
 
       localStorage.setItem("haru_store_contact", contact);
       const btn = document.getElementById("btnCreateOrder");
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin fa-ico"></i><span>${state.lang === "vi" ? "Đang tạo mã QR SePay..." : "Generating SePay QR..."}</span>`;
 
-      const res = await shopApiFetch("/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ item_id: it.id, contact, delivery_input: deliveryInput, note })
-      }, 9000);
+      let res;
+      if (it._isRobux) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 11000);
+          const r = await fetch(RENDER_ROBUX_BASE + "/order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: ctrl.signal,
+            body: JSON.stringify({
+              kind: it.kind || "pack",
+              service_id: it.service_id || "",
+              delivery_method: it.delivery_method || "",
+              category: it.category || "",
+              robux: it.robux || 0,
+              sell_rate_vnd: it.sell_rate_vnd || 0,
+              sell_rate_usd: it.sell_rate_usd || 0,
+              contact,
+              delivery_input: deliveryInput,
+              note
+            })
+          });
+          clearTimeout(tm);
+          const data = await r.json().catch(() => null);
+          res = { ok: r.ok && !!(data && data.ok), data };
+        } catch (e) {
+          res = { ok: false, data: { ok: false, error: (e && e.message) || "Không kết nối được máy chủ SePay." } };
+        }
+      } else {
+        res = await shopApiFetch("/order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ item_id: it.id, contact, delivery_input: deliveryInput, note })
+        }, 9000);
+      }
 
       btn.disabled = false;
       btn.innerHTML = `<i class="fa-solid fa-qrcode fa-ico"></i><span>${esc(t("btnCreateQr"))}</span>`;
