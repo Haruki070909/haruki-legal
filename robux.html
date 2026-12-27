@@ -451,8 +451,35 @@
   </div>
 
   <script>
-    const API_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/robux";
+    const FALLBACK_API_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/robux";
+    const API_CONFIG_URLS = [
+      "https://raw.githubusercontent.com/Haruki070909/haruki-legal/main/robux-api.json",
+      "./robux-api.json",
+    ];
+    let API_BASE = "";
     const REFRESH_SECONDS = 30;
+
+    async function resolveApiBase(force = false) {
+      if (API_BASE && !force) return API_BASE;
+      const ts = Date.now();
+      for (const cfgUrl of API_CONFIG_URLS) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), 5000);
+          const r = await fetch(`${cfgUrl}?t=${ts}`, { cache: "no-store", signal: ctrl.signal });
+          clearTimeout(tm);
+          if (!r.ok) continue;
+          const j = await r.json();
+          const candidate = j && typeof j.api_base === "string" ? j.api_base.trim().replace(/\/+$/, "") : "";
+          if (candidate.startsWith("https://")) {
+            API_BASE = candidate;
+            return API_BASE;
+          }
+        } catch (_) {}
+      }
+      API_BASE = FALLBACK_API_BASE;
+      return API_BASE;
+    }
     const DEFAULT_FX = 25500;
     const CURR_KEY = "haru_robux_currency";
 
@@ -925,6 +952,7 @@
         $("ordCheckBtn").textContent = t().checking;
       }
       try {
+        if (!API_BASE) await resolveApiBase(false);
         const res = await fetch(`${API_BASE}/order/${encodeURIComponent(code)}`, { cache: "no-store" });
         const out = await res.json();
         if (out && out.ok) {
@@ -1067,19 +1095,37 @@
     }
 
     async function loadStock(force = false) {
-      try {
+      const fetchFromBase = async base => {
         const ctrl = new AbortController();
         const tm = setTimeout(() => ctrl.abort(), 9000);
-        const res = await fetch(`${API_BASE}/stock${force ? "?force=1" : ""}`, { cache: "no-store", signal: ctrl.signal });
-        clearTimeout(tm);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        if (!json || !json.ok || !Array.isArray(json.packs)) {
-          throw new Error("Feed unavailable");
+        try {
+          const res = await fetch(`${base}/stock${force ? "?force=1" : ""}`, { cache: "no-store", signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (!json || !json.ok || !Array.isArray(json.packs)) {
+            throw new Error("Feed unavailable");
+          }
+          return json;
+        } finally {
+          clearTimeout(tm);
         }
-        applyStockData(json);
+      };
+
+      const firstBase = await resolveApiBase(force);
+      try {
+        applyStockData(await fetchFromBase(firstBase));
         return;
       } catch (_) {}
+
+      if (firstBase !== FALLBACK_API_BASE) {
+        try {
+          const nextBase = await resolveApiBase(true);
+          if (nextBase && nextBase !== firstBase) {
+            applyStockData(await fetchFromBase(nextBase));
+            return;
+          }
+        } catch (_) {}
+      }
 
       try {
         const fallbackJson = await loadStockDirectFallback();
@@ -1191,6 +1237,7 @@
       statusEl.textContent = t().ordCreating;
       statusEl.hidden = false;
       try {
+        if (!API_BASE) await resolveApiBase(false);
         const res = await fetch(`${API_BASE}/order`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1240,6 +1287,7 @@
       statusEl.textContent = t().inqSending;
       statusEl.hidden = false;
       try {
+        if (!API_BASE) await resolveApiBase(false);
         const res = await fetch(`${API_BASE}/inquire`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
