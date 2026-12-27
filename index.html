@@ -428,6 +428,7 @@
       align-items: center;
       margin-bottom: 18px;
     }
+    .hero .actions .btn { height: 39px; padding: 0 15px; font-size: 0.82rem; }
     .hero-quick-links {
       display: flex;
       align-items: center;
@@ -1127,6 +1128,323 @@
     }
     .foot-credit a:hover { color: #ffffff; border-color: var(--line-hi); }
 
+
+    /* ==================== ROBUX LIVE & HARU STORE EMBEDDED ==================== */
+    .robux-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.10);
+      border: 1px solid rgba(245, 196, 81, 0.34);
+      color: #fde68a;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease, color 0.15s ease;
+    }
+    .robux-nav-pill:hover {
+      background: rgba(245, 196, 81, 0.19);
+      border-color: rgba(245, 196, 81, 0.62);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .dot-gold {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #f5c451;
+      box-shadow: 0 0 8px rgba(245, 196, 81, 0.85);
+      flex-shrink: 0;
+    }
+
+    .robux-banner {
+      display: grid;
+      grid-template-columns: 1.15fr auto auto;
+      gap: 24px;
+      align-items: center;
+      padding: 22px 26px;
+      border-radius: 16px;
+      background:
+        radial-gradient(460px 180px at 0% 0%, rgba(245, 196, 81, 0.11), transparent 70%),
+        var(--surface);
+      border: 1px solid rgba(245, 196, 81, 0.28);
+      margin-bottom: 30px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --spot-rgb: 245, 196, 81;
+    }
+    .robux-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .robux-emblem {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      padding: 9px;
+      background: #121521;
+      border: 1px solid rgba(245, 196, 81, 0.42);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .robux-emblem img { width: 100%; height: 100%; object-fit: contain; }
+    .robux-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .robux-title { font-size: 1.16rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+    .robux-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: rgba(245, 196, 81, 0.12);
+      border: 1px solid rgba(245, 196, 81, 0.34);
+      color: #fde68a;
+    }
+    .robux-sub { font-size: 0.85rem; color: var(--text-2); }
+    .robux-kpis {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 22px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    .rk-k { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .rk-v { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 700; color: #ffffff; margin-top: 2px; white-space: nowrap; }
+    .rk-v.gold { color: #fde68a; }
+
+    .store-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .store-cats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .store-cats::-webkit-scrollbar { display: none; }
+    .store-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .store-cat-btn:hover { color: #ffffff; border-color: var(--line-hi); }
+    .store-cat-btn.active { background: #ffffff; color: #09090b; border-color: #ffffff; }
+    .store-cat-btn img { width: 15px; height: 15px; object-fit: contain; border-radius: 3px; }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .shop-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+    }
+    .shop-card:hover { transform: translateY(-2px); border-color: rgba(var(--spot-rgb), 0.44); }
+    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .sc-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .sc-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      padding: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-hi);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sc-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 4px; }
+    .sc-cat { font-size: 0.71rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-name { font-size: 0.92rem; font-weight: 700; color: #ffffff; line-height: 1.32; letter-spacing: -0.015em; margin-bottom: 6px; }
+    .sc-meta { font-size: 0.72rem; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sc-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sc-price { font-family: var(--font-mono); font-size: 1.04rem; font-weight: 700; color: #ffffff; }
+
+    .store-foot-bar {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .store-lookup-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 320px;
+      max-width: 460px;
+    }
+    .recess-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-hi);
+      background: #090a0f;
+      color: #ffffff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+    .recess-input::placeholder { color: #636b7e; }
+    .recess-input:focus { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
+    .inline-lookup-msg {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      display: none;
+      background: #090a0f;
+      border: 1px solid var(--line);
+    }
+    .inline-lookup-msg.show { display: block; }
+    .inline-lookup-msg.paid { border-color: rgba(34, 197, 94, 0.42); background: rgba(34, 197, 94, 0.08); color: #bbf7d0; }
+    .inline-lookup-msg.pending { border-color: rgba(245, 196, 81, 0.36); background: rgba(245, 196, 81, 0.08); color: #fde68a; }
+    .inline-lookup-msg.err { border-color: rgba(248, 113, 113, 0.38); background: rgba(248, 113, 113, 0.08); color: #fecaca; }
+
+    /* Embedded SePay Checkout Modal */
+    .shop-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(3, 4, 7, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .shop-modal-bg.open { display: flex; }
+    .shop-modal {
+      width: 100%;
+      max-width: 530px;
+      background: #0d0f16;
+      border: 1px solid var(--line-hi);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 32px 72px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+    }
+    .sm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sm-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sm-brand img { width: 32px; height: 32px; border-radius: 8px; padding: 4px; background: var(--surface-2); border: 1px solid var(--line-hi); object-fit: contain; }
+    .sm-close {
+      width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line);
+      background: var(--surface-2); color: var(--text-2); display: grid; place-items: center; flex-shrink: 0;
+    }
+    .sm-close:hover { color: #ffffff; border-color: var(--line-hi); }
+    .sm-body { padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; }
+    .sm-sum {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: #090a0f; border: 1px solid var(--line);
+    }
+    .sm-field { display: flex; flex-direction: column; gap: 5px; }
+    .sm-lbl { font-size: 0.78rem; font-weight: 600; color: #ffffff; display: flex; justify-content: space-between; gap: 8px; }
+    .sm-req { font-family: var(--font-mono); font-size: 0.67rem; color: var(--accent); font-weight: 500; }
+    .sm-help { font-size: 0.73rem; color: var(--muted); }
+    .sm-callout {
+      padding: 10px 12px; border-radius: 10px; background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.26); color: #bae6fd; font-size: 0.78rem;
+      display: flex; gap: 8px; align-items: flex-start; line-height: 1.5;
+    }
+    .sm-err {
+      display: none; padding: 9px 12px; border-radius: 9px;
+      background: rgba(248, 113, 113, 0.10); border: 1px solid rgba(248, 113, 113, 0.34);
+      color: #fecaca; font-size: 0.79rem;
+    }
+    .sm-err.show { display: block; }
+    .sm-qr-grid { display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: center; }
+    .sm-qr-frame { background: #ffffff; border-radius: 13px; padding: 9px; aspect-ratio: 1 / 1; display: grid; place-items: center; }
+    .sm-qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .sm-bank { display: flex; flex-direction: column; gap: 7px; }
+    .sm-brow {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 10px; border-radius: 9px; background: #090a0f; border: 1px solid var(--line);
+    }
+    .sm-brow.hi { border-color: rgba(56, 189, 248, 0.48); background: rgba(56, 189, 248, 0.09); }
+    .sm-bk { font-size: 0.68rem; color: var(--muted); display: block; }
+    .sm-bv { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; color: #ffffff; }
+    .sm-copy {
+      border: 1px solid var(--line-hi); background: var(--surface-2); color: var(--text-2);
+      border-radius: 7px; padding: 4px 8px; font-size: 0.72rem;
+    }
+    .sm-copy:hover { color: #ffffff; }
+    .sm-poll {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 10px; background: rgba(245, 196, 81, 0.08);
+      border: 1px solid rgba(245, 196, 81, 0.30); color: #fde68a; font-size: 0.78rem;
+    }
+    .sm-paid {
+      padding: 18px; border-radius: 13px; background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.36); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+    }
+    @media (max-width: 1080px) {
+      .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .robux-banner { grid-template-columns: 1fr; gap: 16px; }
+      .robux-kpis { border-left: 0; border-right: 0; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    }
+    @media (max-width: 960px) {
+      .robux-nav-pill { display: none; }
+    }
+    @media (max-width: 600px) {
+      .store-grid, .sm-qr-grid { grid-template-columns: 1fr; }
+      .sm-qr-frame { max-width: 200px; margin: 0 auto; }
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1182,9 +1500,9 @@
 
       <nav id="topNavDock" class="nav" aria-label="Điều hướng chính">
         <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
-        <a href="#products" data-nav-sec="products" class="nav-active"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
+        <a href="#haru-store" data-nav-sec="haru-store" class="nav-active"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="navStore">Haru Store</span></a>
+        <a href="#products" data-nav-sec="products"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
         <a href="#rublox" data-nav-sec="rublox"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
-        <a href="#watcher" data-nav-sec="watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
         <a href="#about" data-nav-sec="about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
         <a href="#legal" data-nav-sec="legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
       </nav>
@@ -1198,6 +1516,10 @@
           <button id="lang-vi" class="active" type="button" onclick="setPortalLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setPortalLang('en')">EN</button>
         </div>
+        <a href="./robux.html" class="robux-nav-pill" title="Kho Robux Live 24/7">
+          <span class="dot-gold"></span>
+          <span>Robux Live</span>
+        </a>
         <a href="./harubot-dashboard.html" class="nav-cta">
           <i class="fa-solid fa-gauge-high fa-ico"></i>
           <span data-i18n="navDash">Dashboard</span>
@@ -1212,9 +1534,10 @@
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
+      <a href="./shop.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span>Haru Store (27 gói)</span></a>
+      <a href="./robux.html" onclick="closeMobileMenu()"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span></a>
       <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
       <a href="./hablox/" onclick="closeMobileMenu()"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
-      <a href="#watcher" onclick="closeMobileMenu()"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
       <a href="#about" onclick="closeMobileMenu()"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
       <a href="#legal" onclick="closeMobileMenu()"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
     </div>
@@ -1239,13 +1562,17 @@
           <h1 data-i18n="heroTitle">Hệ sinh thái bot &amp; ứng dụng gọn gàng, chạy thật 24/7.</h1>
           <p class="lead" data-i18n="heroLead">Mọi sản phẩm do Haruki tự xây dựng và duy trì trực tiếp trên VibeHost &amp; Cloudflare Edge. Không quảng cáo, giao diện sạch và chỉnh cấu hình thẳng trên web.</p>
           <div class="actions">
-            <a href="./hablox/" class="btn btn-primary">
+            <a href="./shop.html" class="btn btn-primary">
+              <i class="fa-solid fa-bag-shopping fa-ico"></i>
+              <span data-i18n="heroBtnStore">Mở Haru Store</span>
+            </a>
+            <a href="./robux.html" class="btn btn-gold">
+              <i class="fa-solid fa-gem fa-ico"></i>
+              <span>Robux Live 24/7</span>
+            </a>
+            <a href="./hablox/" class="btn btn-secondary">
               <i class="fa-solid fa-cubes fa-ico"></i>
               <span data-i18n="heroBtnRublox">Tải Rublox v4.8.3</span>
-            </a>
-            <a href="#products" class="btn btn-secondary">
-              <i class="fa-solid fa-compass fa-ico"></i>
-              <span data-i18n="heroExplore">Khám phá sản phẩm</span>
             </a>
           </div>
           <div class="hero-quick-links">
@@ -1285,8 +1612,8 @@
 
             <!-- Col 3 (peak center) -->
             <div class="keydeck-col col-peak">
-              <a href="#products" class="keycap" style="--kc-rgb:167,139,250;" data-kc-name="Haru Ecosystem" data-kc-sub="5 sản phẩm vận hành 24/7" title="Haru Ecosystem">
-                <span class="keycap-face"><i class="fa-solid fa-layer-group"></i></span>
+              <a href="./shop.html" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Haru Store" data-kc-sub="27 gói Nitro, Netflix, Spotify · SePay 24/7" title="Haru Store">
+                <span class="keycap-face"><i class="fa-solid fa-bag-shopping"></i></span>
               </a>
               <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Executor-v4.8.3.zip" class="keycap" style="--kc-rgb:167,139,250;" data-kc-name="Rublox Executor" data-kc-sub="Script Manager · Lua Editor · Autoexec" title="Tải Rublox Executor">
                 <span class="keycap-face"><i class="fa-solid fa-code"></i></span>
@@ -1317,8 +1644,8 @@
               <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="keycap" style="--kc-rgb:88,101,242;" data-kc-name="Discord · haruki_kino" data-kc-sub="Liên hệ trực tiếp nhà phát triển" title="Discord Haruki">
                 <span class="keycap-face"><i class="fa-brands fa-discord"></i></span>
               </a>
-              <a href="#legal" class="keycap" style="--kc-rgb:226,232,240;" data-kc-name="Legal &amp; Verification" data-kc-sub="Điều khoản minh bạch &amp; xác minh Bot" title="Legal Center">
-                <span class="keycap-face"><i class="fa-solid fa-scale-balanced"></i></span>
+              <a href="./robux.html" class="keycap" style="--kc-rgb:245,196,81;" data-kc-name="Robux Live 24/7" data-kc-sub="Kho Robux trực tiếp · Rate USD &amp; VNĐ" title="Robux Live">
+                <span class="keycap-face"><img src="./robux-logo.png" alt="Robux Live" /></span>
               </a>
             </div>
           </div>
@@ -1338,7 +1665,29 @@
     <section class="matrix-strip-sec" aria-label="Quick category spotlight">
       <div class="container">
         <div class="matrix-grid">
-          <a href="./hablox/" class="fx-matrix-card matrix-tile" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+          <a href="./shop.html" class="fx-matrix-card matrix-tile" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">STORE</span>
+            <i class="fa-solid fa-bag-shopping matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Haru Store</div>
+              <div class="matrix-sub" data-i18n="mxStoreSub">27 gói · SePay QR 24/7</div>
+            </div>
+          </a>
+
+          <a href="./robux.html" class="fx-matrix-card matrix-tile" data-fx-rgb="245,196,81" data-fx-alt="253,230,138" style="--fx-rgb:245,196,81;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">ROBUX</span>
+            <i class="fa-solid fa-gem matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Robux Live</div>
+              <div class="matrix-sub" id="mx-robux-sub" data-i18n="mxRobuxSub">LIVE 24/7 · Stock &amp; Rate</div>
+            </div>
+          </a>
+
+          <a href="./hablox/" class="fx-matrix-card matrix-tile" data-fx-rgb="167,139,250" data-fx-alt="186,230,253" style="--fx-rgb:167,139,250;">
             <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
             <span class="matrix-wm" aria-hidden="true">RUBLOX</span>
             <i class="fa-solid fa-cubes matrix-icon" aria-hidden="true"></i>
@@ -1349,39 +1698,83 @@
             </div>
           </a>
 
-          <a href="#products" onclick="filterEcoCategory('bots')" class="fx-matrix-card matrix-tile" data-fx-rgb="245,158,11" data-fx-alt="251,191,36" style="--fx-rgb:245,158,11;">
+          <a href="#products" class="fx-matrix-card matrix-tile" data-fx-rgb="45,212,191" data-fx-alt="56,189,248" style="--fx-rgb:45,212,191;">
             <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">BOTS</span>
+            <span class="matrix-wm" aria-hidden="true">APPS</span>
             <i class="fa-brands fa-discord matrix-icon" aria-hidden="true"></i>
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
-              <div class="matrix-title" data-i18n="mxBotsTitle">Discord Bots</div>
-              <div class="matrix-sub" data-i18n="mxBotsSub">HaruBot &amp; HaruMod (2)</div>
-            </div>
-          </a>
-
-          <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="fx-matrix-card matrix-tile" data-fx-rgb="167,139,250" data-fx-alt="186,230,253" style="--fx-rgb:167,139,250;">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">HARUNE</span>
-            <i class="fa-solid fa-headphones matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title">Harune Hi-Fi</div>
-              <div class="matrix-sub"><span id="deck-harune-ver">v1.2.55</span> · <span data-i18n="mxHaruneSub">Web &amp; Desktop</span></div>
-            </div>
-          </a>
-
-          <a href="./haquiz/" class="fx-matrix-card matrix-tile" data-fx-rgb="45,212,191" data-fx-alt="56,189,248" style="--fx-rgb:45,212,191;">
-            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
-            <span class="matrix-wm" aria-hidden="true">HAQUIZ</span>
-            <i class="fa-solid fa-wand-magic-sparkles matrix-icon" aria-hidden="true"></i>
-            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
-            <div class="matrix-copy">
-              <div class="matrix-title">Haquiz AI</div>
-              <div class="matrix-sub" data-i18n="mxHaquizSub">v1.2.1 · Trợ lý AI Study</div>
+              <div class="matrix-title" data-i18n="mxEcoAppsTitle">Bots &amp; Ứng dụng</div>
+              <div class="matrix-sub">HaruBot · HaruMod · Harune · Haquiz</div>
             </div>
           </a>
         </div>
+      </div>
+    </section>
+
+
+    <!-- LIVE HARU STORE & ROBUX LIVE SHOWCASE -->
+    <section class="section" id="haru-store">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="storeHeading">Haru Store &amp; Robux Live 24/7</h2>
+            <p style="color:var(--text-2);font-size:0.9rem;margin-top:6px;" data-i18n="storeSub">Mua trực tiếp dịch vụ của HaruBot ngay trên web bằng SePay VietQR tự động, hoặc mở kho Robux Live theo dõi rate &amp; stock theo thời gian thực.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="./shop.html" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-bag-shopping fa-ico"></i>
+              <span data-i18n="btnAllStore">Xem đủ 27 sản phẩm</span>
+            </a>
+            <a href="./robux.html" class="btn btn-gold btn-sm">
+              <i class="fa-solid fa-gem fa-ico"></i>
+              <span>Robux Live</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Robux Live 24/7 Restored Spotlight Card -->
+        <div class="robux-banner spot-card">
+          <div class="robux-id">
+            <div class="robux-emblem"><img src="./robux-logo.png" alt="Robux Live" /></div>
+            <div>
+              <div class="robux-title-row">
+                <span class="robux-title">Robux Live Showroom</span>
+                <span class="robux-live-tag"><span class="dot-gold"></span>LIVE 24/7</span>
+              </div>
+              <div class="robux-sub" data-i18n="robuxCardDesc">Bảng kho tài khoản Robux cập nhật liên tục theo thời gian thực, hỗ trợ chuyển đổi USD / VNĐ và bộ ước tính giá VIA In-game / VIA Plus.</div>
+            </div>
+          </div>
+          <div class="robux-kpis">
+            <div><div class="rk-k" data-i18n="rkStock">Kho sẵn</div><div id="eco-rbx-stock" class="rk-v gold">Live</div></div>
+            <div><div class="rk-k" data-i18n="rkBest">Rate tốt nhất</div><div id="eco-rbx-best" class="rk-v">USD / VNĐ</div></div>
+            <div><div class="rk-k">VIA</div><div id="eco-rbx-via" class="rk-v">In-game · Plus</div></div>
+          </div>
+          <div>
+            <a href="./robux.html" class="btn btn-gold">
+              <i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i>
+              <span data-i18n="btnOpenRobux">Mở Kho Robux Live</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- HaruBot Shop Quick-Buy Catalog right on Ecosystem Home -->
+        <div class="store-bar">
+          <div id="homeStoreCats" class="store-cats" role="tablist" aria-label="Danh mục Haru Store"></div>
+        </div>
+        <div id="homeStoreGrid" class="store-grid"></div>
+
+        <div class="store-foot-bar">
+          <div class="store-lookup-inline">
+            <input id="homeLookupInput" class="recess-input mono" type="text" placeholder="Tra cứu nhanh mã đơn HARUxxxxxx..." maxlength="20" autocomplete="off" />
+            <button type="button" class="btn btn-secondary btn-sm" onclick="homeLookupOrder()"><i class="fa-solid fa-magnifying-glass fa-ico"></i><span data-i18n="btnTrack">Tra cứu</span></button>
+          </div>
+          <a href="./shop.html" class="btn btn-accent btn-sm">
+            <i class="fa-solid fa-store fa-ico"></i>
+            <span data-i18n="btnFullShop">Mở trang Haru Store đầy đủ (27 gói)</span>
+          </a>
+        </div>
+        <div id="homeLookupMsg" class="inline-lookup-msg" role="status"></div>
       </div>
     </section>
 
@@ -1715,10 +2108,11 @@
         <div>
           <div class="foot-title" data-i18n="footNav">Điều hướng</div>
           <div class="foot-links">
+            <a href="./shop.html">Haru Store (27 gói)</a>
+            <a href="./robux.html">Robux Live 24/7</a>
+            <a href="./hablox/">Rublox Windows</a>
             <a href="./harubot-dashboard.html">HaruBot Dashboard</a>
             <a href="./dashboard.html">HaruMod Dashboard</a>
-            <a href="./hablox/">Rublox Windows</a>
-            <a href="./haquiz/">Haquiz AI</a>
           </div>
         </div>
       </div>
@@ -1737,6 +2131,89 @@
     </div>
   </footer>
 
+
+  <!-- Embedded Live Haru Store SePay Checkout Modal -->
+  <div id="homeShopModal" class="shop-modal-bg" role="dialog" aria-modal="true" aria-labelledby="hsmTitle">
+    <div class="shop-modal">
+      <div class="sm-head">
+        <div class="sm-brand">
+          <img id="hsmLogo" src="./shop_logos/nitro.png" alt="" />
+          <div>
+            <div id="hsmTitle" style="font-size:0.96rem;font-weight:700;color:#fff;line-height:1.25;">Haru Store</div>
+            <div id="hsmSub" style="font-size:0.73rem;color:var(--muted);">SePay VietQR 24/7</div>
+          </div>
+        </div>
+        <button type="button" class="sm-close" aria-label="Đóng" onclick="closeHomeCheckout()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="sm-body">
+        <div id="hsmForm" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="sm-sum">
+            <div>
+              <div id="hsmEta" style="font-size:0.77rem;color:var(--text-2);"></div>
+              <div id="hsmDesc" style="font-size:0.75rem;color:var(--muted);margin-top:2px;"></div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span style="font-size:0.67rem;color:var(--muted);display:block;">Thanh toán</span>
+              <span id="hsmPrice" class="mono" style="font-size:1.18rem;font-weight:800;color:#fff;">0đ</span>
+            </div>
+          </div>
+          <div class="sm-field">
+            <label class="sm-lbl" for="hsmContact"><span>Discord Username hoặc User ID</span><span class="sm-req">Bắt buộc</span></label>
+            <input id="hsmContact" class="recess-input" type="text" placeholder="VD: haruki_kino hoặc 1028500296059596961" maxlength="80" />
+            <span class="sm-help">Shop sẽ gửi tài khoản hoặc liên hệ giao hàng trực tiếp qua Discord này.</span>
+          </div>
+          <div id="hsmDelWrap" class="sm-field" style="display:none;">
+            <label class="sm-lbl" for="hsmDelInput"><span id="hsmDelLbl">Thông tin nhận hàng</span><span class="sm-req">Bắt buộc</span></label>
+            <input id="hsmDelInput" class="recess-input" type="text" maxlength="220" />
+            <span id="hsmDelHelp" class="sm-help"></span>
+          </div>
+          <div id="hsmCallout" class="sm-callout" style="display:none;">
+            <i class="fa-solid fa-shield-halved" style="margin-top:2px;flex-shrink:0;"></i>
+            <span id="hsmCalloutTxt"></span>
+          </div>
+          <div class="sm-field">
+            <label class="sm-lbl" for="hsmNote"><span>Ghi chú thêm (không bắt buộc)</span></label>
+            <input id="hsmNote" class="recess-input" type="text" placeholder="VD: Cần hỗ trợ cài đặt..." maxlength="260" />
+          </div>
+          <div id="hsmErr" class="sm-err"></div>
+          <button id="hsmSubmitBtn" type="button" class="btn btn-accent" style="width:100%;" onclick="submitHomeOrder()">
+            <i class="fa-solid fa-qrcode fa-ico"></i><span>Tạo mã QR thanh toán SePay</span>
+          </button>
+        </div>
+
+        <div id="hsmQr" style="display:none;flex-direction:column;gap:12px;">
+          <div class="sm-qr-grid">
+            <div class="sm-qr-frame"><img id="hsmQrImg" src="" alt="SePay VietQR" /></div>
+            <div class="sm-bank">
+              <div class="sm-brow"><div><span class="sm-bk">Ngân hàng</span><span id="hsmBank" class="sm-bv">MBBank</span></div></div>
+              <div class="sm-brow"><div><span class="sm-bk">Số tài khoản</span><span id="hsmAcc" class="sm-bv">0347795704</span></div><button type="button" class="sm-copy" onclick="copyTextRaw(document.getElementById('hsmAcc').textContent)"><i class="fa-regular fa-copy"></i></button></div>
+              <div class="sm-brow"><div><span class="sm-bk">Chủ tài khoản</span><span id="hsmHolder" class="sm-bv">PHAM DANG KHOA</span></div></div>
+              <div class="sm-brow"><div><span class="sm-bk">Số tiền chính xác</span><span id="hsmAmt" class="sm-bv">0đ</span></div><button type="button" class="sm-copy" onclick="copyTextRaw(window._homeActiveOrder ? String(window._homeActiveOrder.amount_vnd) : '')"><i class="fa-regular fa-copy"></i></button></div>
+              <div class="sm-brow hi"><div><span class="sm-bk">Nội dung CK (BẮT BUỘC)</span><span id="hsmCode" class="sm-bv">HARU000000</span></div><button type="button" class="sm-copy" onclick="copyTextRaw(document.getElementById('hsmCode').textContent)"><i class="fa-regular fa-copy"></i></button></div>
+            </div>
+          </div>
+          <div class="sm-poll">
+            <span><i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i>Đang chờ SePay xác nhận tự động (mỗi 4.5s)...</span>
+            <button id="hsmCheckBtn" type="button" class="btn btn-secondary btn-sm" onclick="pollHomeOrderStatus(true)"><i class="fa-solid fa-rotate fa-ico"></i><span>Kiểm tra ngay</span></button>
+          </div>
+        </div>
+
+        <div id="hsmPaid" style="display:none;flex-direction:column;gap:12px;">
+          <div class="sm-paid">
+            <i class="fa-solid fa-circle-check" style="font-size:2.1rem;color:#4ade80;"></i>
+            <h3 style="font-size:1.06rem;font-weight:700;color:#fff;">Thanh toán thành công!</h3>
+            <p id="hsmPaidTxt" style="font-size:0.82rem;color:#cbd5e1;"></p>
+            <div id="hsmPaidChip" class="mono" style="font-size:0.83rem;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,0.35);border:1px solid rgba(34,197,94,0.45);color:#86efac;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;"><i class="fa-brands fa-discord fa-ico"></i><span>Nhắn @haruki_kino</span></a>
+            <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="flex:1;"><i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="copy-toast" class="toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check" style="color:#2dd4bf;"></i>
     <span id="copy-toast-text" data-i18n="toastCopied">Đã sao chép liên kết vào bộ nhớ tạm.</span>
@@ -1745,7 +2222,21 @@
   <script>
     const PORTAL_DICT = {
       vi: {
+        navStore: "Haru Store",
         navProducts: "Sản phẩm",
+        heroBtnStore: "Mở Haru Store",
+        mxStoreSub: "27 gói · SePay QR 24/7",
+        mxRobuxSub: "LIVE 24/7 · Stock & Rate",
+        mxEcoAppsTitle: "Bots & Ứng dụng",
+        storeHeading: "Haru Store & Robux Live 24/7",
+        storeSub: "Mua trực tiếp dịch vụ của HaruBot ngay trên web bằng SePay VietQR tự động, hoặc mở kho Robux Live theo dõi rate & stock theo thời gian thực.",
+        btnAllStore: "Xem đủ 27 sản phẩm",
+        robuxCardDesc: "Bảng kho tài khoản Robux cập nhật liên tục theo thời gian thực, hỗ trợ chuyển đổi USD / VNĐ và bộ ước tính giá VIA In-game / VIA Plus.",
+        rkStock: "Kho sẵn",
+        rkBest: "Rate tốt nhất",
+        btnOpenRobux: "Mở Kho Robux Live",
+        btnTrack: "Tra cứu",
+        btnFullShop: "Mở trang Haru Store đầy đủ (27 gói)",
         navWatcher: "Watcher",
         navAbout: "Tác giả",
         navLegal: "Pháp lý",
@@ -1814,7 +2305,21 @@
         toastCopied: "Đã sao chép liên kết vào bộ nhớ tạm."
       },
       en: {
+        navStore: "Haru Store",
         navProducts: "Products",
+        heroBtnStore: "Open Haru Store",
+        mxStoreSub: "27 plans · SePay QR 24/7",
+        mxRobuxSub: "LIVE 24/7 · Stock & Rates",
+        mxEcoAppsTitle: "Bots & Apps",
+        storeHeading: "Haru Store & Robux Live 24/7",
+        storeSub: "Buy HaruBot services directly on the web via automated SePay VietQR, or open Robux Live for real-time stock & USD/VNĐ rates.",
+        btnAllStore: "View all 27 plans",
+        robuxCardDesc: "Real-time Robux account showroom with instant USD / VNĐ switching plus VIA In-game & VIA Plus rate estimator.",
+        rkStock: "Ready Stock",
+        rkBest: "Best Rate",
+        btnOpenRobux: "Open Robux Live",
+        btnTrack: "Check",
+        btnFullShop: "Open full Haru Store (27 plans)",
         navWatcher: "Watcher",
         navAbout: "Author",
         navLegal: "Legal",
@@ -1902,6 +2407,7 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
       if (lastLanyard) renderPresence(lastLanyard);
+      if (typeof renderHomeStoreCats === "function") { renderHomeStoreCats(); renderHomeStoreGrid(); }
       requestAnimationFrame(() => {
         positionPillSlider("topNavDock", "navPillSlider", "a.nav-active");
         positionPillSlider("ecoFilterBar", "filterPillSlider", "button.filter.active");
@@ -1955,7 +2461,7 @@
     function initTopNavDock() {
       const dock = document.getElementById("topNavDock");
       if (!dock) return;
-      const sectionIds = ["products", "rublox", "watcher", "about", "legal"];
+      const sectionIds = ["haru-store", "products", "rublox", "about", "legal"];
 
       dock.querySelectorAll("a[data-nav-sec]").forEach((a) => {
         a.addEventListener("click", (e) => {
@@ -1994,7 +2500,7 @@
           return;
         }
         const probeY = window.scrollY + 170;
-        let current = "products";
+        let current = "haru-store";
         for (const id of sectionIds) {
           const el = document.getElementById(id);
           if (!el || el.classList.contains("hidden")) continue;
@@ -2297,6 +2803,7 @@
       setPortalLang(saved);
       initTopNavDock();
       initInteractivePortalFx();
+      initHomeStoreAndRobuxLive();
 
       fetch("https://sepay-webhook-p0o1.onrender.com/api/harubot/dashboard/health", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
@@ -2344,6 +2851,344 @@
         if (btn) btn.classList.add("show");
       });
     });
+
+    /* ==================== EMBEDDED HARU STORE & ROBUX LIVE ==================== */
+    const HOME_SHOP_CATALOG = [{"id": 36, "category": "Discord Nitro", "name": "Discord Nitro Trial 3 Tháng [Log In]", "price": 67000, "description": "Dành cho tài khoản chưa từng dùng Nitro và tạo trên 1 tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 32, "category": "Discord Nitro", "name": "Discord Nitro 1 Tháng [Log In]", "price": 90000, "description": "Nitro Boost 1 Tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 35, "category": "Discord Nitro", "name": "Discord Nitro Gia Hạn 2 Tháng [Log In]", "price": 100000, "description": "Dành cho khách đã từng mua Nitro 2 tháng tại shop muốn gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 33, "category": "Discord Nitro", "name": "Discord Nitro 2 Tháng [Log In]", "price": 110000, "description": "Nitro Boost 2 Tháng — tặng kèm tài khoản & mật khẩu mail gia hạn để lần sau gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 34, "category": "Discord Nitro", "name": "Discord Nitro 1 Năm [Log In]", "price": 800000, "description": "Nitro Boost 1 Năm siêu tiết kiệm. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 14, "category": "Boost Server", "name": "2 Boost [Level 1] - 1 Tháng", "price": 50000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 15, "category": "Boost Server", "name": "14 Boost [Level 3] - 1 Tháng", "price": 250000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 6, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 1 Tháng", "price": 40000, "description": "Tài khoản Spotify Premium Family cấp sẵn 1 tháng. Nghe nhạc lossless 320kbps không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 7, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 3 Tháng", "price": 110000, "description": "Tài khoản Spotify Premium Family cấp sẵn 3 tháng. Nghe nhạc chất lượng cao không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 8, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 6 Tháng", "price": 200000, "description": "Tài khoản Spotify Premium Family cấp sẵn 6 tháng. Nghe nhạc bản quyền, tải offline 320kbps, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 9, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 12 Tháng", "price": 380000, "description": "Tài khoản Spotify Premium Family cấp sẵn 12 tháng siêu tiết kiệm. Nghe nhạc mượt mà trọn năm, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 10, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] Vĩnh Viễn", "price": 750000, "description": "Tài khoản Spotify Premium Family cấp sẵn gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Nghe nhạc không quảng cáo trọn đời, bảo hành uy tín. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 11, "category": "Spotify", "name": "Spotify Family [Chính Chủ] Vĩnh Viễn", "price": 1000000, "description": "Nâng cấp Spotify Premium Family trực tiếp trên tài khoản chính chủ gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Giữ nguyên playlist cá nhân, bảo hành uy tín trọn đời.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Nâng cấp trực tiếp trên Gmail / tài khoản Spotify chính chủ của bạn — giữ nguyên playlist cá nhân.", "Kiểm tra hộp thư Gmail (gồm cả mục Spam/Quảng cáo) để xác nhận lời mời Family từ shop.", "Với gói Vĩnh Viễn, phí gia hạn hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Không tự ý rời khỏi nhóm Family sau khi đã được kích hoạt.", "Bảo hành trọn thời hạn sử dụng tại Haru Store."]}, {"id": 12, "category": "Netflix", "name": "Netflix Premium 4K UHD 1 Tháng", "price": 135000, "description": "Profile riêng tư, xem phim độ phân giải 4K Ultra HD + HDR, âm thanh Dolby Atmos.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 13, "category": "Netflix", "name": "Netflix Premium 4K UHD 3 Tháng", "price": 350000, "description": "Gói xem phim 3 tháng chuẩn rạp phim tại gia, hỗ trợ phụ đề tiếng Việt chuẩn.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 5, "category": "YouTube Premium", "name": "YouTube Premium 1 Tháng [Dạng Family]", "price": 45000, "description": "Chỉ cần gửi gmail sau khi mua (đảm bảo rằng mail của bạn chưa từng tham gia nhóm gia đình trước đó trừ trường hợp tham gia nhóm gia đình của sốp).", "in_stock": true, "profile_key": "youtube", "logo": "./shop_logos/youtube.png", "rgb": "239,68,68", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Chỉ cần gửi Gmail sau khi mua (đảm bảo Gmail chưa từng tham gia nhóm gia đình khác trước đó, trừ nhóm gia đình của shop).", "Kiểm tra hộp thư Gmail để mở và chấp nhận lời mời tham gia nhóm YouTube Family từ shop.", "Không tự ý rời nhóm gia đình hoặc đổi vùng quốc gia tài khoản Google.", "Không hỗ trợ khách hàng ở nước ngoài. Bảo hành trong suốt thời hạn gói.", "Nếu gặp lỗi không nhận được lời mời, hãy nhắn trực tiếp cho Owner ngay để được hỗ trợ."]}, {"id": 18, "category": "Canva Education", "name": "Canva Education 1 Tháng", "price": 30000, "description": "Tài khoản Canva Education 1 tháng. Mở khóa kho template Pro, xóa nền AI, font & ảnh bản quyền không watermark, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 19, "category": "Canva Education", "name": "Canva Education 3 Tháng", "price": 90000, "description": "Tài khoản Canva Education 3 tháng. Full tính năng thiết kế Pro/Edu trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 20, "category": "Canva Education", "name": "Canva Education 6 Tháng", "price": 180000, "description": "Tài khoản Canva Education 6 tháng. Kho tài nguyên thiết kế khổng lồ, xuất ảnh/video chất lượng cao, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 21, "category": "Canva Education", "name": "Canva Education 12 Tháng", "price": 360000, "description": "Tài khoản Canva Education 12 tháng siêu tiết kiệm. Dùng mượt cả năm trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 22, "category": "Canva Education", "name": "Canva Education Vĩnh Viễn", "price": 500000, "description": "Tài khoản Canva Education gói Vĩnh viễn (phí duy trì hằng năm: 150k/tài khoản). Full tính năng Pro/Edu trọn đời, bảo hành uy tín.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 16, "category": "CapCut Pro", "name": "CapCut Pro 1 Tháng", "price": 60000, "description": "Mở khóa toàn bộ hiệu ứng VIP, xóa phông nền AI, xuất video 4K 60FPS không watermark.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 17, "category": "CapCut Pro", "name": "CapCut Pro 6 Tháng", "price": 350000, "description": "Gói 6 tháng siêu tiết kiệm, xuất video 4K 60fps đỉnh cao.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 23, "category": "Locket Gold", "name": "CDK Locket Gold 1 Năm [BHF]", "price": 30000, "description": "Mã CDK kích hoạt Locket Gold 1 Năm cho iPhone (BHF — Bảo hành full 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 24, "category": "Locket Gold", "name": "CDK Locket Gold Vĩnh Viễn [BH 1 Năm]", "price": 50000, "description": "Mã CDK kích hoạt Locket Gold Vĩnh Viễn cho iPhone (Bảo hành 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 25, "category": "Tinder", "name": "Tinder Gold 6 Tháng [Cấp Sẵn]", "price": 350000, "description": "Tài khoản Tinder Gold cấp sẵn 6 tháng. Xem ai thích bạn, Passport toàn cầu, lượt thích không giới hạn & 5 Super Likes/tuần, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}, {"id": 26, "category": "Tinder", "name": "Tinder Platinum 6 Tháng [Cấp Sẵn]", "price": 700000, "description": "Tài khoản Tinder Platinum cấp sẵn 6 tháng. Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}];
+    const HOME_FEATURED_IDS = [32, 33, 14, 15, 12, 6, 5, 18];
+    const HOME_RENDER_SHOP = "https://sepay-webhook-p0o1.onrender.com/api/harubot/shop";
+    const HOME_RENDER_ROBUX = "https://sepay-webhook-p0o1.onrender.com/api/harubot/robux";
+    let homeShopItems = HOME_SHOP_CATALOG.slice();
+    let homeShopCat = "FEATURED";
+    let homeShopBases = [HOME_RENDER_SHOP];
+    let homeSelectedItem = null;
+    window._homeActiveOrder = null;
+    let homePollTimer = null;
+
+    function fmtVndHome(n) { return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
+    function escHome(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function copyTextRaw(txt) {
+      if (!txt || !navigator.clipboard) return;
+      navigator.clipboard.writeText(String(txt).trim()).then(() => {
+        const toast = document.getElementById("copy-toast");
+        const tEl = document.getElementById("copy-toast-text");
+        if (tEl) tEl.textContent = (currentLang === "en" ? "Copied: " : "Đã sao chép: ") + txt;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      });
+    }
+
+    function renderHomeStoreCats() {
+      const bar = document.getElementById("homeStoreCats");
+      if (!bar) return;
+      const logoByCat = new Map();
+      homeShopItems.forEach(it => { if (!logoByCat.has(it.category)) logoByCat.set(it.category, it.logo); });
+      const cats = Array.from(logoByCat.keys());
+      let html = `<button type="button" class="store-cat-btn ${homeShopCat === "FEATURED" ? "active" : ""}" onclick="selectHomeStoreCat('FEATURED')"><i class="fa-solid fa-fire fa-ico"></i><span>${currentLang === "en" ? "Featured" : "Nổi bật"}</span></button>`;
+      cats.forEach(c => {
+        html += `<button type="button" class="store-cat-btn ${homeShopCat === c ? "active" : ""}" onclick="selectHomeStoreCat('${escHome(c)}')"><img src="${escHome(logoByCat.get(c))}" alt="" /><span>${escHome(c)}</span></button>`;
+      });
+      bar.innerHTML = html;
+    }
+
+    function selectHomeStoreCat(cat) {
+      homeShopCat = cat;
+      renderHomeStoreCats();
+      renderHomeStoreGrid();
+    }
+
+    function renderHomeStoreGrid() {
+      const grid = document.getElementById("homeStoreGrid");
+      if (!grid) return;
+      let list;
+      if (homeShopCat === "FEATURED") {
+        list = HOME_FEATURED_IDS.map(id => homeShopItems.find(x => x.id === id)).filter(Boolean);
+        if (list.length < 8) list = homeShopItems.slice(0, 8);
+      } else {
+        list = homeShopItems.filter(x => x.category === homeShopCat);
+      }
+      const buyLabel = currentLang === "en" ? "Buy Now" : "Mua ngay";
+      grid.innerHTML = list.map(it => `
+        <article class="shop-card spot-card" style="--spot-rgb:${it.rgb};">
+          <div>
+            <div class="sc-top">
+              <div class="sc-brand">
+                <div class="sc-logo"><img src="${escHome(it.logo)}" alt="${escHome(it.category)}" loading="lazy" /></div>
+                <span class="sc-cat">${escHome(it.category)}</span>
+              </div>
+            </div>
+            <div class="sc-name">${escHome(it.name)}</div>
+            <div class="sc-meta">
+              <span><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);margin-right:4px;"></i>${escHome(it.eta_pill)}</span>
+            </div>
+          </div>
+          <div class="sc-foot">
+            <span class="sc-price">${fmtVndHome(it.price)}</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openHomeCheckout(${it.id})">
+              <i class="fa-solid fa-bag-shopping fa-ico"></i><span>${buyLabel}</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function homeShopFetch(path, opts = {}, timeoutMs = 6500) {
+      let lastErr = null;
+      for (const base of homeShopBases) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+          const r = await fetch(base + path, { ...opts, signal: ctrl.signal });
+          clearTimeout(tm);
+          const data = await r.json().catch(() => null);
+          if (r.ok && data) return { ok: true, data };
+          if ([400, 404, 429].includes(r.status) && data && data.error) return { ok: false, data };
+          lastErr = (data && data.error) || ("HTTP " + r.status);
+        } catch (e) { lastErr = e && e.message ? e.message : "Network error"; }
+      }
+      return { ok: false, data: { ok: false, error: lastErr || "Không kết nối được máy chủ thanh toán." } };
+    }
+
+    function openHomeCheckout(itemId) {
+      const it = homeShopItems.find(x => x.id === Number(itemId));
+      if (!it) return;
+      if (homePollTimer) { clearInterval(homePollTimer); homePollTimer = null; }
+      homeSelectedItem = it;
+      window._homeActiveOrder = null;
+      document.getElementById("hsmLogo").src = it.logo;
+      document.getElementById("hsmTitle").textContent = it.name;
+      document.getElementById("hsmSub").textContent = it.category;
+      document.getElementById("hsmEta").textContent = `${it.eta_pill} · ${it.warranty_pill}`;
+      document.getElementById("hsmDesc").textContent = it.description;
+      document.getElementById("hsmPrice").textContent = fmtVndHome(it.price);
+      document.getElementById("hsmContact").value = localStorage.getItem("haru_store_contact") || "";
+      document.getElementById("hsmDelInput").value = "";
+      document.getElementById("hsmNote").value = "";
+      document.getElementById("hsmErr").classList.remove("show");
+
+      const delWrap = document.getElementById("hsmDelWrap");
+      const delLbl = document.getElementById("hsmDelLbl");
+      const delInp = document.getElementById("hsmDelInput");
+      const delHelp = document.getElementById("hsmDelHelp");
+      const callout = document.getElementById("hsmCallout");
+      const callTxt = document.getElementById("hsmCalloutTxt");
+      delWrap.style.display = "none";
+      callout.style.display = "none";
+      delInp.type = "text";
+
+      if (it.input_mode === "gmail_invite") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = "Gmail nhận lời mời Family";
+        delInp.type = "email";
+        delInp.placeholder = "example@gmail.com";
+        delHelp.textContent = "Đảm bảo Gmail chưa tham gia nhóm gia đình khác gần đây.";
+      } else if (it.input_mode === "server_link") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = "Link mời Discord Server cần Boost";
+        delInp.placeholder = "https://discord.gg/...";
+        delHelp.textContent = "Dùng link mời không hết hạn để tài khoản Boost vào nâng cấp.";
+      } else if (it.input_mode === "discord_login_2fa") {
+        callout.style.display = "flex";
+        callTxt.textContent = "Bạn KHÔNG cần nhập mật khẩu trên web. Sau khi quét QR thành công, @haruki_kino sẽ nhắn riêng qua Discord để kích hoạt Nitro an toàn.";
+      } else {
+        callout.style.display = "flex";
+        callTxt.textContent = "Gói tài khoản/CDK cấp sẵn — sau khi SePay xác nhận thanh toán, shop giao trực tiếp qua Discord bạn nhập.";
+      }
+
+      document.getElementById("hsmForm").style.display = "flex";
+      document.getElementById("hsmQr").style.display = "none";
+      document.getElementById("hsmPaid").style.display = "none";
+      document.getElementById("homeShopModal").classList.add("open");
+      setTimeout(() => document.getElementById("hsmContact").focus(), 80);
+    }
+
+    function closeHomeCheckout() {
+      if (homePollTimer) { clearInterval(homePollTimer); homePollTimer = null; }
+      document.getElementById("homeShopModal").classList.remove("open");
+    }
+
+    async function submitHomeOrder() {
+      const it = homeSelectedItem;
+      if (!it) return;
+      const errEl = document.getElementById("hsmErr");
+      errEl.classList.remove("show");
+      const contact = document.getElementById("hsmContact").value.trim();
+      const deliveryInput = document.getElementById("hsmDelInput").value.trim();
+      const note = document.getElementById("hsmNote").value.trim();
+      if (contact.length < 2) {
+        errEl.textContent = "Vui lòng nhập Discord Username hoặc User ID của bạn.";
+        errEl.classList.add("show");
+        return;
+      }
+      if (it.input_mode === "gmail_invite" && !deliveryInput.includes("@")) {
+        errEl.textContent = "Vui lòng nhập đúng Gmail nhận lời mời Family.";
+        errEl.classList.add("show");
+        return;
+      }
+      if (it.input_mode === "server_link" && deliveryInput.length < 6) {
+        errEl.textContent = "Vui lòng dán link mời Discord Server cần Boost.";
+        errEl.classList.add("show");
+        return;
+      }
+      localStorage.setItem("haru_store_contact", contact);
+      const btn = document.getElementById("hsmSubmitBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin fa-ico"></i><span>Đang tạo mã QR SePay...</span>';
+      const res = await homeShopFetch("/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ item_id: it.id, contact, delivery_input: deliveryInput, note })
+      }, 9000);
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-qrcode fa-ico"></i><span>Tạo mã QR thanh toán SePay</span>';
+      if (!res.ok || !res.data || !res.data.ok) {
+        errEl.textContent = (res.data && res.data.error) || "Không thể tạo đơn lúc này, vui lòng thử lại.";
+        errEl.classList.add("show");
+        return;
+      }
+      try {
+        const key = "haru_store_recent_orders_v1";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]").filter(x => x.order_code !== res.data.order_code);
+        prev.unshift({ order_code: res.data.order_code, item_name: res.data.item_name, amount_vnd: res.data.amount_vnd, status: "PENDING" });
+        localStorage.setItem(key, JSON.stringify(prev.slice(0, 4)));
+      } catch (_) {}
+      showHomeQr(res.data);
+    }
+
+    function showHomeQr(o) {
+      window._homeActiveOrder = o;
+      document.getElementById("hsmTitle").textContent = o.item_name || "Haru Store";
+      document.getElementById("hsmSub").textContent = `${o.category || "Haru Store"} · #${o.order_code}`;
+      document.getElementById("hsmQrImg").src = o.vietqr_url || "";
+      document.getElementById("hsmBank").textContent = o.bank_id || "MBBank";
+      document.getElementById("hsmAcc").textContent = o.account_no || "0347795704";
+      document.getElementById("hsmHolder").textContent = o.account_name || "PHAM DANG KHOA";
+      document.getElementById("hsmAmt").textContent = fmtVndHome(o.amount_vnd);
+      document.getElementById("hsmCode").textContent = o.order_code;
+      document.getElementById("hsmForm").style.display = "none";
+      document.getElementById("hsmQr").style.display = "flex";
+      document.getElementById("hsmPaid").style.display = "none";
+      if (homePollTimer) clearInterval(homePollTimer);
+      homePollTimer = setInterval(() => pollHomeOrderStatus(false), 4500);
+    }
+
+    async function pollHomeOrderStatus(manual = false) {
+      const o = window._homeActiveOrder;
+      if (!o || !o.order_code) return;
+      const res = await homeShopFetch("/order/" + encodeURIComponent(o.order_code), { cache: "no-store" }, 6000);
+      if (res.ok && res.data && res.data.ok && String(res.data.status || "").toUpperCase() === "PAID") {
+        if (homePollTimer) { clearInterval(homePollTimer); homePollTimer = null; }
+        document.getElementById("hsmQr").style.display = "none";
+        document.getElementById("hsmPaid").style.display = "flex";
+        document.getElementById("hsmPaidTxt").textContent = `SePay đã xác nhận thanh toán cho "${res.data.item_name || o.item_name}". Owner Haruki đã nhận thông báo để bàn giao đơn cho bạn.`;
+        document.getElementById("hsmPaidChip").textContent = `#${o.order_code} · ${fmtVndHome(res.data.amount_vnd || o.amount_vnd)}`;
+      } else if (manual) {
+        const toast = document.getElementById("copy-toast");
+        const tEl = document.getElementById("copy-toast-text");
+        if (tEl) tEl.textContent = "Chưa thấy giao dịch mới — hệ thống vẫn đang tự đối soát.";
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+    }
+
+    async function homeLookupOrder() {
+      const inp = document.getElementById("homeLookupInput");
+      const msg = document.getElementById("homeLookupMsg");
+      const code = String(inp.value || "").trim().toUpperCase();
+      if (!/^HARU[A-Z0-9]{3,14}$/.test(code)) {
+        msg.className = "inline-lookup-msg show err";
+        msg.textContent = "Mã đơn không đúng định dạng (VD: HARU1A2B3C).";
+        return;
+      }
+      msg.className = "inline-lookup-msg show";
+      msg.innerHTML = '<i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i>Đang tra cứu đơn ' + escHome(code) + '...';
+      const res = await homeShopFetch("/order/" + encodeURIComponent(code), { cache: "no-store" }, 6500);
+      if (!res.ok || !res.data || !res.data.ok) {
+        msg.className = "inline-lookup-msg show err";
+        msg.textContent = (res.data && res.data.error) || "Không tìm thấy đơn hàng với mã này.";
+        return;
+      }
+      const o = res.data;
+      const paid = String(o.status || "").toUpperCase() === "PAID";
+      msg.className = "inline-lookup-msg show " + (paid ? "paid" : "pending");
+      msg.innerHTML = `<strong>#${escHome(o.order_code)}</strong> · ${escHome(o.item_name)} (${fmtVndHome(o.amount_vnd)}) — ${paid ? "Đã thanh toán SePay thành công!" : "Đang chờ thanh toán VietQR."}`;
+    }
+
+    async function initHomeStoreAndRobuxLive() {
+      renderHomeStoreCats();
+      renderHomeStoreGrid();
+      const modalEl = document.getElementById("homeShopModal");
+      if (modalEl) modalEl.addEventListener("click", e => { if (e.target.id === "homeShopModal") closeHomeCheckout(); });
+      const lkInp = document.getElementById("homeLookupInput");
+      if (lkInp) lkInp.addEventListener("keydown", e => { if (e.key === "Enter") homeLookupOrder(); });
+
+      let robuxApi = HOME_RENDER_ROBUX;
+      try {
+        const cfg = await fetch("./robux-api.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+        if (cfg && typeof cfg.origin === "string" && cfg.origin.startsWith("https://")) {
+          const orig = cfg.origin.replace(/\/+$/, "");
+          homeShopBases = [orig + "/api/harubot/shop", HOME_RENDER_SHOP];
+        }
+        if (cfg && typeof cfg.api_base === "string" && cfg.api_base.startsWith("https://")) {
+          robuxApi = cfg.api_base.replace(/\/+$/, "");
+        }
+      } catch (_) {}
+
+      // Hydrate live Robux stock metrics onto index.html
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 5000);
+        const r = await fetch(robuxApi + "/stock", { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) {
+          const j = await r.json();
+          const packs = Array.isArray(j.packs) ? j.packs : (Array.isArray(j.accounts) ? j.accounts : []);
+          const total = Number(j.total_accounts || j.total || packs.reduce((s, a) => s + Number(a.qty || 1), 0));
+          if (total > 0) {
+            const elStock = document.getElementById("eco-rbx-stock");
+            if (elStock) elStock.textContent = total + " acc";
+            const mxSub = document.getElementById("mx-robux-sub");
+            if (mxSub) mxSub.textContent = total + " acc sẵn · Rate Live";
+          }
+          if (packs.length) {
+            const ratesUsd = packs.map(a => Number(a.sell_rate_usd || 0)).filter(x => x > 0);
+            const ratesVnd = packs.map(a => Number(a.sell_rate_vnd || 0)).filter(x => x > 0);
+            const elBest = document.getElementById("eco-rbx-best");
+            if (elBest && ratesUsd.length) {
+              const bestUsd = Math.min(...ratesUsd);
+              const bestVnd = ratesVnd.length ? Math.min(...ratesVnd) : 0;
+              elBest.textContent = currentLang === "en" ? ("$" + bestUsd.toFixed(2) + "/1K") : (bestVnd ? ("Rate " + bestVnd + "đ") : ("$" + bestUsd.toFixed(2) + "/1K"));
+            }
+          }
+          if (Array.isArray(j.services) && j.services.length) {
+            const ig = j.services.find(s => s.id === "ingame");
+            const pl = j.services.find(s => s.id === "plus");
+            const elVia = document.getElementById("eco-rbx-via");
+            if (elVia && ig && pl) {
+              elVia.textContent = currentLang === "en"
+                ? ("$" + Number(ig.sell_rate_usd).toFixed(2) + " · $" + Number(pl.sell_rate_usd).toFixed(2))
+                : (ig.sell_rate_vnd + "đ · " + pl.sell_rate_vnd + "đ");
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Hydrate live Haru Store catalog in background
+      const liveCat = await homeShopFetch("/catalog", { cache: "no-store" }, 5000);
+      if (liveCat.ok && liveCat.data && Array.isArray(liveCat.data.items) && liveCat.data.items.length) {
+        const localMap = new Map(HOME_SHOP_CATALOG.map(x => [x.id, x]));
+        const CAT_ORDER_HOME = ["Discord Nitro","Boost Server","Spotify","Netflix","YouTube Premium","Canva Education","CapCut Pro","Locket Gold","Tinder"];
+        homeShopItems = liveCat.data.items.map(it => {
+          const fb = localMap.get(Number(it.id)) || {};
+          return { ...fb, ...it, id: Number(it.id), price: Number(it.price || fb.price || 0), logo: fb.logo || "./shop_logos/nitro.png", rgb: fb.rgb || "56,189,248" };
+        }).sort((a, b) => {
+          const ai = CAT_ORDER_HOME.indexOf(a.category); const bi = CAT_ORDER_HOME.indexOf(b.category);
+          return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.price - b.price;
+        });
+        renderHomeStoreCats();
+        renderHomeStoreGrid();
+      }
+    }
+
   </script>
   <script src="./pwa-app.js?v=6" defer></script>
 </body>

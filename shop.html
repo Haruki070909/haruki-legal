@@ -1,0 +1,2104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Haru Store — Cửa Hàng Dịch Vụ Chính Thức HaruBot</title>
+  <meta name="description" content="Mua trực tiếp Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube Premium, Canva Edu, CapCut Pro, Locket Gold &amp; Tinder thanh toán SePay VietQR tự động 24/7." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="./icons/haru-app-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0c0d12;
+      --surface-2: #12141c;
+      --surface-3: #181b26;
+      --recess: #090a0f;
+      --line: rgba(255, 255, 255, 0.075);
+      --line-hi: rgba(255, 255, 255, 0.15);
+      --text: #fafafa;
+      --text-2: #a4abbb;
+      --muted: #6f778a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.13);
+      --violet: #a78bfa;
+      --aqua: #2dd4bf;
+      --emerald: #22c55e;
+      --gold: #f5c451;
+      --danger: #f87171;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #232736 transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    ::selection { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .fa-ico { font-size: 0.88em; flex-shrink: 0; line-height: 1; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 26px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2306070a%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, select, [role="button"], label[for] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      input[type="text"], input[type="search"], input[type="email"], input[type="url"], textarea { cursor: text; }
+    }
+
+    /* ==================== TOPBAR ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 60px;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      justify-self: start;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line-hi);
+      object-fit: cover;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #7dd3fc;
+    }
+    .nav {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .nav-pill-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px -2px rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  width 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  height 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 140ms ease;
+    }
+    .nav a {
+      position: relative;
+      z-index: 1;
+      font-size: 0.82rem;
+      color: var(--text-2);
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 0.16s ease, background-color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .nav.has-slider a.nav-active,
+    .nav.has-slider a.nav-active:hover { background: transparent; color: #09090b; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .lang {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .robux-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.10);
+      border: 1px solid rgba(245, 196, 81, 0.34);
+      color: #fde68a;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+    }
+    .robux-pill-btn:hover {
+      background: rgba(245, 196, 81, 0.18);
+      border-color: rgba(245, 196, 81, 0.60);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+    .dot-gold {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(245, 196, 81, 0.85);
+      flex-shrink: 0;
+    }
+    .menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--line-hi);
+      background: var(--surface);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      z-index: 59;
+      background: rgba(6, 7, 10, 0.98);
+      border-bottom: 1px solid var(--line-hi);
+      padding: 16px 22px 22px;
+      backdrop-filter: blur(18px);
+    }
+    .mobile-drawer.open { display: block; }
+    .drawer-links { display: flex; flex-direction: column; gap: 4px; }
+    .drawer-links a {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .drawer-links a:hover { background: var(--surface-2); color: #fff; }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      --bx: 50%;
+      --by: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      isolation: isolate;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease, color 0.15s ease;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(110px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.24), transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 0;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+    .btn:disabled { opacity: 0.55; pointer-events: none; }
+    .btn > * { position: relative; z-index: 1; }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
+      color: #09090b;
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 22px -10px rgba(255, 255, 255, 0.42);
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-accent {
+      background: linear-gradient(180deg, #5ccbfd 0%, #38bdf8 100%);
+      color: #041320;
+      border-color: rgba(125, 211, 252, 0.48);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px -10px rgba(56, 189, 248, 0.58);
+    }
+    .btn-accent:hover { background: linear-gradient(180deg, #7ad5fe 0%, #38bdf8 100%); }
+    .btn-secondary {
+      background: linear-gradient(180deg, #1b1e2a 0%, #12141d 100%);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f4f4f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.26); color: #ffffff; }
+    .btn-gold {
+      background: rgba(245, 196, 81, 0.12);
+      border-color: rgba(245, 196, 81, 0.36);
+      color: #fde68a;
+    }
+    .btn-gold:hover { background: rgba(245, 196, 81, 0.20); border-color: rgba(245, 196, 81, 0.62); color: #ffffff; }
+    .btn-sm { height: 35px; padding: 0 13px; font-size: 0.79rem; border-radius: 9px; }
+
+    /* ==================== STORE HERO & LOOKUP ==================== */
+    .store-hero {
+      position: relative;
+      padding: 48px 0 34px;
+      background:
+        radial-gradient(ellipse 48% 72% at 80% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 60% at 12% 20%, rgba(167, 139, 250, 0.10) 0%, transparent 62%);
+    }
+    .store-hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .status-strip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-2);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.26);
+      color: #5eead4;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
+    }
+    .store-hero h1 {
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+    .store-lead {
+      font-size: 0.94rem;
+      color: var(--text-2);
+      max-width: 58ch;
+      line-height: 1.62;
+    }
+
+    /* Inline Order Lookup Box */
+    .lookup-panel {
+      background: var(--surface);
+      border: 1px solid var(--line-hi);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -18px rgba(0, 0, 0, 0.75);
+    }
+    .lookup-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .lookup-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .lookup-hint { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); }
+    .lookup-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .recess-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-hi);
+      background: var(--recess);
+      color: #ffffff;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .recess-input::placeholder { color: #636b7e; }
+    .recess-input:focus {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+    .recent-orders {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .recent-chip:hover { border-color: rgba(56, 189, 248, 0.45); color: #ffffff; }
+    .lookup-result {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      background: var(--recess);
+      border: 1px solid var(--line);
+      display: none;
+    }
+    .lookup-result.show { display: block; }
+    .lookup-result.paid { border-color: rgba(34, 197, 94, 0.42); background: rgba(34, 197, 94, 0.08); color: #bbf7d0; }
+    .lookup-result.pending { border-color: rgba(245, 196, 81, 0.36); background: rgba(245, 196, 81, 0.08); color: #fde68a; }
+    .lookup-result.err { border-color: rgba(248, 113, 113, 0.38); background: rgba(248, 113, 113, 0.08); color: #fecaca; }
+
+    /* ==================== 4-CARD PIXEL MATRIX CATEGORY STRIP ==================== */
+    .matrix-strip-sec { padding: 6px 0 42px; border-bottom: 1px solid var(--line); }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fx-matrix-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      --fx-rgb: 56, 189, 248;
+      isolation: isolate;
+      border-radius: 16px;
+      background: #0e1017;
+      border: 1px solid var(--line);
+      contain: layout style;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .fx-matrix-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.96), rgba(var(--fx-rgb), 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.2s ease;
+    }
+    .fx-matrix-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.16), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.22s ease;
+    }
+    .fx-matrix-card:hover::before,
+    .fx-matrix-card:hover::after,
+    .fx-matrix-card.is-fx-active::before,
+    .fx-matrix-card.is-fx-active::after { opacity: 1; }
+    .fx-matrix-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--fx-rgb), 0.54);
+      box-shadow: 0 18px 36px -18px rgba(var(--fx-rgb), 0.42);
+    }
+    .fx-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .matrix-tile { display: flex; flex-direction: column; justify-content: flex-end; min-height: 122px; padding: 16px 18px; }
+    .matrix-wm {
+      position: absolute; left: 14px; bottom: 6px; font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em;
+      line-height: 0.9; color: rgba(255, 255, 255, 0.028); pointer-events: none; user-select: none; z-index: 0; white-space: nowrap;
+      transition: color 0.22s ease, transform 0.24s ease;
+    }
+    .fx-matrix-card:hover .matrix-wm { color: rgba(var(--fx-rgb), 0.11); transform: translateX(4px); }
+    .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.82rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
+    .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
+    .matrix-icon {
+      position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(8deg);
+      font-size: 2.55rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none;
+      transition: color 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+    }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-52%) rotate(0deg) scale(1.06); filter: drop-shadow(0 0 14px rgba(var(--fx-rgb), 0.52)); }
+    .matrix-copy { position: relative; z-index: 3; max-width: 76%; }
+    .matrix-title { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; line-height: 1.25; }
+    .matrix-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
+
+    /* ==================== CATALOG CONTROLS & GRID ==================== */
+    .catalog-sec { padding: 44px 0 72px; scroll-margin-top: 68px; }
+    .catalog-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+      max-width: 460px;
+    }
+    .search-box i {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.82rem;
+      pointer-events: none;
+    }
+    .search-box input {
+      padding-left: 36px;
+      padding-right: 64px;
+    }
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 2px 6px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .count-label { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .sort-select {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-hi);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.81rem;
+      outline: none;
+    }
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-pill:hover { color: #ffffff; border-color: var(--line-hi); }
+    .cat-pill.active { background: #ffffff; color: #09090b; border-color: #ffffff; }
+    .cat-pill img { width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+    .cat-pill .cat-n { font-family: var(--font-mono); font-size: 0.69rem; opacity: 0.72; }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .prod-card {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+      --spot-rgb: 56, 189, 248;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      contain: layout style;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    .prod-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--spot-rgb), 0.11), transparent 64%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .prod-card:hover::before { opacity: 1; }
+    .prod-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--spot-rgb), 0.42);
+      box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.85);
+    }
+    .prod-card > * { position: relative; z-index: 1; }
+    .pc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .pc-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .pc-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      padding: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-hi);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pc-logo img { width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
+    .pc-cat { font-size: 0.73rem; color: var(--muted); font-weight: 500; }
+    .pc-stock {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.26);
+      color: #86efac;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pc-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .pc-desc {
+      font-size: 0.83rem;
+      color: var(--text-2);
+      line-height: 1.56;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .pc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-2);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pc-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pc-price-lbl { font-size: 0.69rem; color: var(--muted); display: block; }
+    .pc-price {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .empty-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text-2);
+    }
+
+    /* ==================== SEPAY VIETQR CHECKOUT MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 4, 7, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: #0d0f16;
+      border: 1px solid var(--line-hi);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 32px 72px rgba(0, 0, 0, 0.78);
+      overflow: hidden;
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .modal-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .modal-title-wrap img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; background: var(--surface-2); padding: 4px; border: 1px solid var(--line-hi); }
+    .modal-title { font-size: 0.98rem; font-weight: 700; color: #ffffff; line-height: 1.25; }
+    .modal-sub { font-size: 0.74rem; color: var(--muted); }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text-2);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { color: #ffffff; border-color: var(--line-hi); }
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+    .order-summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+    }
+    .field-grp { display: flex; flex-direction: column; gap: 6px; }
+    .field-lbl { font-size: 0.79rem; font-weight: 600; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-req { font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent); font-weight: 500; }
+    .field-help { font-size: 0.74rem; color: var(--muted); line-height: 1.48; }
+    .recess-textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-hi);
+      background: var(--recess);
+      color: #ffffff;
+      font-size: 0.83rem;
+      resize: vertical;
+      outline: none;
+    }
+    .recess-textarea:focus { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
+    .info-callout {
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+      font-size: 0.79rem;
+      line-height: 1.52;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .notes-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .notes-box summary {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-2);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .notes-list {
+      margin-top: 9px;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.77rem;
+      color: var(--text-2);
+    }
+    .modal-err {
+      display: none;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.10);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: #fecaca;
+      font-size: 0.8rem;
+    }
+    .modal-err.show { display: block; }
+
+    /* QR Payment View */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: 186px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .qr-frame {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1;
+    }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .bank-ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--recess);
+      border: 1px solid var(--line);
+    }
+    .bank-row.code-hi {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .bank-k { font-size: 0.7rem; color: var(--muted); display: block; }
+    .bank-v { font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; color: #ffffff; }
+    .copy-mini {
+      border: 1px solid var(--line-hi);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .copy-mini:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
+    .poll-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(245, 196, 81, 0.08);
+      border: 1px solid rgba(245, 196, 81, 0.30);
+      color: #fde68a;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .paid-box {
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.36);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .paid-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer { padding: 38px 0 42px; border-top: 1px solid var(--line); }
+    .foot-bottom {
+      font-size: 0.79rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .foot-right { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-credit { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.77rem; }
+    .foot-credit a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .foot-credit a:hover { color: #ffffff; border-color: var(--line-hi); }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(45, 212, 191, 0.42);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+    }
+    .toast.show { display: inline-flex; }
+
+    @media (max-width: 1024px) {
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .topbar-inner { grid-template-columns: auto 1fr; }
+      .nav, .robux-pill-btn { display: none; }
+      .menu-btn { display: inline-flex; }
+      .store-hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { padding: 0 16px; }
+      .matrix-grid, .product-grid, .qr-grid { grid-template-columns: 1fr; }
+      .qr-frame { max-width: 210px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icons/haru-app-icon-512.png" alt="Haru Ecosystem" />
+        <span>Haru Ecosystem</span>
+        <span class="brand-tag">STORE</span>
+      </a>
+
+      <nav id="topNavDock" class="nav" aria-label="Điều hướng cửa hàng">
+        <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
+        <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navHome">Trang chủ</span></a>
+        <a href="#catalog" class="nav-active" data-nav-sec="catalog"><i class="fa-solid fa-bag-shopping fa-ico"></i><span>Haru Store</span></a>
+        <a href="./robux.html"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live</span></a>
+        <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
+        <a href="#lookup-box" data-nav-sec="lookup"><i class="fa-solid fa-receipt fa-ico"></i><span data-i18n="navLookup">Tra cứu đơn</span></a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="lang" role="group" aria-label="Language switch">
+          <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
+        </div>
+        <a href="./robux.html" class="robux-pill-btn">
+          <span class="dot-gold"></span>
+          <span>Robux Live</span>
+        </a>
+        <button id="mobile-menu-btn" class="menu-btn" type="button" aria-label="Menu" onclick="toggleMobileMenu()">
+          <i id="ico-bars" class="fa-solid fa-bars"></i>
+          <i id="ico-close" class="fa-solid fa-xmark" style="display:none;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="drawer-links">
+      <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navHome">Trang chủ Haru Ecosystem</span></a>
+      <a href="#catalog" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico"></i><span>Haru Store</span></a>
+      <a href="./robux.html"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></a>
+      <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
+      <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord fa-ico"></i><span>Garden of Dream Support</span></a>
+    </div>
+  </div>
+
+  <main>
+    <section class="store-hero" id="lookup-box">
+      <div class="container store-hero-grid">
+        <div>
+          <div class="status-strip">
+            <span class="status-pill"><span class="dot-live"></span><span id="store-sync-badge" data-i18n="syncLive">SePay VietQR 24/7 · Sẵn sàng</span></span>
+            <span><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--accent);margin-right:4px;"></i><span data-i18n="warrantySub">Bảo hành uy tín · Đồng bộ trực tiếp HaruBot</span></span>
+          </div>
+          <h1 data-i18n="heroTitle">Haru Store — Mua trực tiếp ngay trên web.</h1>
+          <p class="store-lead" data-i18n="heroLead">Toàn bộ danh mục dịch vụ của HaruBot: Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube Premium, Canva Education, CapCut Pro, Locket Gold và Tinder. Tạo mã VietQR và xác nhận tự động 24/7.</p>
+        </div>
+
+        <div class="lookup-panel">
+          <div class="lookup-head">
+            <span class="lookup-title"><i class="fa-solid fa-magnifying-glass fa-ico" style="color:var(--accent);"></i><span data-i18n="lookupTitle">Tra cứu đơn hàng</span></span>
+            <span class="lookup-hint">HARUxxxxxx</span>
+          </div>
+          <div class="lookup-row">
+            <input id="lookupInput" class="recess-input mono" type="text" placeholder="Nhập mã đơn (VD: HARU1A2B3C)..." maxlength="20" autocomplete="off" />
+            <button id="lookupBtn" type="button" class="btn btn-primary btn-sm" onclick="lookupOrderCode()"><span data-i18n="btnCheck">Kiểm tra</span></button>
+          </div>
+          <div id="recentOrdersRow" class="recent-orders" hidden></div>
+          <div id="lookupResult" class="lookup-result" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Interactive Shimmering Pixel-Matrix Quick Strip -->
+    <section class="matrix-strip-sec" aria-label="Nhóm dịch vụ nổi bật">
+      <div class="container">
+        <div class="matrix-grid">
+          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="139,92,246" data-fx-alt="244,114,182" style="--fx-rgb:139,92,246;" onclick="jumpToGroup('discord')">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">DISCORD</span>
+            <i class="fa-brands fa-discord matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Nitro &amp; Boost</div>
+              <div class="matrix-sub" data-i18n="mxDiscordSub">7 gói · Log In &amp; Boost Server</div>
+            </div>
+          </button>
+
+          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="29,185,84" data-fx-alt="239,68,68" style="--fx-rgb:29,185,84;" onclick="jumpToGroup('media')">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">STREAM</span>
+            <i class="fa-solid fa-film matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title" data-i18n="mxMediaTitle">Giải Trí 4K</div>
+              <div class="matrix-sub" data-i18n="mxMediaSub">9 gói · Netflix, Spotify, YouTube</div>
+            </div>
+          </button>
+
+          <button type="button" class="fx-matrix-card matrix-tile" data-fx-rgb="56,189,248" data-fx-alt="45,212,191" style="--fx-rgb:56,189,248;" onclick="jumpToGroup('apps')">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">APPS</span>
+            <i class="fa-solid fa-wand-magic-sparkles matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-right matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title" data-i18n="mxAppsTitle">Sáng Tạo &amp; App</div>
+              <div class="matrix-sub" data-i18n="mxAppsSub">11 gói · Canva, CapCut, Locket, Tinder</div>
+            </div>
+          </button>
+
+          <a href="./robux.html" class="fx-matrix-card matrix-tile" data-fx-rgb="245,196,81" data-fx-alt="253,230,138" style="--fx-rgb:245,196,81;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">ROBUX</span>
+            <i class="fa-solid fa-gem matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Robux Live 24/7</div>
+              <div class="matrix-sub" id="robux-live-sub">Kho Live · Rate USD &amp; VNĐ</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 27-Item Product Catalog -->
+    <section class="catalog-sec" id="catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="toolbar-top">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="searchInput" class="recess-input" type="search" placeholder="Tìm Nitro, Netflix, Spotify, Canva, Locket..." autocomplete="off" />
+              <span class="kbd-hint">Ctrl+K</span>
+            </div>
+            <div class="toolbar-right">
+              <span id="catalogCount" class="count-label">27 sản phẩm</span>
+              <select id="sortSelect" class="sort-select" aria-label="Sắp xếp sản phẩm">
+                <option value="featured" data-i18n="sortFeatured">Sắp xếp: Nổi bật</option>
+                <option value="priceAsc" data-i18n="sortPriceAsc">Giá: Thấp → Cao</option>
+                <option value="priceDesc" data-i18n="sortPriceDesc">Giá: Cao → Thấp</option>
+              </select>
+            </div>
+          </div>
+          <div id="catBar" class="cat-bar" role="tablist" aria-label="Lọc theo danh mục"></div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live SePay VietQR Checkout Modal -->
+  <div id="checkoutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalProdName">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <img id="modalLogo" src="./shop_logos/nitro.png" alt="" />
+          <div>
+            <div id="modalProdName" class="modal-title">Sản phẩm</div>
+            <div id="modalProdCat" class="modal-sub">Haru Store</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeCheckoutModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- STEP 1: CUSTOMER FORM -->
+        <div id="stepForm" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="order-summary-strip">
+            <div>
+              <div id="sumEta" style="font-size:0.78rem;color:var(--text-2);">Dự kiến: 24-48h · Có bảo hành</div>
+              <div id="sumDesc" style="font-size:0.77rem;color:var(--muted);margin-top:2px;"></div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <span style="font-size:0.68rem;color:var(--muted);display:block;" data-i18n="lblTotal">Thanh toán</span>
+              <span id="sumPrice" class="mono" style="font-size:1.22rem;font-weight:800;color:#ffffff;">0đ</span>
+            </div>
+          </div>
+
+          <div class="field-grp">
+            <label class="field-lbl" for="inputContact">
+              <span data-i18n="lblContact">Discord Username hoặc User ID của bạn</span>
+              <span class="field-req" data-i18n="lblReq">Bắt buộc</span>
+            </label>
+            <input id="inputContact" class="recess-input" type="text" placeholder="VD: haruki_kino hoặc 1028500296059596961" maxlength="80" autocomplete="username" />
+            <span class="field-help" data-i18n="helpContact">Shop sẽ gửi tài khoản hoặc liên hệ giao hàng qua tài khoản Discord này ngay khi đơn được xác nhận.</span>
+          </div>
+
+          <div id="deliveryFieldWrap" class="field-grp" style="display:none;">
+            <label class="field-lbl" for="inputDelivery">
+              <span id="deliveryLbl">Thông tin nhận hàng</span>
+              <span class="field-req" data-i18n="lblReq">Bắt buộc</span>
+            </label>
+            <input id="inputDelivery" class="recess-input" type="text" maxlength="220" />
+            <span id="deliveryHelp" class="field-help"></span>
+          </div>
+
+          <div id="securityCallout" class="info-callout" style="display:none;">
+            <i class="fa-solid fa-shield-halved" style="margin-top:2px;flex-shrink:0;"></i>
+            <span id="securityCalloutText"></span>
+          </div>
+
+          <div class="field-grp">
+            <label class="field-lbl" for="inputNote"><span data-i18n="lblNote">Ghi chú thêm cho shop (không bắt buộc)</span></label>
+            <textarea id="inputNote" class="recess-textarea" placeholder="VD: Giờ nhận hàng, yêu cầu hỗ trợ..." maxlength="300"></textarea>
+          </div>
+
+          <details id="notesDetails" class="notes-box">
+            <summary>
+              <span><i class="fa-solid fa-circle-info fa-ico" style="color:var(--accent);margin-right:6px;"></i><span data-i18n="lblWarrantyNotes">Lưu ý giao hàng &amp; bảo hành</span></span>
+              <i class="fa-solid fa-chevron-down" style="font-size:0.72rem;"></i>
+            </summary>
+            <ul id="notesList" class="notes-list"></ul>
+          </details>
+
+          <div id="formErr" class="modal-err"></div>
+
+          <button id="btnCreateOrder" type="button" class="btn btn-accent" style="width:100%;" onclick="submitShopOrder()">
+            <i class="fa-solid fa-qrcode fa-ico"></i>
+            <span data-i18n="btnCreateQr">Tạo mã QR thanh toán SePay</span>
+          </button>
+        </div>
+
+        <!-- STEP 2: VIETQR PAYMENT -->
+        <div id="stepQr" style="display:none;flex-direction:column;gap:14px;">
+          <div class="qr-grid">
+            <div class="qr-frame">
+              <img id="qrImage" src="" alt="SePay VietQR" />
+            </div>
+            <div class="bank-ledger">
+              <div class="bank-row">
+                <div><span class="bank-k" data-i18n="bkBank">Ngân hàng</span><span id="bkBankVal" class="bank-v">MBBank</span></div>
+              </div>
+              <div class="bank-row">
+                <div><span class="bank-k" data-i18n="bkAcc">Số tài khoản</span><span id="bkAccVal" class="bank-v">0347795704</span></div>
+                <button type="button" class="copy-mini" onclick="copyValue('bkAccVal')"><i class="fa-regular fa-copy"></i></button>
+              </div>
+              <div class="bank-row">
+                <div><span class="bank-k" data-i18n="bkHolder">Chủ tài khoản</span><span id="bkHolderVal" class="bank-v">PHAM DANG KHOA</span></div>
+              </div>
+              <div class="bank-row">
+                <div><span class="bank-k" data-i18n="bkAmount">Số tiền chính xác</span><span id="bkAmountVal" class="bank-v">0đ</span></div>
+                <button type="button" class="copy-mini" onclick="copyRawAmount()"><i class="fa-regular fa-copy"></i></button>
+              </div>
+              <div class="bank-row code-hi">
+                <div><span class="bank-k" data-i18n="bkCode">Nội dung chuyển khoản (BẮT BUỘC)</span><span id="bkCodeVal" class="bank-v">HARU000000</span></div>
+                <button type="button" class="copy-mini" onclick="copyValue('bkCodeVal')"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="poll-banner">
+            <span id="pollStatusText"><i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i>Đang chờ SePay xác nhận tự động (kiểm tra mỗi 4s)...</span>
+            <button id="btnManualCheck" type="button" class="btn btn-secondary btn-sm" onclick="checkActiveOrderStatus(true)">
+              <i class="fa-solid fa-rotate fa-ico"></i><span data-i18n="btnCheckNow">Kiểm tra ngay</span>
+            </button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);">
+            <span data-i18n="qrReminder">Giữ nguyên nội dung HARU... để hệ thống tự động đối soát trong 5–15 giây.</span>
+            <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">
+              <i class="fa-brands fa-discord fa-ico" style="margin-right:4px;"></i>Garden of Dream
+            </a>
+          </div>
+        </div>
+
+        <!-- STEP 3: PAID CONFIRMATION -->
+        <div id="stepPaid" style="display:none;flex-direction:column;gap:14px;">
+          <div class="paid-box">
+            <div class="paid-icon"><i class="fa-solid fa-check"></i></div>
+            <h3 style="font-size:1.1rem;font-weight:700;color:#ffffff;" data-i18n="paidTitle">Thanh toán thành công!</h3>
+            <p id="paidDesc" style="font-size:0.84rem;color:#cbd5e1;max-width:44ch;"></p>
+            <div id="paidCodeChip" class="mono" style="font-size:0.85rem;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,0.35);border:1px solid rgba(34,197,94,0.45);color:#86efac;"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
+              <i class="fa-brands fa-discord fa-ico"></i><span data-i18n="btnMsgOwner">Nhắn Owner @haruki_kino</span>
+            </a>
+            <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;">
+              <i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="foot-bottom">
+        <span>&copy; 2026 Haruki (haruki_kino) · Haru Store Official</span>
+        <div class="foot-right">
+          <a href="./index.html"><i class="fa-solid fa-house fa-ico" style="margin-right:4px;"></i>Haru Ecosystem</a>
+          <a href="./robux.html"><i class="fa-solid fa-gem fa-ico" style="margin-right:4px;color:var(--gold);"></i>Robux Live</a>
+          <a href="https://discord.gg/w7Bty4kZ8k" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord fa-ico" style="margin-right:4px;"></i>Garden of Dream</a>
+          <span class="foot-credit">
+            <span>Icons by</span>
+            <a href="https://fontawesome.com/" target="_blank" rel="noopener noreferrer" title="Font Awesome Icons">
+              <i class="fa-brands fa-font-awesome"></i> Font Awesome
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" style="color:#2dd4bf;"></i>
+    <span id="toastText">Đã sao chép!</span>
+  </div>
+
+  <script>
+    const RENDER_SHOP_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/shop";
+    const RENDER_ROBUX_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/robux";
+    const RECENT_ORDERS_KEY = "haru_store_recent_orders_v1";
+    const EMBEDDED_CATALOG = [{"id": 36, "category": "Discord Nitro", "name": "Discord Nitro Trial 3 Tháng [Log In]", "price": 67000, "description": "Dành cho tài khoản chưa từng dùng Nitro và tạo trên 1 tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 32, "category": "Discord Nitro", "name": "Discord Nitro 1 Tháng [Log In]", "price": 90000, "description": "Nitro Boost 1 Tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 35, "category": "Discord Nitro", "name": "Discord Nitro Gia Hạn 2 Tháng [Log In]", "price": 100000, "description": "Dành cho khách đã từng mua Nitro 2 tháng tại shop muốn gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 33, "category": "Discord Nitro", "name": "Discord Nitro 2 Tháng [Log In]", "price": 110000, "description": "Nitro Boost 2 Tháng — tặng kèm tài khoản & mật khẩu mail gia hạn để lần sau gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 34, "category": "Discord Nitro", "name": "Discord Nitro 1 Năm [Log In]", "price": 800000, "description": "Nitro Boost 1 Năm siêu tiết kiệm. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 14, "category": "Boost Server", "name": "2 Boost [Level 1] - 1 Tháng", "price": 50000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 15, "category": "Boost Server", "name": "14 Boost [Level 3] - 1 Tháng", "price": 250000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 6, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 1 Tháng", "price": 40000, "description": "Tài khoản Spotify Premium Family cấp sẵn 1 tháng. Nghe nhạc lossless 320kbps không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 7, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 3 Tháng", "price": 110000, "description": "Tài khoản Spotify Premium Family cấp sẵn 3 tháng. Nghe nhạc chất lượng cao không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 8, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 6 Tháng", "price": 200000, "description": "Tài khoản Spotify Premium Family cấp sẵn 6 tháng. Nghe nhạc bản quyền, tải offline 320kbps, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 9, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 12 Tháng", "price": 380000, "description": "Tài khoản Spotify Premium Family cấp sẵn 12 tháng siêu tiết kiệm. Nghe nhạc mượt mà trọn năm, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 10, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] Vĩnh Viễn", "price": 750000, "description": "Tài khoản Spotify Premium Family cấp sẵn gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Nghe nhạc không quảng cáo trọn đời, bảo hành uy tín. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 11, "category": "Spotify", "name": "Spotify Family [Chính Chủ] Vĩnh Viễn", "price": 1000000, "description": "Nâng cấp Spotify Premium Family trực tiếp trên tài khoản chính chủ gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Giữ nguyên playlist cá nhân, bảo hành uy tín trọn đời.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Nâng cấp trực tiếp trên Gmail / tài khoản Spotify chính chủ của bạn — giữ nguyên playlist cá nhân.", "Kiểm tra hộp thư Gmail (gồm cả mục Spam/Quảng cáo) để xác nhận lời mời Family từ shop.", "Với gói Vĩnh Viễn, phí gia hạn hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Không tự ý rời khỏi nhóm Family sau khi đã được kích hoạt.", "Bảo hành trọn thời hạn sử dụng tại Haru Store."]}, {"id": 12, "category": "Netflix", "name": "Netflix Premium 4K UHD 1 Tháng", "price": 135000, "description": "Profile riêng tư, xem phim độ phân giải 4K Ultra HD + HDR, âm thanh Dolby Atmos.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 13, "category": "Netflix", "name": "Netflix Premium 4K UHD 3 Tháng", "price": 350000, "description": "Gói xem phim 3 tháng chuẩn rạp phim tại gia, hỗ trợ phụ đề tiếng Việt chuẩn.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 5, "category": "YouTube Premium", "name": "YouTube Premium 1 Tháng [Dạng Family]", "price": 45000, "description": "Chỉ cần gửi gmail sau khi mua (đảm bảo rằng mail của bạn chưa từng tham gia nhóm gia đình trước đó trừ trường hợp tham gia nhóm gia đình của sốp).", "in_stock": true, "profile_key": "youtube", "logo": "./shop_logos/youtube.png", "rgb": "239,68,68", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Chỉ cần gửi Gmail sau khi mua (đảm bảo Gmail chưa từng tham gia nhóm gia đình khác trước đó, trừ nhóm gia đình của shop).", "Kiểm tra hộp thư Gmail để mở và chấp nhận lời mời tham gia nhóm YouTube Family từ shop.", "Không tự ý rời nhóm gia đình hoặc đổi vùng quốc gia tài khoản Google.", "Không hỗ trợ khách hàng ở nước ngoài. Bảo hành trong suốt thời hạn gói.", "Nếu gặp lỗi không nhận được lời mời, hãy nhắn trực tiếp cho Owner ngay để được hỗ trợ."]}, {"id": 18, "category": "Canva Education", "name": "Canva Education 1 Tháng", "price": 30000, "description": "Tài khoản Canva Education 1 tháng. Mở khóa kho template Pro, xóa nền AI, font & ảnh bản quyền không watermark, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 19, "category": "Canva Education", "name": "Canva Education 3 Tháng", "price": 90000, "description": "Tài khoản Canva Education 3 tháng. Full tính năng thiết kế Pro/Edu trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 20, "category": "Canva Education", "name": "Canva Education 6 Tháng", "price": 180000, "description": "Tài khoản Canva Education 6 tháng. Kho tài nguyên thiết kế khổng lồ, xuất ảnh/video chất lượng cao, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 21, "category": "Canva Education", "name": "Canva Education 12 Tháng", "price": 360000, "description": "Tài khoản Canva Education 12 tháng siêu tiết kiệm. Dùng mượt cả năm trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 22, "category": "Canva Education", "name": "Canva Education Vĩnh Viễn", "price": 500000, "description": "Tài khoản Canva Education gói Vĩnh viễn (phí duy trì hằng năm: 150k/tài khoản). Full tính năng Pro/Edu trọn đời, bảo hành uy tín.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 16, "category": "CapCut Pro", "name": "CapCut Pro 1 Tháng", "price": 60000, "description": "Mở khóa toàn bộ hiệu ứng VIP, xóa phông nền AI, xuất video 4K 60FPS không watermark.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 17, "category": "CapCut Pro", "name": "CapCut Pro 6 Tháng", "price": 350000, "description": "Gói 6 tháng siêu tiết kiệm, xuất video 4K 60fps đỉnh cao.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 23, "category": "Locket Gold", "name": "CDK Locket Gold 1 Năm [BHF]", "price": 30000, "description": "Mã CDK kích hoạt Locket Gold 1 Năm cho iPhone (BHF — Bảo hành full 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 24, "category": "Locket Gold", "name": "CDK Locket Gold Vĩnh Viễn [BH 1 Năm]", "price": 50000, "description": "Mã CDK kích hoạt Locket Gold Vĩnh Viễn cho iPhone (Bảo hành 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 25, "category": "Tinder", "name": "Tinder Gold 6 Tháng [Cấp Sẵn]", "price": 350000, "description": "Tài khoản Tinder Gold cấp sẵn 6 tháng. Xem ai thích bạn, Passport toàn cầu, lượt thích không giới hạn & 5 Super Likes/tuần, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}, {"id": 26, "category": "Tinder", "name": "Tinder Platinum 6 Tháng [Cấp Sẵn]", "price": 700000, "description": "Tài khoản Tinder Platinum cấp sẵn 6 tháng. Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}];
+
+    const STORE_I18N = {
+      vi: {
+        navHome: "Trang chủ",
+        navLookup: "Tra cứu đơn",
+        syncLive: "SePay VietQR 24/7 · Sẵn sàng",
+        warrantySub: "Bảo hành uy tín · Đồng bộ trực tiếp HaruBot",
+        heroTitle: "Haru Store — Mua trực tiếp ngay trên web.",
+        heroLead: "Toàn bộ danh mục dịch vụ của HaruBot: Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube Premium, Canva Education, CapCut Pro, Locket Gold và Tinder. Tạo mã VietQR và xác nhận tự động 24/7.",
+        lookupTitle: "Tra cứu đơn hàng",
+        btnCheck: "Kiểm tra",
+        mxDiscordSub: "7 gói · Log In & Boost Server",
+        mxMediaTitle: "Giải Trí 4K",
+        mxMediaSub: "9 gói · Netflix, Spotify, YouTube",
+        mxAppsTitle: "Sáng Tạo & App",
+        mxAppsSub: "11 gói · Canva, CapCut, Locket, Tinder",
+        sortFeatured: "Sắp xếp: Nổi bật",
+        sortPriceAsc: "Giá: Thấp → Cao",
+        sortPriceDesc: "Giá: Cao → Thấp",
+        lblTotal: "Thanh toán",
+        lblContact: "Discord Username hoặc User ID của bạn",
+        lblReq: "Bắt buộc",
+        helpContact: "Shop sẽ gửi tài khoản hoặc liên hệ giao hàng qua tài khoản Discord này ngay khi đơn được xác nhận.",
+        lblNote: "Ghi chú thêm cho shop (không bắt buộc)",
+        lblWarrantyNotes: "Lưu ý giao hàng & bảo hành",
+        btnCreateQr: "Tạo mã QR thanh toán SePay",
+        bkBank: "Ngân hàng",
+        bkAcc: "Số tài khoản",
+        bkHolder: "Chủ tài khoản",
+        bkAmount: "Số tiền chính xác",
+        bkCode: "Nội dung chuyển khoản (BẮT BUỘC)",
+        btnCheckNow: "Kiểm tra ngay",
+        qrReminder: "Giữ nguyên nội dung HARU... để hệ thống tự động đối soát trong 5–15 giây.",
+        paidTitle: "Thanh toán thành công!",
+        btnMsgOwner: "Nhắn Owner @haruki_kino",
+        inStock: "Sẵn hàng",
+        buyNow: "Mua ngay",
+        priceLbl: "Giá niêm yết",
+        allCat: "Tất cả",
+        itemsWord: "sản phẩm",
+        emptyMsg: "Không tìm thấy sản phẩm nào khớp từ khóa hiện tại.",
+        searchPh: "Tìm Nitro, Netflix, Spotify, Canva, Locket...",
+        lookupPh: "Nhập mã đơn (VD: HARU1A2B3C)...",
+        contactPh: "VD: haruki_kino hoặc 1028500296059596961",
+        notePh: "VD: Giờ nhận hàng, yêu cầu hỗ trợ..."
+      },
+      en: {
+        navHome: "Home",
+        navLookup: "Track Order",
+        syncLive: "SePay VietQR 24/7 · Ready",
+        warrantySub: "Full warranty · Synced with HaruBot",
+        heroTitle: "Haru Store — Official HaruBot Shop.",
+        heroLead: "Browse and purchase Discord Nitro, Server Boosts, Netflix 4K, Spotify, YouTube Premium, Canva Education, CapCut Pro, Locket Gold, and Tinder directly with automated 24/7 SePay VietQR checkout.",
+        lookupTitle: "Track Your Order",
+        btnCheck: "Check",
+        mxDiscordSub: "7 plans · Log In & Server Boost",
+        mxMediaTitle: "4K Streaming",
+        mxMediaSub: "9 plans · Netflix, Spotify, YouTube",
+        mxAppsTitle: "Creative & Apps",
+        mxAppsSub: "11 plans · Canva, CapCut, Locket, Tinder",
+        sortFeatured: "Sort: Featured",
+        sortPriceAsc: "Price: Low → High",
+        sortPriceDesc: "Price: High → Low",
+        lblTotal: "Total",
+        lblContact: "Your Discord Username or User ID",
+        lblReq: "Required",
+        helpContact: "We will deliver credentials or contact you via this Discord account right after payment confirms.",
+        lblNote: "Optional note for shop",
+        lblWarrantyNotes: "Delivery & warranty policy",
+        btnCreateQr: "Generate SePay VietQR",
+        bkBank: "Bank",
+        bkAcc: "Account Number",
+        bkHolder: "Account Holder",
+        bkAmount: "Exact Amount",
+        bkCode: "Transfer Memo (REQUIRED)",
+        btnCheckNow: "Check now",
+        qrReminder: "Keep the exact HARU... memo so SePay confirms your order automatically within 5–15 seconds.",
+        paidTitle: "Payment Confirmed!",
+        btnMsgOwner: "DM Owner @haruki_kino",
+        inStock: "In Stock",
+        buyNow: "Buy Now",
+        priceLbl: "Price",
+        allCat: "All",
+        itemsWord: "items",
+        emptyMsg: "No products match your current filter.",
+        searchPh: "Search Nitro, Netflix, Spotify, Canva, Locket...",
+        lookupPh: "Enter order code (e.g. HARU1A2B3C)...",
+        contactPh: "e.g. haruki_kino or 1028500296059596961",
+        notePh: "e.g. Preferred delivery time or extra note..."
+      }
+    };
+
+    const state = {
+      lang: localStorage.getItem("haruki_lang") === "en" ? "en" : "vi",
+      items: EMBEDDED_CATALOG.slice(),
+      category: "ALL",
+      group: null,
+      query: "",
+      sort: "featured",
+      apiBases: [RENDER_SHOP_BASE],
+      selectedItem: null,
+      activeOrder: null,
+      pollTimer: null
+    };
+
+    function t(k) { return (STORE_I18N[state.lang] && STORE_I18N[state.lang][k]) || STORE_I18N.vi[k] || k; }
+    function fmtVnd(n) { return Number(n || 0).toLocaleString("vi-VN") + "đ"; }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyRaw(text) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(String(text)).then(() => showToast(state.lang === "vi" ? "Đã sao chép: " + text : "Copied: " + text));
+    }
+    function copyValue(id) {
+      const el = document.getElementById(id);
+      if (el) copyRaw(el.textContent.trim());
+    }
+    function copyRawAmount() {
+      if (state.activeOrder) copyRaw(String(state.activeOrder.amount_vnd || ""));
+    }
+
+    async function discoverApiBases() {
+      const bases = [];
+      try {
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3200);
+        const r = await fetch("./robux-api.json?t=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) {
+          const j = await r.json();
+          const origin = String(j.origin || "").trim().replace(/\/+$/, "");
+          if (origin.startsWith("https://")) bases.push(origin + "/api/harubot/shop");
+        }
+      } catch (_) {}
+      if (!bases.includes(RENDER_SHOP_BASE)) bases.push(RENDER_SHOP_BASE);
+      state.apiBases = bases;
+      return bases;
+    }
+
+    async function shopApiFetch(path, opts = {}, timeoutMs = 6000) {
+      let lastErr = null;
+      for (const base of state.apiBases) {
+        try {
+          const ctrl = new AbortController();
+          const tm = setTimeout(() => ctrl.abort(), timeoutMs);
+          const res = await fetch(base + path, { ...opts, signal: ctrl.signal });
+          clearTimeout(tm);
+          const data = await res.json().catch(() => null);
+          if (res.ok && data) return { ok: true, status: res.status, data, base };
+          if (res.status === 400 || res.status === 404 || res.status === 429) {
+            if (data && data.error) return { ok: false, status: res.status, data, base };
+          }
+          lastErr = (data && data.error) || ("HTTP " + res.status);
+        } catch (e) {
+          lastErr = e && e.message ? e.message : "Network error";
+        }
+      }
+      return { ok: false, status: 503, data: { ok: false, error: lastErr || "Không kết nối được máy chủ thanh toán." } };
+    }
+
+    function mergeCatalogItems(remoteItems) {
+      if (!Array.isArray(remoteItems) || !remoteItems.length) return;
+      const logoByKey = { nitro:"nitro.png", boost:"boost.png", spotify:"spotify.png", netflix:"netflix.png", youtube:"youtube.png", canva:"canva.png", capcut:"capcut.png", locket:"locket.png", tinder:"tinder.png", deco:"deco.png", robux:"robux.png" };
+      const rgbByKey = { nitro:"139,92,246", boost:"244,114,182", spotify:"29,185,84", netflix:"229,9,20", youtube:"239,68,68", canva:"6,182,212", capcut:"56,189,248", locket:"245,184,46", tinder:"254,60,114", deco:"168,85,247" };
+      const localMap = new Map(EMBEDDED_CATALOG.map(x => [x.id, x]));
+      const CAT_ORDER_SHOP = ["Discord Nitro","Boost Server","Spotify","Netflix","YouTube Premium","Canva Education","CapCut Pro","Locket Gold","Tinder"];
+      state.items = remoteItems.map(it => {
+        const fb = localMap.get(Number(it.id)) || {};
+        const pk = String(it.profile_key || fb.profile_key || "default");
+        return {
+          id: Number(it.id),
+          category: String(it.category || fb.category || "Haru Store"),
+          name: String(it.name || fb.name || ""),
+          price: Number(it.price || fb.price || 0),
+          description: String(it.description || fb.description || ""),
+          in_stock: it.in_stock !== false,
+          profile_key: pk,
+          logo: fb.logo || ("./shop_logos/" + (logoByKey[pk] || "nitro.png")),
+          rgb: fb.rgb || rgbByKey[pk] || "56,189,248",
+          input_mode: String(it.input_mode || fb.input_mode || "account_delivery"),
+          eta_pill: String(it.eta_pill || fb.eta_pill || "Dự kiến: 24-48h"),
+          warranty_pill: String(it.warranty_pill || fb.warranty_pill || "Có bảo hành"),
+          delivery_notes: Array.isArray(it.delivery_notes) && it.delivery_notes.length ? it.delivery_notes : (fb.delivery_notes || [])
+        };
+      }).sort((a, b) => {
+        const ai = CAT_ORDER_SHOP.indexOf(a.category); const bi = CAT_ORDER_SHOP.indexOf(b.category);
+        return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.price - b.price;
+      });
+      renderCategories();
+      renderCatalog();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("catBar");
+      const counts = new Map();
+      const logoForCat = new Map();
+      state.items.forEach(it => {
+        counts.set(it.category, (counts.get(it.category) || 0) + 1);
+        if (!logoForCat.has(it.category)) logoForCat.set(it.category, it.logo);
+      });
+      const cats = Array.from(counts.keys());
+      let html = `<button type="button" class="cat-pill ${state.category === "ALL" && !state.group ? "active" : ""}" onclick="selectCategory('ALL')"><span>${esc(t("allCat"))}</span><span class="cat-n">${state.items.length}</span></button>`;
+      cats.forEach(c => {
+        const active = state.category === c && !state.group;
+        html += `<button type="button" class="cat-pill ${active ? "active" : ""}" onclick="selectCategory('${esc(c)}')"><img src="${esc(logoForCat.get(c))}" alt="" /><span>${esc(c)}</span><span class="cat-n">${counts.get(c)}</span></button>`;
+      });
+      bar.innerHTML = html;
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      state.group = null;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function jumpToGroup(groupKey) {
+      state.group = groupKey;
+      state.category = "ALL";
+      renderCategories();
+      renderCatalog();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function getFilteredItems() {
+      const q = state.query.trim().toLowerCase();
+      const groupSets = {
+        discord: ["Discord Nitro", "Boost Server"],
+        media: ["Netflix", "Spotify", "YouTube Premium"],
+        apps: ["Canva Education", "CapCut Pro", "Locket Gold", "Tinder"]
+      };
+      let list = state.items.filter(it => {
+        if (state.group && groupSets[state.group] && !groupSets[state.group].includes(it.category)) return false;
+        if (!state.group && state.category !== "ALL" && it.category !== state.category) return false;
+        if (q) {
+          const hay = (it.name + " " + it.category + " " + it.description).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === "priceAsc") list = list.slice().sort((a, b) => a.price - b.price);
+      else if (state.sort === "priceDesc") list = list.slice().sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("productGrid");
+      const list = getFilteredItems();
+      document.getElementById("catalogCount").textContent = `${list.length} ${t("itemsWord")}`;
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-box"><i class="fa-solid fa-box-open" style="font-size:1.4rem;color:var(--muted);margin-bottom:8px;"></i><div>${esc(t("emptyMsg"))}</div></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(it => `
+        <article class="prod-card" style="--spot-rgb:${it.rgb};">
+          <div>
+            <div class="pc-head">
+              <div class="pc-brand">
+                <div class="pc-logo"><img src="${esc(it.logo)}" alt="${esc(it.category)}" loading="lazy" /></div>
+                <span class="pc-cat">${esc(it.category)}</span>
+              </div>
+              <span class="pc-stock"><i class="fa-solid fa-check" style="font-size:0.75em;"></i>${esc(t("inStock"))}</span>
+            </div>
+            <h3 class="pc-name">${esc(it.name)}</h3>
+            <p class="pc-desc">${esc(it.description)}</p>
+            <div class="pc-meta">
+              <span class="meta-tag"><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);"></i>${esc(it.eta_pill)}</span>
+              <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(it.warranty_pill)}</span>
+            </div>
+          </div>
+          <div class="pc-foot">
+            <div>
+              <span class="pc-price-lbl">${esc(t("priceLbl"))}</span>
+              <span class="pc-price">${fmtVnd(it.price)}</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout(${it.id})">
+              <i class="fa-solid fa-bag-shopping fa-ico"></i><span>${esc(t("buyNow"))}</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openCheckout(itemId) {
+      const it = state.items.find(x => x.id === Number(itemId));
+      if (!it) return;
+      stopOrderPoll();
+      state.selectedItem = it;
+      state.activeOrder = null;
+
+      document.getElementById("modalLogo").src = it.logo;
+      document.getElementById("modalProdName").textContent = it.name;
+      document.getElementById("modalProdCat").textContent = it.category;
+      document.getElementById("sumEta").textContent = `${it.eta_pill} · ${it.warranty_pill}`;
+      document.getElementById("sumDesc").textContent = it.description;
+      document.getElementById("sumPrice").textContent = fmtVnd(it.price);
+
+      const savedContact = localStorage.getItem("haru_store_contact") || "";
+      document.getElementById("inputContact").value = savedContact;
+      document.getElementById("inputDelivery").value = "";
+      document.getElementById("inputNote").value = "";
+      hideFormErr();
+
+      const delWrap = document.getElementById("deliveryFieldWrap");
+      const delLbl = document.getElementById("deliveryLbl");
+      const delInp = document.getElementById("inputDelivery");
+      const delHelp = document.getElementById("deliveryHelp");
+      const secCall = document.getElementById("securityCallout");
+      const secTxt = document.getElementById("securityCalloutText");
+
+      delWrap.style.display = "none";
+      secCall.style.display = "none";
+      delInp.type = "text";
+
+      if (it.input_mode === "gmail_invite") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = state.lang === "vi" ? "Gmail nhận lời mời Family" : "Gmail for Family invite";
+        delInp.type = "email";
+        delInp.placeholder = "example@gmail.com";
+        delHelp.textContent = state.lang === "vi"
+          ? "Đảm bảo Gmail chưa từng tham gia nhóm gia đình khác trong 12 tháng gần đây."
+          : "Make sure this Gmail has not joined another Family group recently.";
+      } else if (it.input_mode === "server_link") {
+        delWrap.style.display = "flex";
+        delLbl.textContent = state.lang === "vi" ? "Link mời Discord Server cần Boost" : "Discord Server Invite Link";
+        delInp.placeholder = "https://discord.gg/...";
+        delHelp.textContent = state.lang === "vi"
+          ? "Tạo link mời không hết hạn để các tài khoản Boost vào nâng cấp server."
+          : "Use a permanent invite link so Boost accounts can join smoothly.";
+      } else if (it.input_mode === "discord_login_2fa") {
+        secCall.style.display = "flex";
+        secTxt.textContent = state.lang === "vi"
+          ? "Vì bảo mật tài khoản, bạn KHÔNG cần nhập mật khẩu trên web. Sau khi quét QR thành công, Owner @haruki_kino sẽ nhắn riêng qua Discord hoặc Ticket Garden of Dream để nhận thông tin kích hoạt Nitro an toàn."
+          : "For your security, never enter your Discord password on the web. After QR confirmation, @haruki_kino will contact you privately on Discord to safely activate Nitro.";
+      } else {
+        secCall.style.display = "flex";
+        secTxt.textContent = state.lang === "vi"
+          ? "Gói tài khoản/CDK cấp sẵn — sau khi SePay xác nhận thanh toán, shop gửi thông tin đăng nhập trực tiếp qua Discord bạn đã nhập."
+          : "Pre-provisioned account/CDK — right after SePay confirms payment, we deliver credentials via your Discord contact.";
+      }
+
+      const notesList = document.getElementById("notesList");
+      const notes = (it.delivery_notes || []).filter(Boolean);
+      document.getElementById("notesDetails").style.display = notes.length ? "block" : "none";
+      notesList.innerHTML = notes.map(n => `<li>${esc(n)}</li>`).join("");
+
+      document.getElementById("stepForm").style.display = "flex";
+      document.getElementById("stepQr").style.display = "none";
+      document.getElementById("stepPaid").style.display = "none";
+      document.getElementById("btnCreateOrder").disabled = false;
+      document.getElementById("checkoutModal").classList.add("open");
+      setTimeout(() => document.getElementById("inputContact").focus(), 80);
+    }
+
+    function closeCheckoutModal() {
+      stopOrderPoll();
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function showFormErr(msg) {
+      const el = document.getElementById("formErr");
+      el.textContent = msg;
+      el.classList.add("show");
+    }
+    function hideFormErr() {
+      document.getElementById("formErr").classList.remove("show");
+    }
+
+    async function submitShopOrder() {
+      const it = state.selectedItem;
+      if (!it) return;
+      hideFormErr();
+      const contact = document.getElementById("inputContact").value.trim();
+      const deliveryInput = document.getElementById("inputDelivery").value.trim();
+      const note = document.getElementById("inputNote").value.trim();
+
+      if (contact.length < 2) {
+        showFormErr(state.lang === "vi" ? "Vui lòng nhập Discord Username hoặc User ID của bạn." : "Please enter your Discord username or User ID.");
+        document.getElementById("inputContact").focus();
+        return;
+      }
+      if (it.input_mode === "gmail_invite" && !deliveryInput.includes("@")) {
+        showFormErr(state.lang === "vi" ? "Vui lòng nhập đúng địa chỉ Gmail để nhận lời mời Family." : "Please enter a valid Gmail address.");
+        document.getElementById("inputDelivery").focus();
+        return;
+      }
+      if (it.input_mode === "server_link" && deliveryInput.length < 6) {
+        showFormErr(state.lang === "vi" ? "Vui lòng dán link mời Discord Server cần Boost." : "Please paste your Discord Server invite link.");
+        document.getElementById("inputDelivery").focus();
+        return;
+      }
+
+      localStorage.setItem("haru_store_contact", contact);
+      const btn = document.getElementById("btnCreateOrder");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin fa-ico"></i><span>${state.lang === "vi" ? "Đang tạo mã QR SePay..." : "Generating SePay QR..."}</span>`;
+
+      const res = await shopApiFetch("/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          item_id: it.id,
+          contact,
+          delivery_input: deliveryInput,
+          note
+        })
+      }, 9000);
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-qrcode fa-ico"></i><span>${esc(t("btnCreateQr"))}</span>`;
+
+      if (!res.ok || !res.data || !res.data.ok) {
+        showFormErr((res.data && res.data.error) || (state.lang === "vi" ? "Không thể tạo đơn lúc này. Vui lòng thử lại sau vài giây." : "Unable to create order right now. Please retry."));
+        return;
+      }
+
+      saveRecentOrder(res.data);
+      showQrStep(res.data);
+    }
+
+    function showQrStep(order) {
+      state.activeOrder = order;
+      document.getElementById("modalProdName").textContent = order.item_name || "Haru Store";
+      document.getElementById("modalProdCat").textContent = `${order.category || "Haru Store"} · #${order.order_code}`;
+      document.getElementById("qrImage").src = order.vietqr_url || "";
+      document.getElementById("bkBankVal").textContent = order.bank_id || "MBBank";
+      document.getElementById("bkAccVal").textContent = order.account_no || "0347795704";
+      document.getElementById("bkHolderVal").textContent = order.account_name || "PHAM DANG KHOA";
+      document.getElementById("bkAmountVal").textContent = fmtVnd(order.amount_vnd);
+      document.getElementById("bkCodeVal").textContent = order.order_code;
+
+      if (String(order.status || "").toUpperCase() === "PAID") {
+        showPaidStep(order);
+        return;
+      }
+
+      document.getElementById("stepForm").style.display = "none";
+      document.getElementById("stepQr").style.display = "flex";
+      document.getElementById("stepPaid").style.display = "none";
+      startOrderPoll();
+    }
+
+    function showPaidStep(order) {
+      stopOrderPoll();
+      state.activeOrder = order;
+      document.getElementById("stepForm").style.display = "none";
+      document.getElementById("stepQr").style.display = "none";
+      document.getElementById("stepPaid").style.display = "flex";
+      document.getElementById("paidCodeChip").textContent = `#${order.order_code} · ${fmtVnd(order.amount_vnd)}`;
+      document.getElementById("paidDesc").textContent = state.lang === "vi"
+        ? `Hệ thống SePay đã xác nhận thanh toán cho gói "${order.item_name}". Đơn đã được gửi thẳng tới Owner Haruki để bàn giao nhanh nhất.`
+        : `SePay has confirmed payment for "${order.item_name}". Owner Haruki has been notified for fulfillment.`;
+      updateRecentOrderStatus(order.order_code, "PAID");
+    }
+
+    function stopOrderPoll() {
+      if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    }
+
+    function startOrderPoll() {
+      stopOrderPoll();
+      state.pollTimer = setInterval(() => checkActiveOrderStatus(false), 4500);
+    }
+
+    async function checkActiveOrderStatus(manual = false) {
+      if (!state.activeOrder || !state.activeOrder.order_code) return;
+      const btn = document.getElementById("btnManualCheck");
+      if (manual && btn) btn.disabled = true;
+      const res = await shopApiFetch("/order/" + encodeURIComponent(state.activeOrder.order_code), { cache: "no-store" }, 6000);
+      if (manual && btn) btn.disabled = false;
+      if (res.ok && res.data && res.data.ok) {
+        const st = String(res.data.status || "PENDING").toUpperCase();
+        if (st === "PAID") {
+          showPaidStep({ ...state.activeOrder, ...res.data, status: "PAID" });
+          showToast(state.lang === "vi" ? "Thanh toán đã được xác nhận!" : "Payment confirmed!");
+        } else if (manual) {
+          showToast(state.lang === "vi" ? "Chưa thấy giao dịch mới — hệ thống vẫn đang tự theo dõi." : "Still waiting for transfer confirmation.");
+        }
+      }
+    }
+
+    function loadRecentOrders() {
+      try { return JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || "[]").slice(0, 4); }
+      catch (_) { return []; }
+    }
+    function saveRecentOrder(order) {
+      const list = loadRecentOrders().filter(x => x.order_code !== order.order_code);
+      list.unshift({
+        order_code: order.order_code,
+        item_name: order.item_name,
+        amount_vnd: order.amount_vnd,
+        status: order.status || "PENDING"
+      });
+      localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(list.slice(0, 4)));
+      renderRecentOrders();
+    }
+    function updateRecentOrderStatus(code, status) {
+      const list = loadRecentOrders().map(x => x.order_code === code ? { ...x, status } : x);
+      localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(list));
+      renderRecentOrders();
+    }
+    function renderRecentOrders() {
+      const row = document.getElementById("recentOrdersRow");
+      const list = loadRecentOrders();
+      if (!list.length) { row.hidden = true; return; }
+      row.hidden = false;
+      row.innerHTML = list.map(o => `
+        <button type="button" class="recent-chip" onclick="lookupOrderCode('${esc(o.order_code)}')">
+          <i class="fa-solid ${o.status === "PAID" ? "fa-circle-check" : "fa-clock"}" style="color:${o.status === "PAID" ? "#4ade80" : "#f5c451"};"></i>
+          <span>${esc(o.order_code)}</span>
+        </button>
+      `).join("");
+    }
+
+    async function lookupOrderCode(prefill) {
+      const inp = document.getElementById("lookupInput");
+      const code = String(prefill || inp.value || "").trim().toUpperCase();
+      if (prefill) inp.value = code;
+      const box = document.getElementById("lookupResult");
+      if (!/^HARU[A-Z0-9]{3,14}$/.test(code)) {
+        box.className = "lookup-result show err";
+        box.textContent = state.lang === "vi" ? "Mã đơn không đúng định dạng (VD: HARU1A2B3C)." : "Invalid order code format (e.g. HARU1A2B3C).";
+        return;
+      }
+      box.className = "lookup-result show";
+      box.innerHTML = `<i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i>${state.lang === "vi" ? "Đang tra cứu đơn " : "Checking order "}${esc(code)}...`;
+      const res = await shopApiFetch("/order/" + encodeURIComponent(code), { cache: "no-store" }, 6500);
+      if (!res.ok || !res.data || !res.data.ok) {
+        box.className = "lookup-result show err";
+        box.textContent = (res.data && res.data.error) || (state.lang === "vi" ? "Không tìm thấy mã đơn này." : "Order not found.");
+        return;
+      }
+      const o = res.data;
+      const paid = String(o.status || "").toUpperCase() === "PAID";
+      updateRecentOrderStatus(o.order_code, o.status);
+      box.className = "lookup-result show " + (paid ? "paid" : "pending");
+      box.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <strong>#${esc(o.order_code)}</strong> · ${esc(o.item_name)} (${fmtVnd(o.amount_vnd)})
+            <div style="font-size:0.74rem;opacity:0.86;margin-top:2px;">${paid ? (state.lang === "vi" ? "Đã thanh toán qua SePay — đang bàn giao." : "Paid via SePay — ready for delivery.") : (state.lang === "vi" ? "Đang chờ thanh toán VietQR." : "Awaiting VietQR transfer.")}</div>
+          </div>
+          ${!paid && o.vietqr_url ? `<button type="button" class="btn btn-secondary btn-sm" onclick="reopenQrFromLookup('${esc(o.order_code)}')"><i class="fa-solid fa-qrcode fa-ico"></i><span>Mở QR</span></button>` : ""}
+        </div>
+      `;
+      window._lastLookedUpOrder = o;
+    }
+
+    function reopenQrFromLookup(code) {
+      const o = window._lastLookedUpOrder;
+      if (!o || o.order_code !== code) return;
+      document.getElementById("modalLogo").src = "./icons/haru-app-icon-192.png";
+      document.getElementById("checkoutModal").classList.add("open");
+      showQrStep(o);
+    }
+
+    function setStoreLang(lang) {
+      state.lang = lang === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", state.lang);
+      document.documentElement.lang = state.lang;
+      document.getElementById("lang-vi").classList.toggle("active", state.lang === "vi");
+      document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (STORE_I18N[state.lang][key]) el.textContent = STORE_I18N[state.lang][key];
+      });
+      document.getElementById("searchInput").placeholder = t("searchPh");
+      document.getElementById("lookupInput").placeholder = t("lookupPh");
+      document.getElementById("inputContact").placeholder = t("contactPh");
+      document.getElementById("inputNote").placeholder = t("notePh");
+      renderCategories();
+      renderCatalog();
+      requestAnimationFrame(() => positionTopNavSlider(true));
+    }
+
+    function positionTopNavSlider(instant = false) {
+      const wrap = document.getElementById("topNavDock");
+      const slider = document.getElementById("navPillSlider");
+      if (!wrap || !slider) return;
+      const active = wrap.querySelector("a.nav-active");
+      if (!active) { slider.style.opacity = "0"; return; }
+      const wRect = wrap.getBoundingClientRect();
+      const aRect = active.getBoundingClientRect();
+      if (aRect.width <= 0) { slider.style.opacity = "0"; return; }
+      if (instant) slider.style.transition = "none";
+      wrap.classList.add("has-slider");
+      slider.style.width = aRect.width.toFixed(1) + "px";
+      slider.style.height = aRect.height.toFixed(1) + "px";
+      slider.style.transform = `translate3d(${(aRect.left - wRect.left - wrap.clientLeft).toFixed(1)}px, ${(aRect.top - wRect.top - wrap.clientTop).toFixed(1)}px, 0)`;
+      slider.style.opacity = "1";
+      if (instant) { void slider.offsetWidth; slider.style.transition = ""; }
+    }
+
+    function toggleMobileMenu() {
+      const d = document.getElementById("mobile-drawer");
+      const open = d.classList.toggle("open");
+      document.getElementById("ico-bars").style.display = open ? "none" : "inline-block";
+      document.getElementById("ico-close").style.display = open ? "inline-block" : "none";
+    }
+    function closeMobileMenu() {
+      document.getElementById("mobile-drawer").classList.remove("open");
+      document.getElementById("ico-bars").style.display = "inline-block";
+      document.getElementById("ico-close").style.display = "none";
+    }
+
+    function initFx() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.addEventListener("pointermove", e => {
+        const btn = e.target.closest?.(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+          btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
+        }
+        const card = e.target.closest?.(".prod-card");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".fx-matrix-card").forEach(card => {
+        const canvas = card.querySelector(".fx-matrix-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const parseRgb = (s, fb) => { const a = String(s || "").split(",").map(n => parseInt(n.trim(), 10)).filter(n => !Number.isNaN(n)); return a.length === 3 ? a : fb; };
+        const primary = parseRgb(card.dataset.fxRgb, [56, 189, 248]);
+        const alt = parseRgb(card.dataset.fxAlt, [167, 139, 250]);
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, mx = 0, my = 0, raf = 0;
+
+        const build = () => {
+          const r = card.getBoundingClientRect();
+          w = Math.max(1, Math.round(r.width));
+          h = Math.max(1, Math.round(r.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dots = [];
+          for (let y = 4; y < h; y += 6.5) {
+            for (let x = 4; x < w; x += 6.5) {
+              const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+              const rand = seed - Math.floor(seed);
+              if (rand < 0.2) continue;
+              dots.push({ x, y, phase: rand * Math.PI * 2, speed: 1.8 + rand * 3.4, size: rand > 0.87 ? 2.8 : 2.2, tone: rand > 0.85 ? 2 : (rand > 0.54 ? 1 : 0) });
+            }
+          }
+        };
+
+        const frame = now => {
+          if (document.hidden) { hovering = false; op = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
+          op += ((hovering ? 1 : 0) - op) * (hovering ? 0.18 : 0.13);
+          ctx.clearRect(0, 0, w, h);
+          if (op < 0.01 && !hovering) { op = 0; raf = 0; card.classList.remove("is-fx-active"); return; }
+          const tNow = now * 0.001, rad = Math.max(w, h) * 0.72;
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            const prox = Math.max(0, 1 - Math.hypot(d.x - mx, d.y - my) / rad);
+            const wave = 0.5 + 0.5 * Math.sin(tNow * d.speed + d.phase);
+            const intensity = (0.18 + prox * prox * 0.82) * (0.28 + wave * 0.72) * op;
+            if (intensity < 0.04) continue;
+            const c = d.tone === 2 ? [255,255,255] : (d.tone === 1 ? alt : primary);
+            ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${Math.min(0.92, intensity * 0.88).toFixed(3)})`;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          }
+          raf = requestAnimationFrame(frame);
+        };
+
+        const start = () => { if (!reduced && !raf) raf = requestAnimationFrame(frame); };
+        card.addEventListener("pointerenter", e => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px");
+          card.style.setProperty("--my", my.toFixed(1) + "px");
+          if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          hovering = true; card.classList.add("is-fx-active"); start();
+        });
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px");
+          card.style.setProperty("--my", my.toFixed(1) + "px");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+    }
+
+    async function loadRobuxStockTeaser() {
+      try {
+        let rBase = RENDER_ROBUX_BASE;
+        try {
+          const cfg = await fetch("./robux-api.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null);
+          if (cfg && cfg.api_base && cfg.api_base.startsWith("https://")) rBase = cfg.api_base.replace(/\/+$/, "");
+        } catch (_) {}
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 5000);
+        const r = await fetch(rBase + "/stock", { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(tm);
+        if (!r.ok) return;
+        const j = await r.json();
+        const total = Number(j.total_accounts || j.total || (Array.isArray(j.accounts) ? j.accounts.length : 0));
+        if (total > 0) {
+          document.getElementById("robux-live-sub").textContent = `${total} acc sẵn · Rate USD & VNĐ`;
+        }
+      } catch (_) {}
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      setStoreLang(state.lang);
+      renderRecentOrders();
+      initFx();
+
+      document.getElementById("searchInput").addEventListener("input", e => {
+        state.query = e.target.value;
+        renderCatalog();
+      });
+      document.getElementById("sortSelect").addEventListener("change", e => {
+        state.sort = e.target.value;
+        renderCatalog();
+      });
+      document.getElementById("lookupInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") lookupOrderCode();
+      });
+      document.getElementById("checkoutModal").addEventListener("click", e => {
+        if (e.target.id === "checkoutModal") closeCheckoutModal();
+      });
+      document.addEventListener("keydown", e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          document.getElementById("searchInput").focus();
+        }
+        if (e.key === "Escape") closeCheckoutModal();
+      });
+      window.addEventListener("resize", () => positionTopNavSlider(true));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => positionTopNavSlider(true));
+
+      const sp = new URLSearchParams(location.search);
+      const buyId = sp.get("buy");
+      const qCat = sp.get("cat");
+      if (qCat) selectCategory(qCat);
+      if (buyId) openCheckout(Number(buyId));
+
+      await discoverApiBases();
+      const liveCat = await shopApiFetch("/catalog", { cache: "no-store" }, 5500);
+      if (liveCat.ok && liveCat.data && Array.isArray(liveCat.data.items)) {
+        mergeCatalogItems(liveCat.data.items);
+        if (liveCat.data.source === "harubot_live") {
+          document.getElementById("store-sync-badge").textContent = state.lang === "vi" ? "HaruBot Live · SePay 24/7" : "HaruBot Live · SePay 24/7";
+        }
+      }
+      loadRobuxStockTeaser();
+    });
+  </script>
+</body>
+</html>
