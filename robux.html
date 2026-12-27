@@ -127,6 +127,8 @@
     }
     .card:hover { transform: translateY(-2px); border-color: rgba(245,196,81,0.42); }
     .card.pl { border-color: rgba(245, 196, 81, 0.26); }
+    .card.buyable { border-color: rgba(45, 212, 191, 0.36); }
+    .card.buyable:hover { border-color: rgba(45, 212, 191, 0.72); }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .cat {
       font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px;
@@ -134,18 +136,31 @@
     }
     .pl .cat { color: var(--gold-light); background: var(--gold-soft); border-color: rgba(245,196,81,0.34); }
     .rate-pill { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-    .rbx-row { display: flex; align-items: center; gap: 10px; }
+    .rbx-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .rbx-row img { width: 28px; height: 30px; flex-shrink: 0; }
     .rbx-amt { font-size: 1.48rem; font-weight: 800; letter-spacing: -0.02em; }
-    .qty-chip { font-size: 0.74rem; color: var(--muted); margin-left: auto; }
+    .qty-chip { font-size: 0.72rem; color: var(--muted); padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); }
+    .qty-chip.right { margin-left: auto; }
+    .mode-pill { font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-left: auto; white-space: nowrap; }
+    .mode-pill.buy { color: #99f6e4; background: rgba(45,212,191,0.13); border: 1px solid rgba(45,212,191,0.45); }
+    .mode-pill.view { color: #cbd5e1; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.32); }
     .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
     .price-main { font-size: 1.18rem; font-weight: 800; color: var(--gold-light); }
+    .card.buyable .price-main { color: #5eead4; }
     .buy-btn {
       border: 0; border-radius: 10px; padding: 9px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
       background: linear-gradient(135deg, #f5c451, #eab308); color: #111827; white-space: nowrap;
       transition: filter 0.18s;
     }
-    .buy-btn:hover { filter: brightness(1.07); }
+    .buy-btn.instant {
+      background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e;
+    }
+    .buy-btn.viewonly {
+      background: rgba(148, 163, 184, 0.16); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.34);
+    }
+    .buy-btn:hover { filter: brightness(1.08); }
+    .tab.tab-buy.active { background: rgba(45,212,191,0.16); border-color: rgba(45,212,191,0.55); color: #99f6e4; }
+    .tab.tab-view.active { background: rgba(148,163,184,0.18); border-color: rgba(148,163,184,0.48); color: #f1f5f9; }
     .empty-state {
       grid-column: 1 / -1; text-align: center; padding: 36px 20px; border-radius: 16px;
       background: var(--panel); border: 1px dashed rgba(255,255,255,0.14); color: var(--muted);
@@ -232,6 +247,26 @@
     .m-status.err { background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.4); color: #fda4af; }
     .m-links { display: flex; gap: 8px; margin-top: 10px; }
     .m-links a { flex: 1; text-align: center; text-decoration: none; font-size: 0.8rem; font-weight: 700; padding: 9px; border-radius: 10px; background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--line); }
+    .modal.teal { border-color: rgba(45, 212, 191, 0.48); max-width: 470px; max-height: 92vh; overflow-y: auto; }
+    .modal-pkg.teal { background: rgba(45,212,191,0.1); border-color: rgba(45,212,191,0.34); color: #99f6e4; }
+    .cta-teal {
+      width: 100%; border: 0; border-radius: 12px; padding: 13px; font-size: 0.92rem; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #2dd4bf, #0d9488); color: #042f2e; margin-bottom: 8px;
+    }
+    .cta-teal:disabled { opacity: 0.6; cursor: wait; }
+    .ord-hint { font-size: 0.75rem; color: var(--muted); margin: -6px 0 12px; line-height: 1.4; }
+    .qr-box { text-align: center; background: #fff; padding: 12px; border-radius: 14px; margin: 10px auto 12px; max-width: 248px; }
+    .qr-box img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .pay-info { background: rgba(7,11,20,0.85); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 0.84rem; }
+    .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pay-row span { color: var(--muted); }
+    .pay-row strong { color: #f8fafc; font-weight: 800; text-align: right; word-break: break-all; }
+    .pay-row.code strong { color: #5eead4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; }
+    .mini-copy { border: 1px solid rgba(45,212,191,0.38); background: rgba(45,212,191,0.12); color: #99f6e4; border-radius: 7px; padding: 3px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .pay-poll { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; margin-bottom: 10px; background: rgba(245,196,81,0.12); border: 1px solid rgba(245,196,81,0.36); color: var(--gold-light); }
+    .pay-poll.paid { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.48); color: #6ee7b7; }
+    .pay-poll.cancelled { background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.4); color: #fda4af; }
+    .pay-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
@@ -359,6 +394,43 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal teal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="ordTitle">Instant Robux Checkout</h3>
+        <button type="button" class="modal-close" id="ordClose" aria-label="Close">×</button>
+      </div>
+      <div id="ordFormPane">
+        <div class="modal-pkg teal" id="ordPkgText">--</div>
+        <label class="lbl-sm" for="ordContact" id="ordContactLbl">Your Discord User ID or Username</label>
+        <input id="ordContact" class="m-input" type="text" placeholder="e.g. 1028500296059596961 or haruki_kino" maxlength="80">
+        <div class="ord-hint" id="ordHint">Tip: Enter your numeric Discord User ID to also receive the QR in DM &amp; sync order history.</div>
+        <label class="lbl-sm" for="ordNote" id="ordNoteLbl">Optional Note</label>
+        <textarea id="ordNote" class="m-textarea" placeholder="e.g. Any delivery notes..." maxlength="350"></textarea>
+        <button type="button" class="cta-teal" id="ordSubmitBtn">Create Order &amp; Show VietQR</button>
+        <button type="button" class="cta-secondary" id="ordAskFirstBtn">Ask Admin First (No Order)</button>
+        <div id="ordStatus" hidden></div>
+      </div>
+      <div id="ordQrPane" hidden>
+        <div class="modal-pkg teal" id="ordQrSummary">--</div>
+        <div class="qr-box"><img id="ordQrImg" alt="VietQR Payment Code" src=""></div>
+        <div class="pay-info">
+          <div class="pay-row"><span id="payBankLbl">Bank</span><strong id="payBank">--</strong></div>
+          <div class="pay-row"><span id="payAccLbl">Account No</span><strong id="payAcc">--</strong><button type="button" class="mini-copy" id="copyAccBtn">Copy</button></div>
+          <div class="pay-row"><span id="payNameLbl">Holder</span><strong id="payHolder">--</strong></div>
+          <div class="pay-row"><span id="payAmtLbl">Amount</span><strong id="payAmt">--</strong><button type="button" class="mini-copy" id="copyAmtBtn">Copy</button></div>
+          <div class="pay-row code"><span id="payCodeLbl">Transfer Code</span><strong id="payCode">--</strong><button type="button" class="mini-copy" id="copyCodeBtn">Copy</button></div>
+        </div>
+        <div class="pay-poll" id="ordPayPoll">⏳ Waiting for SePay confirmation…</div>
+        <div class="pay-actions">
+          <button type="button" class="cta-teal" id="ordCheckBtn" style="margin-bottom:0;">Check Now</button>
+          <button type="button" class="cta-secondary" id="ordDoneBtn">Close</button>
+        </div>
+        <div id="ordDmHint" class="ord-hint" style="margin:10px 0 0;text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="inqModal" hidden>
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -392,9 +464,11 @@
         syncRefresh: "Refreshing…",
         syncReconnect: "Reconnecting…",
         heroTitle: "Live Robux Stock — Haru Store",
-        heroSub: "View-only stock & USD rates · Select any package to preview and notify an Admin via Discord DM",
+        heroSub: "Teal = Instant Buy (Direct VietQR) · Slate = View-Only (Notify Admin via Discord DM)",
         kAccsLbl: "Ready Stock",
         allTab: total => `All (${total})`,
+        buyTab: total => `🛒 Instant Buy (${total})`,
+        viewTab: total => `👀 View Only (${total})`,
         accsWord: n => n === 1 ? "acc" : "accs",
         optRateAsc: "Rate: Low → High",
         optPriceAsc: "Price: Low → High",
@@ -404,7 +478,34 @@
         loading: "Loading the latest live Robux stock…",
         empty: "Currently out of ready accounts in this category. Use the VIA Rate Estimator on the right to notify an Admin!",
         qtyLeft: q => `${q} left`,
-        previewBtn: "Preview Account",
+        previewBtn: "View Only · Ask Admin",
+        buyBtn: "Buy Now · QR",
+        tagBuy: "Instant Buy",
+        tagView: "View Only",
+        ordTitle: "Instant Robux Checkout",
+        ordContactLbl: "Your Discord User ID or Username",
+        ordContactPh: "e.g. 1028500296059596961 or haruki_kino",
+        ordHint: "Tip: Enter your numeric Discord User ID to also receive the QR in DM & sync order history.",
+        ordNoteLbl: "Optional Note",
+        ordNotePh: "e.g. Any delivery notes...",
+        ordSubmit: "Create Order & Show VietQR",
+        ordCreating: "Creating order & generating VietQR…",
+        ordAskFirst: "Ask Admin First (No Order)",
+        payBankLbl: "Bank",
+        payAccLbl: "Account No",
+        payNameLbl: "Holder",
+        payAmtLbl: "Exact Amount",
+        payCodeLbl: "Transfer Code",
+        copyShort: "Copy",
+        copiedShort: "Copied",
+        pollWait: "⏳ Waiting for SePay confirmation (auto-checks every 5s)…",
+        pollPaid: "✅ Payment confirmed! Admin received your order & will deliver Acc/PW/2FA via Discord DM.",
+        pollCancel: "❌ This order was cancelled.",
+        checkNow: "Check Now",
+        checking: "Checking…",
+        closeBtn: "Close",
+        dmSentNote: "📬 Also sent this VietQR invoice to your Discord DM!",
+        dmWebNote: "Keep this exact Transfer Code — SePay confirms automatically in 10–30s.",
         calcTitle: "VIA Rate Estimator",
         calcSub: "Estimate USD cost & notify an Admin for assistance (no order or checkout created)",
         methodLbl: "Delivery Method",
@@ -436,9 +537,11 @@
         syncRefresh: "Đang làm mới…",
         syncReconnect: "Đang kết nối lại…",
         heroTitle: "Kho Robux Live — Haru Store",
-        heroSub: "Chỉ xem stock & bảng giá trực tiếp · Chọn gói muốn xem để báo ngay cho Admin qua Discord DM",
+        heroSub: "Teal = Mua ngay (Tạo mã VietQR tự động) · Slate = Chỉ xem (Báo Admin qua Discord DM)",
         kAccsLbl: "Kho sẵn",
         allTab: total => `Tất cả (${total})`,
+        buyTab: total => `🛒 Mua được (${total})`,
+        viewTab: total => `👀 Chỉ xem (${total})`,
         accsWord: () => "acc",
         optRateAsc: "Rate thấp → cao",
         optPriceAsc: "Giá thấp → cao",
@@ -448,7 +551,34 @@
         loading: "Đang tải dữ liệu kho Robux mới nhất…",
         empty: "Hiện tạm hết tài khoản trong mục này. Bạn có thể ước tính & hỏi dịch vụ VIA ở bên cạnh!",
         qtyLeft: q => `Còn ${q}`,
-        previewBtn: "Xem thử acc này",
+        previewBtn: "Chỉ xem · Hỏi Admin",
+        buyBtn: "Mua ngay · QR",
+        tagBuy: "Mua được",
+        tagView: "Chỉ xem",
+        ordTitle: "Đặt Mua Robux Nhanh (VietQR)",
+        ordContactLbl: "Discord User ID hoặc Tên Discord của bạn",
+        ordContactPh: "VD: 1028500296059596961 hoặc haruki_kino",
+        ordHint: "Mẹo: Nhập Discord User ID dạng số để bot gửi thêm QR vào DM và cộng tích lũy hồ sơ.",
+        ordNoteLbl: "Ghi chú thêm (không bắt buộc)",
+        ordNotePh: "VD: Lưu ý thêm cho Admin...",
+        ordSubmit: "Tạo đơn & Hiện mã VietQR",
+        ordCreating: "Đang tạo đơn & xuất mã VietQR…",
+        ordAskFirst: "Hỏi Admin trước (Không tạo đơn)",
+        payBankLbl: "Ngân hàng",
+        payAccLbl: "Số tài khoản",
+        payNameLbl: "Chủ tài khoản",
+        payAmtLbl: "Số tiền",
+        payCodeLbl: "Nội dung CK",
+        copyShort: "Copy",
+        copiedShort: "Đã copy",
+        pollWait: "⏳ Đang chờ SePay xác nhận thanh toán (tự kiểm tra mỗi 5s)…",
+        pollPaid: "✅ Đã nhận thanh toán! Admin đã thấy đơn và sẽ gửi Acc/MK/2FA qua Discord DM.",
+        pollCancel: "❌ Đơn hàng đã bị hủy.",
+        checkNow: "Kiểm tra ngay",
+        checking: "Đang check…",
+        closeBtn: "Đóng",
+        dmSentNote: "📬 Bot cũng đã gửi hóa đơn VietQR này vào DM Discord của bạn!",
+        dmWebNote: "Giữ nguyên nội dung chuyển khoản — SePay tự duyệt sau 10–30 giây.",
         calcTitle: "Ước Tính Giá Robux VIA",
         calcSub: "Tính nhanh chi phí & gửi yêu cầu xem/tư vấn cho Admin (không tự tạo đơn mua)",
         methodLbl: "Hình thức nhận",
@@ -498,6 +628,9 @@
       method: "In-game",
       qty: 1000,
       pendingPkg: null,
+      orderPkg: null,
+      activeOrder: null,
+      pollTimer: null,
     };
 
     const $ = id => document.getElementById(id);
@@ -524,6 +657,7 @@
           category: String(p.category || "RANDOM PLUS"),
           robux: rbx,
           qty: Number(p.qty || 1),
+          purchasable: p.purchasable === true,
           sell_rate_usd: rUsd,
           sell_usd: totUsd,
           sell_rate_vnd: rVnd,
@@ -590,14 +724,21 @@
     }
 
     function renderTabs() {
+      const packs = (state.data && state.data.packs) || [];
       const cats = (state.data && state.data.categories) || [];
       const total = (state.data && state.data.total_accounts) || 0;
+      const buyCount = packs.reduce((sum, p) => sum + (p.purchasable ? p.qty : 0), 0);
+      const viewCount = packs.reduce((sum, p) => sum + (!p.purchasable ? p.qty : 0), 0);
       const wrap = $("catTabs");
-      const list = ["ALL", ...cats];
-      wrap.innerHTML = list.map(c => {
-        const label = c === "ALL" ? t().allTab(total) : c;
-        const active = state.cat === c ? " active" : "";
-        return `<button type="button" class="tab${active}" data-cat="${esc(c)}">${esc(label)}</button>`;
+      const tabs = [
+        { key: "ALL", label: t().allTab(total), cls: "" },
+        { key: "BUY", label: t().buyTab(buyCount), cls: " tab-buy" },
+        { key: "VIEW", label: t().viewTab(viewCount), cls: " tab-view" },
+        ...cats.map(c => ({ key: c, label: c, cls: "" })),
+      ];
+      wrap.innerHTML = tabs.map(tb => {
+        const active = state.cat === tb.key ? " active" : "";
+        return `<button type="button" class="tab${tb.cls}${active}" data-cat="${esc(tb.key)}">${esc(tb.label)}</button>`;
       }).join("");
       wrap.querySelectorAll(".tab").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -614,12 +755,19 @@
         grid.innerHTML = `<div class="empty-state">${esc(t().loading)}</div>`;
         return;
       }
-      const packs = (state.data.packs || []).filter(p => state.cat === "ALL" || p.category === state.cat);
+      const packs = (state.data.packs || []).filter(p => {
+        if (state.cat === "ALL") return true;
+        if (state.cat === "BUY") return p.purchasable === true;
+        if (state.cat === "VIEW") return p.purchasable !== true;
+        return p.category === state.cat;
+      });
       if (!packs.length) {
         grid.innerHTML = `<div class="empty-state">${esc(t().empty)}</div>`;
         return;
       }
       const sorted = [...packs].sort((a, b) => {
+        const modeDiff = (b.purchasable ? 1 : 0) - (a.purchasable ? 1 : 0);
+        if (state.cat === "ALL" && modeDiff !== 0) return modeDiff;
         if (state.sort === "priceAsc") {
           return (state.curr === "VND" ? a.sell_vnd - b.sell_vnd : a.sell_usd - b.sell_usd) || a.robux - b.robux;
         }
@@ -629,9 +777,11 @@
       });
       grid.innerHTML = sorted.map((p, idx) => {
         const cls = String(p.category).toUpperCase() === "PLUS" ? "pl" : "rp";
+        const isBuy = p.purchasable === true;
         const qtyTag = p.qty > 1 ? `<span class="qty-chip">${esc(t().qtyLeft(p.qty))}</span>` : "";
+        const modeTag = `<span class="mode-pill ${isBuy ? 'buy' : 'view'}">${esc(isBuy ? t().tagBuy : t().tagView)}</span>`;
         return `
-          <article class="card ${cls}">
+          <article class="card ${cls} ${isBuy ? 'buyable' : ''}">
             <div class="card-head">
               <span class="cat">${esc(p.category)}</span>
               <span class="rate-pill">${esc(fmtPackRate(p))}</span>
@@ -640,10 +790,11 @@
               <img src="./robux-logo.png" alt="Robux">
               <span class="rbx-amt">${Number(p.robux).toLocaleString("en-US")} R$</span>
               ${qtyTag}
+              ${modeTag}
             </div>
             <div class="card-foot">
               <span class="price-main">${esc(fmtPackTotal(p))}</span>
-              <button type="button" class="buy-btn" data-idx="${idx}">${esc(t().previewBtn)}</button>
+              <button type="button" class="buy-btn ${isBuy ? 'instant' : 'viewonly'}" data-idx="${idx}">${esc(isBuy ? t().buyBtn : t().previewBtn)}</button>
             </div>
           </article>
         `;
@@ -652,7 +803,7 @@
       grid.querySelectorAll(".buy-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const p = sorted[Number(btn.dataset.idx)];
-          openInquiry({
+          const pkg = {
             pack_title: `[${p.category}] ${Number(p.robux).toLocaleString("en-US")} R$ (${fmtUsd(p.sell_rate_usd)}/1K)`,
             category: p.category,
             service_id: "",
@@ -661,7 +812,12 @@
             sell_usd: p.sell_usd,
             sell_rate_vnd: p.sell_rate_vnd,
             sell_vnd: p.sell_vnd,
-          });
+          };
+          if (p.purchasable === true) {
+            openOrderModal(pkg);
+          } else {
+            openInquiry(pkg);
+          }
         });
       });
     }
@@ -704,14 +860,95 @@
       $("inqNote").placeholder = s.inqNotePh;
       $("inqSend").textContent = s.inqSend;
       $("inqDirectLink").textContent = s.inqDirect;
+      $("ordTitle").textContent = s.ordTitle;
+      $("ordContactLbl").textContent = s.ordContactLbl;
+      $("ordContact").placeholder = s.ordContactPh;
+      $("ordHint").textContent = s.ordHint;
+      $("ordNoteLbl").textContent = s.ordNoteLbl;
+      $("ordNote").placeholder = s.ordNotePh;
+      $("ordSubmitBtn").textContent = s.ordSubmit;
+      $("ordAskFirstBtn").textContent = s.ordAskFirst;
+      $("payBankLbl").textContent = s.payBankLbl;
+      $("payAccLbl").textContent = s.payAccLbl;
+      $("payNameLbl").textContent = s.payNameLbl;
+      $("payAmtLbl").textContent = s.payAmtLbl;
+      $("payCodeLbl").textContent = s.payCodeLbl;
+      $("ordCheckBtn").textContent = s.checkNow;
+      $("ordDoneBtn").textContent = s.closeBtn;
+      $("copyAccBtn").textContent = s.copyShort;
+      $("copyAmtBtn").textContent = s.copyShort;
+      $("copyCodeBtn").textContent = s.copyShort;
 
       if (state.pendingPkg && !$("inqModal").hidden) {
         const priceTxt = state.curr === "VND" ? fmtVnd(state.pendingPkg.sell_vnd) : fmtUsd(state.pendingPkg.sell_usd);
         $("inqPkgText").textContent = `${state.pendingPkg.pack_title} — ${s.estPrefix} ${priceTxt}`;
       }
+      if (state.orderPkg && !$("orderModal").hidden && !$("ordFormPane").hidden) {
+        $("ordPkgText").textContent = `${state.orderPkg.pack_title} — ${fmtUsd(state.orderPkg.sell_usd)} (${fmtVnd(state.orderPkg.sell_vnd)})`;
+      }
       renderTabs();
       renderCards();
       renderCalc();
+    }
+
+    function stopOrderPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+    }
+
+    function closeOrderModal() {
+      stopOrderPolling();
+      $("orderModal").hidden = true;
+    }
+
+    function openOrderModal(pkg) {
+      stopOrderPolling();
+      state.orderPkg = pkg;
+      state.activeOrder = null;
+      $("ordPkgText").textContent = `${pkg.pack_title} — ${fmtUsd(pkg.sell_usd)} (${fmtVnd(pkg.sell_vnd)})`;
+      $("ordStatus").hidden = true;
+      $("ordSubmitBtn").disabled = false;
+      $("ordSubmitBtn").textContent = t().ordSubmit;
+      $("ordFormPane").hidden = false;
+      $("ordQrPane").hidden = true;
+      $("orderModal").hidden = false;
+      $("ordContact").focus();
+    }
+
+    async function pollOrderStatus(code, manual = false) {
+      if (!code) return;
+      const pollEl = $("ordPayPoll");
+      if (manual) {
+        $("ordCheckBtn").disabled = true;
+        $("ordCheckBtn").textContent = t().checking;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/order/${encodeURIComponent(code)}`, { cache: "no-store" });
+        const out = await res.json();
+        if (out && out.ok) {
+          const st = String(out.status || "PENDING").toUpperCase();
+          if (st === "PAID" || st === "CONFIRMED" || st === "DELIVERED") {
+            pollEl.className = "pay-poll paid";
+            pollEl.textContent = t().pollPaid;
+            stopOrderPolling();
+          } else if (st === "CANCELLED") {
+            pollEl.className = "pay-poll cancelled";
+            pollEl.textContent = t().pollCancel;
+            stopOrderPolling();
+          } else {
+            pollEl.className = "pay-poll";
+            pollEl.textContent = t().pollWait;
+          }
+        }
+      } catch (_) {
+      } finally {
+        if (manual) {
+          $("ordCheckBtn").disabled = false;
+          $("ordCheckBtn").textContent = t().checkNow;
+        }
+      }
     }
 
     function openInquiry(pkg) {
@@ -832,7 +1069,7 @@
     async function loadStock(force = false) {
       try {
         const ctrl = new AbortController();
-        const tm = setTimeout(() => ctrl.abort(), 4000);
+        const tm = setTimeout(() => ctrl.abort(), 9000);
         const res = await fetch(`${API_BASE}/stock${force ? "?force=1" : ""}`, { cache: "no-store", signal: ctrl.signal });
         clearTimeout(tm);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -910,6 +1147,79 @@
       const b = $("copyViaBtn");
       b.textContent = t().copiedBtn;
       setTimeout(() => b.textContent = t().copyViaBtn, 1600);
+    });
+
+    $("ordClose").addEventListener("click", closeOrderModal);
+    $("ordDoneBtn").addEventListener("click", closeOrderModal);
+    $("orderModal").addEventListener("click", e => { if (e.target === $("orderModal")) closeOrderModal(); });
+    $("ordAskFirstBtn").addEventListener("click", () => {
+      const pkg = state.orderPkg;
+      closeOrderModal();
+      if (pkg) openInquiry(pkg);
+    });
+    $("ordCheckBtn").addEventListener("click", () => {
+      if (state.activeOrder && state.activeOrder.order_code) {
+        pollOrderStatus(state.activeOrder.order_code, true);
+      }
+    });
+    const bindCopyBtn = (btnId, getter) => {
+      $(btnId).addEventListener("click", () => {
+        const val = getter();
+        if (!val) return;
+        try { navigator.clipboard && navigator.clipboard.writeText(String(val)); } catch (_) {}
+        const b = $(btnId);
+        b.textContent = t().copiedShort;
+        setTimeout(() => b.textContent = t().copyShort, 1400);
+      });
+    };
+    bindCopyBtn("copyAccBtn", () => state.activeOrder && state.activeOrder.account_no);
+    bindCopyBtn("copyAmtBtn", () => state.activeOrder && state.activeOrder.amount_vnd);
+    bindCopyBtn("copyCodeBtn", () => state.activeOrder && state.activeOrder.order_code);
+
+    $("ordSubmitBtn").addEventListener("click", async () => {
+      const contact = $("ordContact").value.trim();
+      const note = $("ordNote").value.trim();
+      const statusEl = $("ordStatus");
+      if (!contact) {
+        statusEl.className = "m-status err";
+        statusEl.textContent = t().inqMissing;
+        statusEl.hidden = false;
+        return;
+      }
+      $("ordSubmitBtn").disabled = true;
+      statusEl.className = "m-status";
+      statusEl.textContent = t().ordCreating;
+      statusEl.hidden = false;
+      try {
+        const res = await fetch(`${API_BASE}/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...state.orderPkg, contact, note }),
+        });
+        const out = await res.json();
+        if (!res.ok || !out || !out.ok) {
+          throw new Error((out && out.error) || "Order failed");
+        }
+        state.activeOrder = out;
+        $("ordQrSummary").textContent = `#${out.order_code} · [${out.category}] ${Number(out.robux).toLocaleString("en-US")} R$ · ${fmtVnd(out.amount_vnd)} (${fmtUsd(out.sell_usd)})`;
+        $("ordQrImg").src = out.vietqr_url;
+        $("payBank").textContent = out.bank_id || "MBBank";
+        $("payAcc").textContent = out.account_no || "--";
+        $("payHolder").textContent = out.account_name || "--";
+        $("payAmt").textContent = fmtVnd(out.amount_vnd);
+        $("payCode").textContent = out.order_code;
+        $("ordPayPoll").className = "pay-poll";
+        $("ordPayPoll").textContent = t().pollWait;
+        $("ordDmHint").textContent = out.dm_sent ? t().dmSentNote : t().dmWebNote;
+        $("ordFormPane").hidden = true;
+        $("ordQrPane").hidden = false;
+        stopOrderPolling();
+        state.pollTimer = setInterval(() => pollOrderStatus(out.order_code, false), 5000);
+      } catch (err) {
+        statusEl.className = "m-status err";
+        statusEl.textContent = (err && err.message) ? err.message : t().inqFail;
+        $("ordSubmitBtn").disabled = false;
+      }
     });
 
     $("inqClose").addEventListener("click", () => { $("inqModal").hidden = true; });
