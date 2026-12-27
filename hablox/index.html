@@ -60,10 +60,21 @@
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
     .brand img { width: 28px; height: 28px; border-radius: 8px; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .nav {
+      display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .nav a {
+      font-size: 0.82rem; color: var(--text-2); font-weight: 500; padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
     .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: background-color 0.14s ease, color 0.14s ease; }
     .lang button.active { background: #ffffff; color: #09090b; }
@@ -222,7 +233,7 @@
     .foot-credit a:hover { color: #ffffff; border-color: var(--line-hi); }
 
     @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 900px) { .hero-grid, .arch-grid, .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .topbar-inner { grid-template-columns: auto 1fr; } .nav { display: none; } .hero-grid, .arch-grid, .steps { grid-template-columns: 1fr; } }
     @media (max-width: 600px) {
       .container { padding: 0 18px; }
       .hero { padding: 48px 0 38px; }
@@ -239,15 +250,22 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="../index.html" class="brand">
-        <img src="./hablox-logo.svg" alt="Rublox" />
-        <span>Rublox</span>
+        <img src="../icons/haru-app-icon-512.png" alt="Haru Ecosystem" style="border:1px solid var(--line-hi);" />
+        <span>Haru Ecosystem</span>
       </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="../index.html#products"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
+        <a href="./index.html" class="nav-active"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
+        <a href="../index.html#watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
+        <a href="../index.html#about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
+        <a href="../index.html#legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
+      </nav>
       <div class="topbar-right">
         <div class="lang">
           <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a href="../index.html" class="back"><i class="fa-solid fa-arrow-left fa-ico"></i><span data-i18n="back">Về Haru Ecosystem</span></a>
+        <a href="../harubot-dashboard.html" class="back"><i class="fa-solid fa-gauge-high fa-ico"></i><span>Dashboard</span></a>
       </div>
     </div>
   </header>
@@ -380,6 +398,10 @@
   <script>
     const DICT = {
       vi: {
+        navProducts: "Sản phẩm",
+        navWatcher: "Watcher",
+        navAbout: "Tác giả",
+        navLegal: "Pháp lý",
         back: "Về Haru Ecosystem",
         heroTitle: "Multi-account Roblox, gọn và không inject.",
         heroLead: "2 phiên bản tách biệt từ lõi Native Rust (~2 MB RAM): <strong>Rublox Standard</strong> (100% Zero-Injection) và <strong>Rublox Executor</strong> (Script Manager, Lua Editor &amp; tự nhận diện Executor Windows mới nhất).",
@@ -409,6 +431,10 @@
         s3n: "BƯỚC 03", s3t: "Đăng nhập & Mở đa cửa sổ", s3d: "Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà."
       },
       en: {
+        navProducts: "Products",
+        navWatcher: "Watcher",
+        navAbout: "Author",
+        navLegal: "Legal",
         back: "Back to Haru Ecosystem",
         heroTitle: "Multi-account Roblox, clean and zero-injection.",
         heroLead: "2 independent editions on a Native Rust core (~2 MB RAM): <strong>Rublox Standard</strong> (100% Zero-Injection) and <strong>Rublox Executor</strong> (Script Manager, Lua Editor &amp; auto-detect for latest Windows executors).",
