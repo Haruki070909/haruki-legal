@@ -943,7 +943,11 @@
     .app-row:last-child { border-bottom: 0; }
     .app-row:hover { background: rgba(255, 255, 255, 0.02); }
     .app-row.harune-row { --spot-rgb: 167, 139, 250; }
-    .app-row.rublox-row { --spot-rgb: 56, 189, 248; }
+    .app-row.rublox-row { --spot-rgb: 56, 189, 248; scroll-margin-top: 92px; }
+    .app-row.is-spotlight {
+      background: rgba(56, 189, 248, 0.085) !important;
+      box-shadow: inset 2px 0 0 #38bdf8;
+    }
     .app-row.haquiz-row { --spot-rgb: 45, 212, 191; }
     .app-brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .app-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--line-hi); background: var(--bg); flex-shrink: 0; }
@@ -1179,7 +1183,7 @@
       <nav id="topNavDock" class="nav" aria-label="Điều hướng chính">
         <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
         <a href="#products" data-nav-sec="products" class="nav-active"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
-        <a href="./hablox/" data-nav-sec="rublox"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
+        <a href="#rublox" data-nav-sec="rublox"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
         <a href="#watcher" data-nav-sec="watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
         <a href="#about" data-nav-sec="about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
         <a href="#legal" data-nav-sec="legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
@@ -1951,19 +1955,31 @@
     function initTopNavDock() {
       const dock = document.getElementById("topNavDock");
       if (!dock) return;
-      const sectionIds = ["products", "watcher", "about", "legal"];
+      const sectionIds = ["products", "rublox", "watcher", "about", "legal"];
 
       dock.querySelectorAll("a[data-nav-sec]").forEach((a) => {
         a.addEventListener("click", (e) => {
           const sec = a.getAttribute("data-nav-sec");
+          if (sec === "rublox") {
+            const rubloxRow = document.getElementById("rublox");
+            if (rubloxRow && rubloxRow.classList.contains("hidden")) {
+              filterEcoCategory("all");
+            }
+          }
           setActiveTopNav(sec);
           const href = a.getAttribute("href") || "";
           if (href.startsWith("#")) {
             const target = document.getElementById(href.slice(1));
             if (target) {
               e.preventDefault();
-              navScrollLockUntil = Date.now() + 750;
-              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              navScrollLockUntil = Date.now() + 800;
+              target.scrollIntoView({ behavior: "smooth", block: sec === "rublox" ? "center" : "start" });
+              if (sec === "rublox") {
+                target.classList.remove("is-spotlight");
+                void target.offsetWidth;
+                target.classList.add("is-spotlight");
+                setTimeout(() => target.classList.remove("is-spotlight"), 1600);
+              }
               history.replaceState(null, "", href);
             }
           }
@@ -1977,11 +1993,13 @@
           setActiveTopNav("legal");
           return;
         }
-        const probeY = window.scrollY + 150;
+        const probeY = window.scrollY + 170;
         let current = "products";
         for (const id of sectionIds) {
           const el = document.getElementById(id);
-          if (el && el.offsetTop <= probeY) current = id;
+          if (!el || el.classList.contains("hidden")) continue;
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (top <= probeY) current = id;
         }
         setActiveTopNav(current);
       };
