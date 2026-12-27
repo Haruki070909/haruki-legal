@@ -1251,6 +1251,9 @@
     }
     .store-cat-btn:hover { color: #ffffff; border-color: var(--line-hi); }
     .store-cat-btn.active { background: #ffffff; color: #09090b; border-color: #ffffff; }
+    .store-cat-btn.gold-tab { border-color: rgba(245, 196, 81, 0.36); color: #fde68a; background: rgba(245, 196, 81, 0.10); }
+    .store-cat-btn.gold-tab:hover { background: rgba(245, 196, 81, 0.19); border-color: rgba(245, 196, 81, 0.62); color: #ffffff; }
+    .store-cat-btn.gold-tab.active { background: linear-gradient(180deg, #fde68a 0%, #f5c451 100%); color: #09090b; border-color: #fde68a; }
     .store-cat-btn img { width: 15px; height: 15px; object-fit: contain; border-radius: 3px; }
 
     .store-grid {
@@ -1516,10 +1519,6 @@
           <button id="lang-vi" class="active" type="button" onclick="setPortalLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setPortalLang('en')">EN</button>
         </div>
-        <a href="./robux.html" class="robux-nav-pill" title="Kho Robux Live 24/7">
-          <span class="dot-gold"></span>
-          <span>Robux Live</span>
-        </a>
         <a href="./harubot-dashboard.html" class="nav-cta">
           <i class="fa-solid fa-gauge-high fa-ico"></i>
           <span data-i18n="navDash">Dashboard</span>
@@ -1535,7 +1534,7 @@
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
       <a href="./shop.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span>Haru Store (27 gói)</span></a>
-      <a href="./robux.html" onclick="closeMobileMenu()"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span></a>
+      <a href="./shop.html?tab=robux" onclick="closeMobileMenu()"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span></a>
       <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
       <a href="./hablox/" onclick="closeMobileMenu()"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
       <a href="#about" onclick="closeMobileMenu()"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
@@ -1566,16 +1565,13 @@
               <i class="fa-solid fa-bag-shopping fa-ico"></i>
               <span data-i18n="heroBtnStore">Mở Haru Store</span>
             </a>
-            <a href="./robux.html" class="btn btn-gold">
-              <i class="fa-solid fa-gem fa-ico"></i>
-              <span>Robux Live 24/7</span>
-            </a>
             <a href="./hablox/" class="btn btn-secondary">
               <i class="fa-solid fa-cubes fa-ico"></i>
               <span data-i18n="heroBtnRublox">Tải Rublox v4.8.3</span>
             </a>
           </div>
           <div class="hero-quick-links">
+            <a href="./shop.html?tab=robux" style="color:#fde68a;"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72em;opacity:0.65;"></i></a>
             <a href="./harubot-dashboard.html"><i class="fa-solid fa-sliders fa-ico"></i><span data-i18n="heroBtnBotDash">HaruBot Dashboard</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72em;opacity:0.65;"></i></a>
             <a href="./dashboard.html"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="heroBtnModDash">HaruMod Dashboard</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72em;opacity:0.65;"></i></a>
           </div>
@@ -1644,7 +1640,7 @@
               <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="keycap" style="--kc-rgb:88,101,242;" data-kc-name="Discord · haruki_kino" data-kc-sub="Liên hệ trực tiếp nhà phát triển" title="Discord Haruki">
                 <span class="keycap-face"><i class="fa-brands fa-discord"></i></span>
               </a>
-              <a href="./robux.html" class="keycap" style="--kc-rgb:245,196,81;" data-kc-name="Robux Live 24/7" data-kc-sub="Kho Robux trực tiếp · Rate USD &amp; VNĐ" title="Robux Live">
+              <a href="./shop.html?tab=robux" class="keycap" style="--kc-rgb:245,196,81;" data-kc-name="Robux Live 24/7" data-kc-sub="Kho Robux trực tiếp · Rate USD &amp; VNĐ" title="Robux Live">
                 <span class="keycap-face"><img src="./robux-logo.png" alt="Robux Live" /></span>
               </a>
             </div>
@@ -1676,7 +1672,7 @@
             </div>
           </a>
 
-          <a href="./robux.html" class="fx-matrix-card matrix-tile" data-fx-rgb="245,196,81" data-fx-alt="253,230,138" style="--fx-rgb:245,196,81;">
+          <a href="./shop.html?tab=robux" class="fx-matrix-card matrix-tile" data-fx-rgb="245,196,81" data-fx-alt="253,230,138" style="--fx-rgb:245,196,81;">
             <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
             <span class="matrix-wm" aria-hidden="true">ROBUX</span>
             <i class="fa-solid fa-gem matrix-icon" aria-hidden="true"></i>
@@ -1718,42 +1714,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 data-i18n="storeHeading">Haru Store &amp; Robux Live 24/7</h2>
-            <p style="color:var(--text-2);font-size:0.9rem;margin-top:6px;" data-i18n="storeSub">Mua trực tiếp dịch vụ của HaruBot ngay trên web bằng SePay VietQR tự động, hoặc mở kho Robux Live theo dõi rate &amp; stock theo thời gian thực.</p>
+            <h2 data-i18n="storeHeading">Haru Store — Robux Live &amp; Dịch vụ HaruBot</h2>
+            <p style="color:var(--text-2);font-size:0.9rem;margin-top:6px;" data-i18n="storeSub">Chọn ngay kho Robux Live (Acc &amp; VIA) hoặc 27 gói dịch vụ HaruBot thanh toán SePay VietQR tự động 24/7 ngay tại một cửa hàng duy nhất.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="./shop.html" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-bag-shopping fa-ico"></i>
-              <span data-i18n="btnAllStore">Xem đủ 27 sản phẩm</span>
-            </a>
-            <a href="./robux.html" class="btn btn-gold btn-sm">
-              <i class="fa-solid fa-gem fa-ico"></i>
-              <span>Robux Live</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Robux Live 24/7 Restored Spotlight Card -->
-        <div class="robux-banner spot-card">
-          <div class="robux-id">
-            <div class="robux-emblem"><img src="./robux-logo.png" alt="Robux Live" /></div>
-            <div>
-              <div class="robux-title-row">
-                <span class="robux-title">Robux Live Showroom</span>
-                <span class="robux-live-tag"><span class="dot-gold"></span>LIVE 24/7</span>
-              </div>
-              <div class="robux-sub" data-i18n="robuxCardDesc">Bảng kho tài khoản Robux cập nhật liên tục theo thời gian thực, hỗ trợ chuyển đổi USD / VNĐ và bộ ước tính giá VIA In-game / VIA Plus.</div>
-            </div>
-          </div>
-          <div class="robux-kpis">
-            <div><div class="rk-k" data-i18n="rkStock">Kho sẵn</div><div id="eco-rbx-stock" class="rk-v gold">Live</div></div>
-            <div><div class="rk-k" data-i18n="rkBest">Rate tốt nhất</div><div id="eco-rbx-best" class="rk-v">USD / VNĐ</div></div>
-            <div><div class="rk-k">VIA</div><div id="eco-rbx-via" class="rk-v">In-game · Plus</div></div>
-          </div>
-          <div>
-            <a href="./robux.html" class="btn btn-gold">
-              <i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i>
-              <span data-i18n="btnOpenRobux">Mở Kho Robux Live</span>
+              <span data-i18n="btnAllStore">Mở toàn bộ Haru Store</span>
             </a>
           </div>
         </div>
@@ -2109,7 +2076,7 @@
           <div class="foot-title" data-i18n="footNav">Điều hướng</div>
           <div class="foot-links">
             <a href="./shop.html">Haru Store (27 gói)</a>
-            <a href="./robux.html">Robux Live 24/7</a>
+            <a href="./shop.html?tab=robux">Robux Live 24/7</a>
             <a href="./hablox/">Rublox Windows</a>
             <a href="./harubot-dashboard.html">HaruBot Dashboard</a>
             <a href="./dashboard.html">HaruMod Dashboard</a>
@@ -2228,15 +2195,15 @@
         mxStoreSub: "27 gói · SePay QR 24/7",
         mxRobuxSub: "LIVE 24/7 · Stock & Rate",
         mxEcoAppsTitle: "Bots & Ứng dụng",
-        storeHeading: "Haru Store & Robux Live 24/7",
+        storeHeading: "Haru Store — Robux Live & Dịch vụ HaruBot",
         storeSub: "Mua trực tiếp dịch vụ của HaruBot ngay trên web bằng SePay VietQR tự động, hoặc mở kho Robux Live theo dõi rate & stock theo thời gian thực.",
-        btnAllStore: "Xem đủ 27 sản phẩm",
+        btnAllStore: "Mở toàn bộ Haru Store",
         robuxCardDesc: "Bảng kho tài khoản Robux cập nhật liên tục theo thời gian thực, hỗ trợ chuyển đổi USD / VNĐ và bộ ước tính giá VIA In-game / VIA Plus.",
         rkStock: "Kho sẵn",
         rkBest: "Rate tốt nhất",
         btnOpenRobux: "Mở Kho Robux Live",
         btnTrack: "Tra cứu",
-        btnFullShop: "Mở trang Haru Store đầy đủ (27 gói)",
+        btnFullShop: "Mở Haru Store đầy đủ (Robux & 27 gói)",
         navWatcher: "Watcher",
         navAbout: "Tác giả",
         navLegal: "Pháp lý",
@@ -2313,13 +2280,13 @@
         mxEcoAppsTitle: "Bots & Apps",
         storeHeading: "Haru Store & Robux Live 24/7",
         storeSub: "Buy HaruBot services directly on the web via automated SePay VietQR, or open Robux Live for real-time stock & USD/VNĐ rates.",
-        btnAllStore: "View all 27 plans",
+        btnAllStore: "Open full Haru Store",
         robuxCardDesc: "Real-time Robux account showroom with instant USD / VNĐ switching plus VIA In-game & VIA Plus rate estimator.",
         rkStock: "Ready Stock",
         rkBest: "Best Rate",
         btnOpenRobux: "Open Robux Live",
         btnTrack: "Check",
-        btnFullShop: "Open full Haru Store (27 plans)",
+        btnFullShop: "Open full Haru Store (Robux & 27 plans)",
         navWatcher: "Watcher",
         navAbout: "Author",
         navLegal: "Legal",
@@ -2854,11 +2821,12 @@
 
     /* ==================== EMBEDDED HARU STORE & ROBUX LIVE ==================== */
     const HOME_SHOP_CATALOG = [{"id": 36, "category": "Discord Nitro", "name": "Discord Nitro Trial 3 Tháng [Log In]", "price": 67000, "description": "Dành cho tài khoản chưa từng dùng Nitro và tạo trên 1 tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 32, "category": "Discord Nitro", "name": "Discord Nitro 1 Tháng [Log In]", "price": 90000, "description": "Nitro Boost 1 Tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 35, "category": "Discord Nitro", "name": "Discord Nitro Gia Hạn 2 Tháng [Log In]", "price": 100000, "description": "Dành cho khách đã từng mua Nitro 2 tháng tại shop muốn gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 33, "category": "Discord Nitro", "name": "Discord Nitro 2 Tháng [Log In]", "price": 110000, "description": "Nitro Boost 2 Tháng — tặng kèm tài khoản & mật khẩu mail gia hạn để lần sau gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 34, "category": "Discord Nitro", "name": "Discord Nitro 1 Năm [Log In]", "price": 800000, "description": "Nitro Boost 1 Năm siêu tiết kiệm. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 14, "category": "Boost Server", "name": "2 Boost [Level 1] - 1 Tháng", "price": 50000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 15, "category": "Boost Server", "name": "14 Boost [Level 3] - 1 Tháng", "price": 250000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 6, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 1 Tháng", "price": 40000, "description": "Tài khoản Spotify Premium Family cấp sẵn 1 tháng. Nghe nhạc lossless 320kbps không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 7, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 3 Tháng", "price": 110000, "description": "Tài khoản Spotify Premium Family cấp sẵn 3 tháng. Nghe nhạc chất lượng cao không quảng cáo, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 8, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 6 Tháng", "price": 200000, "description": "Tài khoản Spotify Premium Family cấp sẵn 6 tháng. Nghe nhạc bản quyền, tải offline 320kbps, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 9, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] 12 Tháng", "price": 380000, "description": "Tài khoản Spotify Premium Family cấp sẵn 12 tháng siêu tiết kiệm. Nghe nhạc mượt mà trọn năm, có bảo hành. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 10, "category": "Spotify", "name": "Spotify Family [Cấp Sẵn] Vĩnh Viễn", "price": 750000, "description": "Tài khoản Spotify Premium Family cấp sẵn gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Nghe nhạc không quảng cáo trọn đời, bảo hành uy tín. Không đổi email & mật khẩu.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["[QUY ĐỊNH] – Spotify Premium", "Không được thay đổi Email của tài khoản.", "Không được thay đổi Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "Đăng nhập tài khoản Spotify ở trên để nghe nhạc Lossless 320kbps không quảng cáo.", "Bảo hành trọn thời hạn sử dụng nếu gặp lỗi mất Premium."]}, {"id": 11, "category": "Spotify", "name": "Spotify Family [Chính Chủ] Vĩnh Viễn", "price": 1000000, "description": "Nâng cấp Spotify Premium Family trực tiếp trên tài khoản chính chủ gói Vĩnh viễn (phí gia hạn hằng năm: 150k/tài khoản). Giữ nguyên playlist cá nhân, bảo hành uy tín trọn đời.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Nâng cấp trực tiếp trên Gmail / tài khoản Spotify chính chủ của bạn — giữ nguyên playlist cá nhân.", "Kiểm tra hộp thư Gmail (gồm cả mục Spam/Quảng cáo) để xác nhận lời mời Family từ shop.", "Với gói Vĩnh Viễn, phí gia hạn hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Không tự ý rời khỏi nhóm Family sau khi đã được kích hoạt.", "Bảo hành trọn thời hạn sử dụng tại Haru Store."]}, {"id": 12, "category": "Netflix", "name": "Netflix Premium 4K UHD 1 Tháng", "price": 135000, "description": "Profile riêng tư, xem phim độ phân giải 4K Ultra HD + HDR, âm thanh Dolby Atmos.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 13, "category": "Netflix", "name": "Netflix Premium 4K UHD 3 Tháng", "price": 350000, "description": "Gói xem phim 3 tháng chuẩn rạp phim tại gia, hỗ trợ phụ đề tiếng Việt chuẩn.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 5, "category": "YouTube Premium", "name": "YouTube Premium 1 Tháng [Dạng Family]", "price": 45000, "description": "Chỉ cần gửi gmail sau khi mua (đảm bảo rằng mail của bạn chưa từng tham gia nhóm gia đình trước đó trừ trường hợp tham gia nhóm gia đình của sốp).", "in_stock": true, "profile_key": "youtube", "logo": "./shop_logos/youtube.png", "rgb": "239,68,68", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Chỉ cần gửi Gmail sau khi mua (đảm bảo Gmail chưa từng tham gia nhóm gia đình khác trước đó, trừ nhóm gia đình của shop).", "Kiểm tra hộp thư Gmail để mở và chấp nhận lời mời tham gia nhóm YouTube Family từ shop.", "Không tự ý rời nhóm gia đình hoặc đổi vùng quốc gia tài khoản Google.", "Không hỗ trợ khách hàng ở nước ngoài. Bảo hành trong suốt thời hạn gói.", "Nếu gặp lỗi không nhận được lời mời, hãy nhắn trực tiếp cho Owner ngay để được hỗ trợ."]}, {"id": 18, "category": "Canva Education", "name": "Canva Education 1 Tháng", "price": 30000, "description": "Tài khoản Canva Education 1 tháng. Mở khóa kho template Pro, xóa nền AI, font & ảnh bản quyền không watermark, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 19, "category": "Canva Education", "name": "Canva Education 3 Tháng", "price": 90000, "description": "Tài khoản Canva Education 3 tháng. Full tính năng thiết kế Pro/Edu trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 20, "category": "Canva Education", "name": "Canva Education 6 Tháng", "price": 180000, "description": "Tài khoản Canva Education 6 tháng. Kho tài nguyên thiết kế khổng lồ, xuất ảnh/video chất lượng cao, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 21, "category": "Canva Education", "name": "Canva Education 12 Tháng", "price": 360000, "description": "Tài khoản Canva Education 12 tháng siêu tiết kiệm. Dùng mượt cả năm trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 22, "category": "Canva Education", "name": "Canva Education Vĩnh Viễn", "price": 500000, "description": "Tài khoản Canva Education gói Vĩnh viễn (phí duy trì hằng năm: 150k/tài khoản). Full tính năng Pro/Edu trọn đời, bảo hành uy tín.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 16, "category": "CapCut Pro", "name": "CapCut Pro 1 Tháng", "price": 60000, "description": "Mở khóa toàn bộ hiệu ứng VIP, xóa phông nền AI, xuất video 4K 60FPS không watermark.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 17, "category": "CapCut Pro", "name": "CapCut Pro 6 Tháng", "price": 350000, "description": "Gói 6 tháng siêu tiết kiệm, xuất video 4K 60fps đỉnh cao.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 23, "category": "Locket Gold", "name": "CDK Locket Gold 1 Năm [BHF]", "price": 30000, "description": "Mã CDK kích hoạt Locket Gold 1 Năm cho iPhone (BHF — Bảo hành full 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 24, "category": "Locket Gold", "name": "CDK Locket Gold Vĩnh Viễn [BH 1 Năm]", "price": 50000, "description": "Mã CDK kích hoạt Locket Gold Vĩnh Viễn cho iPhone (Bảo hành 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 25, "category": "Tinder", "name": "Tinder Gold 6 Tháng [Cấp Sẵn]", "price": 350000, "description": "Tài khoản Tinder Gold cấp sẵn 6 tháng. Xem ai thích bạn, Passport toàn cầu, lượt thích không giới hạn & 5 Super Likes/tuần, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}, {"id": 26, "category": "Tinder", "name": "Tinder Platinum 6 Tháng [Cấp Sẵn]", "price": 700000, "description": "Tài khoản Tinder Platinum cấp sẵn 6 tháng. Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}];
-    const HOME_FEATURED_IDS = [32, 33, 14, 15, 12, 6, 5, 18];
+    const HOME_FEATURED_IDS = [32, 14, 12, 6, 5, 18];
     const HOME_RENDER_SHOP = "https://sepay-webhook-p0o1.onrender.com/api/harubot/shop";
     const HOME_RENDER_ROBUX = "https://sepay-webhook-p0o1.onrender.com/api/harubot/robux";
     let homeShopItems = HOME_SHOP_CATALOG.slice();
     let homeShopCat = "FEATURED";
+    let homeRobuxStock = { total: 0, bestUsd: 6.30, bestVnd: 160, viaIngameUsd: 5.70, viaPlusUsd: 8.25, viaIngameVnd: 145, viaPlusVnd: 210, packs: [] };
     let homeShopBases = [HOME_RENDER_SHOP];
     let homeSelectedItem = null;
     window._homeActiveOrder = null;
@@ -2883,7 +2851,9 @@
       const logoByCat = new Map();
       homeShopItems.forEach(it => { if (!logoByCat.has(it.category)) logoByCat.set(it.category, it.logo); });
       const cats = Array.from(logoByCat.keys());
+      const rbxBadge = homeRobuxStock.total > 0 ? ` (${homeRobuxStock.total})` : "";
       let html = `<button type="button" class="store-cat-btn ${homeShopCat === "FEATURED" ? "active" : ""}" onclick="selectHomeStoreCat('FEATURED')"><i class="fa-solid fa-fire fa-ico"></i><span>${currentLang === "en" ? "Featured" : "Nổi bật"}</span></button>`;
+      html += `<button type="button" class="store-cat-btn gold-tab ${homeShopCat === "ROBUX_LIVE" ? "active" : ""}" onclick="selectHomeStoreCat('ROBUX_LIVE')"><img src="./robux-logo.png" alt="Robux" /><span>Robux Live${rbxBadge}</span></button>`;
       cats.forEach(c => {
         html += `<button type="button" class="store-cat-btn ${homeShopCat === c ? "active" : ""}" onclick="selectHomeStoreCat('${escHome(c)}')"><img src="${escHome(logoByCat.get(c))}" alt="" /><span>${escHome(c)}</span></button>`;
       });
@@ -2899,15 +2869,113 @@
     function renderHomeStoreGrid() {
       const grid = document.getElementById("homeStoreGrid");
       if (!grid) return;
+      const isEn = currentLang === "en";
+      const buyLabel = isEn ? "Buy Now" : "Mua ngay";
+
+      if (homeShopCat === "ROBUX_LIVE") {
+        const packs = (homeRobuxStock.packs || []).slice(0, 8);
+        if (!packs.length) {
+          grid.innerHTML = `
+            <article class="shop-card spot-card" style="--spot-rgb:245,196,81;grid-column:1 / -1;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <div class="sc-logo" style="border-color:rgba(245,196,81,0.45);"><img src="./robux-logo.png" alt="Robux" /></div>
+                  <div>
+                    <div class="sc-name">Robux Live Showroom (Acc Stock &amp; VIA)</div>
+                    <div class="sc-meta">${isEn ? "Open full Haru Store to view real-time Robux packages & VIA calculator." : "Mở Haru Store để xem đầy đủ kho Acc Robux & bảng ước tính giá VIA trực tiếp."}</div>
+                  </div>
+                </div>
+                <a href="./shop.html?tab=robux" class="btn btn-gold btn-sm"><i class="fa-solid fa-gem fa-ico"></i><span>${isEn ? "Open Robux Live" : "Mở kho Robux"}</span></a>
+              </div>
+            </article>
+          `;
+          return;
+        }
+        grid.innerHTML = packs.map(p => {
+          const priceTxt = isEn ? ("$" + Number(p.sell_usd || 0).toFixed(2)) : fmtVndHome(p.sell_vnd || Math.round(p.robux * p.sell_rate_vnd));
+          const rateTxt = isEn ? ("$" + Number(p.sell_rate_usd || 0).toFixed(2) + "/1K") : ("Rate " + p.sell_rate_vnd + "đ");
+          return `
+            <article class="shop-card spot-card" style="--spot-rgb:245,196,81;border-color:rgba(245,196,81,0.24);">
+              <div>
+                <div class="sc-top">
+                  <div class="sc-brand">
+                    <div class="sc-logo" style="border-color:rgba(245,196,81,0.38);"><img src="./robux-logo.png" alt="Robux" /></div>
+                    <span class="sc-cat">${escHome(p.category || "ROBUX LIVE")}</span>
+                  </div>
+                  <span class="mono" style="font-size:0.7rem;color:#fde68a;">${escHome(rateTxt)}</span>
+                </div>
+                <div class="sc-name mono">${Number(p.robux || 0).toLocaleString("en-US")} R$</div>
+                <div class="sc-meta">
+                  <span><i class="fa-solid fa-bolt fa-ico" style="color:#f5c451;margin-right:4px;"></i>${p.qty > 1 ? (isEn ? p.qty + " left" : "Còn " + p.qty + " acc") : (isEn ? "Ready stock" : "Acc sẵn kho")}</span>
+                </div>
+              </div>
+              <div class="sc-foot">
+                <span class="sc-price" style="color:#fde68a;">${escHome(priceTxt)}</span>
+                <a href="./shop.html?tab=robux" class="btn btn-gold btn-sm">
+                  <i class="fa-solid fa-gem fa-ico"></i><span>${isEn ? "View" : "Xem gói"}</span>
+                </a>
+              </div>
+            </article>
+          `;
+        }).join("");
+        return;
+      }
+
+      let html = "";
       let list;
       if (homeShopCat === "FEATURED") {
+        const rbxTotalTxt = homeRobuxStock.total > 0 ? (homeRobuxStock.total + " acc") : "LIVE 24/7";
+        const rbxRateTxt = isEn ? ("$" + homeRobuxStock.bestUsd.toFixed(2) + "/1K") : ("Rate " + homeRobuxStock.bestVnd + "đ");
+        const viaPriceTxt = isEn ? ("$" + homeRobuxStock.viaIngameUsd.toFixed(2) + "/1K") : ("Rate " + homeRobuxStock.viaIngameVnd + "đ");
+        html += `
+          <article class="shop-card spot-card" style="--spot-rgb:245,196,81;border-color:rgba(245,196,81,0.30);">
+            <div>
+              <div class="sc-top">
+                <div class="sc-brand">
+                  <div class="sc-logo" style="border-color:rgba(245,196,81,0.42);"><img src="./robux-logo.png" alt="Robux Live" /></div>
+                  <span class="sc-cat" style="color:#fde68a;">Robux Live · ${escHome(rbxTotalTxt)}</span>
+                </div>
+              </div>
+              <div class="sc-name">${isEn ? "Live Robux Accounts (Random & Plus)" : "Kho Acc Robux Live (Random & Plus)"}</div>
+              <div class="sc-meta">
+                <span><i class="fa-solid fa-bolt fa-ico" style="color:#f5c451;margin-right:4px;"></i>${isEn ? "Real-time stock · USD / VNĐ" : "Kho cập nhật thực · USD / VNĐ"}</span>
+              </div>
+            </div>
+            <div class="sc-foot">
+              <span class="sc-price" style="color:#fde68a;">${escHome(rbxRateTxt)}</span>
+              <a href="./shop.html?tab=robux" class="btn btn-gold btn-sm">
+                <i class="fa-solid fa-gem fa-ico"></i><span>${isEn ? "Browse" : "Xem kho"}</span>
+              </a>
+            </div>
+          </article>
+          <article class="shop-card spot-card" style="--spot-rgb:245,196,81;border-color:rgba(245,196,81,0.24);">
+            <div>
+              <div class="sc-top">
+                <div class="sc-brand">
+                  <div class="sc-logo" style="border-color:rgba(245,196,81,0.38);"><img src="./robux-logo.png" alt="Robux VIA" /></div>
+                  <span class="sc-cat" style="color:#fde68a;">Robux VIA 24/7</span>
+                </div>
+              </div>
+              <div class="sc-name">Robux VIA In-game / Gamepass / Plus</div>
+              <div class="sc-meta">
+                <span><i class="fa-solid fa-calculator fa-ico" style="color:#f5c451;margin-right:4px;"></i>${isEn ? "Instant VIA estimator & Admin DM" : "Ước tính giá & đặt nhanh qua Admin"}</span>
+              </div>
+            </div>
+            <div class="sc-foot">
+              <span class="sc-price" style="color:#fde68a;">${escHome(viaPriceTxt)}</span>
+              <a href="./shop.html?tab=robux" class="btn btn-gold btn-sm">
+                <i class="fa-solid fa-calculator fa-ico"></i><span>${isEn ? "Estimate" : "Tính giá"}</span>
+              </a>
+            </div>
+          </article>
+        `;
         list = HOME_FEATURED_IDS.map(id => homeShopItems.find(x => x.id === id)).filter(Boolean);
-        if (list.length < 8) list = homeShopItems.slice(0, 8);
+        if (list.length < 6) list = homeShopItems.slice(0, 6);
       } else {
         list = homeShopItems.filter(x => x.category === homeShopCat);
       }
-      const buyLabel = currentLang === "en" ? "Buy Now" : "Mua ngay";
-      grid.innerHTML = list.map(it => `
+
+      html += list.map(it => `
         <article class="shop-card spot-card" style="--spot-rgb:${it.rgb};">
           <div>
             <div class="sc-top">
@@ -2929,6 +2997,7 @@
           </div>
         </article>
       `).join("");
+      grid.innerHTML = html;
     }
 
     async function homeShopFetch(path, opts = {}, timeoutMs = 6500) {
@@ -3143,32 +3212,26 @@
           const j = await r.json();
           const packs = Array.isArray(j.packs) ? j.packs : (Array.isArray(j.accounts) ? j.accounts : []);
           const total = Number(j.total_accounts || j.total || packs.reduce((s, a) => s + Number(a.qty || 1), 0));
+          homeRobuxStock.total = total;
+          homeRobuxStock.packs = packs.slice().sort((a, b) => Number(a.sell_rate_usd || 99) - Number(b.sell_rate_usd || 99) || Number(a.robux || 0) - Number(b.robux || 0));
           if (total > 0) {
-            const elStock = document.getElementById("eco-rbx-stock");
-            if (elStock) elStock.textContent = total + " acc";
             const mxSub = document.getElementById("mx-robux-sub");
             if (mxSub) mxSub.textContent = total + " acc sẵn · Rate Live";
           }
           if (packs.length) {
             const ratesUsd = packs.map(a => Number(a.sell_rate_usd || 0)).filter(x => x > 0);
             const ratesVnd = packs.map(a => Number(a.sell_rate_vnd || 0)).filter(x => x > 0);
-            const elBest = document.getElementById("eco-rbx-best");
-            if (elBest && ratesUsd.length) {
-              const bestUsd = Math.min(...ratesUsd);
-              const bestVnd = ratesVnd.length ? Math.min(...ratesVnd) : 0;
-              elBest.textContent = currentLang === "en" ? ("$" + bestUsd.toFixed(2) + "/1K") : (bestVnd ? ("Rate " + bestVnd + "đ") : ("$" + bestUsd.toFixed(2) + "/1K"));
-            }
+            if (ratesUsd.length) homeRobuxStock.bestUsd = Math.min(...ratesUsd);
+            if (ratesVnd.length) homeRobuxStock.bestVnd = Math.min(...ratesVnd);
           }
           if (Array.isArray(j.services) && j.services.length) {
             const ig = j.services.find(s => s.id === "ingame");
             const pl = j.services.find(s => s.id === "plus");
-            const elVia = document.getElementById("eco-rbx-via");
-            if (elVia && ig && pl) {
-              elVia.textContent = currentLang === "en"
-                ? ("$" + Number(ig.sell_rate_usd).toFixed(2) + " · $" + Number(pl.sell_rate_usd).toFixed(2))
-                : (ig.sell_rate_vnd + "đ · " + pl.sell_rate_vnd + "đ");
-            }
+            if (ig) { homeRobuxStock.viaIngameUsd = Number(ig.sell_rate_usd || 5.7); homeRobuxStock.viaIngameVnd = Number(ig.sell_rate_vnd || 145); }
+            if (pl) { homeRobuxStock.viaPlusUsd = Number(pl.sell_rate_usd || 8.25); homeRobuxStock.viaPlusVnd = Number(pl.sell_rate_vnd || 210); }
           }
+          renderHomeStoreCats();
+          renderHomeStoreGrid();
         }
       } catch (_) {}
 
