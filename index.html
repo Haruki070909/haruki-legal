@@ -286,12 +286,26 @@
       border-color: rgba(255, 255, 255, 0.7);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -10px rgba(255, 255, 255, 0.42);
     }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(56, 189, 248, 0.24) 46%, rgba(255, 255, 255, 0.75) 50%, rgba(167, 139, 250, 0.22) 54%, transparent 80%);
+      transform: translateX(-140%);
+      pointer-events: none;
+      z-index: 1;
+      animation: btnSheen 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
     .btn-primary:hover {
       background: #ffffff;
       box-shadow: 0 10px 28px -8px rgba(255, 255, 255, 0.5);
     }
     .btn-primary::before {
       background: radial-gradient(110px circle at var(--bx) var(--by), rgba(56, 189, 248, 0.28), transparent 70%);
+    }
+    @keyframes btnSheen {
+      0%, 72% { transform: translateX(-140%); }
+      94%, 100% { transform: translateX(140%); }
     }
 
     /* Soft Luminous Accent Button (only used for featured CTA) */
@@ -395,12 +409,29 @@
       color: #5eead4;
     }
     .dot-live {
+      position: relative;
       width: 6.5px;
       height: 6.5px;
       border-radius: 50%;
       background: var(--aqua);
       box-shadow: 0 0 8px rgba(45, 212, 191, 0.85);
       flex-shrink: 0;
+    }
+    .dot-live:not(.offline)::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      color: var(--aqua);
+      opacity: 0;
+      animation: livePulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .dot-live.idle::after { color: #eab308; }
+    .dot-live.dnd::after { color: #ef4444; }
+    @keyframes livePulseRing {
+      0% { transform: scale(0.75); opacity: 0.75; }
+      75%, 100% { transform: scale(2.15); opacity: 0; }
     }
     .dot-live.offline { background: #64748b; box-shadow: none; }
     .dot-live.idle { background: #eab308; box-shadow: 0 0 8px rgba(234, 179, 8, 0.6); }
@@ -456,6 +487,7 @@
       background: transparent;
       border: 0;
       overflow: visible;
+      perspective: 1100px;
     }
     .keydeck-cols {
       position: relative;
@@ -467,15 +499,31 @@
       gap: 13px;
       padding: 6px 0 24px;
       align-items: start;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
     }
     .keydeck-col {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      --col-y: 0px;
+      animation: keydeckColFloat 5.6s ease-in-out infinite;
+      will-change: transform;
     }
-    .keydeck-col.col-edge { transform: translateY(18px); }
-    .keydeck-col.col-mid  { transform: translateY(7px); }
-    .keydeck-col.col-peak { transform: translateY(-2px); }
+    .keydeck-col.col-edge { --col-y: 18px; }
+    .keydeck-col.col-mid  { --col-y: 7px; }
+    .keydeck-col.col-peak { --col-y: -2px; }
+    .keydeck-col:nth-child(1) { animation-delay: 0s; }
+    .keydeck-col:nth-child(2) { animation-delay: -0.9s; }
+    .keydeck-col:nth-child(3) { animation-delay: -1.8s; }
+    .keydeck-col:nth-child(4) { animation-delay: -2.7s; }
+    .keydeck-col:nth-child(5) { animation-delay: -3.6s; }
+    @keyframes keydeckColFloat {
+      0%, 100% { transform: translateY(var(--col-y)); }
+      50% { transform: translateY(calc(var(--col-y) - 6px)); }
+    }
 
     .keycap {
       --kc-rgb: 56, 189, 248;
@@ -542,7 +590,8 @@
       transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
     }
     .keycap:hover,
-    .keycap:focus-visible {
+    .keycap:focus-visible,
+    .keycap.is-auto-press {
       transform: translateY(4px) scale(0.992);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.24),
@@ -553,10 +602,12 @@
         0 16px 24px -4px rgba(0, 0, 0, 0.86);
       outline: none;
     }
-    .keycap:hover::after {
+    .keycap:hover::after,
+    .keycap.is-auto-press::after {
       background: linear-gradient(90deg, transparent, rgba(var(--kc-rgb), 0.55), transparent);
     }
-    .keycap:hover .keycap-face {
+    .keycap:hover .keycap-face,
+    .keycap.is-auto-press .keycap-face {
       background: radial-gradient(ellipse 86% 74% at 50% 56%, rgba(var(--kc-rgb), 0.24) 0%, #232634 68%, #2e3242 100%);
       box-shadow:
         inset 0 1.5px 1px rgba(255, 255, 255, 0.30),
@@ -564,9 +615,27 @@
         0 2px 5px rgba(0, 0, 0, 0.72);
     }
     .keycap:hover .keycap-face img,
-    .keycap:hover .keycap-face i {
+    .keycap:hover .keycap-face i,
+    .keycap.is-auto-press .keycap-face img,
+    .keycap.is-auto-press .keycap-face i {
       transform: scale(1.09);
       filter: drop-shadow(0 0 14px rgba(var(--kc-rgb), 0.88));
+    }
+    .keycap.is-ripple {
+      transform: translateY(2.5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.88),
+        0 2px 0 #050609,
+        0 0 0 1px rgba(var(--kc-rgb), 0.28),
+        0 8px 20px -4px rgba(var(--kc-rgb), 0.42),
+        0 16px 24px -4px rgba(0, 0, 0, 0.84);
+    }
+    .keycap.is-ripple::after {
+      background: linear-gradient(90deg, transparent, rgba(var(--kc-rgb), 0.42), transparent);
+    }
+    .keycap.is-ripple .keycap-face {
+      background: radial-gradient(ellipse 86% 74% at 50% 58%, rgba(var(--kc-rgb), 0.16) 0%, #232634 68%, #2e3242 100%);
     }
     .keycap:active {
       transform: translateY(7px) scale(0.982);
@@ -597,10 +666,16 @@
       color: #ffffff;
     }
     .keydeck-wordmark span {
-      background: linear-gradient(90deg, #a78bfa 0%, #38bdf8 100%);
+      background: linear-gradient(90deg, #a78bfa 0%, #38bdf8 38%, #5eead4 68%, #a78bfa 100%);
+      background-size: 220% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: wordmarkFlow 6s linear infinite;
+    }
+    @keyframes wordmarkFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
     }
     .keydeck-caption {
       display: inline-flex;
@@ -742,9 +817,18 @@
       color: rgba(255, 255, 255, 0.2);
       z-index: 2;
       pointer-events: none;
+      animation: matrixIconBob 4.8s ease-in-out infinite;
       transition: color 0.22s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
     }
+    .fx-matrix-card:nth-child(2) .matrix-icon { animation-delay: -1.1s; }
+    .fx-matrix-card:nth-child(3) .matrix-icon { animation-delay: -2.2s; }
+    .fx-matrix-card:nth-child(4) .matrix-icon { animation-delay: -3.3s; }
+    @keyframes matrixIconBob {
+      0%, 100% { transform: translateY(-50%) rotate(8deg); }
+      50% { transform: translateY(calc(-50% - 5px)) rotate(4deg); }
+    }
     .fx-matrix-card:hover .matrix-icon {
+      animation-play-state: paused;
       color: rgb(var(--fx-rgb));
       transform: translateY(-52%) rotate(0deg) scale(1.07);
       filter: drop-shadow(0 0 16px rgba(var(--fx-rgb), 0.55));
@@ -1251,9 +1335,6 @@
       .keycap { border-radius: 12px; padding: 4px 4px 8px; }
       .keycap-face { border-radius: 9px; }
       .keycap-face i { font-size: 1.18rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -2327,7 +2408,7 @@
     }
 
     function initInteractivePortalFx() {
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = false;
 
       document.addEventListener("pointermove", (e) => {
         const btn = e.target.closest?.(".btn");
@@ -2345,12 +2426,27 @@
       }, { passive: true });
 
       const keydeck = document.getElementById("haru-keydeck");
+      const keydeckCols = keydeck ? keydeck.querySelector(".keydeck-cols") : null;
       const caption = document.getElementById("keydeck-caption");
       if (keydeck && caption) {
+        let userOverDeck = false;
+        let autoTick = 0;
+        let lastAutoIdx = -1;
+        const allKeycaps = Array.from(keydeck.querySelectorAll(".keycap"));
+        const colList = Array.from(keydeck.querySelectorAll(".keydeck-col"));
+
         keydeck.addEventListener("pointermove", (e) => {
           const r = keydeck.getBoundingClientRect();
-          keydeck.style.setProperty("--kx", (e.clientX - r.left).toFixed(1) + "px");
-          keydeck.style.setProperty("--ky", (e.clientY - r.top).toFixed(1) + "px");
+          const px = e.clientX - r.left;
+          const py = e.clientY - r.top;
+          keydeck.style.setProperty("--kx", px.toFixed(1) + "px");
+          keydeck.style.setProperty("--ky", py.toFixed(1) + "px");
+          if (!reduced && keydeckCols && r.width > 0 && r.height > 0) {
+            const nx = (px / r.width) * 2 - 1;
+            const ny = (py / r.height) * 2 - 1;
+            keydeckCols.style.setProperty("--tilt-y", (nx * 5.5).toFixed(2) + "deg");
+            keydeckCols.style.setProperty("--tilt-x", (-ny * 5.5).toFixed(2) + "deg");
+          }
         }, { passive: true });
 
         const resetCaption = () => {
@@ -2359,19 +2455,75 @@
           caption.style.borderColor = "rgba(255,255,255,0.072)";
         };
 
-        keydeck.querySelectorAll(".keycap").forEach((kc) => {
-          const showKey = () => {
-            const name = kc.getAttribute("data-kc-name") || "";
-            const sub = kc.getAttribute("data-kc-sub") || "";
-            const rgb = kc.style.getPropertyValue("--kc-rgb") || "56,189,248";
-            caption.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:rgb(${rgb});box-shadow:0 0 8px rgb(${rgb});flex-shrink:0;"></span><strong>${name}</strong><span style="opacity:0.45;">·</span><span class="kc-sub-txt">${sub}</span>`;
-            caption.style.borderColor = `rgba(${rgb}, 0.45)`;
-          };
-          kc.addEventListener("pointerenter", showKey);
-          kc.addEventListener("focus", showKey);
-          kc.addEventListener("blur", resetCaption);
+        const showKeyCaption = (kc) => {
+          const name = kc.getAttribute("data-kc-name") || "";
+          const sub = kc.getAttribute("data-kc-sub") || "";
+          const rgb = kc.style.getPropertyValue("--kc-rgb") || "56,189,248";
+          caption.innerHTML = `<span style="width:7px;height:7px;border-radius:50%;background:rgb(${rgb});box-shadow:0 0 8px rgb(${rgb});flex-shrink:0;"></span><strong>${name}</strong><span style="opacity:0.45;">·</span><span class="kc-sub-txt">${sub}</span>`;
+          caption.style.borderColor = `rgba(${rgb}, 0.45)`;
+        };
+
+        const clearAutoStates = () => {
+          allKeycaps.forEach((k) => { k.classList.remove("is-auto-press", "is-ripple"); });
+        };
+
+        keydeck.addEventListener("pointerenter", () => {
+          userOverDeck = true;
+          clearAutoStates();
         });
-        keydeck.addEventListener("pointerleave", resetCaption);
+        keydeck.addEventListener("pointerleave", () => {
+          userOverDeck = false;
+          if (keydeckCols) {
+            keydeckCols.style.setProperty("--tilt-x", "0deg");
+            keydeckCols.style.setProperty("--tilt-y", "0deg");
+          }
+          resetCaption();
+        });
+
+        allKeycaps.forEach((kc) => {
+          const onActive = () => { userOverDeck = true; clearAutoStates(); showKeyCaption(kc); };
+          kc.addEventListener("pointerenter", onActive);
+          kc.addEventListener("focus", onActive);
+          kc.addEventListener("blur", () => { userOverDeck = false; resetCaption(); });
+        });
+
+        if (!reduced && allKeycaps.length) {
+          const triggerDiagonalWave = () => {
+            colList.forEach((colEl, cIdx) => {
+              const keys = colEl.querySelectorAll(".keycap");
+              keys.forEach((k, rIdx) => {
+                const delay = (cIdx + rIdx) * 65;
+                setTimeout(() => {
+                  if (userOverDeck || document.hidden) return;
+                  k.classList.add("is-ripple");
+                  setTimeout(() => k.classList.remove("is-ripple"), 340);
+                }, delay);
+              });
+            });
+          };
+
+          const runIdleChoreo = () => {
+            if (userOverDeck || document.hidden) return;
+            autoTick++;
+            if (autoTick % 4 === 0) {
+              triggerDiagonalWave();
+              return;
+            }
+            let idx = Math.floor(Math.random() * allKeycaps.length);
+            if (idx === lastAutoIdx) idx = (idx + 1) % allKeycaps.length;
+            lastAutoIdx = idx;
+            const kc = allKeycaps[idx];
+            clearAutoStates();
+            kc.classList.add("is-auto-press");
+            showKeyCaption(kc);
+            setTimeout(() => {
+              kc.classList.remove("is-auto-press");
+            }, 820);
+          };
+
+          setTimeout(runIdleChoreo, 900);
+          setInterval(runIdleChoreo, 2100);
+        }
       }
 
       document.querySelectorAll(".fx-matrix-card").forEach((card) => {
@@ -2387,7 +2539,7 @@
         const primary = parseRgb(card.dataset.fxRgb, [56, 189, 248]);
         const alt = parseRgb(card.dataset.fxAlt, [167, 139, 250]);
 
-        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, mx = 0, my = 0, raf = 0;
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, spread = 0, mx = 0, my = 0, raf = 0;
 
         const build = () => {
           const r = card.getBoundingClientRect();
@@ -2398,45 +2550,63 @@
           canvas.height = Math.round(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           dots = [];
-          const step = 6.5;
+          const step = 6;
           for (let y = 4; y < h; y += step) {
             for (let x = 4; x < w; x += step) {
               const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
               const rand = seed - Math.floor(seed);
-              if (rand < 0.2) continue;
+              if (rand < 0.16) continue;
               dots.push({
                 x, y,
                 phase: rand * Math.PI * 2,
-                speed: 1.8 + rand * 3.4,
-                size: rand > 0.87 ? 2.8 : 2.2,
-                tone: rand > 0.85 ? 2 : (rand > 0.54 ? 1 : 0)
+                speed: 2.0 + rand * 3.6,
+                size: rand > 0.84 ? 3.2 : 2.5,
+                tone: rand > 0.84 ? 2 : (rand > 0.52 ? 1 : 0)
               });
             }
           }
         };
 
         const frame = (now) => {
-          if (document.hidden) { hovering = false; op = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
-          op += ((hovering ? 1 : 0) - op) * (hovering ? 0.18 : 0.13);
+          if (document.hidden) {
+            hovering = false; op = 0; spread = 0; raf = 0;
+            ctx.clearRect(0, 0, w, h);
+            card.classList.remove("is-fx-active");
+            return;
+          }
+          const maxRad = Math.hypot(w, h) + 32;
+          if (hovering) {
+            op += (1 - op) * 0.22;
+            spread = Math.min(maxRad, spread + Math.max(4.5, (maxRad - spread) * 0.055));
+          } else {
+            op += (0 - op) * 0.16;
+            spread = Math.max(0, spread * 0.88);
+          }
           ctx.clearRect(0, 0, w, h);
           if (op < 0.01 && !hovering) {
-            op = 0; raf = 0;
+            op = 0; spread = 0; raf = 0;
             card.classList.remove("is-fx-active");
             return;
           }
           const t = now * 0.001;
-          const rad = Math.max(w, h) * 0.72;
+          const rad = Math.max(w, h) * 0.85;
+          const feather = 48;
           for (let i = 0; i < dots.length; i++) {
             const d = dots[i];
             const dist = Math.hypot(d.x - mx, d.y - my);
+            if (dist > spread) continue;
+            const edgeDist = spread - dist;
+            const reveal = Math.min(1, edgeDist / feather);
+            const smoothReveal = reveal * reveal * (3 - 2 * reveal);
+            const ringBoost = edgeDist < 36 ? (1 - edgeDist / 36) * 0.58 : 0;
             const prox = Math.max(0, 1 - dist / rad);
             const wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
-            const intensity = (0.18 + prox * prox * 0.82) * (0.28 + wave * 0.72) * op;
+            const intensity = ((0.24 + prox * prox * 0.76) * (0.35 + wave * 0.65) + ringBoost) * smoothReveal * op;
             if (intensity < 0.04) continue;
             let r, g, b, a;
-            if (d.tone === 2) { r = 255; g = 255; b = 255; a = Math.min(0.95, intensity * 0.92); }
-            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.86, intensity * 0.78); }
-            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.92, intensity * 0.84); }
+            if (d.tone === 2 || ringBoost > 0.38) { r = 255; g = 255; b = 255; a = Math.min(0.96, intensity * 0.94); }
+            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.92, intensity * 0.85); }
+            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.95, intensity * 0.9); }
             ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
             ctx.fillRect(d.x, d.y, d.size, d.size);
           }
@@ -2451,6 +2621,7 @@
           card.style.setProperty("--mx", mx.toFixed(1) + "px");
           card.style.setProperty("--my", my.toFixed(1) + "px");
           if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          spread = 0;
           hovering = true;
           card.classList.add("is-fx-active");
           start();
