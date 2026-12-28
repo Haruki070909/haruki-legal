@@ -501,7 +501,6 @@
       align-items: start;
       transform-style: preserve-3d;
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
     .keydeck-col {
@@ -511,6 +510,9 @@
       --col-y: 0px;
       animation: keydeckColFloat 5.6s ease-in-out infinite;
       will-change: transform;
+    }
+    .keydeck-float:hover .keydeck-col {
+      animation-play-state: paused;
     }
     .keydeck-col.col-edge { --col-y: 18px; }
     .keydeck-col.col-mid  { --col-y: 7px; }
@@ -546,6 +548,13 @@
         0 24px 36px -8px rgba(0, 0, 0, 0.72);
       transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
                   box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .keycap::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 20px;
+      z-index: -1;
     }
     .keycap::after {
       content: "";
@@ -2432,8 +2441,30 @@
         let userOverDeck = false;
         let autoTick = 0;
         let lastAutoIdx = -1;
+        let tiltTx = 0, tiltTy = 0, tiltCx = 0, tiltCy = 0, tiltRaf = 0;
         const allKeycaps = Array.from(keydeck.querySelectorAll(".keycap"));
         const colList = Array.from(keydeck.querySelectorAll(".keydeck-col"));
+
+        const stepTilt = () => {
+          tiltCx += (tiltTx - tiltCx) * 0.12;
+          tiltCy += (tiltTy - tiltCy) * 0.12;
+          if (keydeckCols) {
+            keydeckCols.style.setProperty("--tilt-x", tiltCx.toFixed(2) + "deg");
+            keydeckCols.style.setProperty("--tilt-y", tiltCy.toFixed(2) + "deg");
+          }
+          if (Math.abs(tiltTx - tiltCx) > 0.02 || Math.abs(tiltTy - tiltCy) > 0.02) {
+            tiltRaf = requestAnimationFrame(stepTilt);
+          } else {
+            tiltCx = tiltTx;
+            tiltCy = tiltTy;
+            if (keydeckCols) {
+              keydeckCols.style.setProperty("--tilt-x", tiltCx.toFixed(2) + "deg");
+              keydeckCols.style.setProperty("--tilt-y", tiltCy.toFixed(2) + "deg");
+            }
+            tiltRaf = 0;
+          }
+        };
+        const kickTilt = () => { if (!reduced && !tiltRaf) tiltRaf = requestAnimationFrame(stepTilt); };
 
         keydeck.addEventListener("pointermove", (e) => {
           const r = keydeck.getBoundingClientRect();
@@ -2444,8 +2475,9 @@
           if (!reduced && keydeckCols && r.width > 0 && r.height > 0) {
             const nx = (px / r.width) * 2 - 1;
             const ny = (py / r.height) * 2 - 1;
-            keydeckCols.style.setProperty("--tilt-y", (nx * 5.5).toFixed(2) + "deg");
-            keydeckCols.style.setProperty("--tilt-x", (-ny * 5.5).toFixed(2) + "deg");
+            tiltTy = nx * 3.5;
+            tiltTx = -ny * 3.5;
+            kickTilt();
           }
         }, { passive: true });
 
@@ -2473,10 +2505,9 @@
         });
         keydeck.addEventListener("pointerleave", () => {
           userOverDeck = false;
-          if (keydeckCols) {
-            keydeckCols.style.setProperty("--tilt-x", "0deg");
-            keydeckCols.style.setProperty("--tilt-y", "0deg");
-          }
+          tiltTx = 0;
+          tiltTy = 0;
+          kickTilt();
           resetCaption();
         });
 
