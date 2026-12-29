@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Rejoin — Haru Ecosystem Key & Cloudphone Manager</title>
+  <meta name="description" content="Quản lý Key HR Rejoin, kiểm tra HWID liên kết, Reset HWID khi đổi máy và điều khiển Cloudphone từ xa trên Haru Ecosystem.">
+  <meta name="theme-color" content="#07090f">
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0e1320;
+      --surface-2: #141b2d;
+      --surface-3: #1b243b;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --sky: #38bdf8;
+      --sky-dim: rgba(56, 189, 248, 0.14);
+      --gold: #f5c451;
+      --gold-dim: rgba(245, 196, 81, 0.14);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 9, 15, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      display: grid;
+      place-items: center;
+      color: var(--sky);
+    }
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      margin-left: 6px;
+      padding-left: 8px;
+      border-left: 1px solid var(--line-strong);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .api-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dim);
+      flex-shrink: 0;
+    }
+    .dot.ok { background: var(--green); }
+    .dot.err { background: var(--red); }
+
+    /* Main Container */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Nav Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 22px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--surface-3);
+      color: var(--sky);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .panel-sub {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Forms & Buttons */
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .input, .select {
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      min-width: 0;
+    }
+    .input:focus, .select:focus { border-color: var(--sky); }
+    .grow { flex: 1 1 220px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--sky); color: #06121f; }
+    .btn-gold { background: var(--gold); color: #191205; }
+    .btn-secondary { background: var(--surface-2); border-color: var(--line-strong); color: var(--text); }
+    .btn-danger { background: var(--red-dim); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 8px; }
+    .btn:hover:not(:disabled) { opacity: 0.9; }
+
+    /* Badges & Status */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .badge.green { background: var(--green-dim); border-color: rgba(34, 197, 94, 0.3); color: #86efac; }
+    .badge.sky { background: var(--sky-dim); border-color: rgba(56, 189, 248, 0.35); color: var(--sky); }
+    .badge.gold { background: var(--gold-dim); border-color: rgba(245, 196, 81, 0.35); color: var(--gold); }
+    .badge.red { background: var(--red-dim); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* KPI Strip */
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-lbl { font-size: 0.78rem; color: var(--muted); }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+
+    /* Key Cards */
+    .key-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .key-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sky);
+    }
+    .device-chip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .install-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      overflow-x: auto;
+    }
+
+    /* Plan Cards */
+    .plan-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .plan-card.featured { border-color: rgba(56, 189, 248, 0.45); }
+    .plan-card.vip { border-color: rgba(245, 196, 81, 0.45); }
+    .plan-price { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .plan-feats { list-style: none; padding: 0; margin: 10px 0 0; font-size: 0.83rem; color: var(--muted); }
+    .plan-feats li { padding: 4px 0; }
+
+    /* RAM bar */
+    .bar { height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; margin-top: 5px; }
+    .bar > div { height: 100%; background: var(--sky); transition: width 0.25s; }
+    .bar.high > div { background: var(--red); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--surface-3);
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.86rem;
+      max-width: 360px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .toast.err { border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+    .toast.ok { border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+
+    .hidden { display: none !important; }
+    .qr-img { width: 220px; height: 220px; border-radius: 12px; background: #fff; padding: 6px; object-fit: contain; }
+    .empty { color: var(--dim); font-size: 0.88rem; padding: 18px 0; text-align: center; }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .tabs { width: 100%; }
+      .tab-btn { flex: 1 1 auto; justify-content: center; font-size: 0.8rem; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <span>HR Rejoin<span class="brand-sub">Haru Ecosystem</span></span>
+      </a>
+      <div class="top-actions">
+        <button type="button" class="api-chip" id="apiChipBtn" title="Cấu hình địa chỉ API Server">
+          <span class="dot" id="apiDot"></span>
+          <span id="apiLabel">Đang kết nối...</span>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="./index.html">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- API Config Drawer -->
+    <div class="panel hidden" id="apiSettingsPanel">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Địa chỉ Backend API</h3>
+          <p class="panel-sub">Tự động nhận localhost khi chạy local hoặc SePay Cloud khi mở trên GitHub Pages.</p>
+        </div>
+      </div>
+      <div class="row">
+        <input class="input grow mono" id="apiBaseInput" placeholder="https://sepay-webhook-p0o1.onrender.com">
+        <button type="button" class="btn btn-primary" id="saveApiBtn">Lưu & Kết nối lại</button>
+        <button type="button" class="btn btn-secondary" id="resetApiBtn">Mặc định</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="keys">Kho Key & Reset HWID</button>
+      <button type="button" class="tab-btn" data-tab="remote">Remote Cloudphone</button>
+      <button type="button" class="tab-btn" data-tab="shop">Mua Key (HaruShop)</button>
+      <button type="button" class="tab-btn" data-tab="admin">Admin Panel</button>
+    </nav>
+
+    <!-- TAB 1: KEYS & HWID CHECK -->
+    <section id="tab-keys">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Kiểm tra Key & Thiết bị HWID đang liên kết</h2>
+            <p class="panel-sub">Tương đương lệnh <span class="mono">/hrcheck</span> trên Discord — xem ngay Key đang gắn với Cloudphone nào, còn hạn bao lâu và Reset HWID khi đổi máy.</p>
+          </div>
+        </div>
+        <div class="row">
+          <input class="input grow mono" id="inspectKeyInput" placeholder="Nhập mã Key (VD: HRRJ-XXXX-XXXX-XXXX)">
+          <button type="button" class="btn btn-primary" id="inspectKeyBtn">Kiểm tra HWID</button>
+        </div>
+        <div id="inspectResult" class="hidden" style="margin-top:16px;"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Kho Key theo tài khoản HaruShop</h2>
+            <p class="panel-sub" id="accountSubText">Dùng lệnh <span class="mono">/hrkey</span> trên Discord để lấy link tự động đăng nhập tài khoản, hoặc nhập Key để quản lý nhanh.</p>
+          </div>
+          <div class="row" id="sessionBar"></div>
+        </div>
+        <div id="accountKeysList"><div class="empty">Chưa có phiên tài khoản. Hãy nhập Key ở trên hoặc mở link từ lệnh <span class="mono">/hrkey</span> trên Discord.</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Cài đặt 1 lệnh trên Termux (Cloudphone)</h2>
+            <p class="panel-sub">Hỗ trợ UgPhone, Redfinger, LDCloud (Root / Shizuku / ADB). Gõ <span class="mono">hr --check-hwid</span> để kiểm tra HWID ngay trên máy.</p>
+          </div>
+        </div>
+        <div class="install-box">
+          <code class="mono" id="installCmdText">curl -sSL https://sepay-webhook-p0o1.onrender.com/api/hr-rejoin/install.sh | bash</code>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyInstallBtn">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: REMOTE CLOUDPHONE -->
+    <section id="tab-remote" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Điều khiển Cloudphone từ xa</h2>
+            <p class="panel-sub">Tự làm mới trạng thái mỗi 5 giây. Đổi PlaceId / Private VIP Server & gửi lệnh Rejoin tới từng máy hoặc tất cả máy cùng lúc.</p>
+          </div>
+          <div class="row">
+            <span class="badge" id="remoteCountBadge">0 online</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshRemoteBtn">Làm mới</button>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:14px;">
+          <input class="input" id="bulkPlaceId" placeholder="PlaceId (VD: 2753915549)" style="width:190px;">
+          <input class="input grow" id="bulkVipLink" placeholder="Link Private / VIP Server (tùy chọn)">
+          <button type="button" class="btn btn-primary" id="bulkApplyRejoinBtn">Áp dụng & Rejoin tất cả</button>
+        </div>
+        <div id="remoteDevicesWrap"><div class="empty">Chưa có thiết bị Cloudphone nào liên kết với Key của bạn.</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SHOP -->
+    <section id="tab-shop" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Mua Key HR Rejoin — Liên kết HaruShop</h2>
+            <p class="panel-sub">Nhập Discord ID để Key được lưu tự động vào tài khoản HaruShop (<span class="mono">/hrkey</span>) ngay khi thanh toán VietQR thành công.</p>
+          </div>
+          <span class="badge gold">SePay Auto-Deliver 24/7</span>
+        </div>
+        <div class="row" style="margin-bottom:18px;">
+          <input class="input grow mono" id="shopDiscordId" placeholder="Discord User ID của bạn (VD: 1028500296059596961)">
+          <input class="input" id="shopDiscordName" placeholder="Tên hiển thị (tùy chọn)" style="width:220px;">
+        </div>
+        <div class="grid-4" id="plansGrid"></div>
+      </div>
+
+      <div class="panel hidden" id="orderPaymentPanel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" id="orderTitle">Thanh toán VietQR</h2>
+            <p class="panel-sub">Hệ thống tự kiểm tra giao dịch mỗi 4 giây và hiển thị Key ngay khi tiền vào tài khoản.</p>
+          </div>
+          <span class="badge sky" id="orderStatusBadge">Đang chờ thanh toán...</span>
+        </div>
+        <div class="row" style="align-items:flex-start; gap:24px;">
+          <img id="orderQrImg" class="qr-img" alt="VietQR Payment">
+          <div style="flex:1; min-width:240px;">
+            <p style="margin:4px 0;"><strong>Ngân hàng:</strong> <span id="orderBank">MBBank</span></p>
+            <p style="margin:4px 0;"><strong>Số tài khoản:</strong> <span class="mono" id="orderAccNo">0347795704</span></p>
+            <p style="margin:4px 0;"><strong>Chủ tài khoản:</strong> <span id="orderAccName">PHAM DANG KHOA</span></p>
+            <p style="margin:4px 0;"><strong>Số tiền:</strong> <span class="mono" style="color:var(--gold); font-weight:700;" id="orderAmount"></span></p>
+            <p style="margin:4px 0;"><strong>Nội dung CK:</strong> <code class="mono" style="color:var(--sky); font-weight:700;" id="orderCode"></code></p>
+            <div id="orderDeliveredBox" class="hidden" style="margin-top:14px; padding:12px; border-radius:10px; background:var(--green-dim); border:1px solid rgba(34,197,94,0.35);">
+              <div style="font-weight:700; color:#86efac;">Thanh toán thành công! Key của bạn:</div>
+              <div class="mono" style="font-size:1.15rem; font-weight:800; margin:6px 0;" id="orderIssuedKey"></div>
+              <button type="button" class="btn btn-primary btn-sm" id="copyIssuedKeyBtn">Copy Key & Xem HWID</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" style="font-size:0.95rem;">Hoặc mua trực tiếp trong Discord HaruShop</h3>
+        <p class="panel-sub" style="margin-top:6px;">Dùng lệnh <code class="mono">/shop</code> → chọn danh mục <strong>HR Rejoin</strong> → quét QR là HaruBot tự gửi Key vào DM và lưu vĩnh viễn vào tài khoản Discord của bạn.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADMIN -->
+    <section id="tab-admin" class="hidden">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Admin Panel — Haru Owner</h2>
+            <p class="panel-sub">Cấp Key, kiểm tra toàn bộ HWID, Force Reset bỏ qua cooldown, gia hạn hoặc khóa Key.</p>
+          </div>
+        </div>
+        <div class="row">
+          <input type="password" class="input grow" id="adminSecretInput" placeholder="Nhập Admin / Bridge Secret">
+          <button type="button" class="btn btn-primary" id="adminLoadBtn">Đăng nhập & Tải dữ liệu</button>
+        </div>
+      </div>
+
+      <div id="adminContent" class="hidden">
+        <div class="grid-4" style="margin-bottom:18px;" id="adminStatsGrid"></div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="margin-bottom:12px;">Cấp Key mới</h3>
+          <div class="row">
+            <select class="select" id="admPlan">
+              <option value="week">7 Ngày (1 máy)</option>
+              <option value="month" selected>30 Ngày (1 máy)</option>
+              <option value="pro">30 Ngày Pro (3 máy)</option>
+              <option value="vip">Vĩnh Viễn VIP (5 máy)</option>
+            </select>
+            <input class="input" id="admDays" type="number" placeholder="Số ngày (tùy chỉnh)" style="width:165px;">
+            <input class="input" id="admMaxDev" type="number" placeholder="Max máy" style="width:110px;">
+            <input class="input grow mono" id="admOwnerId" placeholder="Discord ID khách">
+            <input class="input" id="admNote" placeholder="Ghi chú" style="width:180px;">
+            <button type="button" class="btn btn-gold" id="admIssueBtn">Cấp Key</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="margin-bottom:12px;">Danh sách Key</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Key</th><th>Gói</th><th>Chủ sở hữu</th><th>HWID / Thiết bị</th><th>Hạn</th><th>Trạng thái</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody id="adminKeysBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title" style="margin-bottom:12px;">Lịch sử HWID gần nhất</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Thời gian</th><th>Key</th><th>Sự kiện</th><th>HWID cũ / mới</th><th>Tác nhân</th><th>Ghi chú</th></tr>
+              </thead>
+              <tbody id="adminLogsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const PROD_API = "https://sepay-webhook-p0o1.onrender.com";
+    const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    const defaultApi = isLocalHost ? window.location.origin : PROD_API;
+
+    let apiBase = localStorage.getItem("hr_api_base") || defaultApi;
+    let portalToken = new URLSearchParams(window.location.search).get("token") || localStorage.getItem("hr_portal_token") || "";
+    let activeKeyFilter = localStorage.getItem("hr_active_key") || "";
+    let adminSecret = sessionStorage.getItem("hr_admin_secret") || "";
+    let currentAccountData = { keys: [], devices: [] };
+    let orderPollTimer = null;
+    let remotePollTimer = null;
+    let currentTab = "keys";
+
+    if (new URLSearchParams(window.location.search).get("token")) {
+      localStorage.setItem("hr_portal_token", portalToken);
+    }
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmtVnd = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
+    const fmtTime = iso => iso ? String(iso).slice(0, 19).replace("T", " ") : "-";
+    const fmtUptime = sec => {
+      sec = Math.max(0, Number(sec || 0));
+      const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60);
+      return d > 0 ? `${d}d ${h}h ${m}m` : (h > 0 ? `${h}h ${m}m` : `${m}m`);
+    };
+
+    function toast(msg, kind = "ok") {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = `toast ${kind}`;
+      el.classList.remove("hidden");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.add("hidden"), 3600);
+    }
+
+    async function apiFetch(path, opts = {}) {
+      const headers = Object.assign({ "Accept": "application/json" }, opts.headers || {});
+      if (opts.body && typeof opts.body === "object") {
+        headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(opts.body);
+      }
+      if (portalToken && !headers["X-Portal-Token"]) headers["X-Portal-Token"] = portalToken;
+      if (opts.admin && adminSecret) headers["X-Admin-Secret"] = adminSecret;
+      const res = await fetch(`${apiBase.replace(/\/+$/, "")}${path}`, Object.assign({}, opts, { headers }));
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    }
+
+    async function checkHealth() {
+      $("apiBaseInput").value = apiBase;
+      $("installCmdText").textContent = `curl -sSL ${apiBase.replace(/\/+$/, "")}/api/hr-rejoin/install.sh | bash`;
+      try {
+        const { ok, data } = await apiFetch("/api/hr-rejoin/health");
+        if (ok && data.ok) {
+          $("apiDot").className = "dot ok";
+          $("apiLabel").textContent = `Online · ${data.storage || "db"}`;
+          return;
+        }
+      } catch (_) {}
+      $("apiDot").className = "dot err";
+      $("apiLabel").textContent = "Mất kết nối API";
+    }
+
+    function switchTab(name) {
+      currentTab = name;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      ["keys", "remote", "shop", "admin"].forEach(t => $(`tab-${t}`).classList.toggle("hidden", t !== name));
+      if (name === "remote") loadAccountData(true);
+      if (name === "shop") loadPlans();
+      if (name === "admin" && adminSecret) loadAdminOverview();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    $("apiChipBtn").addEventListener("click", () => $("apiSettingsPanel").classList.toggle("hidden"));
+    $("saveApiBtn").addEventListener("click", () => {
+      const v = $("apiBaseInput").value.trim().replace(/\/+$/, "");
+      if (!v) return;
+      apiBase = v;
+      localStorage.setItem("hr_api_base", apiBase);
+      $("apiSettingsPanel").classList.add("hidden");
+      checkHealth();
+      loadPlans();
+      loadAccountData(false);
+    });
+    $("resetApiBtn").addEventListener("click", () => {
+      localStorage.removeItem("hr_api_base");
+      apiBase = defaultApi;
+      $("apiBaseInput").value = apiBase;
+      checkHealth();
+      toast("Đã đặt lại API mặc định.");
+    });
+
+    $("copyInstallBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("installCmdText").textContent);
+      toast("Đã copy lệnh cài Termux!");
+    });
+
+    function renderInspectHtml(info) {
+      const st = info.is_expired ? "EXPIRED" : String(info.status || "active").toUpperCase();
+      const stCls = st === "ACTIVE" ? "green" : "red";
+      const bound = info.bound_devices || [];
+      const logs = info.hwid_logs || [];
+      const cdSec = Number(info.cooldown_remaining_sec || 0);
+      const cdTxt = info.can_reset_now ? "Sẵn sàng Reset" : `Đợi ${Math.floor(cdSec / 3600)}g ${Math.floor((cdSec % 3600) / 60)}p`;
+
+      return `
+        <div class="key-card">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+            <div>
+              <span class="key-code">${esc(info.license_key)}</span>
+              <span class="badge ${stCls}" style="margin-left:8px;">${esc(st)}</span>
+              <span class="badge sky" style="margin-left:4px;">${esc(info.plan_name)}</span>
+            </div>
+            <div class="row">
+              <button class="btn btn-danger btn-sm" onclick="resetKeyHwid('${esc(info.license_key)}')" ${info.can_reset_now ? "" : "disabled"}>Reset HWID (${esc(cdTxt)})</button>
+            </div>
+          </div>
+          <div class="row" style="gap:18px; font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+            <span><strong>Chủ Key:</strong> ${info.owner_discord_id ? esc(info.owner_discord_id) : "Chưa gắn Discord"}</span>
+            <span><strong>Slot máy:</strong> ${info.bound_count}/${info.max_devices}</span>
+            <span><strong>Hết hạn:</strong> ${esc(fmtTime(info.expires_at))} UTC (còn ${info.days_left} ngày)</span>
+            <span><strong>Đã Reset:</strong> ${info.reset_count} lần</span>
+          </div>
+          <div style="font-size:0.82rem; font-weight:700; margin-top:12px;">Thiết bị HWID đang liên kết:</div>
+          ${bound.length ? bound.map(b => `
+            <div class="device-chip">
+              <div>
+                <span class="mono" style="color:var(--sky); font-weight:700;">${esc(b.hwid)}</span>
+                <span class="badge ${b.online ? "green" : ""}" style="margin-left:6px;">${b.online ? "ONLINE" : "OFFLINE"}</span>
+                <div style="color:var(--muted); font-size:0.8rem; margin-top:2px;">
+                  ${esc(b.device_model || b.device_name)} · Android ${esc(b.android_version || "?")} · Mode: ${esc(b.privilege_mode || "auto")} · RAM: ${b.ram_used_pct || 0}% · Seen: ${esc(fmtTime(b.last_seen))} UTC
+                </div>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="resetKeyHwid('${esc(info.license_key)}', '${esc(b.hwid)}')">Gỡ máy này</button>
+            </div>
+          `).join("") : '<div class="empty">Chưa có thiết bị nào liên kết với Key này.</div>'}
+          ${logs.length ? `
+            <div style="font-size:0.82rem; font-weight:700; margin-top:14px;">Lịch sử HWID gần nhất:</div>
+            <div class="table-wrap" style="margin-top:6px;">
+              <table>
+                <thead><tr><th>Thời gian</th><th>Sự kiện</th><th>Chi tiết</th><th>Tác nhân</th></tr></thead>
+                <tbody>${logs.slice(0, 8).map(l => `
+                  <tr>
+                    <td class="mono" style="color:var(--muted);">${esc(fmtTime(l.created_at))}</td>
+                    <td><span class="badge">${esc(String(l.event_type || "").toUpperCase())}</span></td>
+                    <td>${esc(l.note || l.new_hwid || l.old_hwid || "")}</td>
+                    <td style="color:var(--muted);">${esc(l.actor)}</td>
+                  </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : ""}
+        </div>`;
+    }
+
+    async function inspectKey(keyStr) {
+      const k = String(keyStr || $("inspectKeyInput").value || "").trim().toUpperCase();
+      if (!k) return toast("Vui lòng nhập mã Key.", "err");
+      $("inspectKeyInput").value = k;
+      const { ok, data } = await apiFetch(`/api/hr-rejoin/key/inspect?key=${encodeURIComponent(k)}`);
+      if (!ok || !data.ok) {
+        $("inspectResult").classList.remove("hidden");
+        $("inspectResult").innerHTML = `<div class="key-card" style="color:#fca5a5;">${esc(data.error || "Không tìm thấy Key.")}</div>`;
+        return;
+      }
+      activeKeyFilter = k;
+      localStorage.setItem("hr_active_key", k);
+      $("inspectResult").classList.remove("hidden");
+      $("inspectResult").innerHTML = renderInspectHtml(data.key_info);
+      loadAccountData(false);
+    }
+
+    $("inspectKeyBtn").addEventListener("click", () => inspectKey());
+    $("inspectKeyInput").addEventListener("keydown", e => { if (e.key === "Enter") inspectKey(); });
+
+    async function resetKeyHwid(licenseKey, hwid = "") {
+      if (!confirm(hwid ? `Gỡ thiết bị ${hwid} khỏi Key ${licenseKey}?` : `Reset toàn bộ HWID của Key ${licenseKey}?`)) return;
+      const { ok, data } = await apiFetch("/api/hr-rejoin/key/reset-hwid", {
+        method: "POST",
+        body: { license_key: licenseKey, hwid: hwid || undefined, actor: "portal_web" },
+      });
+      if (!ok || !data.ok) return toast(data.error || "Reset thất bại.", "err");
+      toast(data.message || "Đã reset HWID!", "ok");
+      if (!$("inspectResult").classList.contains("hidden") && $("inspectKeyInput").value.trim().toUpperCase() === licenseKey) {
+        $("inspectResult").innerHTML = renderInspectHtml(data.key_info);
+      }
+      loadAccountData(false);
+      if (!$("adminContent").classList.contains("hidden")) loadAdminOverview();
+    }
+    window.resetKeyHwid = resetKeyHwid;
+
+    async function loadAccountData(silent = false) {
+      let query = "";
+      if (portalToken) query = `/api/hr-rejoin/account/keys?token=${encodeURIComponent(portalToken)}`;
+      else if (activeKeyFilter) query = `/api/hr-rejoin/account/keys?key=${encodeURIComponent(activeKeyFilter)}`;
+      else return;
+
+      const { ok, data } = await apiFetch(query);
+      if (!ok || !data.ok) {
+        if (!silent && portalToken) {
+          portalToken = "";
+          localStorage.removeItem("hr_portal_token");
+        }
+        return;
+      }
+      currentAccountData = { keys: data.keys || [], devices: data.devices || [] };
+      const ownerLabel = data.owner_discord_id ? `Discord ID: ${data.owner_discord_id}` : `Key: ${activeKeyFilter}`;
+      $("accountSubText").textContent = `Đang xem dữ liệu tài khoản (${ownerLabel})`;
+      $("sessionBar").innerHTML = portalToken
+        ? `<span class="badge green">Đã đăng nhập Portal</span><button class="btn btn-secondary btn-sm" onclick="logoutPortal()">Thoát</button>`
+        : `<span class="badge sky">Đang xem theo Key</span>`;
+
+      const kWrap = $("accountKeysList");
+      if (!currentAccountData.keys.length) {
+        kWrap.innerHTML = '<div class="empty">Tài khoản chưa có Key HR Rejoin nào.</div>';
+      } else {
+        kWrap.innerHTML = currentAccountData.keys.map(renderInspectHtml).join("");
+      }
+      renderRemoteDevices();
+    }
+
+    window.logoutPortal = () => {
+      portalToken = "";
+      localStorage.removeItem("hr_portal_token");
+      activeKeyFilter = "";
+      localStorage.removeItem("hr_active_key");
+      $("sessionBar").innerHTML = "";
+      $("accountKeysList").innerHTML = '<div class="empty">Đã đăng xuất. Mở lại từ lệnh /hrkey hoặc nhập Key để tra cứu.</div>';
+      renderRemoteDevices();
+    };
+
+    function renderRemoteDevices() {
+      const devs = currentAccountData.devices || [];
+      const onlineCount = devs.filter(d => d.online).length;
+      $("remoteCountBadge").textContent = `${onlineCount}/${devs.length} online`;
+      $("remoteCountBadge").className = `badge ${onlineCount > 0 ? "green" : ""}`;
+      const wrap = $("remoteDevicesWrap");
+      if (!devs.length) {
+        wrap.innerHTML = '<div class="empty">Chưa có thiết bị Cloudphone nào kết nối. Cài HR Rejoin trên Termux và chạy `hr` để máy hiện lên đây.</div>';
+        return;
+      }
+      wrap.innerHTML = devs.map(d => {
+        const pkgs = d.packages || [];
+        return `
+          <div class="key-card">
+            <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <strong style="font-size:1rem;">${esc(d.device_name || d.device_model)}</strong>
+                <span class="badge ${d.online ? "green" : ""}" style="margin-left:8px;">${d.online ? "ONLINE" : "OFFLINE"}</span>
+                <span class="badge" style="margin-left:4px;">${esc(d.privilege_mode)}</span>
+                <div class="mono" style="font-size:0.78rem; color:var(--muted); margin-top:3px;">${esc(d.hwid)} · Android ${esc(d.android_version || "?")} · Key: ${esc(d.license_key)}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-primary btn-sm" onclick="sendDevCmd('${esc(d.hwid)}', '${esc(d.license_key)}', 'rejoin_all')">Rejoin Ngay</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendDevCmd('${esc(d.hwid)}', '${esc(d.license_key)}', '${d.watchdog_paused ? "resume" : "pause"}')">${d.watchdog_paused ? "Tiếp tục" : "Tạm dừng"}</button>
+                <button class="btn btn-secondary btn-sm" onclick="sendDevCmd('${esc(d.hwid)}', '${esc(d.license_key)}', 'clean_cache')">Dọn RAM</button>
+                <button class="btn btn-danger btn-sm" onclick="sendDevCmd('${esc(d.hwid)}', '${esc(d.license_key)}', 'force_stop')">Force Stop</button>
+              </div>
+            </div>
+            <div class="grid-4" style="margin-bottom:12px;">
+              <div class="kpi"><div class="kpi-lbl">RAM đang dùng</div><div class="kpi-val" style="font-size:1.1rem;">${d.ram_used_pct || 0}%</div><div class="bar ${d.ram_used_pct > 85 ? "high" : ""}"><div style="width:${Math.min(100, d.ram_used_pct || 0)}%"></div></div></div>
+              <div class="kpi"><div class="kpi-lbl">RAM trống</div><div class="kpi-val" style="font-size:1.1rem;">${d.ram_free_mb || 0} MB</div></div>
+              <div class="kpi"><div class="kpi-lbl">Uptime</div><div class="kpi-val" style="font-size:1.1rem;">${fmtUptime(d.uptime_sec)}</div></div>
+              <div class="kpi"><div class="kpi-lbl">Tổng Rejoin</div><div class="kpi-val" style="font-size:1.1rem;">${d.rejoins_total || 0}</div></div>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Target: <code class="mono" style="color:var(--sky);">${esc(d.target_vip_link || d.target_place_id || "(mặc định)")}</code></div>
+            ${pkgs.length ? `
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Package</th><th>Account</th><th>Presence</th><th>Rejoins</th><th>Trạng thái</th><th></th></tr></thead>
+                  <tbody>${pkgs.map(p => `
+                    <tr>
+                      <td class="mono">${esc(p.package)}</td>
+                      <td>${esc(p.username || p.user_id || "-")}</td>
+                      <td><span class="badge ${String(p.presence).toLowerCase() === "ingame" ? "green" : "gold"}">${esc(p.presence || "?")}</span></td>
+                      <td>${p.rejoins || 0}</td>
+                      <td style="color:var(--muted);">${esc(p.status || "")}</td>
+                      <td><button class="btn btn-secondary btn-sm" onclick="sendDevCmd('${esc(d.hwid)}','${esc(d.license_key)}','rejoin_pkg',{package:'${esc(p.package)}'})">Rejoin</button></td>
+                    </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            ` : '<div style="font-size:0.82rem; color:var(--dim);">Chưa có clone Roblox nào được cấu hình trên máy này.</div>'}
+          </div>`;
+      }).join("");
+    }
+
+    async function sendDevCmd(hwid, licKey, action, payload = {}) {
+      const { ok, data } = await apiFetch(`/api/hr-rejoin/devices/${encodeURIComponent(hwid)}/command`, {
+        method: "POST",
+        body: { action, payload, license_key: licKey },
+      });
+      if (!ok || !data.ok) return toast(data.error || "Không gửi được lệnh.", "err");
+      toast(`Đã gửi lệnh '${action}' tới ${hwid} (thực thi trong vài giây).`, "ok");
+    }
+    window.sendDevCmd = sendDevCmd;
+
+    $("refreshRemoteBtn").addEventListener("click", () => loadAccountData(false));
+    $("bulkApplyRejoinBtn").addEventListener("click", async () => {
+      const placeId = $("bulkPlaceId").value.trim();
+      const vipLink = $("bulkVipLink").value.trim();
+      const devs = currentAccountData.devices || [];
+      if (!devs.length) return toast("Chưa có thiết bị nào để gửi lệnh.", "err");
+      for (const d of devs) {
+        await sendDevCmd(d.hwid, d.license_key, "set_target", { place_id: placeId, vip_link: vipLink, rejoin: true });
+      }
+    });
+
+    async function loadPlans() {
+      const { ok, data } = await apiFetch("/api/hr-rejoin/plans");
+      if (!ok || !data.plans) return;
+      $("plansGrid").innerHTML = data.plans.map(p => {
+        const cls = p.id === "vip" ? "plan-card vip" : (p.id === "month" ? "plan-card featured" : "plan-card");
+        const btnCls = p.id === "vip" ? "btn btn-gold" : "btn btn-primary";
+        return `
+          <div class="${cls}">
+            <div>
+              <div class="row" style="justify-content:space-between;">
+                <strong>${esc(p.short_name)}</strong>
+                <span class="badge ${p.id === "vip" ? "gold" : "sky"}">${esc(p.badge || "")}</span>
+              </div>
+              <div class="plan-price" style="margin-top:10px;">${fmtVnd(p.price_vnd)}</div>
+              <div style="font-size:0.8rem; color:var(--muted);">Tối đa ${p.max_devices} Cloudphone · Reset ${p.reset_cooldown_hours}h</div>
+              <ul class="plan-feats">${(p.features || []).map(f => `<li>• ${esc(f)}</li>`).join("")}</ul>
+            </div>
+            <button type="button" class="${btnCls}" onclick="buyPlan('${esc(p.id)}')">Mua qua VietQR</button>
+          </div>`;
+      }).join("");
+    }
+
+    async function buyPlan(planId) {
+      const discordId = $("shopDiscordId").value.trim();
+      const discordName = $("shopDiscordName").value.trim();
+      const { ok, data } = await apiFetch("/api/hr-rejoin/orders", {
+        method: "POST",
+        body: { plan: planId, owner_discord_id: discordId, owner_username: discordName },
+      });
+      if (!ok || !data.ok) return toast(data.error || "Không tạo được đơn hàng.", "err");
+      $("orderPaymentPanel").classList.remove("hidden");
+      $("orderTitle").textContent = data.plan_name;
+      $("orderQrImg").src = data.qr_url;
+      $("orderBank").textContent = data.bank_id;
+      $("orderAccNo").textContent = data.account_no;
+      $("orderAccName").textContent = data.account_name;
+      $("orderAmount").textContent = fmtVnd(data.amount);
+      $("orderCode").textContent = data.order_code;
+      $("orderStatusBadge").textContent = "Đang chờ thanh toán...";
+      $("orderStatusBadge").className = "badge sky";
+      $("orderDeliveredBox").classList.add("hidden");
+      $("orderPaymentPanel").scrollIntoView({ behavior: "smooth" });
+
+      clearInterval(orderPollTimer);
+      orderPollTimer = setInterval(async () => {
+        const res = await apiFetch(`/api/hr-rejoin/orders/${encodeURIComponent(data.order_code)}`);
+        if (res.ok && res.data.status === "paid" && res.data.license_key) {
+          clearInterval(orderPollTimer);
+          $("orderStatusBadge").textContent = "Đã thanh toán";
+          $("orderStatusBadge").className = "badge green";
+          $("orderIssuedKey").textContent = res.data.license_key;
+          $("orderDeliveredBox").classList.remove("hidden");
+          toast("Thanh toán thành công! Đã cấp Key tự động.", "ok");
+          activeKeyFilter = res.data.license_key;
+          localStorage.setItem("hr_active_key", activeKeyFilter);
+          $("copyIssuedKeyBtn").onclick = async () => {
+            await navigator.clipboard.writeText(res.data.license_key);
+            switchTab("keys");
+            inspectKey(res.data.license_key);
+          };
+        }
+      }, 4000);
+    }
+    window.buyPlan = buyPlan;
+
+    async function loadAdminOverview() {
+      const { ok, data } = await apiFetch("/api/hr-rejoin/admin/overview", { admin: true });
+      if (!ok || !data.ok) {
+        $("adminContent").classList.add("hidden");
+        return toast(data.error || "Sai Admin Secret.", "err");
+      }
+      sessionStorage.setItem("hr_admin_secret", adminSecret);
+      $("adminContent").classList.remove("hidden");
+      const s = data.stats || {};
+      $("adminStatsGrid").innerHTML = `
+        <div class="kpi"><div class="kpi-lbl">Tổng Key</div><div class="kpi-val">${s.total_keys || 0}</div></div>
+        <div class="kpi"><div class="kpi-lbl">Key đang hoạt động</div><div class="kpi-val" style="color:var(--green);">${s.active_keys || 0}</div></div>
+        <div class="kpi"><div class="kpi-lbl">Cloudphone Online</div><div class="kpi-val" style="color:var(--sky);">${s.online_devices || 0}/${s.total_devices || 0}</div></div>
+        <div class="kpi"><div class="kpi-lbl">Doanh thu Web</div><div class="kpi-val" style="color:var(--gold);">${fmtVnd(s.revenue_vnd || 0)}</div></div>`;
+      $("adminKeysBody").innerHTML = (data.keys || []).map(k => {
+        const dev0 = (k.bound_devices || [])[0];
+        const devTxt = dev0 ? `<span class="mono">${esc(dev0.hwid)}</span> (${esc(dev0.device_model || dev0.device_name)}) ${dev0.online ? "🟢" : "⚪"}` : "<span style='color:var(--dim)'>Chưa gắn</span>";
+        return `
+          <tr>
+            <td class="mono" style="color:var(--sky); font-weight:700;">${esc(k.license_key)}</td>
+            <td>${esc(k.plan)}</td>
+            <td class="mono">${esc(k.owner_discord_id || "-")}</td>
+            <td>${devTxt} <span class="badge">${k.bound_count}/${k.max_devices}</span></td>
+            <td>${esc(String(k.expires_at || "").slice(0, 10))}</td>
+            <td><span class="badge ${k.status === "active" && !k.is_expired ? "green" : "red"}">${k.is_expired ? "EXPIRED" : esc(k.status)}</span></td>
+            <td class="row" style="gap:5px;">
+              <button class="btn btn-secondary btn-sm" onclick="adminKeyAct('${esc(k.license_key)}','force_reset_hwid')">Reset HWID</button>
+              <button class="btn btn-secondary btn-sm" onclick="adminKeyAct('${esc(k.license_key)}','extend',{days:30})">+30d</button>
+              <button class="btn btn-danger btn-sm" onclick="adminKeyAct('${esc(k.license_key)}','${k.status === "banned" ? "unban" : "ban"}')">${k.status === "banned" ? "Unban" : "Ban"}</button>
+            </td>
+          </tr>`;
+      }).join("");
+      $("adminLogsBody").innerHTML = (data.recent_hwid_logs || []).map(l => `
+        <tr>
+          <td class="mono" style="color:var(--muted);">${esc(fmtTime(l.created_at))}</td>
+          <td class="mono">${esc(l.license_key)}</td>
+          <td><span class="badge">${esc(l.event_type)}</span></td>
+          <td class="mono">${esc(l.new_hwid || l.old_hwid || "-")}</td>
+          <td>${esc(l.actor)}</td>
+          <td style="color:var(--muted);">${esc(l.note)}</td>
+        </tr>`).join("");
+    }
+
+    async function adminKeyAct(key, action, extra = {}) {
+      const { ok, data } = await apiFetch(`/api/hr-rejoin/admin/keys/${encodeURIComponent(key)}/action`, {
+        method: "POST",
+        admin: true,
+        body: Object.assign({ action }, extra),
+      });
+      if (!ok || !data.ok) return toast(data.error || "Thao tác lỗi.", "err");
+      toast(`Đã thực hiện '${action}' cho ${key}.`, "ok");
+      loadAdminOverview();
+    }
+    window.adminKeyAct = adminKeyAct;
+
+    $("adminLoadBtn").addEventListener("click", () => {
+      adminSecret = $("adminSecretInput").value.trim();
+      if (!adminSecret) return toast("Nhập Admin Secret trước.", "err");
+      loadAdminOverview();
+    });
+    $("admIssueBtn").addEventListener("click", async () => {
+      const body = {
+        plan: $("admPlan").value,
+        owner_discord_id: $("admOwnerId").value.trim(),
+        note: $("admNote").value.trim(),
+        source: "admin_portal",
+      };
+      if ($("admDays").value) body.duration_days = Number($("admDays").value);
+      if ($("admMaxDev").value) body.max_devices = Number($("admMaxDev").value);
+      const { ok, data } = await apiFetch("/api/hr-rejoin/admin/keys/issue", { method: "POST", admin: true, body });
+      if (!ok || !data.ok) return toast(data.error || "Cấp key thất bại.", "err");
+      toast(`Đã cấp Key: ${data.license_key}`, "ok");
+      loadAdminOverview();
+    });
+
+    // Init
+    if (adminSecret) $("adminSecretInput").value = adminSecret;
+    checkHealth();
+    loadPlans();
+    loadAccountData(true);
+    remotePollTimer = setInterval(() => {
+      if (currentTab === "remote") loadAccountData(true);
+    }, 5000);
+  </script>
+</body>
+</html>

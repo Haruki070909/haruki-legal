@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Haru Ecosystem — HaruBot, HaruMod, Harune, Rublox &amp; Haquiz AI</title>
+  <title>Haru Ecosystem — HaruBot, HaruMod, Harune, Rublox, HR Rejoin &amp; Haquiz AI</title>
   <meta name="description" content="Cổng thông tin chính thức của Haru Ecosystem bởi Haruki (haruki_kino): HaruBot, HaruMod, Harune Hi-Fi, Rublox và Haquiz AI." />
   <meta name="application-name" content="Haru Ecosystem" />
   <meta name="theme-color" content="#06070a" />
@@ -1042,6 +1042,7 @@
       background: rgba(56, 189, 248, 0.085) !important;
       box-shadow: inset 2px 0 0 #38bdf8;
     }
+    .app-row.hrrejoin-row { --spot-rgb: 56, 189, 248; scroll-margin-top: 92px; }
     .app-row.haquiz-row { --spot-rgb: 45, 212, 191; }
     .app-brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
     .app-logo { width: 42px; height: 42px; border-radius: 11px; object-fit: cover; border: 1px solid var(--line-hi); background: var(--bg); flex-shrink: 0; }
@@ -1414,7 +1415,8 @@
       <a href="./shop.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span>Haru Store (27 gói)</span></a>
       <a href="./shop.html?tab=robux" onclick="closeMobileMenu()"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span></a>
       <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
-      <a href="./hablox/" onclick="closeMobileMenu()"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
+      <a href="./hablox/" onclick="closeMobileMenu()"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox (Win &amp; Mac)</span></a>
+      <a href="./hr-rejoin.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bolt fa-ico" style="color:#38bdf8;"></i><span>HR Rejoin Cloudphone</span></a>
       <a href="#about" onclick="closeMobileMenu()"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
       <a href="#legal" onclick="closeMobileMenu()"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
     </div>
@@ -1433,7 +1435,7 @@
           <div class="eyebrow-row">
             <div class="eyebrow">
               <span id="bridge-dot" class="dot-live"></span>
-              <span id="bridge-pill" data-i18n="heroEyebrow">5 sản phẩm · Chạy thực 24/7</span>
+              <span id="bridge-pill" data-i18n="heroEyebrow">6 sản phẩm · Chạy thực 24/7</span>
             </div>
             <span class="eyebrow-live"><span class="dot-live"></span><span id="deck-live-label">Operational</span></span>
           </div>
@@ -1446,7 +1448,7 @@
             </a>
             <a href="./hablox/" class="btn btn-secondary">
               <i class="fa-solid fa-cubes fa-ico"></i>
-              <span data-i18n="heroBtnRublox">Tải Rublox v4.8.3</span>
+              <span data-i18n="heroBtnRublox">Tải Rublox v4.8.4</span>
             </a>
           </div>
 
@@ -1473,7 +1475,7 @@
               <a href="#harumod" onclick="event.preventDefault();openEcoProductModal('harumod')" class="keycap" style="--kc-rgb:245,158,11;" data-kc-name="HaruMod" data-kc-sub="Anti-Nuke · Honeypot · 36 Logs" title="HaruMod">
                 <span class="keycap-face"><i class="fa-solid fa-shield-halved"></i></span>
               </a>
-              <a href="#rublox" onclick="event.preventDefault();openEcoProductModal('rublox')" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Rublox Hub" data-kc-sub="Multi-Account Roblox lõi Rust ~2 MB" title="Rublox Hub">
+              <a href="./hablox/" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Rublox Hub" data-kc-sub="Multi-Account Roblox · Win &amp; macOS Universal" title="Rublox Hub">
                 <span class="keycap-face"><img src="./hablox/hablox-logo.svg" alt="Rublox" /></span>
               </a>
               <a href="./dashboard.html" class="keycap" style="--kc-rgb:251,191,36;" data-kc-name="HaruMod Dashboard" data-kc-sub="Bảng điều khiển Anti-Nuke &amp; Ticket V2" title="HaruMod Dashboard">
@@ -1486,10 +1488,10 @@
               <a href="./shop.html" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Haru Store" data-kc-sub="27 gói Nitro, Netflix, Spotify · SePay 24/7" title="Haru Store">
                 <span class="keycap-face"><i class="fa-solid fa-bag-shopping"></i></span>
               </a>
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Executor-v4.8.3.zip" class="keycap" style="--kc-rgb:167,139,250;" data-kc-name="Rublox Executor" data-kc-sub="Script Manager · Lua Editor · Autoexec" title="Tải Rublox Executor">
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip" class="keycap" style="--kc-rgb:167,139,250;" data-kc-name="Rublox Executor" data-kc-sub="Script Manager · Lua Editor · Autoexec" title="Tải Rublox Executor">
                 <span class="keycap-face"><i class="fa-solid fa-code"></i></span>
               </a>
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Standard-v4.8.3.zip" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Rublox Standard" data-kc-sub="Zero-Injection · Tải ngay v4.8.3" title="Tải Rublox Standard">
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Rublox Standard" data-kc-sub="Zero-Injection · Tải ngay v4.8.4" title="Tải Rublox Standard">
                 <span class="keycap-face"><i class="fa-solid fa-bolt"></i></span>
               </a>
             </div>
@@ -1565,7 +1567,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
               <div class="matrix-title">Rublox</div>
-              <div class="matrix-sub" data-i18n="mxRubloxSub">v4.8.3 · 2 phiên bản</div>
+              <div class="matrix-sub" data-i18n="mxRubloxSub">v4.8.4 · Win &amp; macOS</div>
             </div>
           </a>
 
@@ -1576,7 +1578,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
               <div class="matrix-title" data-i18n="mxEcoAppsTitle">Bots &amp; Ứng dụng</div>
-              <div class="matrix-sub">HaruBot · HaruMod · Harune · Haquiz</div>
+              <div class="matrix-sub">HaruBot · HaruMod · HR Rejoin · Harune · Haquiz</div>
             </div>
           </a>
         </div>
@@ -1592,9 +1594,9 @@
           </div>
           <div id="ecoFilterBar" class="filters" role="tablist" aria-label="Filter products">
             <span id="filterPillSlider" class="filter-pill-slider" aria-hidden="true"></span>
-            <button class="filter active" type="button" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="tabAll">Tất cả (5)</button>
+            <button class="filter active" type="button" data-eco-tab="all" onclick="filterEcoCategory('all')" data-i18n="tabAll">Tất cả (6)</button>
             <button class="filter" type="button" data-eco-tab="bots" onclick="filterEcoCategory('bots')" data-i18n="tabBots">Discord Bots (2)</button>
-            <button class="filter" type="button" data-eco-tab="apps" onclick="filterEcoCategory('apps')" data-i18n="tabApps">Desktop &amp; Web (2)</button>
+            <button class="filter" type="button" data-eco-tab="apps" onclick="filterEcoCategory('apps')" data-i18n="tabApps">Desktop &amp; Web (3)</button>
             <button class="filter" type="button" data-eco-tab="ai" onclick="filterEcoCategory('ai')" data-i18n="tabAi">AI Study (1)</button>
           </div>
         </div>
@@ -1688,7 +1690,7 @@
               <img src="./hablox/hablox-logo.svg" alt="Rublox" class="app-logo" />
               <div>
                 <div class="app-title">Rublox</div>
-                <div class="app-ver">v4.8.3 · Standard &amp; Executor</div>
+                <div class="app-ver">v4.8.4 · Standard &amp; Executor</div>
               </div>
             </div>
             <div>
@@ -1696,17 +1698,50 @@
               <div class="app-links">
                 <span><i class="fa-brands fa-windows fa-ico"></i> Windows 10/11 x64</span>
                 <span>·</span>
-                <span>Rust Core + WebView2 · Auto-Update</span>
+                <span><i class="fa-brands fa-apple fa-ico"></i> macOS Universal (M1–M4 / Intel)</span>
+                <span>·</span>
+                <span>Auto-Update</span>
               </div>
             </div>
             <div class="app-cta">
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Standard-v4.8.3.zip" class="btn btn-primary btn-sm">
-                <i class="fa-solid fa-download fa-ico"></i><span data-i18n="btnDlStd">Standard (.zip)</span>
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip" class="btn btn-primary btn-sm">
+                <i class="fa-brands fa-windows fa-ico"></i><span data-i18n="btnDlStd">Standard (.zip)</span>
               </a>
-              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Executor-v4.8.3.zip" class="btn btn-violet btn-sm">
+              <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip" class="btn btn-violet btn-sm">
                 <i class="fa-solid fa-code fa-ico"></i><span data-i18n="btnDlExec">Executor (.zip)</span>
               </a>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openEcoProductModal('rublox')"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></button>
+              <a href="./hablox/" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- HR Rejoin Cloudphone -->
+          <div class="app-row hrrejoin-row spot-card" id="hr-rejoin" data-cat="apps">
+            <div class="app-brand">
+              <div class="app-logo" style="display:grid;place-items:center;background:#0e1726;border-color:rgba(56,189,248,0.45);color:#38bdf8;">
+                <i class="fa-solid fa-bolt" style="font-size:1.15rem;"></i>
+              </div>
+              <div>
+                <div class="app-title">HR Rejoin</div>
+                <div class="app-ver">v1.0 · Cloudphone Rejoin</div>
+              </div>
+            </div>
+            <div>
+              <p class="app-summary" data-i18n="hrRejoinDesc">Hệ thống treo Roblox Auto-Rejoin thông minh cho Cloudphone (UgPhone, Redfinger, LDCloud). Quản lý Key/HWID theo tài khoản HaruShop, Reset HWID 24/7 và điều khiển thiết bị từ xa qua Web.</p>
+              <div class="app-links">
+                <span><i class="fa-brands fa-android fa-ico"></i> Termux / Android</span>
+                <span>·</span>
+                <span>Watchdog 3 lớp · Reset HWID 24/7 · Web Remote</span>
+              </div>
+            </div>
+            <div class="app-cta">
+              <a href="./hr-rejoin.html" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-sliders fa-ico"></i><span data-i18n="btnOpenPortal">Mở Portal</span>
+              </a>
+              <a href="./hr-rejoin.html" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span>
+              </a>
             </div>
           </div>
 
@@ -1915,7 +1950,8 @@
           <div class="foot-links">
             <a href="./shop.html">Haru Store (27 gói)</a>
             <a href="./shop.html?tab=robux">Robux Live 24/7</a>
-            <a href="./hablox/">Rublox Windows</a>
+            <a href="./hablox/">Rublox (Win &amp; Mac)</a>
+            <a href="./hr-rejoin.html">HR Rejoin Cloudphone</a>
             <a href="./harubot-dashboard.html">HaruBot Dashboard</a>
             <a href="./dashboard.html">HaruMod Dashboard</a>
           </div>
@@ -1999,24 +2035,24 @@
         btnLoginDiscord: "Đăng nhập",
         btnLogout: "Đăng xuất",
         btnInstall: "Cài App",
-        heroEyebrow: "5 sản phẩm · Chạy thực 24/7",
+        heroEyebrow: "6 sản phẩm · Chạy thực 24/7",
         heroTitle: "Hệ sinh thái bot & ứng dụng gọn gàng, chạy thật 24/7.",
         heroLead: "Mọi sản phẩm do Haruki tự xây dựng và duy trì trực tiếp trên VibeHost & Cloudflare Edge. Không quảng cáo, giao diện sạch và chỉnh cấu hình thẳng trên web.",
-        heroBtnRublox: "Tải Rublox v4.8.3",
+        heroBtnRublox: "Tải Rublox v4.8.4",
         heroExplore: "Khám phá sản phẩm",
         heroBtnBotDash: "HaruBot Dashboard",
         heroBtnModDash: "HaruMod Dashboard",
         keydeckHint: "Di chuột hoặc bấm vào phím bất kỳ để mở nhanh công cụ",
-        mxRubloxSub: "v4.8.3 · 2 phiên bản",
+        mxRubloxSub: "v4.8.4 · Win & macOS",
         mxBotsTitle: "Discord Bots",
         mxBotsSub: "HaruBot & HaruMod (2)",
         mxHaruneSub: "Web & Desktop",
         mxHaquizSub: "v1.3.0 · Trợ lý AI Study",
         prodKicker: "Danh mục sản phẩm",
         prodTitle: "Chọn đúng công cụ bạn cần",
-        tabAll: "Tất cả (5)",
+        tabAll: "Tất cả (6)",
         tabBots: "Discord Bots (2)",
-        tabApps: "Desktop & Web (2)",
+        tabApps: "Desktop & Web (3)",
         tabAi: "AI Study (1)",
         botCat: "Discord Bot · Giải trí & Âm thanh",
         botDesc: "Phát nhạc 48kHz Opus với 14 bộ lọc Studio FX, Radio 24/7 Top 50 VN, hệ thống Level & Ascension (ACS 1–20) gán role tự động và Fishing RPG hơn 40 loài cá.",
@@ -2033,7 +2069,9 @@
         haruneDesc: "Nghe nhạc Hi-Fi trên Cloudflare Edge 24/7 với sân khấu Wave 60 FPS, AI DJ remix, Karaoke và phòng Jam nghe chung thời gian thực.",
         btnOpenWeb: "Mở Web App",
         btnDlPC: "Tải PC (.exe)",
-        rubloxDesc: "Quản lý đa tài khoản Roblox lõi Native Rust siêu nhẹ (~2 MB RAM): miễn phí 4 acc, Streamer Mode, Remove Textures, Presets, Friends Online, Auto-Schedule, sao lưu .rublox &amp; tự cập nhật nền.",
+        rubloxDesc: "Quản lý đa tài khoản Roblox lõi Native Rust siêu nhẹ (~2 MB RAM): hỗ trợ Windows &amp; macOS Universal, miễn phí 4 acc, Streamer Mode, Remove Textures, Presets, Friends Online, Auto-Schedule, sao lưu .rublox &amp; tự cập nhật nền.",
+        hrRejoinDesc: "Hệ thống treo Roblox Auto-Rejoin thông minh cho Cloudphone (UgPhone, Redfinger, LDCloud). Quản lý Key/HWID theo tài khoản HaruShop, Reset HWID 24/7 và điều khiển thiết bị từ xa qua Web.",
+        btnOpenPortal: "Mở Portal",
         btnDlZip: "Tải Windows (.zip)",
         btnDlStd: "Standard (.zip)",
         btnDlExec: "Executor (.zip)",
@@ -2042,7 +2080,7 @@
         watcherTitle: "Haru Bot Status Watcher",
         watcherDesc: "Dịch vụ giám sát độc lập hoạt động 24/7 trên Host, liên tục kiểm tra nhịp tim (heartbeat) của HaruBot, HaruMod và cầu nối Render để cảnh báo và phục hồi ngay khi có sự cố.",
         aboutRole: "NHÀ PHÁT TRIỂN",
-        aboutBio: "Xin chào! Mình là Haruki, lập trình viên độc lập phát triển hệ sinh thái HaruBot, HaruMod, Harune, Rublox và Haquiz AI. Mình cũng sáng lập cộng đồng <strong>Garden of Dream</strong> để hỗ trợ người dùng trực tiếp.",
+        aboutBio: "Xin chào! Mình là Haruki, lập trình viên độc lập phát triển hệ sinh thái HaruBot, HaruMod, Harune, Rublox, HR Rejoin và Haquiz AI. Mình cũng sáng lập cộng đồng <strong>Garden of Dream</strong> để hỗ trợ người dùng trực tiếp.",
         spLabel: "ĐANG NGHE SPOTIFY",
         legalKicker: "Trung tâm pháp lý & xác minh Discord",
         legalTitle: "Điều khoản dịch vụ & Chính sách bảo mật",
@@ -2082,24 +2120,24 @@
         navLegal: "Legal",
         navDash: "Dashboard",
         btnInstall: "Install App",
-        heroEyebrow: "5 products · Live 24/7",
+        heroEyebrow: "6 products · Live 24/7",
         heroTitle: "Clean Discord bots & desktop apps, live 24/7.",
         heroLead: "Every tool is built and maintained directly by Haruki on VibeHost & Cloudflare Edge. No ads, focused interfaces, and real-time web configuration.",
-        heroBtnRublox: "Download Rublox v4.8.3",
+        heroBtnRublox: "Download Rublox v4.8.4",
         heroExplore: "Explore products",
         heroBtnBotDash: "HaruBot Dashboard",
         heroBtnModDash: "HaruMod Dashboard",
         keydeckHint: "Hover or press any keycap to launch a tool",
-        mxRubloxSub: "v4.8.3 · 2 Editions",
+        mxRubloxSub: "v4.8.4 · Win & macOS",
         mxBotsTitle: "Discord Bots",
         mxBotsSub: "HaruBot & HaruMod (2)",
         mxHaruneSub: "Web & Desktop",
         mxHaquizSub: "v1.3.0 · AI Study Tool",
         prodKicker: "Product catalog",
         prodTitle: "Pick the exact tool you need",
-        tabAll: "All (5)",
+        tabAll: "All (6)",
         tabBots: "Discord Bots (2)",
-        tabApps: "Desktop & Web (2)",
+        tabApps: "Desktop & Web (3)",
         tabAi: "AI Study (1)",
         botCat: "Discord Bot · Entertainment & Audio",
         botDesc: "48kHz Opus music streaming with 14 Studio FX filters, 24/7 Top 50 VN Radio, Level & Ascension (ACS 1–20) auto-roles, and a 40+ species Fishing RPG.",
@@ -2116,7 +2154,9 @@
         haruneDesc: "Hi-Fi audio player on Cloudflare Edge 24/7 with a 60 FPS Wave Stage, AI DJ remixing, Karaoke, and real-time Jam rooms.",
         btnOpenWeb: "Open Web App",
         btnDlPC: "Download PC (.exe)",
-        rubloxDesc: "Zero-injection Roblox hub on a Native Rust core (~2 MB RAM): 4 free slots, Streamer Mode, Remove Textures, Saved Presets, Friends Online, Auto-Schedule, .rublox backup &amp; silent auto-update.",
+        rubloxDesc: "Zero-injection Roblox hub on a Native Rust core (~2 MB RAM): Windows &amp; macOS Universal, 4 free slots, Streamer Mode, Remove Textures, Saved Presets, Friends Online, Auto-Schedule, .rublox backup &amp; silent auto-update.",
+        hrRejoinDesc: "Smart Roblox Auto-Rejoin watchdog for Android Cloudphones (UgPhone, Redfinger, LDCloud). HaruShop Key/HWID management, 24/7 HWID reset, and web remote control.",
+        btnOpenPortal: "Open Portal",
         btnDlZip: "Download (.zip)",
         btnDlStd: "Standard (.zip)",
         btnDlExec: "Executor (.zip)",
@@ -2125,7 +2165,7 @@
         watcherTitle: "Haru Bot Status Watcher",
         watcherDesc: "Independent 24/7 daemon monitoring heartbeats across HaruBot, HaruMod, and the Render bridge with instant incident alerts and recovery.",
         aboutRole: "DEVELOPER",
-        aboutBio: "Hi, I am Haruki, an independent developer building HaruBot, HaruMod, Harune, Rublox, and Haquiz AI. I also founded <strong>Garden of Dream</strong> for direct community support.",
+        aboutBio: "Hi, I am Haruki, an independent developer building HaruBot, HaruMod, Harune, Rublox, HR Rejoin, and Haquiz AI. I also founded <strong>Garden of Dream</strong> for direct community support.",
         spLabel: "LISTENING TO SPOTIFY",
         legalKicker: "Legal & Discord verification center",
         legalTitle: "Terms of Service & Privacy Policy",
@@ -2759,8 +2799,8 @@
         ]
       },
       rublox: {
-        title: "Rublox v4.8.3",
-        sub: "Windows App · Quản lý đa tài khoản Roblox lõi Native Rust",
+        title: "Rublox v4.8.4",
+        sub: "Windows & macOS Universal · Quản lý đa tài khoản Roblox lõi Native Rust",
         logo: "./hablox/hablox-logo.svg",
         desc: "Trình quản lý đa tài khoản Roblox siêu nhẹ viết bằng Rust (~2 MB RAM): miễn phí 4 tài khoản, xếp lưới tự động, Streamer Mode, xóa texture giảm lag, khóa PIN 4 số, sao lưu .rublox, điều khiển từ xa Discord và có 2 phiên bản riêng (Standard không can thiệp & Executor kèm Lua Script Manager + Autoexec).",
         pills: ["Lõi Rust ~2 MB RAM", "Free 4 tài khoản", "Xếp lưới & Anti-AFK", "Sao lưu .rublox", "Tự cập nhật nền"],
@@ -2771,8 +2811,10 @@
           "Vào tab Tối Ưu để bật 1 chạm chế độ treo máy tiết kiệm RAM/CPU."
         ],
         actions: [
-          { label: "Tải Standard (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Standard-v4.8.3.zip", cls: "btn-primary", ico: "fa-solid fa-download" },
-          { label: "Tải Executor (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.3/Rublox-Executor-v4.8.3.zip", cls: "btn-violet", ico: "fa-solid fa-code" },
+          { label: "Win Standard (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip", cls: "btn-primary", ico: "fa-brands fa-windows" },
+          { label: "Win Executor (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip", cls: "btn-violet", ico: "fa-solid fa-code" },
+          { label: "macOS Standard", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-macOS-v4.8.4.zip", cls: "btn-secondary", ico: "fa-brands fa-apple" },
+          { label: "macOS Executor", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-macOS-v4.8.4.zip", cls: "btn-secondary", ico: "fa-brands fa-apple" },
           { label: "Trang giới thiệu đầy đủ", href: "./hablox/", cls: "btn-secondary", ico: "fa-solid fa-arrow-up-right-from-square" }
         ]
       },
