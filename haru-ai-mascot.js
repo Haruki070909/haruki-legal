@@ -10,8 +10,8 @@
 
   const isSubdir = /\/(rublox|haquiz)\//i.test(window.location.pathname);
   const ROOT = isSubdir ? "../" : "./";
-  const SHEET_URL = ROOT + "haru-chibi-sheet.png?v=5";
-  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=5";
+  const SHEET_URL = ROOT + "haru-chibi-8f.png";
+  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=6";
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || "").toLowerCase();
@@ -372,8 +372,8 @@
       height: 136px;
       background-image: url('${SHEET_URL}');
       background-repeat: no-repeat;
-      background-size: 832px 136px;
-      background-position: 0px 0px;
+      background-size: 800% 100%;
+      background-position: 0% 0%;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.28));
@@ -381,14 +381,14 @@
       animation: haruPixBreathe 2.8s ease-in-out infinite;
       transition: filter 0.2s ease;
     }
-    .haru-pixel-actor.frame-0 { background-position: 0px 0px; }
-    .haru-pixel-actor.frame-1 { background-position: -104px 0px; }
-    .haru-pixel-actor.frame-2 { background-position: -208px 0px; }
-    .haru-pixel-actor.frame-3 { background-position: -312px 0px; }
-    .haru-pixel-actor.frame-4 { background-position: -416px 0px; }
-    .haru-pixel-actor.frame-5 { background-position: -520px 0px; }
-    .haru-pixel-actor.frame-6 { background-position: -624px 0px; }
-    .haru-pixel-actor.frame-7 { background-position: -728px 0px; }
+    .haru-pixel-actor.frame-0 { background-position: 0% 0%; }
+    .haru-pixel-actor.frame-1 { background-position: 14.285714% 0%; }
+    .haru-pixel-actor.frame-2 { background-position: 28.571429% 0%; }
+    .haru-pixel-actor.frame-3 { background-position: 42.857143% 0%; }
+    .haru-pixel-actor.frame-4 { background-position: 57.142857% 0%; }
+    .haru-pixel-actor.frame-5 { background-position: 71.428571% 0%; }
+    .haru-pixel-actor.frame-6 { background-position: 85.714286% 0%; }
+    .haru-pixel-actor.frame-7 { background-position: 100% 0%; }
 
     .haru-pixel-actor.anim-jump { animation: haruPixJump 0.52s cubic-bezier(0.22, 1, 0.36, 1) infinite !important; }
     .haru-pixel-actor.anim-dance { animation: haruPixDance 0.72s ease-in-out infinite !important; }
@@ -730,15 +730,8 @@
       .haru-pixel-actor {
         width: 84px;
         height: 110px;
-        background-size: 672px 110px;
+        background-size: 800% 100%;
       }
-      .haru-pixel-actor.frame-1 { background-position: -84px 0px; }
-      .haru-pixel-actor.frame-2 { background-position: -168px 0px; }
-      .haru-pixel-actor.frame-3 { background-position: -252px 0px; }
-      .haru-pixel-actor.frame-4 { background-position: -336px 0px; }
-      .haru-pixel-actor.frame-5 { background-position: -420px 0px; }
-      .haru-pixel-actor.frame-6 { background-position: -504px 0px; }
-      .haru-pixel-actor.frame-7 { background-position: -588px 0px; }
       .haru-ai-bubble { font-size: 0.74rem; max-width: 195px; padding: 7px 11px; }
     }
   `;
