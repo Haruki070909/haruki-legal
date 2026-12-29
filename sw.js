@@ -1,7 +1,10 @@
-const CACHE_NAME = "haru-ecosystem-v22";
+const CACHE_NAME = "haru-ecosystem-v23";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
+  "./shop.html",
+  "./legal.html",
+  "./legal-theme.css?v=1",
   "./harubot.html",
   "./harubot-dashboard.html",
   "./fishing.html",
@@ -10,8 +13,8 @@ const CORE_SHELL_ASSETS = [
   "./fishing-minigame.js?v=6",
   "./harumod.html",
   "./dashboard.html",
-  "./hablox/index.html",
-  "./hablox/hablox-logo.svg",
+  "./rublox/index.html",
+  "./rublox/rublox-logo.svg",
   "./haquiz/index.html",
   "./haquiz/haquiz-logo.png?v=2",
   "./shared.css",
