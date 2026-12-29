@@ -51,6 +51,7 @@ code {
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; }
 .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(var(--accent-rgb), 0.45); object-fit: cover; }
 .brand-pill {
+  display: inline-flex; align-items: center; white-space: nowrap;
   font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
   background: rgba(var(--accent-rgb), 0.14); border: 1px solid rgba(var(--accent-rgb), 0.36); color: var(--accent);
 }
@@ -78,7 +79,7 @@ code {
 .legal-hero h1 { font-size: clamp(1.8rem, 3.3vw, 2.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.15; margin-bottom: 16px; }
 .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .meta-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 5px 12px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--line); font-size: 0.78rem; color: var(--text-2);
 }
 .meta-pill strong { color: #ffffff; font-weight: 600; }
