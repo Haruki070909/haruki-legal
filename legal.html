@@ -61,6 +61,7 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; }
     .brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-hi); }
     .brand-pill {
+      display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; padding: 2px 9px;
       border-radius: 999px; background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.32); color: var(--sky);
     }
@@ -157,6 +158,7 @@
 
     .law-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .law-tag {
+      display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 9px; border-radius: 6px;
       background: var(--recess); border: 1px solid var(--line-hi); color: var(--sky);
     }
@@ -212,7 +214,7 @@
       <div class="hero-top">
         <span class="meta-chip ok"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="chipScope">Áp dụng cho toàn bộ 7 sản phẩm</span></span>
         <span class="meta-chip"><i class="fa-regular fa-calendar fa-ico"></i><span data-i18n="chipDate">Cập nhật: 30/12/2026</span></span>
-        <span class="meta-chip"><i class="fa-solid fa-shield-halved fa-ico"></i><span>NĐ 13/2023/NĐ-CP · GDPR Ready</span></span>
+        <span class="meta-chip"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="chipLaw">NĐ 13/2023/NĐ-CP · GDPR Ready</span></span>
       </div>
       <h1 data-i18n="heroTitle">Điều Khoản Dịch Vụ &amp; Chính Sách Pháp Lý Toàn Hệ Sinh Thái</h1>
       <p data-i18n="heroDesc">Tài liệu pháp lý thống nhất quy định quyền, nghĩa vụ, bảo vệ dữ liệu cá nhân, thanh toán, bảo hành và minh bạch AI cho toàn bộ ứng dụng, bot Discord và cửa hàng do Haruki (@haruki_kino) phát triển và vận hành.</p>
@@ -519,6 +521,7 @@
         btnBack: "Về Portal",
         chipScope: "Áp dụng cho toàn bộ 7 sản phẩm",
         chipDate: "Cập nhật: 30/12/2026",
+        chipLaw: "NĐ 13/2023/NĐ-CP · GDPR Ready",
         heroTitle: "Điều Khoản Dịch Vụ & Chính Sách Pháp Lý Toàn Hệ Sinh Thái",
         heroDesc: "Tài liệu pháp lý thống nhất quy định quyền, nghĩa vụ, bảo vệ dữ liệu cá nhân, thanh toán, bảo hành và minh bạch AI cho toàn bộ ứng dụng, bot Discord và cửa hàng do Haruki (@haruki_kino) phát triển và vận hành.",
         pGeneral: "Điều khoản chung", pPrivacy: "Bảo vệ dữ liệu (NĐ 13)",
@@ -584,6 +587,7 @@
         btnBack: "Back to Portal",
         chipScope: "Applies to all 7 products",
         chipDate: "Updated: Dec 30, 2026",
+        chipLaw: "Decree 13/2023/ND-CP · GDPR Ready",
         heroTitle: "Unified Terms of Service & Legal Compliance Center",
         heroDesc: "Comprehensive legal terms, personal data protection policy (Vietnam Decree 13/2023/ND-CP & GDPR-aligned), payment/warranty rules, and AI transparency covering every app, Discord bot, and store service operated by Haruki (@haruki_kino).",
         pGeneral: "Master Terms", pPrivacy: "Privacy & Data",
@@ -651,6 +655,12 @@
       const active = l === "en" ? "en" : "vi";
       localStorage.setItem("haruki_lang", active);
       document.documentElement.lang = active;
+      document.title = active === "en"
+        ? "Legal Center & Terms of Service — Haru Ecosystem"
+        : "Trung Tâm Pháp Lý & Điều Khoản Dịch Vụ — Haru Ecosystem";
+      document.title = active === "en"
+        ? "Legal Center & Terms of Service — Haru Ecosystem"
+        : "Trung Tâm Pháp Lý & Điều Khoản Dịch Vụ — Haru Ecosystem";
       document.getElementById("lang-vi").classList.toggle("active", active === "vi");
       document.getElementById("lang-en").classList.toggle("active", active === "en");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
