@@ -1,7 +1,8 @@
 /* ==========================================================================
-   HARU AI CHIBI PIXEL MASCOT COMPANION — Haru Ecosystem
-   Frameless floating transparent chibi pixel-art Haru sprite + minimal
-   side speech pill ("need support ?") + smart bilingual VI/EN AI chat drawer.
+   HARU AI — 4-FRAME CRISP PIXEL-ART CHIBI MASCOT & PLAYFUL COMPANION
+   Sprite sheet: haru-chibi-sheet.png (272x84 -> 4 frames of 68x84)
+     Frame 0: Idle   | Frame 1: Happy Blink (^ ^)
+     Frame 2: Wave   | Frame 3: Happy Jump + Sparkles
    ========================================================================== */
 (function () {
   if (window.__HARU_AI_MASCOT_LOADED__) return;
@@ -9,7 +10,8 @@
 
   const isSubdir = /\/(rublox|haquiz)\//i.test(window.location.pathname);
   const ROOT = isSubdir ? "../" : "./";
-  const SPRITE_URL = ROOT + "haru-chibi-mascot.png";
+  const SHEET_URL = ROOT + "haru-chibi-sheet.png?v=2";
+  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=2";
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || "").toLowerCase();
@@ -19,17 +21,235 @@
     return saved.startsWith("en") ? "en" : "vi";
   }
 
-  /* ==================== KNOWLEDGE & CONVERSATION ENGINE ==================== */
-  function buildReply(rawText, lang) {
-    const q = (rawText || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const vi = lang !== "en";
+  let playerName = localStorage.getItem("haru_ai_player_name") || "";
+  let rpsWins = Number(localStorage.getItem("haru_ai_rps_wins") || 0);
+  let activeRiddle = null;
 
-    if (/(robux|shop|store|mua|nap|sepay|vietqr|nitro|netflix|spotify|chatgpt|youtube|gia|rate|via|stock)/.test(q)) {
+  const RIDDLES_VI = [
+    { q: "Con gì càng chạy càng đứng yên một chỗ? 🤔", opts: ["Con đường", "Đồng hồ", "Cây quạt"], ans: 1, ok: "Chuẩn luôn! Kim đồng hồ chạy suốt mà vẫn đứng yên một chỗ đó 😆" },
+    { q: "Trong Haru Ecosystem, app nào chạy lõi Native Rust chỉ ~2 MB RAM giúp treo nhiều acc Roblox? ⚡", opts: ["Rublox", "Harune", "Haquiz AI"], ans: 0, ok: "Đỉnh quá! Chính là <strong>Rublox v4.8.4</strong> (hỗ trợ cả Windows & macOS) luôn nha!" },
+    { q: "Cái gì càng chia sẻ nhiều thì càng còn nguyên vẹn? 💙", opts: ["Tiền lì xì", "Niềm vui", "Pin điện thoại"], ans: 1, ok: "Đúng rồi nè~ Chia sẻ niềm vui thì ai cũng vui thêm hết! ✨" },
+    { q: "Bot nào trong hệ sinh thái Haru có bẫy Honeypot & Anti-Nuke bảo vệ server 24/7? 🛡️", opts: ["HaruBot", "HaruMod", "HR Rejoin"], ans: 1, ok: "Chính xác! <strong>HaruMod</strong> là lá chắn thép bảo vệ Garden Of Dream đó!" }
+  ];
+
+  const RIDDLES_EN = [
+    { q: "What has hands and a face, yet can't hold anything or smile? 🤔", opts: ["A clock", "A robot", "A mirror"], ans: 0, ok: "Spot on! A clock ticks all day with hands and a face 😆" },
+    { q: "Which Haru Ecosystem app uses a Native Rust core (~2 MB RAM) for multi-account Roblox? ⚡", opts: ["Rublox", "Harune", "Haquiz AI"], ans: 0, ok: "Nailed it! <strong>Rublox v4.8.4</strong> for Windows & macOS!" },
+    { q: "Which bot guards Discord servers 24/7 with Anti-Nuke & Honeypot traps? 🛡️", opts: ["HaruBot", "HaruMod", "HR Rejoin"], ans: 1, ok: "Correct! <strong>HaruMod</strong> keeps servers rock-solid 24/7!" }
+  ];
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  /* ==================== PLAYFUL CONVERSATIONAL AI ENGINE ==================== */
+  function buildReply(rawText, lang) {
+    const original = (rawText || "").trim();
+    const q = original.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const vi = lang !== "en";
+    const you = playerName ? `<strong>${playerName}</strong>` : (vi ? "bạn" : "friend");
+
+    // 0. Check if user is introducing their name
+    const nameMatch = original.match(/(?:mình tên|tên mình là|tôi tên|tôi là|gọi mình là|my name is|call me|i'm|im)\s+([A-Za-zÀ-ỹ0-9_]{2,20})/i);
+    if (nameMatch && nameMatch[1]) {
+      const cleanName = nameMatch[1].replace(/[<>"]/g, "");
+      playerName = cleanName;
+      localStorage.setItem("haru_ai_player_name", cleanName);
       return {
+        anim: "jump",
+        emote: "💙",
+        text: vi
+          ? `Áaa chào <strong>${cleanName}</strong> nha! Haru ghi nhớ tên bạn rồi đó ✨ Từ giờ cứ rủ Haru nói chuyện, chơi <em>oẳn tù tì</em>, <em>gacha nhân phẩm</em> hay hỏi gì về Haru Ecosystem cũng được hết!`
+          : `Yay, nice to meet you <strong>${cleanName}</strong>! ✨ I'll remember your name! Want to play <em>Rock-Paper-Scissors</em>, roll your <em>daily luck</em>, or explore Haru Ecosystem?`,
+        quick: vi ? ["Chơi oẳn tù tì", "Bói nhân phẩm", "Đố vui đi Haru"] : ["Play RPS", "Roll my luck", "Give me a riddle"]
+      };
+    }
+
+    // 1. Mini-Game: Oẳn tù tì (Rock-Paper-Scissors)
+    if (/(oan tu ti|rps|rock paper|choi keo bua bao)/.test(q)) {
+      return {
+        anim: "wave",
+        emote: "✌️",
+        text: vi
+          ? `Chơi luôn ${you} ơi! Haru sẵn sàng rồi nè — bạn chọn <strong>Kéo ✌️</strong>, <strong>Búa ✊</strong> hay <strong>Bao ✋</strong> nào?`
+          : `Let's go ${you}! Pick <strong>Scissors ✌️</strong>, <strong>Rock ✊</strong>, or <strong>Paper ✋</strong>!`,
+        quick: vi ? ["Kéo ✌️", "Búa ✊", "Bao ✋"] : ["Scissors ✌️", "Rock ✊", "Paper ✋"]
+      };
+    }
+
+    const rpsMove = /^(keo|scissors|✌️)/.test(q) ? 0 : (/^(bua|rock|✊)/.test(q) ? 1 : (/^(bao|paper|✋)/.test(q) ? 2 : -1));
+    if (rpsMove !== -1) {
+      const botMove = Math.floor(Math.random() * 3);
+      const names = vi ? ["Kéo ✌️", "Búa ✊", "Bao ✋"] : ["Scissors ✌️", "Rock ✊", "Paper ✋"];
+      if (rpsMove === botMove) {
+        return {
+          anim: "wave",
+          emote: "😮",
+          text: vi
+            ? `Haru cũng ra <strong>${names[botMove]}</strong> luôn! Hòa rồi nè ${you} 😆 Làm lại ván nữa không?`
+            : `Haru also picked <strong>${names[botMove]}</strong>! It's a tie 😆 Rematch?`,
+          quick: vi ? ["Kéo ✌️", "Búa ✊", "Bao ✋"] : ["Scissors ✌️", "Rock ✊", "Paper ✋"]
+        };
+      }
+      const userWon = (rpsMove === 0 && botMove === 2) || (rpsMove === 1 && botMove === 0) || (rpsMove === 2 && botMove === 1);
+      if (userWon) {
+        rpsWins++;
+        localStorage.setItem("haru_ai_rps_wins", String(rpsWins));
+        return {
+          anim: "poke",
+          emote: "😤",
+          text: vi
+            ? `Haru ra <strong>${names[botMove]}</strong>... Ơ kìa ${you} thắng Haru rồi!! 😤 (Tổng thắng: <strong>${rpsWins}</strong> ván). Hmph, ván sau Haru phục thù đó nha!`
+            : `Haru picked <strong>${names[botMove]}</strong>... Wait, ${you} beat me!! 😤 (Total wins: <strong>${rpsWins}</strong>). Rematch!`,
+          quick: vi ? ["Kéo ✌️", "Búa ✊", "Bao ✋", "Bói nhân phẩm"] : ["Scissors ✌️", "Rock ✊", "Paper ✋", "Roll my luck"]
+        };
+      }
+      return {
+        anim: "jump",
         emote: "✨",
         text: vi
-          ? "Ở <strong>Haru Store</strong> có sẵn <strong>27 gói</strong> (Discord Nitro, Netflix, Spotify, ChatGPT, YouTube...) thanh toán tự động <strong>SePay VietQR 24/7</strong>, cộng thêm bảng <strong>Robux Live</strong> cập nhật kho &amp; rate USD/VNĐ theo thời gian thực luôn nha!"
-          : "<strong>Haru Store</strong> offers <strong>27 automated plans</strong> (Discord Nitro, Netflix, Spotify, ChatGPT, YouTube) via <strong>24/7 SePay VietQR</strong>, plus a live <strong>Robux Showroom</strong> with real-time stock &amp; USD/VND rates!",
+          ? `Haha Haru ra <strong>${names[botMove]}</strong> — Haru thắng rồi nha ${you}!! 🎉 Nhảy ăn mừng một cái nè~ Chơi tiếp không?`
+          : `Hehe Haru picked <strong>${names[botMove]}</strong> — Haru wins!! 🎉 Want another round?`,
+        quick: vi ? ["Kéo ✌️", "Búa ✊", "Bao ✋"] : ["Scissors ✌️", "Rock ✊", "Paper ✋"]
+      };
+    }
+
+    // 2. Mini-Game: Gacha Nhân Phẩm / Bói May Mắn
+    if (/(boi|nhan pham|gacha|may man|luck|roll|xuc xac|dice)/.test(q)) {
+      const score = Math.floor(Math.random() * 101);
+      let tier = "R", msgVi = "", msgEn = "";
+      if (score >= 90) {
+        tier = "SSR 🌈";
+        msgVi = "Nhân phẩm cực đỉnh!! Hôm nay mở gacha hay săn đồ là nổ vàng chắc luôn đó!";
+        msgEn = "Legendary luck!! Today is your golden day!";
+      } else if (score >= 65) {
+        tier = "SR ✨";
+        msgVi = "Khá hên luôn nha! Năng lượng hôm nay rất tốt, làm gì cũng suôn sẻ~";
+        msgEn = "Super solid luck today! Everything's going smoothly~";
+      } else if (score >= 35) {
+        tier = "R 💙";
+        msgVi = "Ổn áp bình yên~ Bật chút nhạc 48kHz trên HaruBot hoặc Harune chill cho lên mood nhé!";
+        msgEn = "Chill vibes today~ Put on some Hi-Fi music on Harune to boost your mood!";
+      } else {
+        tier = "N 🍀";
+        msgVi = "Hơi xui nhẹ xíu thui, để Haru thổi bùa may mắn từ cánh bướm xanh cho bạn nha 🦋✨";
+        msgEn = "A tiny bit unlucky, let Haru cast a cyan butterfly luck charm on you 🦋✨";
+      }
+      return {
+        anim: score >= 65 ? "jump" : "wave",
+        emote: score >= 90 ? "🌟" : "🦋",
+        text: vi
+          ? `🔮 <strong>Gacha Nhân Phẩm của ${you}</strong>: <code>${score}% · ${tier}</code><br>${msgVi}`
+          : `🔮 <strong>${you}'s Daily Luck</strong>: <code>${score}% · ${tier}</code><br>${msgEn}`,
+        quick: vi ? ["Bói lại lần nữa", "Đố vui đi Haru", "Chơi oẳn tù tì"] : ["Roll again", "Give me a riddle", "Play RPS"]
+      };
+    }
+
+    // 3. Mini-Game: Đố vui (Trivia / Riddles)
+    if (activeRiddle) {
+      const idx = activeRiddle.opts.findIndex((o) => o.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") === q);
+      if (idx !== -1) {
+        const solved = activeRiddle;
+        activeRiddle = null;
+        if (idx === solved.ans) {
+          return {
+            anim: "jump",
+            emote: "🎉",
+            text: solved.ok,
+            quick: vi ? ["Đố câu khác đi!", "Bói nhân phẩm", "Chơi oẳn tù tì"] : ["Another riddle!", "Roll my luck", "Play RPS"]
+          };
+        }
+        return {
+          anim: "wave",
+          emote: "😆",
+          text: vi
+            ? `Gần đúng rồi á! Đáp án thật là <strong>${solved.opts[solved.ans]}</strong> cơ 😆 Chơi câu tiếp không ${you}?`
+            : `Almost! The answer was <strong>${solved.opts[solved.ans]}</strong> 😆 Want another one?`,
+          quick: vi ? ["Đố câu khác đi!", "Chơi oẳn tù tì"] : ["Another riddle!", "Play RPS"]
+        };
+      }
+    }
+    if (/(do vui|cau do|riddle|quiz|choi game|tro choi)/.test(q) && !/haquiz/.test(q)) {
+      const pool = vi ? RIDDLES_VI : RIDDLES_EN;
+      activeRiddle = pick(pool);
+      return {
+        anim: "wave",
+        emote: "💡",
+        text: (vi ? "🧩 <strong>Câu đố của Haru nè:</strong><br>" : "🧩 <strong>Haru's Riddle:</strong><br>") + activeRiddle.q,
+        quick: activeRiddle.opts
+      };
+    }
+
+    // 4. Moods, Daily Chat & Friendly Banter
+    if (/(buon|chan|met|stress|ap luc|co don|sad|tired|bored)/.test(q)) {
+      return {
+        anim: "wave",
+        emote: "💙",
+        text: vi
+          ? `Ôi thương ${you} quá... Đừng buồn nữa nha 💙 Ngồi nghỉ xíu, mở <strong>Harune Hi-Fi</strong> nghe nhạc chill hoặc chơi <strong>oẳn tù tì</strong> với Haru cho đỡ chán nè!`
+          : `Aww hang in there ${you} 💙 Take a little breather, listen to chill tracks on <strong>Harune Hi-Fi</strong>, or play a quick game with Haru!`,
+        actions: [{ label: "Harune Hi-Fi", href: "https://haruki070909.github.io/harune/", ext: true }],
+        quick: vi ? ["Chơi oẳn tù tì", "Kể chuyện vui đi", "Bói nhân phẩm"] : ["Play RPS", "Tell me a joke", "Roll my luck"]
+      };
+    }
+
+    if (/(ke chuyen|truyen cuoi|joke|vui di|funny)/.test(q)) {
+      const jokesVi = [
+        "Lập trình viên đi mua sữa: Vợ dặn 'Mua 1 hộp sữa, nếu có trứng thì mua 6'. Kết quả anh ta mang về... 6 hộp sữa 🤣",
+        "Tại sao con ma thích dùng HaruMod? Vì nó có bẫy Honeypot bắt hết đám spammer làm nó khỏi mất ngủ! 👻🛡️",
+        "Hỏi: Cách tốt nhất để máy tính chạy nhanh hơn là gì? Đáp: Dùng Rublox lõi Rust chỉ 2 MB RAM, đỡ phải ném máy qua cửa sổ 😆"
+      ];
+      const jokesEn = [
+        "Why do programmers prefer dark mode? Because light attracts bugs! 🐛😆",
+        "Haru tried to catch a bug in the code... turns out it was just my cyan butterfly hairclip! 🦋✨"
+      ];
+      return {
+        anim: "jump",
+        emote: "😆",
+        text: pick(vi ? jokesVi : jokesEn),
+        quick: vi ? ["Kể thêm câu nữa", "Chơi oẳn tù tì", "Bói nhân phẩm"] : ["Another joke", "Play RPS", "Roll my luck"]
+      };
+    }
+
+    if (/(doi|an gi|food|hungry|tra sua|com|pho)/.test(q)) {
+      return {
+        anim: "jump",
+        emote: "🍰",
+        text: vi
+          ? `Nhắc đồ ăn là Haru cũng thèm bánh kem dâu với trà sữa luôn á 🍰🧋 ${you} mau đi ăn cho có sức đi nha, đừng có cày game quên ăn đó!`
+          : `Ooh now Haru wants strawberry cake and boba too 🍰🧋 Go grab a bite ${you}, don't game on an empty stomach!`,
+        quick: vi ? ["Kể chuyện vui đi", "Bói nhân phẩm"] : ["Tell me a joke", "Roll my luck"]
+      };
+    }
+
+    if (/(ngu ngon|good night|di ngu|khuya|sleep)/.test(q)) {
+      return {
+        anim: "wave",
+        emote: "🌙",
+        text: vi
+          ? `Chúc ${you} ngủ thật ngon và mơ đẹp nhé 🌙✨ Mai dậy nhớ ghé <strong>Garden Of Dream</strong> chơi với Haru tiếp nha~`
+          : `Sweet dreams ${you} 🌙✨ See you tomorrow at <strong>Garden Of Dream</strong>~`
+      };
+    }
+
+    if (/(cam on|thank|tks|ty|ok|hay qua|tuyet|gioi)/.test(q)) {
+      return {
+        anim: "jump",
+        emote: "✨",
+        text: vi
+          ? `Hehe không có gì đâu ${you} ơi! Được giúp bạn là Haru vui cả ngày rồi nè ✨ Cần gì cứ gọi Haru nha~`
+          : `Hehe anytime ${you}! Helping you makes Haru's day ✨ Call me whenever you need!`
+      };
+    }
+
+    // 5. Haru Ecosystem Knowledge (with lively personality!)
+    if (/(robux|shop|store|mua|nap|sepay|vietqr|nitro|netflix|spotify|chatgpt|youtube|gia|rate|via|stock)/.test(q)) {
+      return {
+        anim: "jump",
+        emote: "🛍️",
+        text: vi
+          ? `Ở <strong>Haru Store</strong> có sẵn <strong>27 gói</strong> (Nitro, Netflix, Spotify, ChatGPT, YouTube...) thanh toán <strong>SePay VietQR 24/7</strong> tự động siêu nhanh, kèm bảng <strong>Robux Live</strong> cập nhật kho &amp; rate thực luôn đó ${you}!`
+          : `<strong>Haru Store</strong> has <strong>27 automated plans</strong> (Nitro, Netflix, Spotify, ChatGPT, YouTube) via <strong>24/7 SePay VietQR</strong>, plus a real-time <strong>Robux Live</strong> showroom!`,
         actions: [
           { label: vi ? "Mở Haru Store" : "Open Haru Store", href: ROOT + "shop.html", primary: true },
           { label: "Robux Live 24/7", href: ROOT + "shop.html?tab=robux" }
@@ -39,10 +259,11 @@
 
     if (/(rublox|hablox|roblox|multi|executor|standard|mac|macos|xattr|rust|afk|tile)/.test(q)) {
       return {
+        anim: "jump",
         emote: "⚡",
         text: vi
-          ? "<strong>Rublox v4.8.4</strong> dùng lõi <strong>Native Rust (~2 MB RAM)</strong>, chạy mượt cả <strong>Windows 10/11</strong> lẫn <strong>macOS Universal (M1–M4 / Intel)</strong>! Miễn phí 4 tài khoản, có bản <em>Standard</em> (Zero-Injection sạch 100%) và <em>Executor</em> (Lua Script Manager + Autoexec). Trên macOS chỉ cần chạy <code>xattr -cr</code> ở trang Rublox là mở ngay!"
-          : "<strong>Rublox v4.8.4</strong> runs on a lightweight <strong>Native Rust core (~2 MB RAM)</strong> for both <strong>Windows 10/11</strong> and <strong>macOS Universal (M1–M4 / Intel)</strong>! 4 free slots, clean <em>Standard</em> edition or <em>Executor</em> edition with Lua Script Manager.",
+          ? `<strong>Rublox v4.8.4</strong> lõi <strong>Native Rust (~2 MB RAM)</strong> siêu mượt cho cả <strong>Windows 10/11</strong> lẫn <strong>macOS Universal (M1–M4 / Intel)</strong>! Miễn phí 4 acc, có bản <em>Standard</em> sạch 100% và <em>Executor</em> (Lua Script Manager). Trên Mac nhớ chạy <code>xattr -cr</code> theo hướng dẫn ở trang Rublox nha!`
+          : `<strong>Rublox v4.8.4</strong> runs on a <strong>Native Rust core (~2 MB RAM)</strong> for <strong>Windows 10/11</strong> &amp; <strong>macOS Universal</strong>! 4 free slots with <em>Standard</em> and <em>Executor</em> editions.`,
         actions: [
           { label: vi ? "Mở trang Rublox v4.8.4" : "Open Rublox v4.8.4", href: ROOT + "rublox/", primary: true },
           { label: "Win Standard (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip", ext: true }
@@ -52,23 +273,25 @@
 
     if (/(harumod|mod|nuke|honeypot|raid|ticket|log|bao mat|security|dashboard)/.test(q)) {
       return {
+        anim: "jump",
         emote: "🛡️",
         text: vi
-          ? "<strong>HaruMod</strong> là lá chắn bảo mật Discord chạy 24/7 với <strong>Anti-Nuke</strong>, bẫy <strong>Honeypot</strong> tự khóa raid trong tích tắc, <strong>36 kênh Action Log</strong> và <strong>Ticket V2</strong> xuất transcript. Bạn chỉnh trực tiếp trên <strong>HaruMod Dashboard</strong> giao diện Obsidian mới nhé!"
-          : "<strong>HaruMod</strong> protects your Discord server 24/7 with <strong>Anti-Nuke</strong>, instant <strong>Honeypot</strong> raid traps, <strong>36 Action Logs</strong>, and <strong>Ticket V2</strong> transcripts — all configurable live on the Obsidian Web Dashboard!",
+          ? `<strong>HaruMod</strong> là vệ sĩ 24/7 cực gắt: <strong>Anti-Nuke</strong>, bẫy <strong>Honeypot</strong> khóa raid tức thì, <strong>36 kênh Action Log</strong> và <strong>Ticket V2</strong>. Chỉnh mọi thứ trực tiếp trên <strong>HaruMod Dashboard</strong> giao diện Obsidian mới cực mượt nha!`
+          : `<strong>HaruMod</strong> guards your server 24/7 with <strong>Anti-Nuke</strong>, instant <strong>Honeypot</strong> traps, <strong>36 Action Logs</strong>, and <strong>Ticket V2</strong> on the Obsidian Web Dashboard!`,
         actions: [
           { label: "HaruMod Dashboard", href: ROOT + "dashboard.html", primary: true },
-          { label: vi ? "Xem chi tiết HaruMod" : "Explore HaruMod", href: ROOT + "harumod.html" }
+          { label: vi ? "Xem HaruMod" : "Explore HaruMod", href: ROOT + "harumod.html" }
         ]
       };
     }
 
     if (/(harubot|nhac|music|fx|radio|fishing|cau ca|acs|level)/.test(q)) {
       return {
+        anim: "jump",
         emote: "🎵",
         text: vi
-          ? "<strong>HaruBot v4 Ultra</strong> phát nhạc <strong>48kHz Opus</strong> với <strong>14 Studio FX</strong> (Bassboost, Nightcore, 8D...), Radio Top 50 VN 24/7, hệ thống <strong>ACS 1–20 Roles</strong> tự động và minigame <strong>Fishing RPG hơn 40 loài cá</strong> siêu cuốn!"
-          : "<strong>HaruBot v4 Ultra</strong> streams <strong>48kHz Opus</strong> audio with <strong>14 Studio FX</strong>, 24/7 Radio, automatic <strong>ACS 1–20 Roles</strong>, and a <strong>40+ species Fishing RPG</strong>!",
+          ? `<strong>HaruBot v4 Ultra</strong> phát nhạc <strong>48kHz Opus</strong> với <strong>14 Studio FX</strong>, Radio 24/7, hệ thống <strong>ACS 1–20 Roles</strong> và minigame <strong>Fishing RPG hơn 40 loài cá</strong> — câu cá giải trí cuốn cực kỳ luôn!`
+          : `<strong>HaruBot v4 Ultra</strong> streams <strong>48kHz Opus</strong> music with <strong>14 Studio FX</strong>, 24/7 Radio, <strong>ACS 1–20 Roles</strong>, and a <strong>40+ species Fishing RPG</strong>!`,
         actions: [
           { label: vi ? "Xem HaruBot" : "Explore HaruBot", href: ROOT + "harubot.html", primary: true },
           { label: "Fishing RPG", href: ROOT + "fishing.html" }
@@ -78,46 +301,44 @@
 
     if (/(rejoin|cloudphone|ugphone|redfinger|ldcloud|hwid|termux|android)/.test(q)) {
       return {
+        anim: "wave",
         emote: "📱",
         text: vi
-          ? "<strong>HR Rejoin</strong> dành riêng cho treo Roblox trên <strong>Cloudphone (UgPhone, Redfinger, LDCloud)</strong> với Watchdog 3 lớp tự vào lại, quản lý Key/HWID và <strong>Reset HWID 24/7</strong> trực tiếp trên Web Portal!"
-          : "<strong>HR Rejoin</strong> is built for <strong>Android Cloudphones (UgPhone, Redfinger, LDCloud)</strong> with a 3-layer auto-rejoin watchdog, Key/HWID management, and <strong>24/7 Web HWID Reset</strong>!",
-        actions: [
-          { label: vi ? "Mở HR Rejoin Portal" : "Open HR Rejoin Portal", href: ROOT + "hr-rejoin.html", primary: true }
-        ]
+          ? `<strong>HR Rejoin</strong> sinh ra cho anh em treo <strong>Cloudphone (UgPhone, Redfinger, LDCloud)</strong>: Watchdog 3 lớp tự vào lại, quản lý Key/HWID và <strong>Reset HWID 24/7</strong> ngay trên Web Portal!`
+          : `<strong>HR Rejoin</strong> is built for <strong>Android Cloudphones (UgPhone, Redfinger, LDCloud)</strong> with 3-layer auto-rejoin and <strong>24/7 Web HWID Reset</strong>!`,
+        actions: [{ label: vi ? "Mở HR Rejoin Portal" : "Open HR Rejoin Portal", href: ROOT + "hr-rejoin.html", primary: true }]
       };
     }
 
-    if (/(haquiz|hoc|bai tap|toan|ly|hoa|anh|alt\+q|extension|quiz|study)/.test(q)) {
+    if (/(haquiz|hoc|bai tap|toan|ly|hoa|anh|alt\+q|extension|study)/.test(q)) {
       return {
+        anim: "jump",
         emote: "📚",
         text: vi
-          ? "<strong>Haquiz AI v1.3.0</strong> giúp giải nhanh Toán, Lý, Hóa, Anh chỉ bằng phím tắt <code>Alt+Q</code> / <code>Alt+A</code> ngay trên màn hình. Đăng nhập nhận ngay <strong>15 lượt miễn phí</strong>, hỗ trợ cả Desktop (.exe) lẫn Chrome Extension!"
-          : "<strong>Haquiz AI v1.3.0</strong> solves Math, Physics, Chemistry, and English via instant <code>Alt+Q</code> / <code>Alt+A</code> overlays with <strong>15 free credits</strong> on Windows Desktop &amp; Chrome Extension!",
-        actions: [
-          { label: vi ? "Mở trang Haquiz AI" : "Open Haquiz AI", href: ROOT + "haquiz/", primary: true }
-        ]
+          ? `<strong>Haquiz AI v1.3.0</strong> giải nhanh Toán, Lý, Hóa, Anh bằng phím tắt <code>Alt+Q</code> / <code>Alt+A</code>, tặng sẵn <strong>15 lượt miễn phí</strong> cho cả Desktop (.exe) lẫn Chrome Extension!`
+          : `<strong>Haquiz AI v1.3.0</strong> solves Math, Physics, Chemistry &amp; English via <code>Alt+Q</code> / <code>Alt+A</code> with <strong>15 free credits</strong>!`,
+        actions: [{ label: vi ? "Mở Haquiz AI" : "Open Haquiz AI", href: ROOT + "haquiz/", primary: true }]
       };
     }
 
     if (/(harune|hifi|hi-fi|jam|karaoke|wave|dj)/.test(q)) {
       return {
+        anim: "jump",
         emote: "🎧",
         text: vi
-          ? "<strong>Harune Hi-Fi</strong> là app nghe nhạc không quảng cáo chạy trên Cloudflare Edge 24/7: sân khấu <strong>Wave 60 FPS</strong>, <strong>AI DJ</strong>, <strong>Karaoke</strong> và <strong>phòng Jam</strong> nghe chung thời gian thực trên Web, iOS, Android và Windows!"
-          : "<strong>Harune Hi-Fi</strong> is an ad-free 24/7 music app on Cloudflare Edge featuring a <strong>60 FPS Wave Stage</strong>, <strong>AI DJ</strong>, synced <strong>Karaoke</strong>, and real-time <strong>Jam Rooms</strong>!",
-        actions: [
-          { label: vi ? "Mở Harune Web App" : "Open Harune Web App", href: "https://haruki070909.github.io/harune/", primary: true, ext: true }
-        ]
+          ? `<strong>Harune Hi-Fi</strong> nghe nhạc sạch không quảng cáo 24/7 trên Cloudflare Edge: <strong>Wave 60 FPS</strong>, <strong>AI DJ</strong>, <strong>Karaoke</strong> và <strong>phòng Jam</strong> nghe chung siêu vui!`
+          : `<strong>Harune Hi-Fi</strong> plays ad-free 24/7 Hi-Fi music with a <strong>60 FPS Wave Stage</strong>, <strong>AI DJ</strong>, <strong>Karaoke</strong>, and shared <strong>Jam Rooms</strong>!`,
+        actions: [{ label: vi ? "Mở Harune Web App" : "Open Harune Web App", href: "https://haruki070909.github.io/harune/", primary: true, ext: true }]
       };
     }
 
     if (/(garden|dream|owner|haruki|kino|discord|support|ho tro|lien he|chu|admin|tac gia)/.test(q)) {
       return {
+        anim: "jump",
         emote: "🦋",
         text: vi
-          ? "<strong>Garden Of Dream</strong> là cộng đồng chính thức do <strong>Owner Haruki (@haruki_kino)</strong> sáng lập! Vào server để nhận hỗ trợ Ticket 24/7, nghe nhạc, săn giveaway và xem cập nhật trực tiếp nhé~"
-          : "<strong>Garden Of Dream</strong> is the official community founded by <strong>Owner Haruki (@haruki_kino)</strong>! Join for 24/7 ticket support, Hi-Fi music rooms, giveaways, and early access updates!",
+          ? `<strong>Garden Of Dream</strong> là nhà chung của hệ sinh thái Haru do <strong>Owner Haruki (@haruki_kino)</strong> sáng lập! Vào server giao lưu, nghe nhạc 24/7, nhận hỗ trợ Ticket và săn giveaway cực vui luôn nha~`
+          : `<strong>Garden Of Dream</strong> is our official community founded by <strong>Owner Haruki (@haruki_kino)</strong>! Join for 24/7 support, music rooms, and giveaways~`,
         actions: [
           { label: vi ? "Vào Garden Of Dream" : "Join Garden Of Dream", href: "https://discord.gg/gardenofdream", primary: true, ext: true },
           { label: "Owner Profile", href: "https://discord.com/users/1028500296059596961", ext: true }
@@ -125,46 +346,40 @@
       };
     }
 
-    if (/(dieu khoan|phap ly|bao mat|terms|privacy|legal|hoan tien|refund|bao hanh|warranty)/.test(q)) {
+    if (/(dieu khoan|phap ly|bao mat|terms|privacy|legal|hoan tien|refund|bao hanh)/.test(q)) {
       return {
+        anim: "wave",
         emote: "⚖️",
         text: vi
-          ? "Toàn bộ 7 sản phẩm của Haru Ecosystem đều có <strong>Điều khoản Dịch vụ, Chính sách Bảo mật (Nghị định 13/2023)</strong> và quy định bảo hành/hoàn tiền minh bạch tại Trung Tâm Pháp Lý nhé!"
-          : "All 7 Haru Ecosystem apps have transparent <strong>Terms of Service, Privacy Policies (Decree 13/2023)</strong>, and warranty/refund policies in the unified Legal Center!",
-        actions: [
-          { label: vi ? "Mở Trung Tâm Pháp Lý" : "Open Legal Center", href: ROOT + "legal.html", primary: true }
-        ]
+          ? `Mọi điều khoản dịch vụ, bảo mật <strong>Nghị định 13/2023</strong> và chính sách hoàn tiền của cả 7 app đều minh bạch tại Trung Tâm Pháp Lý nhé!`
+          : `All 7 apps' Terms, <strong>Decree 13/2023</strong> Privacy Policies, and refund terms are available in the Legal Center!`,
+        actions: [{ label: vi ? "Mở Trung Tâm Pháp Lý" : "Open Legal Center", href: ROOT + "legal.html", primary: true }]
       };
     }
 
-    if (/(xinh|de thuong|cute|yeu|iu|love|chao|hello|hi|hey|alo|la ai|who are you|ten gi|choc|gian|pout)/.test(q)) {
+    if (/(xinh|de thuong|cute|yeu|iu|love|choc|gian|pout|chao|hello|hi|hey|alo|la ai|who are you|ten gi)/.test(q)) {
       const isTease = /(choc|gian|pout|yeu|iu|love|xinh|cute)/.test(q);
       return {
+        anim: isTease ? "poke" : "wave",
         emote: isTease ? "💢" : "💙",
         text: vi
           ? (isTease
-              ? "Hmph! Đừng có khen hay chọc Haru nữa mà... ngại chết đi được! 😤 Thôi nói đi, bạn đang cần tìm <strong>Haru Store</strong>, tải <strong>Rublox</strong> hay cấu hình <strong>Bot Discord</strong> nào?"
-              : "Chào bạn nha! Mình là <strong>Haru AI</strong> — linh vật trợ lý của <strong>Haru Ecosystem</strong> ✨ Bạn cứ hỏi mình về <em>Haru Store, Robux Live, Rublox, HaruBot, HaruMod, HR Rejoin, Haquiz</em> hay server <em>Garden Of Dream</em> nhé!")
+              ? `Hmph!! ${you} cứ khen với chọc Haru hoài làm Haru ngại quá đi à! 😤 Thôi chơi <strong>oẳn tù tì</strong> hay <strong>bói nhân phẩm</strong> với Haru không nè?`
+              : `Chào ${you} nha!! Mình là <strong>Haru</strong> — linh vật pixel của Haru Ecosystem 🦋 Bạn có thể tán gẫu, chơi <em>oẳn tù tì</em>, <em>bói nhân phẩm</em>, <em>đố vui</em> hoặc hỏi bất kỳ app nào ở đây nhé!`)
           : (isTease
-              ? "Hmph! Stop teasing Haru already... 😤 Anyway, tell me what you need: <strong>Haru Store</strong>, <strong>Rublox</strong>, or <strong>Discord Bots</strong>?"
-              : "Hey there! I'm <strong>Haru AI</strong> — the chibi mascot assistant of <strong>Haru Ecosystem</strong> ✨ Ask me anything about <em>Haru Store, Robux Live, Rublox, HaruBot, HaruMod, HR Rejoin, Haquiz</em>, or <em>Garden Of Dream</em>!"),
-        actions: [
-          { label: "Haru Store", href: ROOT + "shop.html" },
-          { label: "Garden Of Dream", href: "https://discord.gg/gardenofdream", ext: true }
-        ]
+              ? `Hmph!! Stop teasing Haru already ${you}, you're making me blush! 😤 Wanna play <strong>Rock-Paper-Scissors</strong> or <strong>roll your luck</strong>?`
+              : `Hey ${you}!! I'm <strong>Haru</strong> — the pixel mascot of Haru Ecosystem 🦋 Chat with me, play <em>RPS</em>, <em>roll daily luck</em>, or ask about any Haru app!`),
+        quick: vi ? ["Chơi oẳn tù tì", "Bói nhân phẩm", "Đố vui đi Haru", "Haru Store & Robux"] : ["Play RPS", "Roll my luck", "Give me a riddle", "Haru Store & Robux"]
       };
     }
 
     return {
+      anim: "wave",
       emote: "🦋",
       text: vi
-        ? "Haru nghe rõ nè! Mình có thể chỉ nhanh giúp bạn về <strong>Haru Store (27 gói &amp; Robux Live)</strong>, <strong>Rublox v4.8.4 (Win/Mac)</strong>, <strong>HaruBot / HaruMod</strong>, <strong>HR Rejoin</strong>, <strong>Haquiz AI</strong> hoặc kết nối <strong>Garden Of Dream</strong>. Bạn bấm thử gợi ý bên dưới hoặc gõ tên app bạn cần nha!"
-        : "Got it! I can instantly guide you to <strong>Haru Store (27 plans &amp; Robux Live)</strong>, <strong>Rublox v4.8.4 (Win/Mac)</strong>, <strong>HaruBot / HaruMod</strong>, <strong>HR Rejoin</strong>, <strong>Haquiz AI</strong>, or <strong>Garden Of Dream</strong>. Try a quick chip below or type any app name!",
-      actions: [
-        { label: "Haru Store", href: ROOT + "shop.html", primary: true },
-        { label: "Rublox v4.8.4", href: ROOT + "rublox/" },
-        { label: "Garden Of Dream", href: "https://discord.gg/gardenofdream", ext: true }
-      ]
+        ? `Haru nghe nè ${you}! Bạn muốn <strong>tám chuyện / chơi mini-game</strong> (oẳn tù tì, bói nhân phẩm, đố vui, kể chuyện cười) hay cần tìm nhanh <strong>Haru Store, Rublox, HaruBot, HaruMod, Garden Of Dream</strong>? Chọn nhanh bên dưới nha~ ✨`
+        : `I'm listening ${you}! Want to <strong>hang out &amp; play mini-games</strong> (RPS, daily luck, riddles, jokes) or jump straight to <strong>Haru Store, Rublox, HaruBot, HaruMod, Garden Of Dream</strong>? ✨`,
+      quick: vi ? ["Chơi oẳn tù tì", "Bói nhân phẩm", "Đố vui đi Haru", "Haru Store & Robux"] : ["Play RPS", "Roll my luck", "Give me a riddle", "Haru Store & Robux"]
     };
   }
 
@@ -174,8 +389,8 @@
   style.textContent = `
     .haru-ai-root {
       position: fixed;
-      right: 18px;
-      bottom: 14px;
+      right: 16px;
+      bottom: 12px;
       z-index: 95;
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       display: flex;
@@ -186,21 +401,20 @@
     }
     .haru-ai-root * { box-sizing: border-box; }
 
-    /* Dock Row: Speech Pill on the Left + Frameless Floating Chibi on the Right */
     .haru-ai-dock {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       pointer-events: none;
     }
 
-    /* Minimal Clean Shyun-Style Speech Pill */
+    /* Clean Shyun-style Side Speech Pill */
     .haru-ai-bubble {
       pointer-events: auto;
       position: relative;
       padding: 9px 15px;
       border-radius: 14px 14px 3px 14px;
-      background: rgba(16, 19, 29, 0.92);
+      background: rgba(15, 18, 28, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(139, 216, 255, 0.34);
@@ -215,7 +429,7 @@
     }
     .haru-ai-bubble:hover {
       transform: translateY(-2px);
-      border-color: rgba(56, 232, 212, 0.65);
+      border-color: rgba(56, 232, 212, 0.7);
     }
     .haru-ai-bubble.hidden {
       opacity: 0;
@@ -223,7 +437,7 @@
       transform: translateX(8px) scale(0.95);
     }
 
-    /* Frameless Floating Chibi Sprite Button (NO Box!) */
+    /* Frameless 4-Frame Crisp Pixel Sprite Launcher (68x84 native -> 102x126 crisp pixelated!) */
     .haru-ai-launcher {
       pointer-events: auto;
       position: relative;
@@ -238,51 +452,72 @@
       outline: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .haru-ai-sprite {
-      height: 114px;
-      width: auto;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 16px rgba(56, 189, 248, 0.28));
+    .haru-pixel-actor {
+      width: 102px;
+      height: 126px;
+      background-image: url('${SHEET_URL}');
+      background-repeat: no-repeat;
+      background-size: 408px 126px;
+      background-position: 0px 0px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.28));
       transform-origin: bottom center;
-      animation: haruChibiIdle 3.2s ease-in-out infinite;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+      animation: haruPixBreathe 2.8s ease-in-out infinite;
+      transition: filter 0.2s ease;
     }
-    .haru-ai-launcher:hover .haru-ai-sprite {
-      animation-play-state: paused;
-      transform: translateY(-5px) scale(1.06);
-      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 24px rgba(56, 232, 212, 0.5));
+    .haru-pixel-actor.frame-0 { background-position: 0px 0px; }
+    .haru-pixel-actor.frame-1 { background-position: -102px 0px; }
+    .haru-pixel-actor.frame-2 { background-position: -204px 0px; }
+    .haru-pixel-actor.frame-3 { background-position: -306px 0px; }
+
+    .haru-pixel-actor.is-jumping {
+      animation: haruPixJump 0.52s cubic-bezier(0.22, 1, 0.36, 1) 2 !important;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 22px rgba(56, 232, 212, 0.55));
     }
-    .haru-ai-launcher:active .haru-ai-sprite {
-      transform: translateY(1px) scale(0.95, 0.91);
+    .haru-pixel-actor.is-poked {
+      animation: haruPixPoke 0.42s ease !important;
     }
-    @keyframes haruChibiIdle {
+    .haru-ai-launcher:hover .haru-pixel-actor {
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 22px rgba(56, 232, 212, 0.52));
+    }
+    @keyframes haruPixBreathe {
       0%, 100% { transform: translateY(0px) scale(1, 1); }
-      50% { transform: translateY(-5px) scale(1.01, 1.02); }
+      50% { transform: translateY(-3px) scale(1.015, 1.02); }
+    }
+    @keyframes haruPixJump {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      25% { transform: translateY(2px) scale(1.06, 0.92); }
+      55% { transform: translateY(-12px) scale(0.97, 1.04); }
+      85% { transform: translateY(1px) scale(1.03, 0.96); }
+    }
+    @keyframes haruPixPoke {
+      0%, 100% { transform: translateX(0) scale(1, 1); }
+      20% { transform: translateX(-4px) scale(1.07, 0.92); }
+      50% { transform: translateX(4px) scale(0.95, 1.04); }
+      80% { transform: translateX(-2px) scale(1.02, 0.98); }
     }
 
-    /* Floating Emote Pop on Poke / Reply */
     .haru-ai-emote {
       position: absolute;
-      top: -6px;
+      top: 0px;
       right: 4px;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       pointer-events: none;
       opacity: 0;
-      transform: translateY(6px) scale(0.7);
-      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(8px) scale(0.65);
+      transition: opacity 0.2s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .haru-ai-emote.show {
       opacity: 1;
-      transform: translateY(-6px) scale(1.08);
+      transform: translateY(-6px) scale(1.1);
     }
 
     /* Chat Drawer Panel */
     .haru-ai-panel {
       pointer-events: auto;
-      width: min(378px, calc(100vw - 24px));
-      height: min(520px, calc(100vh - 148px));
+      width: min(382px, calc(100vw - 24px));
+      height: min(530px, calc(100vh - 156px));
       background: linear-gradient(180deg, rgba(13, 17, 27, 0.96) 0%, rgba(8, 10, 16, 0.98) 100%);
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
@@ -315,18 +550,13 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .haru-ai-head-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .haru-ai-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .haru-ai-mini-box {
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.22), rgba(6, 8, 14, 0.85));
-      border: 1px solid rgba(139, 216, 255, 0.38);
+      background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.24), rgba(6, 8, 14, 0.88));
+      border: 1px solid rgba(139, 216, 255, 0.4);
       overflow: hidden;
       padding: 2px 0 0;
       display: flex;
@@ -341,7 +571,8 @@
       width: 42px;
       height: auto;
       display: block;
-      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
     .haru-ai-name {
       font-size: 0.92rem;
@@ -362,16 +593,8 @@
       color: #5eead4;
       white-space: nowrap;
     }
-    .haru-ai-sub {
-      font-size: 0.71rem;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
-    .haru-ai-head-btns {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .haru-ai-sub { font-size: 0.71rem; color: #94a3b8; margin-top: 2px; }
+    .haru-ai-head-btns { display: inline-flex; align-items: center; gap: 6px; }
     .haru-ai-icon-btn {
       width: 30px;
       height: 30px;
@@ -387,7 +610,6 @@
     }
     .haru-ai-icon-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
 
-    /* Messages Stream */
     .haru-ai-msgs {
       flex: 1;
       overflow-y: auto;
@@ -399,7 +621,7 @@
       scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
     }
     .haru-msg {
-      max-width: 88%;
+      max-width: 89%;
       padding: 10px 13px;
       border-radius: 15px;
       font-size: 0.82rem;
@@ -408,15 +630,15 @@
     }
     .haru-msg.bot {
       align-self: flex-start;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.048);
+      border: 1px solid rgba(255, 255, 255, 0.085);
       border-bottom-left-radius: 5px;
       color: #e2e8f0;
     }
     .haru-msg.bot code {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 5px;
       background: rgba(56, 189, 248, 0.14);
       color: #7dd3fc;
@@ -428,28 +650,32 @@
       font-weight: 600;
       border-bottom-right-radius: 5px;
     }
-    .haru-msg-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 9px;
-    }
-    .haru-msg-act {
+    .haru-msg-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .haru-msg-act,
+    .haru-msg-quick {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 5px 10px;
       border-radius: 9px;
+      font-family: inherit;
       font-size: 0.73rem;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
+      cursor: pointer;
       border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(255, 255, 255, 0.06);
       color: #e2e8f0;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
     }
-    .haru-msg-act:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; transform: translateY(-1px); }
+    .haru-msg-act:hover,
+    .haru-msg-quick:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
     .haru-msg-act.primary {
       background: linear-gradient(135deg, #38bdf8, #2dd4bf);
       border-color: rgba(125, 211, 252, 0.5);
@@ -457,7 +683,6 @@
     }
     .haru-msg-act.primary:hover { filter: brightness(1.07); color: #04131c; }
 
-    /* Quick Prompt Chips */
     .haru-ai-chips {
       padding: 8px 14px 4px;
       display: flex;
@@ -480,19 +705,9 @@
       white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
-    .haru-chip:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: rgba(56, 189, 248, 0.55);
-      color: #ffffff;
-    }
+    .haru-chip:hover { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.55); color: #ffffff; }
 
-    /* Input Bar */
-    .haru-ai-form {
-      padding: 10px 12px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .haru-ai-form { padding: 10px 12px 12px; display: flex; align-items: center; gap: 8px; }
     .haru-ai-input {
       flex: 1;
       min-width: 0;
@@ -506,10 +721,7 @@
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .haru-ai-input:focus {
-      border-color: rgba(56, 189, 248, 0.6);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
-    }
+    .haru-ai-input:focus { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14); }
     .haru-ai-send {
       width: 38px;
       height: 38px;
@@ -527,9 +739,16 @@
     .haru-ai-send:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     @media (max-width: 560px) {
-      .haru-ai-root { right: 10px; bottom: 10px; }
-      .haru-ai-sprite { height: 88px; }
-      .haru-ai-bubble { font-size: 0.76rem; padding: 7px 12px; }
+      .haru-ai-root { right: 8px; bottom: 8px; }
+      .haru-pixel-actor {
+        width: 85px;
+        height: 105px;
+        background-size: 340px 105px;
+      }
+      .haru-pixel-actor.frame-1 { background-position: -85px 0px; }
+      .haru-pixel-actor.frame-2 { background-position: -170px 0px; }
+      .haru-pixel-actor.frame-3 { background-position: -255px 0px; }
+      .haru-ai-bubble { font-size: 0.75rem; padding: 7px 12px; }
     }
   `;
   document.head.appendChild(style);
@@ -538,18 +757,18 @@
   const root = document.createElement("div");
   root.className = "haru-ai-root";
   root.innerHTML = `
-    <div id="haruAiPanel" class="haru-ai-panel" role="dialog" aria-label="Haru AI Mascot Chat">
+    <div id="haruAiPanel" class="haru-ai-panel" role="dialog" aria-label="Haru AI Pixel Chat">
       <div class="haru-ai-head">
         <div class="haru-ai-head-left">
           <button id="haruAiPokeBtn" type="button" class="haru-ai-mini-box" title="Chọc Haru!">
-            <img src="${SPRITE_URL}" alt="Haru Chibi" class="haru-ai-mini-img" />
+            <img src="${SINGLE_URL}" alt="Haru Pixel" class="haru-ai-mini-img" />
           </button>
           <div style="min-width:0;">
             <div class="haru-ai-name">
               <span>Haru AI</span>
-              <span class="haru-ai-pill">CHIBI MASCOT</span>
+              <span class="haru-ai-pill">PIXEL CHIBI</span>
             </div>
-            <div id="haruAiSub" class="haru-ai-sub">Trợ lý linh vật · Trực tuyến 24/7</div>
+            <div id="haruAiSub" class="haru-ai-sub">Bạn đồng hành · Trực tuyến 24/7</div>
           </div>
         </div>
         <div class="haru-ai-head-btns">
@@ -560,7 +779,7 @@
       <div id="haruAiMsgs" class="haru-ai-msgs"></div>
       <div id="haruAiChips" class="haru-ai-chips"></div>
       <form id="haruAiForm" class="haru-ai-form" autocomplete="off">
-        <input id="haruAiInput" class="haru-ai-input" type="text" placeholder="Hỏi Haru về Shop, Rublox, Bot..." />
+        <input id="haruAiInput" class="haru-ai-input" type="text" placeholder="Nhắn gì với Haru nè..." />
         <button class="haru-ai-send" type="submit" aria-label="Send">➤</button>
       </form>
     </div>
@@ -569,7 +788,7 @@
       <button id="haruAiBubble" type="button" class="haru-ai-bubble">cần hỗ trợ gì nè?</button>
       <button id="haruAiLauncher" type="button" class="haru-ai-launcher" aria-label="Mở trò chuyện cùng Haru AI">
         <span id="haruAiEmote" class="haru-ai-emote">✨</span>
-        <img src="${SPRITE_URL}" alt="Haru AI Chibi" class="haru-ai-sprite" />
+        <div id="haruPixelActor" class="haru-pixel-actor frame-0" role="img" aria-label="Haru Pixel Chibi"></div>
       </button>
     </div>
   `;
@@ -577,6 +796,7 @@
 
   const panel = document.getElementById("haruAiPanel");
   const launcher = document.getElementById("haruAiLauncher");
+  const actor = document.getElementById("haruPixelActor");
   const bubble = document.getElementById("haruAiBubble");
   const emoteEl = document.getElementById("haruAiEmote");
   const msgsEl = document.getElementById("haruAiMsgs");
@@ -588,24 +808,80 @@
 
   let pokeCount = 0;
   let emoteTimer = null;
+  let animLockUntil = 0;
+  let isHovering = false;
+
+  function setFrame(idx) {
+    actor.classList.remove("frame-0", "frame-1", "frame-2", "frame-3");
+    actor.classList.add("frame-" + idx);
+  }
 
   function popEmote(symbol) {
-    if (!emoteEl) return;
     emoteEl.textContent = symbol || "✨";
     emoteEl.classList.add("show");
     if (emoteTimer) clearTimeout(emoteTimer);
     emoteTimer = setTimeout(() => emoteEl.classList.remove("show"), 1600);
   }
 
+  function playAnim(type, durationMs = 1200) {
+    animLockUntil = Date.now() + durationMs;
+    actor.classList.remove("is-jumping", "is-poked");
+    void actor.offsetWidth;
+    if (type === "jump") {
+      setFrame(3);
+      actor.classList.add("is-jumping");
+      setTimeout(() => {
+        actor.classList.remove("is-jumping");
+        if (!isHovering) setFrame(0);
+      }, durationMs);
+    } else if (type === "wave") {
+      setFrame(2);
+      setTimeout(() => { if (!isHovering) setFrame(0); }, durationMs);
+    } else if (type === "poke") {
+      setFrame(1);
+      actor.classList.add("is-poked");
+      setTimeout(() => {
+        actor.classList.remove("is-poked");
+        if (!isHovering) setFrame(0);
+      }, durationMs);
+    }
+  }
+
+  // Natural living pixel animation loop: eye blinks + occasional cute wave / hop
+  let idleStep = 0;
+  setInterval(() => {
+    idleStep++;
+    if (isHovering || Date.now() < animLockUntil) return;
+    if (idleStep % 5 === 0) {
+      // Natural happy blink (^ ^)
+      setFrame(1);
+      setTimeout(() => {
+        if (!isHovering && Date.now() >= animLockUntil) setFrame(0);
+      }, 210);
+    } else if (idleStep % 17 === 0) {
+      // Cute spontaneous wave hello!
+      playAnim("wave", 950);
+    }
+  }, 850);
+
+  launcher.addEventListener("pointerenter", () => {
+    isHovering = true;
+    setFrame(2); // Cheerful wave on hover!
+  });
+  launcher.addEventListener("pointerleave", () => {
+    isHovering = false;
+    if (Date.now() >= animLockUntil) setFrame(0);
+  });
+
   function renderChipsAndCopy() {
     const vi = getLang() !== "en";
-    subEl.textContent = vi ? "Trợ lý linh vật · Trực tuyến 24/7" : "Chibi Mascot Assistant · Online 24/7";
-    input.placeholder = vi ? "Hỏi Haru về Shop, Rublox, Bot..." : "Ask Haru about Store, Rublox, Bots...";
+    subEl.textContent = vi ? "Bạn đồng hành · Trực tuyến 24/7" : "Pixel Companion · Online 24/7";
+    input.placeholder = vi ? "Nhắn gì với Haru nè..." : "Chat with Haru...";
     bubble.textContent = vi ? "cần hỗ trợ gì nè?" : "need support ?";
 
     const chips = vi
-      ? ["Haru Store & Robux", "Tải Rublox v4.8.4", "HaruMod Dashboard", "HaruBot & Fishing", "Garden Of Dream"]
-      : ["Haru Store & Robux", "Download Rublox", "HaruMod Dashboard", "HaruBot & Fishing", "Garden Of Dream"];
+      ? ["Chơi oẳn tù tì ✌️", "Bói nhân phẩm 🔮", "Đố vui 🧩", "Haru Store & Robux", "Tải Rublox v4.8.4", "Garden Of Dream"]
+      : ["Play RPS ✌️", "Roll my luck 🔮", "Riddle 🧩", "Haru Store & Robux", "Download Rublox", "Garden Of Dream"];
 
     chipsEl.innerHTML = "";
     chips.forEach((label) => {
@@ -618,42 +894,52 @@
     });
   }
 
-  function appendMessage(role, html, actions) {
+  function appendMessage(role, html, actions, quick) {
     const div = document.createElement("div");
     div.className = "haru-msg " + role;
     div.innerHTML = html;
-    if (Array.isArray(actions) && actions.length) {
+
+    if ((Array.isArray(actions) && actions.length) || (Array.isArray(quick) && quick.length)) {
       const actWrap = document.createElement("div");
       actWrap.className = "haru-msg-actions";
-      actions.forEach((a) => {
+      (actions || []).forEach((a) => {
         const link = document.createElement("a");
         link.className = "haru-msg-act" + (a.primary ? " primary" : "");
         link.href = a.href;
-        if (a.ext) {
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-        }
+        if (a.ext) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
         link.textContent = a.label;
         actWrap.appendChild(link);
       });
+      (quick || []).forEach((qLabel) => {
+        const qb = document.createElement("button");
+        qb.type = "button";
+        qb.className = "haru-msg-quick";
+        qb.textContent = qLabel;
+        qb.onclick = () => sendUserMessage(qLabel);
+        actWrap.appendChild(qb);
+      });
       div.appendChild(actWrap);
     }
+
     msgsEl.appendChild(div);
     msgsEl.scrollTop = msgsEl.scrollHeight;
   }
 
   function resetChat() {
     msgsEl.innerHTML = "";
+    activeRiddle = null;
     const vi = getLang() !== "en";
+    const greet = playerName
+      ? (vi ? `Chào mừng <strong>${playerName}</strong> quay lại nè! 🦋` : `Welcome back <strong>${playerName}</strong>! 🦋`)
+      : (vi ? "Chào bạn nha! Mình là <strong>Haru</strong> 🦋" : "Hey there! I'm <strong>Haru</strong> 🦋");
+
     appendMessage(
       "bot",
       vi
-        ? "Chào bạn nha! Mình là <strong>Haru AI</strong> — linh vật chibi của hệ sinh thái Haru ✨ Bạn cần xem <strong>Haru Store</strong>, tải <strong>Rublox v4.8.4</strong>, mở <strong>Dashboard</strong> hay vào <strong>Garden Of Dream</strong> cứ nhắn mình nhé!"
-        : "Hi there! I'm <strong>Haru AI</strong> — the chibi mascot of Haru Ecosystem ✨ Ask me about <strong>Haru Store</strong>, <strong>Rublox v4.8.4</strong>, <strong>Dashboards</strong>, or <strong>Garden Of Dream</strong>!",
-      [
-        { label: "Haru Store", href: ROOT + "shop.html", primary: true },
-        { label: "Garden Of Dream", href: "https://discord.gg/gardenofdream", ext: true }
-      ]
+        ? `${greet} Bạn muốn <strong>tám chuyện, chơi oẳn tù tì, bói nhân phẩm</strong> hay tìm nhanh <strong>Haru Store, Rublox, HaruBot, HaruMod</strong> cứ nhắn Haru nhé~ ✨`
+        : `${greet} Want to <strong>chat, play RPS, roll daily luck</strong>, or jump to <strong>Haru Store, Rublox, HaruBot, HaruMod</strong>? Just ask~ ✨`,
+      [{ label: "Haru Store", href: ROOT + "shop.html", primary: true }],
+      vi ? ["Chơi oẳn tù tì", "Bói nhân phẩm", "Đố vui đi Haru"] : ["Play RPS", "Roll my luck", "Give me a riddle"]
     );
   }
 
@@ -663,12 +949,14 @@
     const esc = clean.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     appendMessage("user", esc);
     input.value = "";
+    playAnim("wave", 400);
 
     setTimeout(() => {
       const reply = buildReply(clean, getLang());
+      playAnim(reply.anim || "jump", 1050);
       popEmote(reply.emote || "✨");
-      appendMessage("bot", reply.text, reply.actions);
-    }, 280);
+      appendMessage("bot", reply.text, reply.actions, reply.quick);
+    }, 260);
   }
 
   function togglePanel(forceState) {
@@ -678,6 +966,7 @@
     if (willOpen) {
       renderChipsAndCopy();
       if (!msgsEl.children.length) resetChat();
+      playAnim("jump", 1050);
       popEmote("✨");
       setTimeout(() => input.focus(), 120);
     }
@@ -688,24 +977,26 @@
   document.getElementById("haruAiCloseBtn").addEventListener("click", () => togglePanel(false));
   document.getElementById("haruAiClearBtn").addEventListener("click", () => {
     resetChat();
+    playAnim("jump", 900);
     popEmote("✨");
   });
   pokeBtn.addEventListener("click", () => {
     pokeCount++;
+    playAnim("poke", 700);
     popEmote("💢");
     const vi = getLang() !== "en";
     const linesVi = [
       "Hmph! Sao lại chọc má Haru thế hả?! 😤",
-      "Chọc nữa là Haru giận thật đó nha... hỏi việc chính đi nè! 💢",
-      "Thôi được rồi, Haru không giận nữa~ Bạn cần giúp gì nào? ✨"
+      "Chọc nữa là Haru giận thật đó nha... chơi oẳn tù tì phân thắng thua đi! 💢",
+      "Thôi được rồi, Haru không giận nữa~ Bạn cần Haru giúp gì nào? ✨"
     ];
     const linesEn = [
       "Hmph! Why are you poking Haru's cheek?! 😤",
-      "Keep poking and Haru is getting pouty... ask a question already! 💢",
-      "Okay okay, Haru forgives you~ What do you need help with? ✨"
+      "Keep poking and Haru's challenging you to Rock-Paper-Scissors! 💢",
+      "Okay okay, Haru forgives you~ What's up? ✨"
     ];
     const arr = vi ? linesVi : linesEn;
-    appendMessage("bot", arr[(pokeCount - 1) % arr.length]);
+    appendMessage("bot", arr[(pokeCount - 1) % arr.length], null, vi ? ["Chơi oẳn tù tì"] : ["Play RPS"]);
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
