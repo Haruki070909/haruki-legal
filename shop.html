@@ -93,6 +93,7 @@
       width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-hi); object-fit: cover;
     }
     .brand-tag {
+      display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono);
       font-size: 0.66rem;
       font-weight: 700;
@@ -837,7 +838,7 @@
                 <div id="dmHandle" class="dm-handle">@user</div>
               </div>
             </div>
-            <button type="button" class="dm-item" onclick="copyDiscordUserId()"><i class="fa-regular fa-id-badge fa-ico"></i><span id="dmCopyIdTxt">Sao chép User ID</span></button>
+            <button type="button" class="dm-item" onclick="copyDiscordUserId()"><i class="fa-regular fa-id-badge fa-ico"></i><span id="dmCopyIdTxt" data-i18n="copyUserId">Sao chép User ID</span></button>
             <a href="./harubot-dashboard.html" class="dm-item"><i class="fa-solid fa-sliders fa-ico"></i><span>HaruBot Dashboard</span></a>
             <a href="./dashboard.html" class="dm-item"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod Dashboard</span></a>
             <div class="dm-sep"></div>
@@ -855,7 +856,7 @@
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
       <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navHome">Trang chủ Haru Ecosystem</span></a>
-      <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span>Dịch vụ HaruBot (27 gói)</span></button>
+      <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="mobServices">Dịch vụ HaruBot (27 gói)</span></button>
       <button type="button" onclick="closeMobileMenu();switchStoreTab('robux', true)"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></button>
       <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
       <button type="button" id="mobileDiscordBtn" onclick="closeMobileMenu();haruDiscordLogin()"><i class="fa-brands fa-discord fa-ico" style="color:#818cf8;"></i><span id="mobileDiscordTxt">Đăng nhập Discord</span></button>
@@ -896,7 +897,7 @@
         <!-- Robux live utility strip (shown only when Robux Live tab is active) -->
         <div id="rbxModeActions" class="rbx-util-bar" style="display:none;">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span id="rbxSyncBadge" class="status-pill" style="font-size:0.7rem;"><span class="dot-live"></span><span id="rbxSyncText">Kho trực tiếp</span></span>
+            <span id="rbxSyncBadge" class="status-pill" style="font-size:0.7rem;"><span class="dot-live"></span><span id="rbxSyncText" data-i18n="rbxSyncLive">Kho trực tiếp</span></span>
             <span style="font-size:0.8rem;color:var(--text-2);" data-i18n="rbxUtilHint">Chuyển đổi đơn vị tiền tệ VNĐ / USD hoặc làm mới kho trực tiếp</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1044,7 +1045,7 @@
         <div class="modal-title-wrap">
           <div class="modal-logo-box"><img id="dtlLogo" src="./shop_logos/nitro.png" alt="" /></div>
           <div>
-            <div id="dtlTitle" class="modal-title">Chi tiết sản phẩm</div>
+            <div id="dtlTitle" class="modal-title" data-i18n="dtlDefaultTitle">Chi tiết sản phẩm</div>
             <div id="dtlCat" class="modal-sub">Haru Store</div>
           </div>
         </div>
@@ -1127,7 +1128,7 @@
 
           <div id="deliveryFieldWrap" class="field-grp" style="display:none;">
             <label class="field-lbl" for="inputDelivery">
-              <span id="deliveryLbl">Thông tin nhận hàng</span>
+              <span id="deliveryLbl" data-i18n="lblDeliveryInfo">Thông tin nhận hàng</span>
               <span class="field-req" data-i18n="lblReq">Bắt buộc</span>
             </label>
             <input id="inputDelivery" class="recess-input" type="text" maxlength="220" />
@@ -1262,7 +1263,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite">
     <i class="fa-solid fa-circle-check" style="color:#2dd4bf;"></i>
-    <span id="toastText">Đã sao chép!</span>
+    <span id="toastText" data-i18n="toastCopied">Đã sao chép!</span>
   </div>
 
   <script>
@@ -1277,6 +1278,11 @@
 
     const STORE_I18N = {
       vi: {
+        copyUserId: "Sao chép User ID",
+        mobServices: "Dịch vụ HaruBot (27 gói)",
+        dtlDefaultTitle: "Chi tiết sản phẩm",
+        lblDeliveryInfo: "Thông tin nhận hàng",
+        toastCopied: "Đã sao chép!",
         navHome: "Trang chủ",
         navBackEco: "Ecosystem",
         rbxUtilHint: "Chuyển đổi đơn vị tiền tệ VNĐ / USD hoặc làm mới kho trực tiếp",
@@ -1456,7 +1462,12 @@
         rbxEmpty: "No Robux packages match your filter. Try clearing filters or use the VIA Estimator.",
         rbxSyncLive: "Live Inventory",
         rbxSyncRefresh: "Refreshing...",
-        rbxSyncReconn: "Reconnecting..."
+        rbxSyncReconn: "Reconnecting...",
+        copyUserId: "Copy User ID",
+        mobServices: "HaruBot Services (27 plans)",
+        dtlDefaultTitle: "Product Details",
+        lblDeliveryInfo: "Delivery Information",
+        toastCopied: "Copied!"
       }
     };
 
@@ -1507,6 +1518,108 @@
       if (v.includes("1 năm")) return "1-year warranty";
       if (v.includes("bảo hành")) return "Warranty included";
       return s;
+    }
+
+    function locShopName(name) {
+      if (state.lang !== "en") return name;
+      return String(name || "")
+        .replace(/\[Cấp Sẵn\]/gi, "[Pre-made]")
+        .replace(/\[Chính Chủ\]/gi, "[Your Account]")
+        .replace(/\[BH 1 Năm\]/gi, "[1Y Warranty]")
+        .replace(/Gia Hạn/gi, "Renewal")
+        .replace(/Vĩnh Viễn/gi, "Lifetime")
+        .replace(/(\d+)\s*Tháng/gi, "$1 Month")
+        .replace(/(\d+)\s*Năm/gi, "$1 Year");
+    }
+
+    function locShopDesc(it) {
+      if (state.lang !== "en") return it.description || "";
+      const n = String(it.name || "").toLowerCase();
+      const k = resolveBrandKey(it.category, it.name, it.profile_key);
+      if (k === "nitro_2m" || n.includes("2 tháng")) {
+        return n.includes("gia hạn")
+          ? "For returning 2-month Nitro buyers renewing another 2 months for 100k. Send your Discord email/password and 4–5 backup codes."
+          : "2-month Nitro Boost — includes renewal email & password so future 2-month renewals cost only 100k. Send Discord login & 4–5 backup codes.";
+      }
+      if (k === "nitro") {
+        if (n.includes("trial")) return "For accounts created 1+ month ago that never had Nitro. Send your Discord email/password and 4–5 backup codes.";
+        if (n.includes("1 năm")) return "Best-value 1-year Nitro Boost. Send your Discord email/password and 4–5 backup codes.";
+        return "1-month Nitro Boost upgraded directly on your account. Send your Discord email/password and 4–5 backup codes.";
+      }
+      if (k === "boost") return "Upgraded safely by our team without disrupting your server. Warranty included for the full duration.";
+      if (k === "spotify") {
+        if (n.includes("chính chủ")) return "1 Spotify Premium Family Share slot invited to your own account (Lifetime; 150k/slot annual fee). Keep your playlists. Do not leave the Family group.";
+        if (n.includes("vĩnh viễn")) return "1 pre-made Spotify Premium Family Share slot (Lifetime; 150k/slot annual fee). Ad-free 320kbps lossless. Do not change email/password or leave the Family group.";
+        return "1 pre-made Spotify Premium Family Share slot. Ad-free 320kbps lossless with full warranty. Do not change email/password or leave the Family group.";
+      }
+      if (k === "youtube") return "1 YouTube Premium Family Share slot (1 month) — send your Gmail after checkout for a Family invite (must not have joined another Family group).";
+      if (k === "netflix") return "Private profile with 4K Ultra HD + HDR & Dolby Atmos. Vietnamese subtitles supported, full warranty included.";
+      if (k === "canva") {
+        if (n.includes("vĩnh viễn")) return "Canva Education Lifetime account (150k/account annual maintenance fee). Full Pro/Edu tools, AI background remover & warranty.";
+        return "Canva Education account with full Pro/Edu templates, AI background remover, watermark-free exports, and warranty.";
+      }
+      if (k === "capcut") return "Unlocks all VIP effects, AI background removal, and watermark-free 4K 60FPS exports. Full-term warranty included.";
+      if (k === "locket") return n.includes("vĩnh viễn")
+        ? "CDK code for Locket Gold Lifetime on iPhone (1-year warranty). Includes DNS Safari setup guide after checkout."
+        : "CDK code for Locket Gold 1 Year on iPhone (full 1-year warranty). Includes DNS Safari setup guide after checkout.";
+      if (k === "tinder") return n.includes("platinum")
+        ? "Pre-made Tinder Platinum account (6 months). All Gold perks + Message before matching & prioritized likes. Do not change email, phone, or password."
+        : "Pre-made Tinder Gold account (6 months). See who likes you, Passport, unlimited likes & 5 Super Likes/week. Do not change email, phone, or password.";
+      return it.description || "";
+    }
+
+    function locShopRules(it) {
+      if (state.lang !== "en") return (it.delivery_notes || []).filter(Boolean);
+      const k = resolveBrandKey(it.category, it.name, it.profile_key);
+      if (k === "spotify") return [
+        "1 Family Share slot — NOT full Family owner account ownership.",
+        "Never change the account email or password under any circumstance.",
+        "Do not leave the Family group after receiving your slot.",
+        "Lifetime plans carry a 150,000đ/slot annual maintenance fee."
+      ];
+      if (k === "youtube") return [
+        "1 YouTube Family Share slot invited to your submitted Gmail.",
+        "Accept the Family invite in Gmail (check Spam/Promotions too).",
+        "Do not leave the Family group or change Google country region.",
+        "Warranty included for the entire duration (Vietnam accounts only)."
+      ];
+      if (k === "nitro" || k === "nitro_2m") return [
+        "Nitro Boost is activated directly on your Discord account.",
+        "Change your Discord password after confirming Nitro is active.",
+        "Do not cancel the subscription or change the payment method.",
+        "Full-term warranty included."
+      ];
+      if (k === "boost") return [
+        "Do NOT kick or ban boost accounts inside your server (voids warranty).",
+        "Temporarily disable or whitelist Anti-Raid / Anti-Alt bots during boost delivery.",
+        "Full-term warranty included."
+      ];
+      if (k === "netflix") return [
+        "Use only your assigned profile and PIN code.",
+        "Never change password, email, billing, or delete other profiles.",
+        "Do not share login details or exceed device limits."
+      ];
+      if (k === "canva") return [
+        "Delivered within 1–2 days after payment confirmation.",
+        "Full Pro/Edu templates, AI background remover, watermark-free exports.",
+        "Lifetime plans carry a 150,000đ/account annual maintenance fee."
+      ];
+      if (k === "capcut") return [
+        "Sign in on PC or Mobile using the delivered credentials.",
+        "Do not change password, email, or share the account.",
+        "Full-term warranty included."
+      ];
+      if (k === "locket") return [
+        "Open the install link in Safari (not Chrome/Cốc Cốc).",
+        "Download the DNS profile → Settings → Downloaded Profile → Install.",
+        "Enable Certificate Trust in Settings → General → About → Certificate Trust Settings, then restart Locket."
+      ];
+      if (k === "tinder") return [
+        "Pre-made account — credentials delivered directly after payment.",
+        "Never change email, phone number, or password.",
+        "Do not log in on too many devices simultaneously."
+      ];
+      return (it.delivery_notes || []).filter(Boolean);
     }
 
     function getDiscordAvatarUrl(u) {
@@ -1868,8 +1981,8 @@
               </div>
               <span class="pc-stock"><i class="fa-solid fa-check" style="font-size:0.75em;"></i>${esc(t("inStock"))}</span>
             </div>
-            <h3 class="pc-name">${esc(it.name)}</h3>
-            <p class="pc-desc">${esc(it.description)}</p>
+            <h3 class="pc-name">${esc(locShopName(it.name))}</h3>
+            <p class="pc-desc">${esc(locShopDesc(it))}</p>
             <div class="pc-meta">
               <span class="meta-tag"><i class="fa-regular fa-clock fa-ico" style="color:var(--accent);"></i>${esc(locEta(it.eta_pill))}</span>
               <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(locWarranty(it.warranty_pill))}</span>
@@ -2474,7 +2587,7 @@
         ]
       };
       document.getElementById("dtlLogo").src = it.logo;
-      document.getElementById("dtlTitle").textContent = it.name;
+      document.getElementById("dtlTitle").textContent = locShopName(it.name);
       document.getElementById("dtlCat").textContent = it.category;
       document.getElementById("dtlPrice").textContent = fmtVnd(it.price);
       document.getElementById("dtlPills").innerHTML = `
@@ -2482,10 +2595,14 @@
         <span class="meta-tag"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--aqua);"></i>${esc(locWarranty(it.warranty_pill))}</span>
         <span class="pc-stock"><i class="fa-solid fa-check" style="font-size:0.75em;"></i>${esc(t("inStock"))}</span>
       `;
-      document.getElementById("dtlDesc").textContent = it.description;
-      document.getElementById("dtlHighlights").innerHTML = guide.highlights.map(h => `<span class="dh-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${esc(h)}</span>`).join("");
-      document.getElementById("dtlSteps").innerHTML = guide.steps.map((s, idx) => `<li><span class="step-num">${idx + 1}</span><span>${esc(s)}</span></li>`).join("");
-      const rules = (it.delivery_notes || []).filter(Boolean);
+      document.getElementById("dtlDesc").textContent = locShopDesc(it);
+      document.getElementById("dtlHighlights").innerHTML = (state.lang === "en" ? ["Official activation", "Automated 24/7 SePay checkout", "Haru Store warranty"] : guide.highlights).map(h => `<span class="dh-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${esc(h)}</span>`).join("");
+      document.getElementById("dtlSteps").innerHTML = (state.lang === "en" ? [
+        "Click 'Buy Now' and enter your Discord Username or User ID.",
+        "Scan the SePay VietQR code keeping the exact HARU... memo for auto confirmation.",
+        "Receive your slot/account directly on Discord from Owner @haruki_kino."
+      ] : guide.steps).map((s, idx) => `<li><span class="step-num">${idx + 1}</span><span>${esc(s)}</span></li>`).join("");
+      const rules = locShopRules(it);
       document.getElementById("dtlRulesWrap").style.display = rules.length ? "block" : "none";
       document.getElementById("dtlRules").innerHTML = rules.map(r => `<li><i class="fa-solid fa-shield-halved"></i><span>${esc(r)}</span></li>`).join("");
       document.getElementById("dtlBuyLbl").textContent = `${t("buyNow")} — ${fmtVnd(it.price)}`;
@@ -2521,10 +2638,10 @@
       state.activeOrder = null;
 
       document.getElementById("modalLogo").src = it.logo;
-      document.getElementById("modalProdName").textContent = it.name;
+      document.getElementById("modalProdName").textContent = locShopName(it.name);
       document.getElementById("modalProdCat").textContent = it.category;
-      document.getElementById("sumEta").textContent = `${it.eta_pill} · ${it.warranty_pill}`;
-      document.getElementById("sumDesc").textContent = it.description;
+      document.getElementById("sumEta").textContent = `${locEta(it.eta_pill)} · ${locWarranty(it.warranty_pill)}`;
+      document.getElementById("sumDesc").textContent = locShopDesc(it);
       document.getElementById("sumPrice").textContent = fmtVnd(it.price);
       document.getElementById("inputContact").value = getVerifiedDiscordContact() || localStorage.getItem("haru_store_contact") || ""; renderDiscordAuthUi();
       document.getElementById("inputDelivery").value = "";
@@ -2783,6 +2900,9 @@
       state.lang = lang === "en" ? "en" : "vi";
       localStorage.setItem("haruki_lang", state.lang);
       document.documentElement.lang = state.lang;
+      document.title = state.lang === "en"
+        ? "Haru Store — Services & Live Robux 24/7"
+        : "Haru Store — Cửa Hàng Dịch Vụ & Robux Live 24/7";
       document.getElementById("lang-vi").classList.toggle("active", state.lang === "vi");
       document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
       document.querySelectorAll("[data-i18n]").forEach(el => {
