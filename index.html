@@ -1156,6 +1156,375 @@
     .about-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .garden-ico { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
 
+    /* ==================== LIVE GARDEN OF DREAM & OWNER HUB ==================== */
+    .community-hub-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .god-card,
+    .owner-card {
+      position: relative;
+      background: linear-gradient(180deg, #0e111a 0%, #090b11 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .god-card { --spot-rgb: 244, 114, 182; }
+    .owner-card { --spot-rgb: 245, 158, 11; }
+    .god-card:hover { border-color: rgba(244, 114, 182, 0.38); }
+    .owner-card:hover { border-color: rgba(245, 158, 11, 0.38); }
+
+    .god-banner {
+      position: relative;
+      height: 156px;
+      background:
+        radial-gradient(ellipse 80% 100% at 25% 0%, rgba(244, 114, 182, 0.28), transparent 65%),
+        radial-gradient(ellipse 70% 100% at 85% 20%, rgba(167, 139, 250, 0.22), transparent 70%),
+        #0b0d14;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .god-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      opacity: 0.88;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    .god-card:hover .god-banner img { transform: scale(1.03); opacity: 0.96; }
+    .god-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 11, 17, 0.18) 0%, rgba(9, 11, 17, 0.55) 60%, #0d1018 100%);
+      pointer-events: none;
+    }
+    .god-banner-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .god-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .god-boost-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #f9a8d4;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .god-body,
+    .owner-body {
+      padding: 0 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    .god-identity {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: -42px;
+      margin-bottom: 16px;
+    }
+    .god-avatar-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      padding: 3px;
+      background: linear-gradient(135deg, #f472b6, #a78bfa, #38bdf8);
+      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.28);
+      flex-shrink: 0;
+    }
+    .god-avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      object-fit: cover;
+      background: #0b0d14;
+      display: block;
+    }
+    .god-verified-dot {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #0d1018;
+      color: #03150e;
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+    }
+    .god-title-wrap { min-width: 0; padding-bottom: 2px; }
+    .god-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .god-name {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .god-vanity {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #f9a8d4;
+      background: rgba(244, 114, 182, 0.1);
+      border: 1px solid rgba(244, 114, 182, 0.26);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .god-tagline {
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .god-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .god-kpi {
+      background: rgba(6, 7, 10, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .god-kpi-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .god-kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      transition: color 0.3s ease;
+    }
+    .god-kpi-val.is-flash { color: #6ee7b7; }
+
+    .god-ratio-box {
+      background: rgba(6, 7, 10, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+    }
+    .god-ratio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-2);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .god-ratio-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .god-ratio-fill {
+      height: 100%;
+      width: 58%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 55%, #f472b6 100%);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .god-refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .god-refresh-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
+    .god-refresh-btn.spinning i { animation: godSpin 0.8s linear infinite; }
+    @keyframes godSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .god-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .god-perk {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .god-perk i { font-size: 0.74rem; color: #f472b6; }
+    .god-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-garden {
+      background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
+      color: #120618;
+      border: 1px solid rgba(249, 168, 212, 0.5);
+      font-weight: 700;
+      box-shadow: 0 8px 24px -6px rgba(244, 114, 182, 0.5);
+    }
+    .btn-garden:hover {
+      background: linear-gradient(135deg, #f9a8d4 0%, #d8b4fe 100%);
+      color: #120618;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px -6px rgba(244, 114, 182, 0.65);
+    }
+
+    /* Owner Showcase Card */
+    .owner-banner {
+      position: relative;
+      height: 104px;
+      background:
+        radial-gradient(ellipse 75% 110% at 20% 0%, rgba(245, 158, 11, 0.28), transparent 68%),
+        radial-gradient(ellipse 65% 100% at 85% 15%, rgba(56, 189, 248, 0.2), transparent 70%),
+        linear-gradient(135deg, #12101a 0%, #090b12 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .owner-crown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #fcd34d;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+    .owner-head-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: -40px;
+      margin-bottom: 14px;
+    }
+    .owner-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .owner-stat {
+      background: rgba(6, 7, 10, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 11px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .owner-stat-v {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .owner-stat-k {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    @media (max-width: 960px) {
+      .community-hub-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .god-kpi-grid { grid-template-columns: 1fr; }
+      .god-body, .owner-body { padding: 0 18px 20px; }
+    }
+
     /* Legal Table */
     .table-wrap {
       background: var(--surface);
@@ -1367,7 +1736,7 @@
       <nav id="topNavDock" class="nav" aria-label="Điều hướng trong trang">
         <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
         <a href="#products" data-nav-sec="products" class="nav-active"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
-        <a href="#about" data-nav-sec="about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
+        <a href="#about" data-nav-sec="about"><i class="fa-brands fa-discord fa-ico"></i><span data-i18n="navAbout">Garden &amp; Owner</span></a>
         <a href="#legal" data-nav-sec="legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
       </nav>
 
@@ -1835,50 +2204,174 @@
       </div>
     </section>
 
-    <!-- About Developer -->
+    <!-- Live Community (Garden Of Dream) & Owner Showcase -->
     <section class="section" id="about">
       <div class="container">
-        <div class="about-card spot-card">
-          <div class="about-avatar-wrap">
-            <img id="discord-avatar" src="./haru-avatar.webp" alt="Haruki" class="about-avatar" loading="lazy" />
-            <img id="discord-decoration" src="" alt="" class="about-deco" style="display:none;" />
-            <span id="discord-status-dot" class="about-dot" title="Discord: Offline"></span>
-          </div>
+        <div class="section-head">
           <div>
-            <div class="about-badges">
-              <span class="pill-mini"><i class="fa-solid fa-terminal fa-ico" style="color:var(--accent);"></i><span data-i18n="aboutRole">NHÀ PHÁT TRIỂN</span></span>
-              <span class="pill-mini"><span id="discord-live-dot" class="dot-live offline"></span><span id="discord-live-text">Discord: haruki_kino</span></span>
-              <span id="discord-activity-pill" class="pill-mini" style="display:none;color:#bae6fd;"><span id="activity-text">Online</span></span>
-            </div>
-            <h3 id="discord-name-heading" class="about-name">Haruki (<span>@haruki_kino</span>)</h3>
-            <p class="about-bio" data-i18n="aboutBio">Xin chào! Mình là Haruki, lập trình viên độc lập phát triển hệ sinh thái HaruBot, HaruMod, Harune, Rublox và Haquiz AI. Mình cũng sáng lập cộng đồng <strong>Garden of Dream</strong> để hỗ trợ người dùng trực tiếp.</p>
-
-            <a id="spotify-card" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-card">
-              <img id="spotify-art" src="" alt="Album Art" />
-              <div class="sp-meta">
-                <div id="spotify-badge-text" class="sp-label"><i class="fa-brands fa-spotify fa-ico" style="margin-right:4px;"></i><span data-i18n="spLabel">ĐANG NGHE SPOTIFY</span></div>
-                <div id="spotify-title" class="sp-title">Track</div>
-                <div id="spotify-artist" class="sp-artist">Artist</div>
-                <div class="sp-bar"><div id="spotify-progress-fill" class="sp-bar-fill"></div></div>
-                <span id="spotify-time-label" class="sp-time">0:00 / 0:00</span>
-              </div>
-            </a>
-
-            <div class="about-actions">
-              <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                <i class="fa-brands fa-discord fa-ico"></i>
-                <span>Discord Profile</span>
-              </a>
-              <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <img src="./garden-avatar.gif" alt="Garden of Dream" class="garden-ico" />
-                <span>Garden of Dream</span>
-              </a>
-              <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <i class="fa-brands fa-github fa-ico"></i>
-                <span>GitHub</span>
-              </a>
-            </div>
+            <span class="kicker"><i class="fa-brands fa-discord fa-ico" style="color:#f472b6;"></i><span data-i18n="godKicker">Cộng đồng chính thức &amp; Nhà sáng lập</span></span>
+            <h2 data-i18n="godSectionTitle">Garden Of Dream &amp; Owner — Cập nhật trực tiếp</h2>
           </div>
+          <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden btn-sm">
+            <i class="fa-brands fa-discord fa-ico"></i>
+            <span data-i18n="godBtnJoinShort">Vào Server ngay</span>
+          </a>
+        </div>
+
+        <div class="community-hub-grid">
+          <!-- LEFT: GARDEN OF DREAM LIVE SERVER CARD -->
+          <article class="god-card spot-card" aria-label="Garden Of Dream Live Discord Server">
+            <div class="god-banner">
+              <img id="god-banner-img" src="https://cdn.discordapp.com/banners/1426554369393954969/a_6dd888f9d2289a1ae3707a12122569f0.gif?size=1024" alt="Garden Of Dream Banner" onerror="this.style.display='none';" />
+              <div class="god-banner-top">
+                <span class="god-live-pill">
+                  <span class="dot-live"></span>
+                  <span data-i18n="godLiveBadge">LIVE · TỰ ĐỘNG CẬP NHẬT</span>
+                </span>
+                <span id="god-boost-badge" class="god-boost-pill">
+                  <i class="fa-solid fa-gem"></i>
+                  <span>LEVEL 3 · 18 BOOSTS</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="god-body">
+              <div class="god-identity">
+                <div class="god-avatar-ring">
+                  <img id="god-avatar-img" src="./garden-avatar.gif" alt="Garden Of Dream" />
+                  <span class="god-verified-dot" title="Official Community"><i class="fa-solid fa-check"></i></span>
+                </div>
+                <div class="god-title-wrap">
+                  <div class="god-title-row">
+                    <h3 id="god-server-name" class="god-name">Garden Of Dream</h3>
+                    <span class="god-vanity"><i class="fa-solid fa-link"></i>discord.gg/gardenofdream</span>
+                  </div>
+                  <p class="god-tagline" data-i18n="godTagline">Trụ sở cộng đồng chính thức của Haru Ecosystem — nơi giao lưu, nghe nhạc 24/7, nhận hỗ trợ kỹ thuật trực tiếp, săn giveaway và trải nghiệm sớm các bản cập nhật mới nhất.</p>
+                </div>
+              </div>
+
+              <div class="god-kpi-grid">
+                <div class="god-kpi">
+                  <span class="god-kpi-label"><span class="dot-live" style="width:7px;height:7px;"></span><span data-i18n="godKpiOnline">Đang Online</span></span>
+                  <div id="god-online-count" class="god-kpi-val">1,073</div>
+                </div>
+                <div class="god-kpi">
+                  <span class="god-kpi-label"><i class="fa-solid fa-users" style="color:#a78bfa;"></i><span data-i18n="godKpiMembers">Thành viên</span></span>
+                  <div id="god-member-count" class="god-kpi-val">1,851</div>
+                </div>
+                <div class="god-kpi">
+                  <span class="god-kpi-label"><i class="fa-solid fa-rocket" style="color:#f472b6;"></i><span data-i18n="godKpiBoosts">Server Boost</span></span>
+                  <div id="god-boost-count" class="god-kpi-val">18</div>
+                </div>
+              </div>
+
+              <div class="god-ratio-box">
+                <div class="god-ratio-top">
+                  <span><i class="fa-solid fa-signal" style="color:#34d399;margin-right:6px;"></i><span id="god-ratio-text">58% đang hoạt động ngay lúc này</span></span>
+                  <div style="display:inline-flex;align-items:center;gap:8px;">
+                    <span id="god-sync-time" style="color:var(--muted);">--:--:--</span>
+                    <button id="god-refresh-btn" type="button" class="god-refresh-btn" onclick="fetchGardenLive(true)">
+                      <i class="fa-solid fa-rotate"></i>
+                      <span data-i18n="godBtnSync">Làm mới</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="god-ratio-bar">
+                  <div id="god-ratio-fill" class="god-ratio-fill"></div>
+                </div>
+              </div>
+
+              <div class="god-perks">
+                <span class="god-perk"><i class="fa-solid fa-headset"></i><span data-i18n="godPerk1">Hỗ trợ Ticket 24/7</span></span>
+                <span class="god-perk"><i class="fa-solid fa-shield-halved"></i><span data-i18n="godPerk2">Bảo vệ bởi HaruMod</span></span>
+                <span class="god-perk"><i class="fa-solid fa-music"></i><span data-i18n="godPerk3">Phòng nhạc HaruBot 48kHz</span></span>
+                <span class="god-perk"><i class="fa-solid fa-gift"></i><span data-i18n="godPerk4">Giveaway &amp; Early Access</span></span>
+              </div>
+
+              <div class="god-actions">
+                <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden btn-sm">
+                  <i class="fa-brands fa-discord fa-ico"></i>
+                  <span data-i18n="godBtnJoin">Tham gia Garden Of Dream</span>
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="copyGardenInvite()">
+                  <i class="fa-regular fa-copy fa-ico"></i>
+                  <span data-i18n="godBtnCopyInvite">Sao chép Link mời</span>
+                </button>
+                <a href="./dashboard.html" class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-shield-halved fa-ico"></i>
+                  <span>HaruMod Dashboard</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- RIGHT: OWNER LIVE PRESENCE CARD -->
+          <article class="owner-card spot-card" aria-label="Owner Haruki Live Presence">
+            <div class="owner-banner">
+              <span class="owner-crown-pill"><i class="fa-solid fa-crown"></i><span data-i18n="ownerBadge">OWNER &amp; FOUNDER</span></span>
+              <span class="pill-mini" style="background:rgba(6,7,10,0.72);backdrop-filter:blur(8px);"><span id="discord-live-dot" class="dot-live offline"></span><span id="discord-live-text">Discord: haruki_kino</span></span>
+            </div>
+
+            <div class="owner-body">
+              <div class="owner-head-row">
+                <div class="about-avatar-wrap">
+                  <img id="discord-avatar" src="./haru-avatar.webp" alt="Haruki" class="about-avatar" loading="lazy" />
+                  <img id="discord-decoration" src="" alt="" class="about-deco" style="display:none;" />
+                  <span id="discord-status-dot" class="about-dot" title="Discord: Offline"></span>
+                </div>
+                <div style="min-width:0;padding-bottom:2px;">
+                  <h3 id="discord-name-heading" class="about-name" style="margin-bottom:4px;">Haruki (<span>@haruki_kino</span>)</h3>
+                  <div class="about-badges" style="margin-bottom:0;">
+                    <span class="pill-mini"><i class="fa-solid fa-terminal fa-ico" style="color:var(--accent);"></i><span data-i18n="aboutRole">NHÀ PHÁT TRIỂN</span></span>
+                    <span id="discord-activity-pill" class="pill-mini" style="display:none;color:#bae6fd;"><span id="activity-text">Online</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="about-bio" style="margin-bottom:14px;" data-i18n="aboutBio">Xin chào! Mình là Haruki, người sáng lập <strong>Garden Of Dream</strong> kiêm lập trình viên độc lập xây dựng toàn bộ HaruBot, HaruMod, Harune, Rublox, HR Rejoin và Haquiz AI.</p>
+
+              <div class="owner-stats-strip">
+                <div class="owner-stat">
+                  <div class="owner-stat-v">7+</div>
+                  <div class="owner-stat-k" data-i18n="ownerStatApps">Sản phẩm</div>
+                </div>
+                <div class="owner-stat">
+                  <div class="owner-stat-v">24/7</div>
+                  <div class="owner-stat-k" data-i18n="ownerStatHost">VibeHost · CF</div>
+                </div>
+                <div class="owner-stat">
+                  <div class="owner-stat-v">Owner</div>
+                  <div class="owner-stat-k">Garden Of Dream</div>
+                </div>
+              </div>
+
+              <a id="spotify-card" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-card" style="max-width:none;">
+                <img id="spotify-art" src="" alt="Album Art" />
+                <div class="sp-meta">
+                  <div id="spotify-badge-text" class="sp-label"><i class="fa-brands fa-spotify fa-ico" style="margin-right:4px;"></i><span data-i18n="spLabel">ĐANG NGHE SPOTIFY</span></div>
+                  <div id="spotify-title" class="sp-title">Track</div>
+                  <div id="spotify-artist" class="sp-artist">Artist</div>
+                  <div class="sp-bar"><div id="spotify-progress-fill" class="sp-bar-fill"></div></div>
+                  <span id="spotify-time-label" class="sp-time">0:00 / 0:00</span>
+                </div>
+              </a>
+
+              <div class="about-actions" style="margin-top:auto;">
+                <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  <i class="fa-brands fa-discord fa-ico"></i>
+                  <span>Discord Profile</span>
+                </a>
+                <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                  <i class="fa-brands fa-github fa-ico"></i>
+                  <span>GitHub</span>
+                </a>
+                <a href="./shop.html" class="btn btn-secondary btn-sm">
+                  <i class="fa-solid fa-bag-shopping fa-ico"></i>
+                  <span>Haru Store</span>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -2073,7 +2566,25 @@
         btnTrack: "Tra cứu",
         btnFullShop: "Mở Haru Store đầy đủ (Robux & 27 gói)",
         navWatcher: "Watcher",
-        navAbout: "Tác giả",
+        navAbout: "Garden & Owner",
+        godKicker: "Cộng đồng chính thức & Nhà sáng lập",
+        godSectionTitle: "Garden Of Dream & Owner — Cập nhật trực tiếp",
+        godBtnJoinShort: "Vào Server ngay",
+        godLiveBadge: "LIVE · TỰ ĐỘNG CẬP NHẬT",
+        godTagline: "Trụ sở cộng đồng chính thức của Haru Ecosystem — nơi giao lưu, nghe nhạc 24/7, nhận hỗ trợ kỹ thuật trực tiếp, săn giveaway và trải nghiệm sớm các bản cập nhật mới nhất.",
+        godKpiOnline: "Đang Online",
+        godKpiMembers: "Thành viên",
+        godKpiBoosts: "Server Boost",
+        godBtnSync: "Làm mới",
+        godPerk1: "Hỗ trợ Ticket 24/7",
+        godPerk2: "Bảo vệ bởi HaruMod",
+        godPerk3: "Phòng nhạc HaruBot 48kHz",
+        godPerk4: "Giveaway & Early Access",
+        godBtnJoin: "Tham gia Garden Of Dream",
+        godBtnCopyInvite: "Sao chép Link mời",
+        ownerBadge: "OWNER & FOUNDER",
+        ownerStatApps: "Sản phẩm",
+        ownerStatHost: "VibeHost · CF",
         navLegal: "Pháp lý",
         navDash: "Dashboard",
         btnLoginDiscord: "Đăng nhập",
@@ -2167,7 +2678,25 @@
         btnTrack: "Check",
         btnFullShop: "Open full Haru Store (Robux & 27 plans)",
         navWatcher: "Watcher",
-        navAbout: "Author",
+        navAbout: "Garden & Owner",
+        godKicker: "Official Community & Founder",
+        godSectionTitle: "Garden Of Dream & Owner — Live Updates",
+        godBtnJoinShort: "Join Server",
+        godLiveBadge: "LIVE · AUTO SYNC",
+        godTagline: "The official community hub of Haru Ecosystem — hang out, stream 24/7 Hi-Fi music, get direct technical support, join giveaways, and test early releases.",
+        godKpiOnline: "Online Now",
+        godKpiMembers: "Members",
+        godKpiBoosts: "Server Boosts",
+        godBtnSync: "Refresh",
+        godPerk1: "24/7 Ticket Support",
+        godPerk2: "Protected by HaruMod",
+        godPerk3: "HaruBot 48kHz Music",
+        godPerk4: "Giveaways & Early Access",
+        godBtnJoin: "Join Garden Of Dream",
+        godBtnCopyInvite: "Copy Invite Link",
+        ownerBadge: "OWNER & FOUNDER",
+        ownerStatApps: "Products",
+        ownerStatHost: "VibeHost · CF",
         navLegal: "Legal",
         navDash: "Dashboard",
         btnLoginDiscord: "Sign in",
@@ -2267,6 +2796,7 @@
         el.title = currentLang === "en" ? el.getAttribute("data-title-en") : (el.getAttribute("data-title-vi") || el.title);
       });
       if (lastLanyard) renderPresence(lastLanyard);
+      if (lastGardenData) renderGardenStats(lastGardenData);
       if (typeof renderEcoDiscordUi === "function") renderEcoDiscordUi();
       if (lastEcoModalKey && document.getElementById("ecoProdModal")?.classList.contains("open")) {
         openEcoProductModal(lastEcoModalKey);
@@ -2514,12 +3044,134 @@
       }
     }
 
+    let lastGardenData = null;
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function flashVal(el, nextText) {
+      if (!el) return;
+      if (el.textContent !== nextText) {
+        el.textContent = nextText;
+        el.classList.remove("is-flash");
+        void el.offsetWidth;
+        el.classList.add("is-flash");
+        setTimeout(() => el.classList.remove("is-flash"), 900);
+      }
+    }
+
+    function renderGardenStats(data) {
+      if (!data) return;
+      lastGardenData = data;
+      const g = data.guild || {};
+      const online = Number(data.approximate_presence_count || 0);
+      const members = Number(data.approximate_member_count || 0);
+      const boosts = Number(g.premium_subscription_count || 0);
+      const level = boosts >= 14 ? 3 : (boosts >= 7 ? 2 : (boosts >= 2 ? 1 : 0));
+
+      flashVal(document.getElementById("god-online-count"), fmtNum(online));
+      flashVal(document.getElementById("god-member-count"), fmtNum(members));
+      flashVal(document.getElementById("god-boost-count"), fmtNum(boosts));
+
+      const boostBadge = document.getElementById("god-boost-badge");
+      if (boostBadge) {
+        boostBadge.innerHTML = `<i class="fa-solid fa-gem"></i><span>LEVEL ${level} · ${boosts} BOOSTS</span>`;
+      }
+
+      if (g.id && g.banner) {
+        const ext = g.banner.startsWith("a_") ? "gif" : "webp";
+        const bImg = document.getElementById("god-banner-img");
+        if (bImg) {
+          const nextSrc = `https://cdn.discordapp.com/banners/${g.id}/${g.banner}.${ext}?size=1024`;
+          if (bImg.src !== nextSrc) bImg.src = nextSrc;
+          bImg.style.display = "block";
+        }
+      }
+
+      const pct = members > 0 ? Math.min(100, Math.max(4, Math.round((online / members) * 100))) : 0;
+      const fill = document.getElementById("god-ratio-fill");
+      if (fill) fill.style.width = pct + "%";
+      const ratioTxt = document.getElementById("god-ratio-text");
+      if (ratioTxt) {
+        ratioTxt.textContent = currentLang === "en"
+          ? `${pct}% active online right now · auto-sync 25s`
+          : `${pct}% đang hoạt động ngay lúc này · tự động 25s`;
+      }
+
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const syncEl = document.getElementById("god-sync-time");
+      if (syncEl) {
+        syncEl.textContent = (currentLang === "en" ? "Updated " : "Cập nhật ") + ts;
+      }
+    }
+
+    async function fetchGardenLive(manual = false) {
+      const btn = document.getElementById("god-refresh-btn");
+      if (manual && btn) btn.classList.add("spinning");
+      try {
+        const r = await fetch("https://discord.com/api/v9/invites/gardenofdream?with_counts=true&with_expiration=true", { cache: "no-store" });
+        if (r.ok) {
+          const data = await r.json();
+          if (data && data.guild) renderGardenStats(data);
+        }
+      } catch (_) {
+      } finally {
+        if (btn) setTimeout(() => btn.classList.remove("spinning"), 400);
+      }
+    }
+
+    function copyGardenInvite() {
+      const url = "https://discord.gg/gardenofdream";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          const toast = document.getElementById("copy-toast");
+          const tEl = document.getElementById("copy-toast-text");
+          if (tEl) tEl.textContent = currentLang === "en" ? "Copied discord.gg/gardenofdream" : "Đã sao chép link mời Garden Of Dream!";
+          if (toast) {
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2200);
+          }
+        }).catch(() => {});
+      }
+    }
+
     function initLanyard() {
       const uid = "1028500296059596961";
-      fetch(`https://api.lanyard.rest/v1/users/${uid}`)
-        .then((r) => (r.ok ? r.json() : null))
-        .then((res) => { if (res && res.success && res.data) renderPresence(res.data); })
-        .catch(() => {});
+      const pollOwner = () => {
+        fetch(`https://api.lanyard.rest/v1/users/${uid}`, { cache: "no-store" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((res) => { if (res && res.success && res.data) renderPresence(res.data); })
+          .catch(() => {});
+      };
+      pollOwner();
+      setInterval(pollOwner, 25000);
+
+      // Real-time Lanyard WebSocket for instant Owner status/Spotify updates
+      try {
+        const ws = new WebSocket("wss://api.lanyard.rest/socket");
+        let hbTimer = null;
+        ws.onmessage = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data);
+            if (msg.op === 1 && msg.d && msg.d.heartbeat_interval) {
+              ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: uid } }));
+              if (hbTimer) clearInterval(hbTimer);
+              hbTimer = setInterval(() => {
+                if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 }));
+              }, msg.d.heartbeat_interval);
+            } else if (msg.op === 0 && (msg.t === "INIT_STATE" || msg.t === "PRESENCE_UPDATE") && msg.d) {
+              renderPresence(msg.d);
+            }
+          } catch (_) {}
+        };
+        ws.onclose = () => { if (hbTimer) clearInterval(hbTimer); };
+      } catch (_) {}
+
+      // Continuous live sync for Garden Of Dream server
+      fetchGardenLive(false);
+      setInterval(() => fetchGardenLive(false), 25000);
     }
 
     function initInteractivePortalFx() {
