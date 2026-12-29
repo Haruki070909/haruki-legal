@@ -25,6 +25,7 @@
       --muted: #768096;
       --gold: #f59e0b;
       --gold-hi: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
       --sky: #38bdf8;
       --emerald: #4ade80;
       --violet: #a78bfa;
@@ -58,18 +59,18 @@
     /* ==================== TOPBAR ==================== */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(6, 7, 10, 0.82);
+      background: rgba(6, 7, 10, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
     .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
-    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(245, 158, 11, 0.45); object-fit: cover; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(245, 158, 11, 0.5); object-fit: cover; }
     .brand-tag {
       display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.36); color: var(--gold-hi);
+      background: var(--gold-soft); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold-hi);
     }
     .nav {
       display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
@@ -80,7 +81,7 @@
       display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
       transition: color 0.15s ease, background-color 0.15s ease;
     }
-    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a:hover { color: #ffffff; background: var(--surface-2); }
     .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
     .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
     .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
@@ -98,13 +99,13 @@
     .btn {
       position: relative; overflow: hidden; --bx: 50%; --by: 50%; isolation: isolate;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 41px; padding: 0 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      height: 42px; padding: 0 18px; border-radius: 11px; font-size: 0.85rem; font-weight: 600;
       border: 1px solid transparent; white-space: nowrap;
       transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
     }
     .btn::before {
       content: ""; position: absolute; inset: 0;
-      background: radial-gradient(120px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+      background: radial-gradient(120px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 45%, transparent 72%);
       opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 0;
     }
     .btn:hover::before { opacity: 1; }
@@ -113,9 +114,16 @@
     .btn > * { position: relative; z-index: 1; }
     .btn-gold {
       background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
-      color: #140d02; border-color: rgba(254, 243, 199, 0.6);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px -10px rgba(245, 158, 11, 0.62);
+      color: #140d02; border-color: rgba(254, 243, 199, 0.65);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 26px -10px rgba(245, 158, 11, 0.68);
     }
+    .btn-gold::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.65) 50%, transparent 78%);
+      transform: translateX(-140%); pointer-events: none; z-index: 1;
+      animation: goldSheen 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes goldSheen { 0%, 72% { transform: translateX(-140%); } 95%, 100% { transform: translateX(140%); } }
     .btn-gold:hover { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); }
     .btn-primary {
       background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
@@ -131,12 +139,12 @@
     .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.28); color: #ffffff; }
     .btn-sm { height: 34px; padding: 0 14px; font-size: 0.8rem; border-radius: 999px; }
 
-    /* ==================== HERO & LIVE SECURITY CONSOLE ==================== */
+    /* ==================== HERO & INTERACTIVE THREAT SIMULATOR ==================== */
     .hero {
-      position: relative; padding: 64px 0 46px; overflow: hidden;
+      position: relative; padding: 66px 0 48px; overflow: hidden;
       background:
-        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(245, 158, 11, 0.14), transparent 64%),
-        radial-gradient(ellipse 42% 48% at 14% 12%, rgba(56, 189, 248, 0.10), transparent 62%);
+        radial-gradient(ellipse 58% 66% at 80% 16%, rgba(245, 158, 11, 0.17), transparent 64%),
+        radial-gradient(ellipse 46% 52% at 12% 14%, rgba(56, 189, 248, 0.11), transparent 62%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -147,58 +155,101 @@
       mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
       -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 46px; align-items: center; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; align-items: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
-      background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.34);
+      background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.36);
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-hi); margin-bottom: 18px;
     }
     .dot-live {
       position: relative; width: 7px; height: 7px; border-radius: 50%;
-      background: var(--gold-hi); box-shadow: 0 0 8px rgba(245, 158, 11, 0.9); flex-shrink: 0;
+      background: var(--gold-hi); box-shadow: 0 0 8px rgba(245, 158, 11, 0.95); flex-shrink: 0;
     }
     .dot-live::after {
       content: ""; position: absolute; inset: -3px; border-radius: 50%;
       border: 1.5px solid var(--gold-hi); opacity: 0; animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
-    @keyframes pulseRing { 0% { transform: scale(0.75); opacity: 0.8; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+    @keyframes pulseRing { 0% { transform: scale(0.75); opacity: 0.85; } 80%, 100% { transform: scale(2.3); opacity: 0; } }
+
     h1 {
       font-size: clamp(2.15rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em;
       line-height: 1.1; text-wrap: balance; margin-bottom: 16px; color: #ffffff;
     }
-    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 26px; line-height: 1.66; }
+    .h1-gold {
+      background: linear-gradient(90deg, #fde68a 0%, #f59e0b 52%, #38bdf8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 22px; line-height: 1.66; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 24px; max-width: 470px;
+    }
+    .hstat {
+      padding: 11px 13px; border-radius: 12px; background: rgba(12, 14, 20, 0.85);
+      border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .hstat-v { font-family: var(--font-mono); font-size: 1.12rem; font-weight: 800; color: #ffffff; line-height: 1.2; }
+    .hstat-v.gold { color: var(--gold-hi); }
+    .hstat-v.mint { color: var(--emerald); }
+    .hstat-k { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Live Security Feed Console */
-    .feed {
-      background: linear-gradient(180deg, #11131e 0%, #090b11 100%);
-      border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 18px; overflow: hidden;
-      box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.84), 0 0 0 1px rgba(245, 158, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    /* Interactive Security Command Console */
+    .console {
+      background: linear-gradient(180deg, #111420 0%, #090b11 100%);
+      border: 1px solid rgba(245, 158, 11, 0.34); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 28px 66px -22px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(245, 158, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .feed-head {
-      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
+    .console.flash-alert {
+      border-color: rgba(251, 113, 133, 0.75);
+      box-shadow: 0 28px 66px -22px rgba(251, 113, 133, 0.35), 0 0 0 1px rgba(251, 113, 133, 0.3);
+    }
+    .con-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
       background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+      font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted);
     }
+    .con-sim-bar {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      padding: 10px 16px; background: var(--recess); border-bottom: 1px solid var(--line);
+    }
+    .sim-lbl { font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); margin-right: 4px; text-transform: uppercase; }
+    .sim-btn {
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      padding: 4px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text-2);
+      transition: all 0.15s ease;
+    }
+    .sim-btn:hover { color: #ffffff; border-color: rgba(245, 158, 11, 0.6); background: var(--surface-3); transform: translateY(-1px); }
+    .sim-btn.crit:hover { border-color: rgba(251, 113, 133, 0.7); color: #fda4af; }
+    .sim-btn.sky:hover { border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; }
+
+    .feed-list { max-height: 245px; overflow: hidden; }
     .feed-row {
-      display: grid; grid-template-columns: 48px 94px 1fr; gap: 10px; align-items: center;
-      padding: 13px 18px; border-bottom: 1px solid var(--line); font-size: 0.82rem;
-      transition: background-color 0.14s ease;
+      display: grid; grid-template-columns: 46px 96px 1fr; gap: 10px; align-items: center;
+      padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 0.81rem;
+      transition: background-color 0.15s ease;
     }
+    .feed-row.is-new { animation: rowSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1); background: rgba(245, 158, 11, 0.08); }
+    @keyframes rowSlideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
     .feed-row:hover { background: rgba(255, 255, 255, 0.025); }
-    .feed-row:last-of-type { border-bottom: 0; }
-    .feed-time { font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    .feed-time { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
     .feed-tag {
-      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; padding: 3px 7px; border-radius: 6px;
       background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);
     }
     .feed-tag.warn { background: rgba(245, 158, 11, 0.14); color: var(--gold-hi); border-color: rgba(245, 158, 11, 0.38); }
-    .feed-tag.crit { background: rgba(251, 113, 133, 0.14); color: #fda4af; border-color: rgba(251, 113, 133, 0.38); }
-    .feed-msg { color: var(--text-2); }
-    .feed-foot {
+    .feed-tag.crit { background: rgba(251, 113, 133, 0.15); color: #fda4af; border-color: rgba(251, 113, 133, 0.42); }
+    .feed-tag.ok { background: rgba(74, 222, 128, 0.13); color: #86efac; border-color: rgba(74, 222, 128, 0.34); }
+    .feed-msg { color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .con-foot {
       display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 11px 18px; background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--line);
-      font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-2);
+      padding: 11px 16px; background: rgba(255, 255, 255, 0.025); border-top: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-2);
     }
 
     /* ==================== PIXEL-MATRIX QUICK STRIP ==================== */
@@ -237,39 +288,60 @@
     .matrix-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
 
-    /* ==================== SECTIONS ==================== */
+    /* ==================== BENTO DEFENSE ARCHITECTURE ==================== */
     .section { padding: 68px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
     .section-head { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
     .kicker { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-hi); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px; }
-    .section-head h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
     .section-head p { color: var(--text-2); font-size: 0.92rem; }
 
-    /* Defense Grid */
-    .defense-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .bento-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .bento-bot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .defense {
       position: relative; overflow: hidden; --mx: 50%; --my: 50%; --dc-rgb: 245, 158, 11;
-      background: linear-gradient(180deg, #0f121b 0%, #0a0c12 100%);
-      border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, #10131e 0%, #0a0c12 100%);
+      border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+    .defense.featured {
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(var(--dc-rgb), 0.08) 0%, #0d1019 52%, #0a0c12 100%);
+      border-color: rgba(var(--dc-rgb), 0.24);
     }
     .defense::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--dc-rgb), 0.14), transparent 65%);
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(var(--dc-rgb), 0.16), transparent 65%);
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .defense:hover::before { opacity: 1; }
-    .defense:hover { border-color: rgba(var(--dc-rgb), 0.44); transform: translateY(-2px); box-shadow: 0 18px 36px -22px rgba(var(--dc-rgb), 0.45); }
+    .defense:hover { border-color: rgba(var(--dc-rgb), 0.5); transform: translateY(-2px); box-shadow: 0 20px 40px -22px rgba(var(--dc-rgb), 0.48); }
     .defense > * { position: relative; z-index: 1; }
+    .d-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .d-ico {
-      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 14px;
-      background: rgba(var(--dc-rgb), 0.12); border: 1px solid rgba(var(--dc-rgb), 0.34);
-      color: rgb(var(--dc-rgb)); font-size: 1rem;
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      background: rgba(var(--dc-rgb), 0.14); border: 1px solid rgba(var(--dc-rgb), 0.38);
+      color: rgb(var(--dc-rgb)); font-size: 1.05rem; flex-shrink: 0;
     }
-    .defense h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 7px; color: #ffffff; }
-    .defense p { color: var(--text-2); font-size: 0.88rem; line-height: 1.62; }
+    .d-tag {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(var(--dc-rgb), 0.12); color: rgb(var(--dc-rgb)); border: 1px solid rgba(var(--dc-rgb), 0.3);
+    }
+    .defense h3 { font-size: 1.08rem; font-weight: 700; color: #ffffff; line-height: 1.28; }
+    .defense.featured h3 { font-size: 1.2rem; }
+    .defense p { color: var(--text-2); font-size: 0.87rem; line-height: 1.6; }
 
-    /* Command Explorer */
+    .mini-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .mini-pill {
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 9px; border-radius: 7px;
+      background: var(--recess); border: 1px solid var(--line); color: var(--text-2);
+    }
+    .mini-pill i { color: rgb(var(--dc-rgb)); font-size: 0.75em; }
+
+    /* ==================== COMMAND EXPLORER ==================== */
     .cmd-box {
       background: var(--surface); border: 1px solid var(--line-hi); border-radius: 18px; overflow: hidden;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
@@ -290,7 +362,7 @@
     }
     .cmd-search:focus { border-color: rgba(245, 158, 11, 0.6); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12); }
     .cmd-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 580px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 600px; }
     tbody tr { transition: background-color 0.14s ease; }
     tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -311,10 +383,13 @@
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .foot-links a:hover { color: #ffffff; }
 
-    @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1024px) {
+      .bento-bot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 920px) {
       .topbar-inner { grid-template-columns: auto 1fr; }
-      .hero-grid, .defense-grid { grid-template-columns: 1fr; }
+      .hero-grid, .bento-top { grid-template-columns: 1fr; }
       .nav, .nav-dash-desktop { display: none; }
       .menu-btn { display: inline-flex; }
     }
@@ -322,8 +397,8 @@
       .container { padding: 0 18px; }
       .hero { padding: 48px 0 38px; }
       .section { padding: 48px 0; }
-      .matrix-grid { grid-template-columns: 1fr; }
-      .feed-row { grid-template-columns: 44px 86px 1fr; gap: 8px; padding: 11px 13px; }
+      .matrix-grid, .bento-bot { grid-template-columns: 1fr; }
+      .feed-row { grid-template-columns: 42px 86px 1fr; gap: 8px; padding: 11px 13px; }
     }
   </style>
 </head>
@@ -369,9 +444,16 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow"><span class="dot-live"></span><span data-i18n="heroEyebrow">Discord Bot · Bảo mật &amp; Kiểm duyệt 24/7</span></span>
-          <h1 data-i18n="heroTitle">Bảo vệ server trước raid, spam và phá hoại.</h1>
-          <p class="lead" data-i18n="heroLead">Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.</p>
+          <span class="eyebrow"><span class="dot-live"></span><span data-i18n="heroEyebrow">Discord Security · Anti-Nuke &amp; 36 Action Logs</span></span>
+          <h1 data-i18n="heroTitle">Bảo vệ server trước <span class="h1-gold">raid, spam</span> và phá hoại.</h1>
+          <p class="lead" data-i18n="heroLead">Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên Web Dashboard.</p>
+
+          <div class="hero-stats">
+            <div class="hstat"><div class="hstat-v gold">0ms</div><div class="hstat-k" data-i18n="stResp">Phản ứng Anti-Nuke</div></div>
+            <div class="hstat"><div class="hstat-v">36</div><div class="hstat-k" data-i18n="stLogs">Kênh Audit Logs</div></div>
+            <div class="hstat"><div class="hstat-v mint">99.99%</div><div class="hstat-k">Watcher Uptime</div></div>
+          </div>
+
           <div class="actions">
             <a href="./dashboard.html" class="btn btn-gold">
               <i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="btnWebDash">Mở Web Dashboard</span>
@@ -384,18 +466,27 @@
           </div>
         </div>
 
-        <div class="feed" aria-label="Audit stream preview">
-          <div class="feed-head">
-            <span><i class="fa-solid fa-tower-broadcast fa-ico" style="color:var(--gold-hi);margin-right:6px;"></i>AUDIT STREAM · LIVE</span>
-            <span style="color:var(--emerald);font-weight:700;"><i class="fa-solid fa-circle" style="font-size:0.55em;margin-right:5px;vertical-align:middle;"></i>ARMED</span>
+        <!-- Interactive Live Defense Simulator -->
+        <div id="secConsole" class="console" aria-label="Interactive HaruMod security console">
+          <div class="con-head">
+            <span><i class="fa-solid fa-tower-broadcast fa-ico" style="color:var(--gold-hi);margin-right:6px;"></i>DEFENSE CONSOLE · LIVE</span>
+            <span id="conStatus" style="color:var(--emerald);font-weight:700;"><i class="fa-solid fa-circle" style="font-size:0.55em;margin-right:5px;vertical-align:middle;"></i>SHIELD ARMED</span>
           </div>
-          <div class="feed-row"><span class="feed-time">13:24</span><span class="feed-tag crit">ANTI-NUKE</span><span class="feed-msg" data-i18n="ev1">Khóa quyền xóa kênh bất thường · 0ms</span></div>
-          <div class="feed-row"><span class="feed-time">13:19</span><span class="feed-tag warn">HONEYPOT</span><span class="feed-msg" data-i18n="ev2">Chặn bot spam gửi tin vào kênh bẫy</span></div>
-          <div class="feed-row"><span class="feed-time">13:11</span><span class="feed-tag">TICKET V2</span><span class="feed-msg" data-i18n="ev3">Xuất transcript ticket #0428 thành công</span></div>
-          <div class="feed-row"><span class="feed-time">13:02</span><span class="feed-tag warn">AUTO-MOD</span><span class="feed-msg" data-i18n="ev4">Gỡ link lừa đảo &amp; ghi log #mod-audit</span></div>
-          <div class="feed-row"><span class="feed-time">12:55</span><span class="feed-tag">36 LOGS</span><span class="feed-msg" data-i18n="ev5">Đồng bộ đủ 36 kênh nhật ký hệ thống</span></div>
-          <div class="feed-foot">
-            <span><i class="fa-solid fa-bolt fa-ico" style="color:var(--gold-hi);margin-right:5px;"></i>Response: 0ms</span>
+          <div class="con-sim-bar">
+            <span class="sim-lbl" data-i18n="simLbl">Thử mô phỏng:</span>
+            <button type="button" class="sim-btn crit" onclick="simulateThreat('nuke')"><i class="fa-solid fa-radiation"></i><span>Anti-Nuke</span></button>
+            <button type="button" class="sim-btn" onclick="simulateThreat('honeypot')"><i class="fa-solid fa-bug-slash"></i><span>Honeypot</span></button>
+            <button type="button" class="sim-btn sky" onclick="simulateThreat('phish')"><i class="fa-solid fa-link-slash"></i><span>Phishing</span></button>
+          </div>
+          <div id="feedList" class="feed-list">
+            <div class="feed-row"><span class="feed-time">13:24</span><span class="feed-tag crit">ANTI-NUKE</span><span class="feed-msg" data-i18n="ev1">Khóa quyền xóa kênh bất thường · 0ms</span></div>
+            <div class="feed-row"><span class="feed-time">13:19</span><span class="feed-tag warn">HONEYPOT</span><span class="feed-msg" data-i18n="ev2">Chặn bot spam gửi tin vào kênh bẫy</span></div>
+            <div class="feed-row"><span class="feed-time">13:11</span><span class="feed-tag ok">TICKET V2</span><span class="feed-msg" data-i18n="ev3">Xuất transcript ticket #0428 thành công</span></div>
+            <div class="feed-row"><span class="feed-time">13:02</span><span class="feed-tag warn">AUTO-MOD</span><span class="feed-msg" data-i18n="ev4">Gỡ link lừa đảo &amp; ghi log #mod-audit</span></div>
+            <div class="feed-row"><span class="feed-time">12:55</span><span class="feed-tag">36 LOGS</span><span class="feed-msg" data-i18n="ev5">Đồng bộ đủ 36 kênh nhật ký hệ thống</span></div>
+          </div>
+          <div class="con-foot">
+            <span><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--gold-hi);margin-right:5px;"></i>Blocked: <strong id="blockedCount" style="color:#fff;">1,428</strong></span>
             <span style="color:#86efac;">Honeypot: ACTIVE</span>
             <span style="color:#7dd3fc;">Logs: 36 / 36</span>
           </div>
@@ -454,22 +545,69 @@
       </div>
     </section>
 
+    <!-- BENTO DEFENSE ARCHITECTURE -->
     <section class="section" id="features">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="kicker"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="modKicker">Hệ thống phòng thủ</span></span>
-            <h2 data-i18n="modTitle">Sáu lớp vận hành</h2>
+            <h2 data-i18n="modTitle">Sáu lớp vận hành chuyên sâu</h2>
             <p data-i18n="modDesc">Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.</p>
           </div>
         </div>
-        <div class="defense-grid">
-          <div class="defense" style="--dc-rgb:251,113,133;"><div class="d-ico"><i class="fa-solid fa-shield-halved"></i></div><h3 data-i18n="m1t">Honeypot &amp; Anti-Nuke</h3><p data-i18n="m1d">Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.</p></div>
-          <div class="defense" style="--dc-rgb:245,158,11;"><div class="d-ico"><i class="fa-solid fa-filter-circle-xmark"></i></div><h3 data-i18n="m2t">Auto-Mod đa tầng</h3><p data-i18n="m2d">Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.</p></div>
-          <div class="defense" style="--dc-rgb:56,189,248;"><div class="d-ico"><i class="fa-solid fa-list-ul"></i></div><h3 data-i18n="m3t">36 Action Logs</h3><p data-i18n="m3d">Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.</p></div>
-          <div class="defense" style="--dc-rgb:167,139,250;"><div class="d-ico"><i class="fa-solid fa-scale-balanced"></i></div><h3 data-i18n="m4t">Case Manager &amp; Kỷ luật</h3><p data-i18n="m4d">Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.</p></div>
-          <div class="defense" style="--dc-rgb:74,222,128;"><div class="d-ico"><i class="fa-solid fa-ticket"></i></div><h3 data-i18n="m5t">Ticket V2 &amp; Modal Forms</h3><p data-i18n="m5d">Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.</p></div>
-          <div class="defense" style="--dc-rgb:45,212,191;"><div class="d-ico"><i class="fa-solid fa-comments"></i></div><h3 data-i18n="m6t">Greeting, AutoRespond &amp; AFK</h3><p data-i18n="m6d">Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.</p></div>
+
+        <div class="bento-top">
+          <div class="defense featured" style="--dc-rgb:251,113,133;">
+            <div class="d-head">
+              <div class="d-ico"><i class="fa-solid fa-shield-halved"></i></div>
+              <span class="d-tag">CORE SHIELD · 0MS</span>
+            </div>
+            <h3 data-i18n="m1t">Honeypot &amp; Anti-Nuke Đa Tầng</h3>
+            <p data-i18n="m1d">Chặn xóa kênh, xóa role hoặc ban hàng loạt trong tích tắc; kênh bẫy Honeypot vô hình tự động ban/quarantine bot raid ngay tin nhắn đầu tiên.</p>
+            <div class="mini-pills">
+              <span class="mini-pill"><i class="fa-solid fa-lock"></i>Auto Lockdown</span>
+              <span class="mini-pill"><i class="fa-solid fa-bug-slash"></i>Honeypot Trap</span>
+              <span class="mini-pill"><i class="fa-solid fa-user-shield"></i>Whitelist Role</span>
+            </div>
+          </div>
+
+          <div class="defense featured" style="--dc-rgb:56,189,248;">
+            <div class="d-head">
+              <div class="d-ico"><i class="fa-solid fa-list-ul"></i></div>
+              <span class="d-tag">36 AUDIT STREAMS</span>
+            </div>
+            <h3 data-i18n="m3t">36 Kênh Action Logs &amp; Purge .TXT</h3>
+            <p data-i18n="m3d">Tách riêng log tin nhắn, voice, role, kênh, kỷ luật, raid và vào/rời server — kèm xuất tệp .txt chi tiết mỗi khi xóa hàng loạt tin nhắn.</p>
+            <div class="mini-pills">
+              <span class="mini-pill"><i class="fa-solid fa-hashtag"></i>msg-logs</span>
+              <span class="mini-pill"><i class="fa-solid fa-hashtag"></i>voice-logs</span>
+              <span class="mini-pill"><i class="fa-solid fa-hashtag"></i>mod-audit</span>
+              <span class="mini-pill"><i class="fa-solid fa-file-lines"></i>purge.txt</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-bot">
+          <div class="defense" style="--dc-rgb:245,158,11;">
+            <div class="d-ico"><i class="fa-solid fa-filter-circle-xmark"></i></div>
+            <h3 data-i18n="m2t">Auto-Mod đa tầng</h3>
+            <p data-i18n="m2d">Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.</p>
+          </div>
+          <div class="defense" style="--dc-rgb:167,139,250;">
+            <div class="d-ico"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h3 data-i18n="m4t">Case Manager</h3>
+            <p data-i18n="m4d">Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.</p>
+          </div>
+          <div class="defense" style="--dc-rgb:74,222,128;">
+            <div class="d-ico"><i class="fa-solid fa-ticket"></i></div>
+            <h3 data-i18n="m5t">Ticket V2 &amp; Modals</h3>
+            <p data-i18n="m5d">Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.</p>
+          </div>
+          <div class="defense" style="--dc-rgb:45,212,191;">
+            <div class="d-ico"><i class="fa-solid fa-comments"></i></div>
+            <h3 data-i18n="m6t">Greeting &amp; AFK</h3>
+            <p data-i18n="m6d">Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles &amp; Temp-Voice.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -554,47 +692,57 @@
       { cat: "sync", cmd: "/help", vi: "Mở bảng tra cứu toàn bộ lệnh và hướng dẫn HaruMod.", en: "Open HaruMod command directory and guide.", perm: "ALL" }
     ];
 
+    const SIM_EVENTS = {
+      nuke: { tag: "ANTI-NUKE", cls: "crit", vi: "Chặn xóa 3 kênh trong 1s → Thu hồi quyền Admin · 0ms", en: "Blocked 3 channel deletes in 1s → Stripped Admin · 0ms" },
+      honeypot: { tag: "HONEYPOT", cls: "warn", vi: "Phát hiện bot raid trong #trap-channel → Ban + Xóa 7 ngày", en: "Caught raid bot in #trap-channel → Auto-Banned + Purged" },
+      phish: { tag: "AUTO-MOD", cls: "warn", vi: "Gỡ link Nitro giả mạo + Timeout 24h · Case #1429", en: "Removed Nitro phishing link + 24h Timeout · Case #1429" }
+    };
+
     const DICT = {
       vi: {
         navPortal: "Portal", navModules: "Lớp bảo vệ", navCommands: "Lệnh", btnOpenDash: "Dashboard",
-        heroEyebrow: "Discord Bot · Bảo mật & Kiểm duyệt 24/7",
-        heroTitle: "Bảo vệ server trước raid, spam và phá hoại.",
-        heroLead: "Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.",
+        heroEyebrow: "Discord Security · Anti-Nuke & 36 Action Logs",
+        heroTitle: "Bảo vệ server trước <span class=\"h1-gold\">raid, spam</span> và phá hoại.",
+        heroLead: "Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên Web Dashboard.",
+        stResp: "Phản ứng Anti-Nuke", stLogs: "Kênh Audit Logs", simLbl: "Thử mô phỏng:",
         btnWebDash: "Mở Web Dashboard", btnInvite: "Thêm HaruMod", linkTos: "Điều khoản", linkPriv: "Bảo mật", linkBack: "Về Portal",
         ev1: "Khóa quyền xóa kênh bất thường · 0ms",
         ev2: "Chặn bot spam gửi tin vào kênh bẫy",
         ev3: "Xuất transcript ticket #0428 thành công",
         ev4: "Gỡ link lừa đảo & ghi log #mod-audit",
         ev5: "Đồng bộ đủ 36 kênh nhật ký hệ thống",
-        modKicker: "Hệ thống phòng thủ", mxNuke: "Chặn phá kênh/role 0ms", mxTrap: "Bẫy bot raid vô hình", mxLogs: "Ghi vết + xuất file .txt", modTitle: "Sáu lớp vận hành", modDesc: "Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.",
-        m1t: "Honeypot & Anti-Nuke", m1d: "Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.",
+        modKicker: "Hệ thống phòng thủ", mxNuke: "Chặn phá kênh/role 0ms", mxTrap: "Bẫy bot raid vô hình", mxLogs: "Ghi vết + xuất file .txt",
+        modTitle: "Sáu lớp vận hành chuyên sâu", modDesc: "Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.",
+        m1t: "Honeypot & Anti-Nuke Đa Tầng", m1d: "Chặn xóa kênh, xóa role hoặc ban hàng loạt trong tích tắc; kênh bẫy Honeypot vô hình tự động ban/quarantine bot raid ngay tin nhắn đầu tiên.",
         m2t: "Auto-Mod đa tầng", m2d: "Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.",
-        m3t: "36 Action Logs", m3d: "Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.",
-        m4t: "Case Manager & Kỷ luật", m4d: "Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.",
-        m5t: "Ticket V2 & Modal Forms", m5d: "Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.",
-        m6t: "Greeting, AutoRespond & AFK", m6d: "Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.",
+        m3t: "36 Kênh Action Logs & Purge .TXT", m3d: "Tách riêng log tin nhắn, voice, role, kênh, kỷ luật, raid và vào/rời server — kèm xuất tệp .txt chi tiết mỗi khi xóa hàng loạt tin nhắn.",
+        m4t: "Case Manager", m4d: "Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.",
+        m5t: "Ticket V2 & Modals", m5d: "Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.",
+        m6t: "Greeting & AFK", m6d: "Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles & Temp-Voice.",
         cmdTitle: "Bảng lệnh HaruMod", cmdDesc: "Hỗ trợ song song Prefix <span class=\"mono\">h?</span> và Slash Commands <span class=\"mono\">/</span>.",
         catAll: "Tất cả", catMod: "Xử phạt", catDef: "Phòng thủ", catRoles: "Role & Tiện ích", catSync: "Đồng bộ & Logs",
         searchPh: "Tìm lệnh (vd: /ban, /honeypot, /ticket)...", copy: "Sao chép", copied: "Đã chép", empty: "Không tìm thấy lệnh phù hợp."
       },
       en: {
         navPortal: "Portal", navModules: "Defense layers", navCommands: "Commands", btnOpenDash: "Dashboard",
-        heroEyebrow: "Discord Bot · 24/7 Security & Moderation",
-        heroTitle: "Defend your server from raids, spam, and nukes.",
-        heroLead: "Every action is recorded across 36 separated audit streams. Manage Anti-Nuke, Honeypot traps, Ticket V2, Greeting/Goodbye, AutoRespond, and AFK live on the web.",
+        heroEyebrow: "Discord Security · Anti-Nuke & 36 Action Logs",
+        heroTitle: "Defend your server from <span class=\"h1-gold\">raids, spam</span> &amp; nukes.",
+        heroLead: "Every action is recorded across 36 separated audit streams. Manage Anti-Nuke, Honeypot traps, Ticket V2, Greeting/Goodbye, AutoRespond, and AFK live on the Web Dashboard.",
+        stResp: "Anti-Nuke Response", stLogs: "Audit Log Streams", simLbl: "Simulate:",
         btnWebDash: "Open Web Dashboard", btnInvite: "Invite HaruMod", linkTos: "Terms", linkPriv: "Privacy", linkBack: "Back to Portal",
         ev1: "Blocked mass channel deletion · 0ms",
         ev2: "Stopped spam bot inside honeypot trap",
         ev3: "Exported ticket #0428 transcript",
         ev4: "Removed phishing link & logged #mod-audit",
         ev5: "Synced all 36 audit log channels",
-        modKicker: "Defense Architecture", mxNuke: "Blocks mass deletes · 0ms", mxTrap: "Invisible anti-raid trap", mxLogs: "Full audit + .txt export", modTitle: "Six defense layers", modDesc: "Tune each protection threshold per server inside the Web Dashboard.",
-        m1t: "Honeypot & Anti-Nuke", m1d: "Stops mass channel/role deletion or bans in seconds; invisible bait channels catch raid bots automatically.",
-        m2t: "Multi-layer Auto-Mod", m2d: "Filters banned words, rogue invites, phishing links, Caps spam, and dangerous files (.exe, .bat, .scr).",
-        m3t: "36 Action Logs", m3d: "Separates message, voice, role, channel, mod, raid, and join/leave logs with .txt purge exports.",
-        m4t: "Case Manager & Sanctions", m4d: "Automatic Case #ID history for warn, timeout, mute, hardmute, kick, ban, tempban, and softban.",
-        m5t: "Ticket V2 & Modal Forms", m5d: "Categorized ticket panels, staff claiming, Modal application forms, and full HTML/TXT transcripts.",
-        m6t: "Greeting, AutoRespond & AFK", m6d: "Welcome/goodbye cards, keyword auto-responses, AFK 5s ping notices, Smart Roles, and Temp-Voice.",
+        modKicker: "Defense Architecture", mxNuke: "Blocks mass deletes · 0ms", mxTrap: "Invisible anti-raid trap", mxLogs: "Full audit + .txt export",
+        modTitle: "Six deep defense layers", modDesc: "Tune each protection threshold per server inside the Web Dashboard.",
+        m1t: "Multi-Layer Anti-Nuke & Honeypot", m1d: "Stops mass channel/role deletions or bans in 0ms; invisible Honeypot bait channels neutralize raid bots on their very first message.",
+        m2t: "Multi-Layer Auto-Mod", m2d: "Filters banned words, rogue invites, phishing links, Caps spam, and dangerous files (.exe, .bat, .scr) instantly.",
+        m3t: "36 Action Logs & Purge .TXT", m3d: "Separates message, voice, role, channel, mod, raid, and join/leave logs — with automatic .txt transcripts on every bulk purge.",
+        m4t: "Case Manager", m4d: "Automatic Case #ID records for warn, timeout, mute, hardmute, kick, ban, tempban, and softban.",
+        m5t: "Ticket V2 & Modals", m5d: "Categorized ticket panels, staff claiming, Modal application forms, and full HTML/TXT transcripts.",
+        m6t: "Greeting & AFK", m6d: "Welcome/goodbye cards, keyword auto-responses, AFK 5s ping notices, Smart Roles & Temp-Voice.",
         cmdTitle: "HaruMod command catalog", cmdDesc: "Dual support for <span class=\"mono\">h?</span> prefix and <span class=\"mono\">/</span> Slash Commands.",
         catAll: "All", catMod: "Sanctions", catDef: "Defense", catRoles: "Roles & Utils", catSync: "Sync & Logs",
         searchPh: "Search commands (e.g. /ban, /honeypot, /ticket)...", copy: "Copy", copied: "Copied", empty: "No matching commands found."
@@ -603,6 +751,32 @@
 
     let lang = "vi";
     let activeCat = "all";
+    let blockedTotal = 1428;
+
+    function simulateThreat(kind) {
+      const ev = SIM_EVENTS[kind];
+      if (!ev) return;
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+      const list = document.getElementById("feedList");
+      const row = document.createElement("div");
+      row.className = "feed-row is-new";
+      row.innerHTML = `<span class="feed-time">${hhmm}</span><span class="feed-tag ${ev.cls}">${ev.tag}</span><span class="feed-msg">${lang === "en" ? ev.en : ev.vi}</span>`;
+      list.prepend(row);
+      while (list.children.length > 5) list.lastElementChild.remove();
+      blockedTotal++;
+      document.getElementById("blockedCount").textContent = blockedTotal.toLocaleString("en-US");
+      const con = document.getElementById("secConsole");
+      con.classList.add("flash-alert");
+      const st = document.getElementById("conStatus");
+      st.innerHTML = `<i class="fa-solid fa-bolt" style="margin-right:5px;"></i>NEUTRALIZED`;
+      st.style.color = "#fbbf24";
+      setTimeout(() => {
+        con.classList.remove("flash-alert");
+        st.innerHTML = `<i class="fa-solid fa-circle" style="font-size:0.55em;margin-right:5px;vertical-align:middle;"></i>SHIELD ARMED`;
+        st.style.color = "var(--emerald)";
+      }, 950);
+    }
 
     function toggleDrawer() {
       const d = document.getElementById("mobile-drawer");
@@ -623,8 +797,6 @@
         if (DICT[lang][k]) el.innerHTML = DICT[lang][k];
       });
       document.getElementById("cmd-search").placeholder = DICT[lang].searchPh;
-      const cntEl = document.getElementById("cmd-count");
-      if (cntEl) cntEl.textContent = cntEl.textContent.replace(/(lệnh|commands)/i, lang === "en" ? "commands" : "lệnh");
       renderCmds();
     }
 
