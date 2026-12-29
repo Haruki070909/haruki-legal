@@ -4,146 +4,312 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Haquiz AI — Study &amp; Quiz Assistant | Haru Ecosystem</title>
-  <meta name="description" content="Haquiz AI — Trợ lý học tập và giải bài tập phím tắt trên Windows Desktop &amp; Chrome Extension thuộc Haru Ecosystem." />
-  <meta name="theme-color" content="#060b12" />
+  <meta name="description" content="Haquiz AI v1.3.0 — Trợ lý học tập và giải bài tập phím tắt Alt+Q / Alt+A trên Windows Desktop &amp; Chrome Extension thuộc Haru Ecosystem." />
+  <meta name="theme-color" content="#06070a" />
   <link rel="icon" type="image/png" href="./haquiz-logo.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     :root {
-      --bg: #060b12;
-      --surface: #0c1520;
-      --surface-2: #121e2d;
-      --line: rgba(45, 212, 191, 0.13);
-      --line-hi: rgba(103, 232, 249, 0.26);
-      --text: #f8fafc;
-      --text-2: #cbd5e1;
-      --muted: #89a2b2;
+      --bg: #06070a;
+      --surface: #0c0e14;
+      --surface-2: #12151f;
+      --surface-3: #181c29;
+      --recess: #080a0f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-2: #b4bccd;
+      --muted: #768096;
       --accent: #2dd4bf;
       --ice: #67e8f9;
+      --sky: #38bdf8;
+      --violet: #a78bfa;
+      --gold: #f59e0b;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #1f3940 transparent; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #252a3a transparent; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      line-height: 1.62;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .fa-ico { font-size: 0.9em; flex-shrink: 0; line-height: 1; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
     @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2306070a%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
       a, button, [role="button"], summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232dd4bf%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
-      input, textarea { cursor: text; }
     }
 
+    /* TOPBAR */
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(6, 11, 18, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); }
-    .nav { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; color: var(--text-2); }
-    .nav a:hover { color: var(--text); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
-    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; }
-    .lang button.active { background: var(--surface-2); color: var(--text); }
-    .back { font-size: 0.82rem; color: var(--text-2); padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
-    .back:hover { color: var(--text); border-color: var(--line-hi); }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(45, 212, 191, 0.45); }
+    .brand-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.13); border: 1px solid rgba(45, 212, 191, 0.34); color: var(--ice);
+    }
+    .nav { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .nav a { font-size: 0.82rem; color: var(--text-2); font-weight: 500; padding: 6px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.15s ease; }
+    .nav a:hover { color: #ffffff; background: var(--surface-2); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: all 0.14s ease; }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .back { display: inline-flex; align-items: center; gap: 7px; font-size: 0.81rem; font-weight: 600; color: var(--text-2); height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-hi); background: var(--surface-2); white-space: nowrap; transition: all 0.15s ease; }
+    .back:hover { color: #ffffff; background: var(--surface-3); border-color: rgba(255, 255, 255, 0.28); }
 
+    /* BUTTONS */
+    .btn {
+      position: relative; overflow: hidden; --bx: 50%; --by: 50%; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 42px; padding: 0 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(120px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 0;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn > * { position: relative; z-index: 1; }
+    .btn-teal {
+      background: linear-gradient(180deg, #5eead4 0%, #2dd4bf 100%);
+      color: #031917; border-color: rgba(153, 246, 228, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 24px -10px rgba(45, 212, 191, 0.62);
+    }
+    .btn-teal:hover { background: linear-gradient(180deg, #99f6e4 0%, #2dd4bf 100%); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
+      color: #09090b; border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -10px rgba(255, 255, 255, 0.42);
+    }
+    .btn-secondary {
+      background: linear-gradient(180deg, #1b1e2a 0%, #12141d 100%);
+      border-color: rgba(255, 255, 255, 0.14); color: #f4f4f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.28); color: #ffffff; }
+    .btn-sm { height: 35px; padding: 0 14px; font-size: 0.8rem; border-radius: 9px; }
+
+    /* HERO */
     .hero {
-      position: relative; padding: 74px 0 68px; border-bottom: 1px solid var(--line); overflow: hidden;
-      background: radial-gradient(ellipse 65% 60% at 75% 0%, rgba(45, 212, 191, 0.14), transparent 65%);
+      position: relative; padding: 64px 0 46px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(45, 212, 191, 0.16), transparent 64%),
+        radial-gradient(ellipse 42% 48% at 14% 12%, rgba(56, 189, 248, 0.10), transparent 62%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 50px; align-items: center; }
-    .eyebrow { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(45, 212, 191, 0.12); border: 1px solid rgba(45, 212, 191, 0.34); font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 4vw, 3.15rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-bottom: 18px; }
-    .lead { color: var(--text-2); font-size: 1rem; max-width: 52ch; margin-bottom: 28px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 46px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid rgba(45, 212, 191, 0.34);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); margin-bottom: 18px;
+    }
+    .dot-live {
+      position: relative; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px rgba(45, 212, 191, 0.9); flex-shrink: 0;
+    }
+    .dot-live::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 1.5px solid var(--accent); opacity: 0; animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes pulseRing { 0% { transform: scale(0.75); opacity: 0.8; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+    h1 { font-size: clamp(2.15rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; margin-bottom: 16px; color: #ffffff; }
+    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 26px; line-height: 1.66; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap; }
-    .btn-accent { background: var(--accent); color: #031917; }
-    .btn-accent:hover { background: var(--ice); }
-    .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-hi); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-2); }
-    .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 8px; }
 
-    .solve-mock { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
-    .sm-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
-    kbd { font-family: var(--font-mono); font-size: 0.74rem; padding: 2px 7px; border-radius: 5px; background: var(--bg); border: 1px solid var(--line-hi); color: var(--ice); display: inline-block; }
-    .sm-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-    .q-box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; font-size: 0.86rem; color: var(--text-2); }
-    .ans-box { background: rgba(45, 212, 191, 0.09); border: 1px solid rgba(103, 232, 249, 0.34); border-radius: 10px; padding: 14px; }
-    .ans-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ice); letter-spacing: 0.06em; margin-bottom: 4px; }
-    .ans-main { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-    .ans-sub { font-size: 0.8rem; color: var(--text-2); }
-    .sm-foot { display: flex; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
-
-    .section { padding: 66px 0; border-bottom: 1px solid var(--line); }
-    .section h2 { font-size: 1.72rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 22px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
-    .card h3 { font-size: 1.01rem; font-weight: 700; margin-bottom: 7px; color: var(--text); }
-    .card p { color: var(--text-2); font-size: 0.88rem; line-height: 1.58; }
-    .card code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ice); }
-    .step-n {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 8px;
-      background: rgba(45, 212, 191, 0.14); border: 1px solid rgba(45, 212, 191, 0.36);
-      color: var(--ice); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; margin-bottom: 11px;
+    /* Interactive Overlay Preview */
+    .solve-mock {
+      background: linear-gradient(180deg, #10151f 0%, #090c11 100%);
+      border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
+    .sm-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+    }
+    kbd {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 6px;
+      background: var(--recess); border: 1px solid rgba(45, 212, 191, 0.35); color: var(--ice); display: inline-block;
+    }
+    .sm-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px 0; }
+    .sm-tab {
+      font-size: 0.75rem; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+      background: var(--recess); border: 1px solid var(--line); color: var(--text-2); transition: all 0.14s ease;
+    }
+    .sm-tab:hover { color: #ffffff; border-color: rgba(45, 212, 191, 0.45); }
+    .sm-tab.active { background: rgba(45, 212, 191, 0.16); color: var(--ice); border-color: rgba(45, 212, 191, 0.55); }
+    .sm-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .q-box { background: var(--recess); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px; font-size: 0.87rem; color: var(--text-2); line-height: 1.58; }
+    .ans-box {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.10), rgba(8, 10, 15, 0.96));
+      border: 1px solid rgba(103, 232, 249, 0.34); border-radius: 12px; padding: 14px 16px;
+    }
+    .ans-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ice); font-weight: 700; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .ans-main { font-size: 1.02rem; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .ans-sub { font-size: 0.82rem; color: var(--text-2); line-height: 1.55; }
+    .sm-foot { display: flex; justify-content: space-between; padding: 11px 18px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
 
-    .table-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 480px; }
-    th, td { text-align: left; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-    tr:last-child td { border-bottom: 0; }
-    th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); background: var(--surface-2); }
-    td.muted { color: var(--text-2); }
+    /* PIXEL-MATRIX STRIP */
+    .matrix-strip { padding: 8px 0 54px; border-bottom: 1px solid var(--line); }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fx-matrix-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --fx-rgb: 45, 212, 191; isolation: isolate; contain: layout style;
+      border-radius: 16px; background: #0e1017; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 126px; padding: 18px 20px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .fx-matrix-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.96), rgba(var(--fx-rgb), 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; pointer-events: none; z-index: 4; transition: opacity 0.2s ease;
+    }
+    .fx-matrix-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.16), transparent 70%);
+      opacity: 0; pointer-events: none; z-index: 0; transition: opacity 0.22s ease;
+    }
+    .fx-matrix-card:hover::before, .fx-matrix-card:hover::after,
+    .fx-matrix-card.is-fx-active::before, .fx-matrix-card.is-fx-active::after { opacity: 1; }
+    .fx-matrix-card:hover { transform: translateY(-2px); border-color: rgba(var(--fx-rgb), 0.54); box-shadow: 0 18px 38px -18px rgba(var(--fx-rgb), 0.42); }
+    .fx-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .matrix-wm { position: absolute; left: 14px; bottom: 6px; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; color: rgba(255, 255, 255, 0.028); pointer-events: none; user-select: none; z-index: 0; white-space: nowrap; transition: color 0.22s ease, transform 0.26s ease; }
+    .fx-matrix-card:hover .matrix-wm { color: rgba(var(--fx-rgb), 0.11); transform: translateX(4px); }
+    .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.86rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
+    .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
+    .matrix-icon { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(8deg); font-size: 2.55rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none; transition: color 0.22s ease, transform 0.24s ease, filter 0.22s ease; }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-54%) rotate(0deg) scale(1.18); filter: drop-shadow(0 0 22px rgba(var(--fx-rgb), 0.78)); }
+    .matrix-copy { position: relative; z-index: 3; max-width: 76%; }
+    .matrix-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .matrix-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
+
+    /* SECTIONS */
+    .section { padding: 66px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .kicker { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .feat-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --fc-rgb: 45, 212, 191;
+      background: linear-gradient(180deg, #0f121b 0%, #0a0c12 100%);
+      border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+    .feat-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--fc-rgb), 0.14), transparent 65%);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card:hover { border-color: rgba(var(--fc-rgb), 0.44); transform: translateY(-2px); }
+    .feat-card > * { position: relative; z-index: 1; }
+    .f-ico {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0; display: grid; place-items: center;
+      background: rgba(var(--fc-rgb), 0.12); border: 1px solid rgba(var(--fc-rgb), 0.34); color: rgb(var(--fc-rgb)); font-size: 1rem;
+    }
+    .feat-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: #ffffff; }
+    .feat-card p { color: var(--text-2); font-size: 0.89rem; line-height: 1.62; }
+
+    /* TABBED SETUP + SHORTCUTS SPLIT */
+    .guide-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-hi); }
+    .guide-tab { display: inline-flex; align-items: center; gap: 7px; height: 35px; padding: 0 15px; border-radius: 999px; border: 0; background: transparent; color: var(--text-2); font-size: 0.82rem; font-weight: 600; transition: all 0.15s ease; }
+    .guide-tab:hover { color: #ffffff; }
+    .guide-tab.active { background: #ffffff; color: #09090b; font-weight: 700; }
+    .guide-panel { display: none; }
+    .guide-panel.active { display: block; }
+    .setup-split { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start; }
+
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 12px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 23px; top: 32px; bottom: 32px; width: 2px; z-index: 0;
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.55), rgba(45, 212, 191, 0.15));
+    }
+    .tl-item {
+      position: relative; z-index: 1; display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 18px 20px 18px 0;
+      border-radius: 15px; background: linear-gradient(135deg, rgba(45, 212, 191, 0.06), rgba(12, 14, 20, 0.98) 50%), #0c0e14;
+      border: 1px solid var(--line); transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .tl-item:hover { border-color: rgba(45, 212, 191, 0.44); transform: translateX(3px); }
+    .tl-num-col { display: flex; justify-content: center; padding-top: 2px; position: relative; z-index: 2; }
+    .tl-num {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: #ffffff;
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.34), rgba(45, 212, 191, 0.14)), #0c0e14;
+      border: 1px solid rgba(45, 212, 191, 0.58);
+    }
+    .tl-item h4 { font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 4px; }
+    .tl-item p { font-size: 0.88rem; color: var(--text-2); line-height: 1.6; }
+    .tl-item strong { color: #ffffff; }
+
+    .key-card {
+      background: linear-gradient(180deg, #10151f 0%, #090c11 100%);
+      border: 1px solid var(--line-hi); border-radius: 16px; overflow: hidden;
+      position: sticky; top: 80px;
+    }
+    .key-card-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--ice); font-weight: 700;
+    }
+    .key-row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .key-row:last-child { border-bottom: 0; }
+    .key-row kbd { flex-shrink: 0; min-width: 112px; text-align: center; }
+    .key-row span { font-size: 0.84rem; color: var(--text-2); line-height: 1.5; }
 
     .contact-box {
-      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; padding: 26px 28px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.07), rgba(12, 14, 20, 0.96));
+      border: 1px solid var(--line-hi); border-radius: 18px; padding: 26px 28px;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
     }
-    .contact-k { font-family: var(--font-mono); font-size: 0.71rem; color: var(--ice); letter-spacing: 0.06em; margin-bottom: 5px; }
-    .contact-box h3 { font-size: 1.18rem; margin-bottom: 6px; }
+    .contact-box h3 { font-size: 1.2rem; margin-bottom: 6px; color: #ffffff; }
     .contact-box p { color: var(--text-2); font-size: 0.89rem; max-width: 58ch; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 
-    footer { padding: 32px 0 42px; font-size: 0.84rem; color: var(--muted); }
+    footer { padding: 32px 0 42px; font-size: 0.83rem; color: var(--muted); }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-    .foot-inner a { color: var(--ice); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a:hover { color: #ffffff; }
 
-    @media (max-width: 980px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 860px) { .hero-grid, .grid-2 { grid-template-columns: 1fr; } .nav { display: none; } }
-    @media (max-width: 600px) {
-      .container { padding: 0 18px; }
-      .hero { padding: 52px 0 46px; }
-      .section { padding: 50px 0; }
-      .grid-4 { grid-template-columns: 1fr; }
-      .back { display: none; }
-    }
+    @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .topbar-inner { grid-template-columns: auto 1fr; } .nav { display: none; } .hero-grid, .grid-2, .setup-split { grid-template-columns: 1fr; } .key-card { position: static; } }
+    @media (max-width: 600px) { .container { padding: 0 18px; } .hero { padding: 48px 0 38px; } .section { padding: 48px 0; } .matrix-grid { grid-template-columns: 1fr; } .back { display: none; } }
   </style>
 </head>
 <body>
@@ -152,20 +318,20 @@
       <a href="../index.html" class="brand">
         <img src="./haquiz-logo.png?v=2" alt="Haquiz AI" />
         <span>Haquiz AI</span>
+        <span class="brand-tag">v1.3.0</span>
       </a>
       <nav class="nav">
-        <a href="#features" data-i18n="navFeat">Tính năng</a>
-        <a href="#chrome-install" data-i18n="navChrome">Cài Chrome</a>
-        <a href="#shortcuts" data-i18n="navKeys">Phím tắt</a>
-        <a href="#terms" data-i18n="navTerms">Điều khoản</a>
-        <a href="#contact" data-i18n="navContact">Liên hệ</a>
+        <a href="../index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
+        <a href="#features" class="nav-active"><i class="fa-solid fa-sparkles fa-ico"></i><span data-i18n="navFeat">Tính năng</span></a>
+        <a href="#chrome-install"><i class="fa-solid fa-download fa-ico"></i><span data-i18n="navSetup">Cài đặt</span></a>
+        <a href="../legal.html#haquiz"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navTerms">Pháp lý</span></a>
       </nav>
       <div class="topbar-right">
         <div class="lang">
           <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a href="../index.html" class="back" data-i18n="backHome">Về Haru Ecosystem</a>
+        <a href="../index.html" class="back"><i class="fa-solid fa-arrow-left fa-ico"></i><span data-i18n="backHome">Portal</span></a>
       </div>
     </div>
   </header>
@@ -174,94 +340,156 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">AI Study Assistant · v1.3.0 · Cloud Edge 24/7</span>
+          <span class="eyebrow"><span class="dot-live"></span><span>AI Study Assistant · v1.3.0 · Cloud Edge 24/7</span></span>
           <h1 data-i18n="heroTitle">Giải bài tập bằng phím tắt, không rời màn hình.</h1>
           <p class="lead" data-i18n="heroSub">Hỗ trợ Toán, Lý, Hóa, Tiếng Anh và câu Đúng/Sai 4 ý bằng phím tắt <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Chạy song song Windows Desktop &amp; Chrome Extension, tặng <strong>15 lượt miễn phí</strong> khi đăng nhập Google.</p>
           <div class="actions">
-            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.3.0/Haquiz-Desktop.exe" class="btn btn-accent" data-i18n="btnDlDesktop">Tải Desktop (.exe)</a>
-            <a href="./haquiz-extension-v1.3.0.zip" download class="btn btn-outline" data-i18n="btnDlExt">Extension (.zip)</a>
-            <a href="#chrome-install" class="btn btn-outline" data-i18n="btnChromeGuide">Hướng dẫn Chrome</a>
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.3.0/Haquiz-Desktop.exe" class="btn btn-teal">
+              <i class="fa-brands fa-windows fa-ico"></i><span data-i18n="btnDlDesktop">Tải Desktop (.exe)</span>
+            </a>
+            <a href="./haquiz-extension-v1.3.0.zip" download class="btn btn-primary">
+              <i class="fa-brands fa-chrome fa-ico"></i><span data-i18n="btnDlExt">Extension (.zip)</span>
+            </a>
+            <a href="#chrome-install" onclick="selectSetup('chrome')" class="btn btn-secondary">
+              <i class="fa-solid fa-book-open fa-ico"></i><span data-i18n="btnChromeGuide">Hướng dẫn Chrome</span>
+            </a>
           </div>
         </div>
 
+        <!-- Interactive Overlay Demo -->
         <div class="solve-mock" aria-label="Haquiz instant overlay preview">
-          <div class="sm-head"><span>INSTANT OVERLAY</span><span><kbd>Alt + Q</kbd> &rarr; <kbd>Alt + A</kbd></span></div>
+          <div class="sm-head">
+            <span><i class="fa-solid fa-wand-magic-sparkles fa-ico" style="color:var(--accent);margin-right:6px;"></i>INSTANT OVERLAY</span>
+            <span><kbd>Alt + Q</kbd> → <kbd>Alt + A</kbd></span>
+          </div>
+          <div class="sm-tabs" id="demoTabs">
+            <button type="button" class="sm-tab active" data-demo="math">Toán 12</button>
+            <button type="button" class="sm-tab" data-demo="phys">Vật Lý</button>
+            <button type="button" class="sm-tab" data-demo="eng">Tiếng Anh</button>
+            <button type="button" class="sm-tab" data-demo="tf">Đúng / Sai 4 ý</button>
+          </div>
           <div class="sm-body">
-            <div class="q-box">Đạo hàm của hàm số <span class="mono">f(x) = x³ - 3x + 2</span> tại điểm <span class="mono">x = 2</span> là bao nhiêu?</div>
+            <div id="demoQ" class="q-box">Đạo hàm của hàm số <span class="mono">f(x) = x³ - 3x + 2</span> tại điểm <span class="mono">x = 2</span> là bao nhiêu?</div>
             <div class="ans-box">
-              <div class="ans-label" data-i18n="mockLabel">ĐÁP ÁN CHÍNH XÁC</div>
-              <div class="ans-main">f'(2) = 9</div>
-              <div class="ans-sub">f'(x) = 3x² - 3 &rarr; thay x = 2 được 3(4) - 3 = 9.</div>
+              <div class="ans-label"><i class="fa-solid fa-circle-check fa-ico" style="margin-right:5px;"></i><span data-i18n="mockLabel">ĐÁP ÁN CHÍNH XÁC · 99.4%</span></div>
+              <div id="demoAns" class="ans-main">f'(2) = 9</div>
+              <div id="demoExp" class="ans-sub">f'(x) = 3x² - 3 → thay x = 2 được 3(4) - 3 = 9.</div>
             </div>
           </div>
-          <div class="sm-foot"><span>Free Starter: 15 lượt</span><span style="color:#67e8f9;">SePay / PayPal 24/7</span></div>
+          <div class="sm-foot"><span>Free Starter: 15 lượt</span><span style="color:var(--ice);">SePay / PayPal 24/7</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Pixel-Matrix Strip -->
+    <section class="matrix-strip">
+      <div class="container">
+        <div class="matrix-grid">
+          <a href="https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.3.0/Haquiz-Desktop.exe" class="fx-matrix-card" data-fx-rgb="45,212,191" data-fx-alt="103,232,249" style="--fx-rgb:45,212,191;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">WIN</span>
+            <i class="fa-brands fa-windows matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Desktop App</div>
+              <div class="matrix-sub">v1.3.0 · Alt+Q toàn màn hình</div>
+            </div>
+          </a>
+          <a href="#chrome-install" onclick="selectSetup('chrome')" class="fx-matrix-card" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">EXT</span>
+            <i class="fa-brands fa-chrome matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Chrome Extension</div>
+              <div class="matrix-sub">Alt+A quét toàn trang</div>
+            </div>
+          </a>
+          <a href="#shortcuts" class="fx-matrix-card" data-fx-rgb="167,139,250" data-fx-alt="56,189,248" style="--fx-rgb:167,139,250;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">KEYS</span>
+            <i class="fa-solid fa-keyboard matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Phím tắt nhanh</div>
+              <div class="matrix-sub">Alt+Q · Alt+A · Alt+H ẩn ngay</div>
+            </div>
+          </a>
+          <a href="../legal.html#haquiz" class="fx-matrix-card" data-fx-rgb="245,158,11" data-fx-alt="253,230,138" style="--fx-rgb:245,158,11;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">SAFE</span>
+            <i class="fa-solid fa-shield-halved matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Pháp lý &amp; Bảo mật</div>
+              <div class="matrix-sub">Minh bạch AI · NĐ 13/2023</div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
 
     <section class="section" id="features">
       <div class="container">
-        <h2 data-i18n="featTitle">Điểm nổi bật</h2>
-        <div class="grid-2">
-          <div class="card"><h3 data-i18n="f1t">Đa nguồn AI Cloud &amp; Đúng/Sai 4 ý</h3><p data-i18n="f1d">Tự động luân phiên nhiều nguồn AI trên Haquiz Cloud Edge 24/7. Xử lý chuẩn xác trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, trả lời ngắn và tự luận.</p></div>
-          <div class="card"><h3 data-i18n="f2t">Lọc nhiễu thông minh &amp; Phân tích Token</h3><p data-i18n="f2d">Tự động bỏ qua đồng hồ, tiêu đề và thanh điều hướng để tiết kiệm lượt. Hiển thị rõ token đã dùng, số dư, độ tin cậy (%) và độ trễ.</p></div>
-          <div class="card"><h3 data-i18n="f3t">Cực kỳ kín đáo &amp; Chạy ngầm</h3><p data-i18n="f3d">Đồng bộ giao diện 3 tab gọn nhẹ (Trang chủ · Nạp lượt · Cài đặt) trên Desktop và Extension. Ô đáp án gọn góc màn hình, ẩn tức thì bằng Alt + H.</p></div>
-          <div class="card"><h3 data-i18n="f4t">15 lượt miễn phí · SePay &amp; PayPal 24/7</h3><p data-i18n="f4d">Đăng nhập Google 1 chạm nhận 15 lượt miễn phí. Nạp tự động từ 10.000đ qua QR SePay hoặc PayPal quốc tế, cộng lượt sau vài giây.</p></div>
+        <div class="sec-head">
+          <div>
+            <span class="kicker"><i class="fa-solid fa-sparkles fa-ico"></i><span>CORE CAPABILITIES</span></span>
+            <h2 data-i18n="featTitle">Điểm nổi bật</h2>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <h2 data-i18n="deskTitle">Cài Haquiz Desktop (30 giây)</h2>
-        <div class="grid-4">
-          <div class="card"><div class="step-n">1</div><h3 data-i18n="s1t">Tải file chạy</h3><p data-i18n="s1d">Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.</p></div>
-          <div class="card"><div class="step-n">2</div><h3 data-i18n="s2t">Đăng nhập Google</h3><p data-i18n="s2d">Mở <code>Haquiz-Desktop.exe</code> và đăng nhập tài khoản Google để nhận <strong>15 lượt miễn phí</strong>.</p></div>
-          <div class="card"><div class="step-n">3</div><h3 data-i18n="s3t">Bấm Alt + Q</h3><p data-i18n="s3d">Quét bất kỳ cửa sổ nào với <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết).</p></div>
-          <div class="card"><div class="step-n">4</div><h3 data-i18n="s4t">Chạy ngầm &amp; Nạp</h3><p data-i18n="s4d">Thu gọn xuống khay hệ thống. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> để quét QR SePay 24/7.</p></div>
+        <div class="grid-2">
+          <div class="feat-card" style="--fc-rgb:45,212,191;"><div class="f-ico"><i class="fa-solid fa-brain"></i></div><div><h3 data-i18n="f1t">Đa nguồn AI Cloud &amp; Đúng/Sai 4 ý</h3><p data-i18n="f1d">Tự động luân phiên nhiều nguồn AI trên Haquiz Cloud Edge 24/7. Xử lý chuẩn xác trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, trả lời ngắn và tự luận.</p></div></div>
+          <div class="feat-card" style="--fc-rgb:56,189,248;"><div class="f-ico"><i class="fa-solid fa-filter"></i></div><div><h3 data-i18n="f2t">Lọc nhiễu thông minh &amp; Phân tích Token</h3><p data-i18n="f2d">Tự động bỏ qua đồng hồ, tiêu đề và thanh điều hướng để tiết kiệm lượt. Hiển thị rõ token đã dùng, số dư, độ tin cậy (%) và độ trễ.</p></div></div>
+          <div class="feat-card" style="--fc-rgb:167,139,250;"><div class="f-ico"><i class="fa-solid fa-eye-slash"></i></div><div><h3 data-i18n="f3t">Cực kỳ kín đáo &amp; Chạy ngầm</h3><p data-i18n="f3d">Đồng bộ giao diện 3 tab gọn nhẹ (Trang chủ · Nạp lượt · Cài đặt) trên Desktop và Extension. Ô đáp án gọn góc màn hình, ẩn tức thì bằng Alt + H.</p></div></div>
+          <div class="feat-card" style="--fc-rgb:245,158,11;"><div class="f-ico"><i class="fa-solid fa-bolt"></i></div><div><h3 data-i18n="f4t">15 lượt miễn phí · SePay &amp; PayPal 24/7</h3><p data-i18n="f4d">Đăng nhập Google 1 chạm nhận 15 lượt miễn phí. Nạp tự động từ 10.000đ qua QR SePay hoặc PayPal quốc tế, cộng lượt sau vài giây.</p></div></div>
         </div>
       </div>
     </section>
 
     <section class="section" id="chrome-install">
       <div class="container">
-        <h2 data-i18n="chromeTitle">Cài Chrome Extension (Chrome / Edge / Cốc Cốc)</h2>
-        <div class="grid-4">
-          <div class="card"><div class="step-n">1</div><h3 data-i18n="c1t">Tải &amp; Giải nén .zip</h3><p data-i18n="c1d">Tải file <code>haquiz-extension-v1.3.0.zip</code> và giải nén vào một thư mục cố định trên máy.</p></div>
-          <div class="card"><div class="step-n">2</div><h3 data-i18n="c2t">Mở trang Extensions</h3><p data-i18n="c2d">Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.</p></div>
-          <div class="card"><div class="step-n">3</div><h3 data-i18n="c3t">Load unpacked</h3><p data-i18n="c3d">Bấm nút <strong>Load unpacked</strong> ở góc trên trái và chọn thư mục vừa giải nén ở Bước 1.</p></div>
-          <div class="card"><div class="step-n">4</div><h3 data-i18n="c4t">Ghim &amp; Sử dụng</h3><p data-i18n="c4d">Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google nhận 15 lượt và bấm <kbd>Alt + A</kbd> quét toàn trang.</p></div>
+        <div class="sec-head">
+          <div>
+            <span class="kicker"><i class="fa-solid fa-download fa-ico"></i><span>QUICK SETUP</span></span>
+            <h2 data-i18n="setupTitle">Cài đặt &amp; Phím tắt mặc định</h2>
+          </div>
+          <div class="guide-tabs">
+            <button type="button" id="stabDesk" class="guide-tab active" onclick="selectSetup('desk')"><i class="fa-brands fa-windows fa-ico"></i><span>Windows Desktop</span></button>
+            <button type="button" id="stabChrome" class="guide-tab" onclick="selectSetup('chrome')"><i class="fa-brands fa-chrome fa-ico"></i><span>Chrome Extension</span></button>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section" id="shortcuts">
-      <div class="container">
-        <h2 data-i18n="keysTitle">Phím tắt mặc định</h2>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr><th data-i18n="thKey">Phím tắt</th><th data-i18n="thFunc">Chức năng</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><kbd>Alt + Q</kbd></td><td class="muted" data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn góc dưới phải</td></tr>
-              <tr><td><kbd>Alt + Shift + Q</kbd></td><td class="muted" data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét kèm lời giải từng bước</td></tr>
-              <tr><td><kbd>Alt + A</kbd></td><td class="muted" data-i18n="k3">Quét toàn bộ trang (Extension) — Giải nhiều câu cùng lúc</td></tr>
-              <tr><td><kbd>Alt + H</kbd></td><td class="muted" data-i18n="k4">Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+        <div class="setup-split">
+          <div>
+            <div id="spanelDesk" class="guide-panel active">
+              <div class="timeline">
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">01</span></div><div><h4 data-i18n="s1t">Tải Haquiz-Desktop.exe</h4><p data-i18n="s1d">Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">02</span></div><div><h4 data-i18n="s2t">Đăng nhập Google nhận 15 lượt</h4><p data-i18n="s2d">Mở app và đăng nhập tài khoản Google 1 chạm để kích hoạt ngay <strong>15 lượt miễn phí</strong>.</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">03</span></div><div><h4 data-i18n="s3t">Bấm Alt + Q quét mọi cửa sổ</h4><p data-i18n="s3d">Quét đề bài bằng <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết từng bước).</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">04</span></div><div><h4 data-i18n="s4t">Thu gọn khay &amp; Nạp QR 24/7</h4><p data-i18n="s4d">Thu gọn chạy ngầm cực nhẹ. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> quét SePay VietQR.</p></div></div>
+              </div>
+            </div>
 
-    <section class="section" id="terms">
-      <div class="container">
-        <h2 data-i18n="termsTitle">Điều khoản dịch vụ &amp; Bảo mật</h2>
-        <div class="grid-2">
-          <div class="card"><h3 data-i18n="t1t">1. Mục đích sử dụng</h3><p data-i18n="t1d">Haquiz là công cụ AI hỗ trợ học tập và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.</p></div>
-          <div class="card"><h3 data-i18n="t2t">2. Quyền riêng tư dữ liệu</h3><p data-i18n="t2d">Chỉ gửi ảnh chụp/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu hay thông tin ngoài email Google lưu số dư.</p></div>
-          <div class="card"><h3 data-i18n="t3t">3. Tài khoản &amp; Lượt dùng</h3><p data-i18n="t3d">Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (có chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7.</p></div>
-          <div class="card"><h3 data-i18n="t4t">4. Hỗ trợ &amp; Chính sách hoàn tiền</h3><p data-i18n="t4d">Lượt đã nạp không quy đổi thành tiền mặt khi đã tiêu thụ. Nếu có lỗi hệ thống giao dịch, đội ngũ sẽ đối soát và bù lượt đầy đủ.</p></div>
+            <div id="spanelChrome" class="guide-panel">
+              <div class="timeline">
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">01</span></div><div><h4 data-i18n="c1t">Tải &amp; Giải nén .zip</h4><p data-i18n="c1d">Tải <strong>haquiz-extension-v1.3.0.zip</strong> và giải nén vào một thư mục cố định trên máy.</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">02</span></div><div><h4 data-i18n="c2t">Mở chrome://extensions</h4><p data-i18n="c2d">Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">03</span></div><div><h4 data-i18n="c3t">Load unpacked</h4><p data-i18n="c3d">Bấm <strong>Load unpacked</strong> góc trên trái và chọn thư mục vừa giải nén ở Bước 1.</p></div></div>
+                <div class="tl-item"><div class="tl-num-col"><span class="tl-num">04</span></div><div><h4 data-i18n="c4t">Ghim &amp; Bấm Alt + A</h4><p data-i18n="c4d">Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google và bấm <kbd>Alt + A</kbd> quét toàn trang.</p></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-card" id="shortcuts">
+            <div class="key-card-head">
+              <span><i class="fa-solid fa-keyboard fa-ico" style="margin-right:6px;"></i>DEFAULT SHORTCUTS</span>
+              <span>4 KEYS</span>
+            </div>
+            <div class="key-row"><kbd>Alt + Q</kbd><span data-i18n="k1">Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn góc dưới phải</span></div>
+            <div class="key-row"><kbd>Alt + Shift + Q</kbd><span data-i18n="k2">Giải Chi Tiết (2 lượt) — Quét kèm lời giải từng bước</span></div>
+            <div class="key-row"><kbd>Alt + A</kbd><span data-i18n="k3">Quét toàn bộ trang (Extension) — Giải nhiều câu cùng lúc</span></div>
+            <div class="key-row"><kbd>Alt + H</kbd><span data-i18n="k4">Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -270,14 +498,14 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <div class="contact-k">CREDITS · HARU ECOSYSTEM</div>
-            <h3 data-i18n="contactAuthor">Phát triển bởi Haruki (<span style="color:#67e8f9;">@haruki_kino</span>)</h3>
-            <p data-i18n="contactDesc">Thiết kế và xây dựng bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Liên hệ qua Discord hoặc GitHub khi cần hỗ trợ nạp SePay hoặc báo lỗi.</p>
+            <span class="kicker">CREDITS &amp; LEGAL · HARU ECOSYSTEM</span>
+            <h3 data-i18n="contactAuthor">Phát triển bởi Haruki (<span style="color:var(--ice);">@haruki_kino</span>)</h3>
+            <p data-i18n="contactDesc">Thuộc hệ sinh thái Haru Ecosystem. Mọi quy định về minh bạch AI, quyền riêng tư ảnh chụp màn hình và chính sách nạp lượt được công bố đầy đủ tại Trung Tâm Pháp Lý.</p>
           </div>
           <div class="contact-actions">
-            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Discord: @haruki_kino</a>
-            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Garden of Dream</a>
-            <a href="https://github.com/Haruki070909/haruki-legal" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
+            <a href="../legal.html#haquiz" class="btn btn-teal btn-sm"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="btnLegal">Điều khoản &amp; Bảo mật</span></a>
+            <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><i class="fa-brands fa-discord fa-ico"></i>@haruki_kino</a>
+            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Garden of Dream</a>
           </div>
         </div>
       </div>
@@ -287,88 +515,105 @@
   <footer style="border-top:1px solid var(--line);">
     <div class="container foot-inner">
       <span>&copy; 2026 Haquiz AI · Haruki (@haruki_kino)</span>
-      <a href="../index.html" data-i18n="backHome">Về Haru Ecosystem</a>
+      <div class="foot-links">
+        <a href="../legal.html#haquiz" data-i18n="btnLegal">Điều khoản &amp; Bảo mật</a>
+        <a href="../index.html" data-i18n="backHome">Về Haru Ecosystem</a>
+      </div>
     </div>
   </footer>
 
   <script>
+    const DEMOS = {
+      math: {
+        q: "Đạo hàm của hàm số <span class='mono'>f(x) = x³ - 3x + 2</span> tại điểm <span class='mono'>x = 2</span> là bao nhiêu?",
+        a: "f'(2) = 9",
+        e: "f'(x) = 3x² - 3 → thay x = 2 được 3(4) - 3 = 9."
+      },
+      phys: {
+        q: "Một con lắc lò xo có <span class='mono'>k = 100 N/m</span>, <span class='mono'>m = 1 kg</span>. Tần số góc dao động riêng ω là:",
+        a: "ω = 10 rad/s",
+        e: "Áp dụng công thức ω = √(k/m) = √(100/1) = 10 rad/s."
+      },
+      eng: {
+        q: "She suggested ______ to the museum this weekend. (A. go / B. going / C. to go / D. went)",
+        a: "B. going",
+        e: "Cấu trúc 'suggest + V-ing' diễn tả lời đề nghị làm việc gì đó."
+      },
+      tf: {
+        q: "Cho hàm số <span class='mono'>y = (2x - 1)/(x + 1)</span>. Xét tính Đúng / Sai của 4 mệnh đề a, b, c, d:",
+        a: "a) Đúng · b) Sai · c) Đúng · d) Đúng",
+        e: "Tiệm cận đứng x = -1, tiệm cận ngang y = 2, y' = 3/(x+1)² > 0 trên từng khoảng xác định."
+      }
+    };
+
     const DICT = {
       vi: {
-        navFeat: "Tính năng", navChrome: "Cài Chrome", navKeys: "Phím tắt", navTerms: "Điều khoản", navContact: "Liên hệ",
-        backHome: "Về Haru Ecosystem",
+        navPortal: "Portal", navFeat: "Tính năng", navSetup: "Cài đặt", navTerms: "Pháp lý", backHome: "Portal",
         heroTitle: "Giải bài tập bằng phím tắt, không rời màn hình.",
         heroSub: "Hỗ trợ Toán, Lý, Hóa, Tiếng Anh và câu Đúng/Sai 4 ý bằng phím tắt <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Chạy song song Windows Desktop &amp; Chrome Extension, tặng <strong>15 lượt miễn phí</strong> khi đăng nhập Google.",
         btnDlDesktop: "Tải Desktop (.exe)", btnDlExt: "Extension (.zip)", btnChromeGuide: "Hướng dẫn Chrome",
-        mockLabel: "ĐÁP ÁN CHÍNH XÁC",
-        featTitle: "Điểm nổi bật",
+        mockLabel: "ĐÁP ÁN CHÍNH XÁC · 99.4%", featTitle: "Điểm nổi bật",
         f1t: "Đa nguồn AI Cloud & Đúng/Sai 4 ý", f1d: "Tự động luân phiên nhiều nguồn AI trên Haquiz Cloud Edge 24/7. Xử lý chuẩn xác trắc nghiệm A/B/C/D, Đúng/Sai 4 ý, trả lời ngắn và tự luận.",
         f2t: "Lọc nhiễu thông minh & Phân tích Token", f2d: "Tự động bỏ qua đồng hồ, tiêu đề và thanh điều hướng để tiết kiệm lượt. Hiển thị rõ token đã dùng, số dư, độ tin cậy (%) và độ trễ.",
         f3t: "Cực kỳ kín đáo & Chạy ngầm", f3d: "Đồng bộ giao diện 3 tab gọn nhẹ (Trang chủ · Nạp lượt · Cài đặt) trên Desktop và Extension. Ô đáp án gọn góc màn hình, ẩn tức thì bằng Alt + H.",
         f4t: "15 lượt miễn phí · SePay & PayPal 24/7", f4d: "Đăng nhập Google 1 chạm nhận 15 lượt miễn phí. Nạp tự động từ 10.000đ qua QR SePay hoặc PayPal quốc tế, cộng lượt sau vài giây.",
-        deskTitle: "Cài Haquiz Desktop (30 giây)",
-        s1t: "Tải file chạy", s1d: "Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.",
-        s2t: "Đăng nhập Google", s2d: "Mở <code>Haquiz-Desktop.exe</code> và đăng nhập tài khoản Google để nhận <strong>15 lượt miễn phí</strong>.",
-        s3t: "Bấm Alt + Q", s3d: "Quét bất kỳ cửa sổ nào với <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết).",
-        s4t: "Chạy ngầm & Nạp", s4d: "Thu gọn xuống khay hệ thống. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> để quét QR SePay 24/7.",
-        chromeTitle: "Cài Chrome Extension (Chrome / Edge / Cốc Cốc)",
-        c1t: "Tải & Giải nén .zip", c1d: "Tải file <code>haquiz-extension-v1.3.0.zip</code> và giải nén vào một thư mục cố định trên máy.",
-        c2t: "Mở trang Extensions", c2d: "Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.",
-        c3t: "Load unpacked", c3d: "Bấm nút <strong>Load unpacked</strong> ở góc trên trái và chọn thư mục vừa giải nén ở Bước 1.",
-        c4t: "Ghim & Sử dụng", c4d: "Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google nhận 15 lượt và bấm <kbd>Alt + A</kbd> quét toàn trang.",
-        keysTitle: "Phím tắt mặc định", thKey: "Phím tắt", thFunc: "Chức năng",
+        setupTitle: "Cài đặt & Phím tắt mặc định",
+        s1t: "Tải Haquiz-Desktop.exe", s1d: "Bấm <strong>Tải Desktop (.exe)</strong> ở trên để tải trực tiếp ứng dụng độc lập cho Windows.",
+        s2t: "Đăng nhập Google nhận 15 lượt", s2d: "Mở app và đăng nhập tài khoản Google 1 chạm để kích hoạt ngay <strong>15 lượt miễn phí</strong>.",
+        s3t: "Bấm Alt + Q quét mọi cửa sổ", s3d: "Quét đề bài bằng <kbd>Alt + Q</kbd> (Nhanh) hoặc <kbd>Alt + Shift + Q</kbd> (Chi tiết từng bước).",
+        s4t: "Thu gọn khay & Nạp QR 24/7", s4d: "Thu gọn chạy ngầm cực nhẹ. Khi cần thêm lượt, mở tab <strong>Nạp lượt</strong> quét SePay VietQR.",
+        c1t: "Tải & Giải nén .zip", c1d: "Tải <strong>haquiz-extension-v1.3.0.zip</strong> và giải nén vào một thư mục cố định trên máy.",
+        c2t: "Mở chrome://extensions", c2d: "Gõ <kbd>chrome://extensions</kbd> lên thanh địa chỉ và bật <strong>Developer mode</strong> góc trên phải.",
+        c3t: "Load unpacked", c3d: "Bấm <strong>Load unpacked</strong> góc trên trái và chọn thư mục vừa giải nén ở Bước 1.",
+        c4t: "Ghim & Bấm Alt + A", c4d: "Ghim <strong>Haquiz</strong> lên thanh công cụ, đăng nhập Google và bấm <kbd>Alt + A</kbd> quét toàn trang.",
         k1: "Giải Nhanh (1 lượt) — Quét màn hình và trả đáp án gọn góc dưới phải",
         k2: "Giải Chi Tiết (2 lượt) — Quét kèm lời giải từng bước",
         k3: "Quét toàn bộ trang (Extension) — Giải nhiều câu cùng lúc",
         k4: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì",
-        termsTitle: "Điều khoản dịch vụ & Bảo mật",
-        t1t: "1. Mục đích sử dụng", t1d: "Haquiz là công cụ AI hỗ trợ học tập và giải thích kiến thức. Người dùng tự chịu trách nhiệm tuân thủ quy định học thuật tại đơn vị sử dụng.",
-        t2t: "2. Quyền riêng tư dữ liệu", t2d: "Chỉ gửi ảnh chụp/nội dung câu hỏi khi bạn chủ động bấm phím tắt. Không thu thập mật khẩu hay thông tin ngoài email Google lưu số dư.",
-        t3t: "3. Tài khoản & Lượt dùng", t3d: "Mỗi tài khoản mới nhận tối đa 15 lượt miễn phí (có chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7.",
-        t4t: "4. Hỗ trợ & Chính sách hoàn tiền", t4d: "Lượt đã nạp không quy đổi thành tiền mặt khi đã tiêu thụ. Nếu có lỗi hệ thống giao dịch, đội ngũ sẽ đối soát và bù lượt đầy đủ.",
-        contactAuthor: "Phát triển bởi Haruki (<span style=\"color:#67e8f9;\">@haruki_kino</span>)",
-        contactDesc: "Thiết kế và xây dựng bởi Haruki Studio · Thuộc hệ sinh thái Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Liên hệ qua Discord hoặc GitHub khi cần hỗ trợ nạp SePay hoặc báo lỗi."
+        contactAuthor: "Phát triển bởi Haruki (<span style=\"color:var(--ice);\">@haruki_kino</span>)",
+        contactDesc: "Thuộc hệ sinh thái Haru Ecosystem. Mọi quy định về minh bạch AI, quyền riêng tư ảnh chụp màn hình và chính sách nạp lượt được công bố đầy đủ tại Trung Tâm Pháp Lý.",
+        btnLegal: "Điều khoản & Bảo mật"
       },
       en: {
-        navFeat: "Features", navChrome: "Chrome Setup", navKeys: "Shortcuts", navTerms: "Terms", navContact: "Contact",
-        backHome: "Back to Haru Ecosystem",
+        navPortal: "Portal", navFeat: "Features", navSetup: "Setup", navTerms: "Legal", backHome: "Portal",
         heroTitle: "Solve study questions by hotkey, right on screen.",
         heroSub: "Supports Math, Physics, Chemistry, English, and 4-part True/False via <strong>Alt + Q</strong> / <strong>Alt + A</strong>. Runs on Windows Desktop &amp; Chrome Extension with <strong>15 free credits</strong> on Google sign-in.",
         btnDlDesktop: "Desktop (.exe)", btnDlExt: "Extension (.zip)", btnChromeGuide: "Chrome Guide",
-        mockLabel: "VERIFIED ANSWER",
-        featTitle: "Core highlights",
+        mockLabel: "VERIFIED ANSWER · 99.4%", featTitle: "Core highlights",
         f1t: "Multi-Source Cloud AI & 4-Part True/False", f1d: "Runs 24/7 on Haquiz Cloud Edge with multi-provider failover. Solves MCQs, 4-part True/False, short numeric answers, and essays.",
         f2t: "Smart Noise Filter & Token Analytics", f2d: "Skips timers, headers, and sidebars to save credits. Displays tokens used, balance, confidence %, and latency live.",
         f3t: "Discrete Overlay & System Tray", f3d: "Unified 3-tab UI (Home · Top-up · Settings) across Desktop and Extension. Compact corner answer pill with instant Alt + H hide.",
         f4t: "15 Free Credits · SePay & PayPal 24/7", f4d: "One-click Google login grants 15 free credits. Top up automatically via SePay QR or PayPal with instant crediting.",
-        deskTitle: "Desktop Setup (30 seconds)",
-        s1t: "Download", s1d: "Click <strong>Desktop (.exe)</strong> above to get the standalone Windows app.",
-        s2t: "Google Sign-In", s2d: "Open <code>Haquiz-Desktop.exe</code> and sign in with Google to claim <strong>15 free credits</strong>.",
-        s3t: "Press Alt + Q", s3d: "Scan any window with <kbd>Alt + Q</kbd> (Quick) or <kbd>Alt + Shift + Q</kbd> (Detailed).",
-        s4t: "Tray & Top-up", s4d: "Minimize to system tray anytime. Open the <strong>Top-up</strong> tab for 24/7 SePay QR checkout.",
-        chromeTitle: "Chrome Extension Setup (Chrome / Edge / Brave)",
-        c1t: "Download & Extract", c1d: "Download <code>haquiz-extension-v1.3.0.zip</code> and extract it to a permanent folder.",
-        c2t: "Open Extensions", c2d: "Go to <kbd>chrome://extensions</kbd> and turn ON <strong>Developer mode</strong> in the top-right.",
-        c3t: "Load unpacked", c3d: "Click <strong>Load unpacked</strong> in the top-left and select the extracted folder.",
-        c4t: "Pin & Start", c4d: "Pin <strong>Haquiz</strong>, sign in with Google for 15 free credits, and press <kbd>Alt + A</kbd> for full-page scan.",
-        keysTitle: "Default keyboard shortcuts", thKey: "Shortcut", thFunc: "Action",
+        setupTitle: "Setup & Default Shortcuts",
+        s1t: "Download Haquiz-Desktop.exe", s1d: "Click <strong>Desktop (.exe)</strong> above to get the standalone Windows app.",
+        s2t: "Google Sign-In for 15 Free Credits", s2d: "Open the app and sign in with Google to claim <strong>15 free credits</strong>.",
+        s3t: "Press Alt + Q on Any Window", s3d: "Scan questions with <kbd>Alt + Q</kbd> (Quick) or <kbd>Alt + Shift + Q</kbd> (Step-by-step).",
+        s4t: "System Tray & 24/7 QR Top-up", s4d: "Minimizes quietly to tray. Open the <strong>Top-up</strong> tab for instant SePay / PayPal credits.",
+        c1t: "Download & Extract .zip", c1d: "Download <strong>haquiz-extension-v1.3.0.zip</strong> and extract it to a permanent folder.",
+        c2t: "Open chrome://extensions", c2d: "Go to <kbd>chrome://extensions</kbd> and enable <strong>Developer mode</strong> top-right.",
+        c3t: "Load unpacked", c3d: "Click <strong>Load unpacked</strong> top-left and pick the extracted folder.",
+        c4t: "Pin & Press Alt + A", c4d: "Pin <strong>Haquiz</strong>, sign in with Google, and press <kbd>Alt + A</kbd> to scan the whole page.",
         k1: "Quick Solve (1 credit) — Scan screen and show concise answers in the corner",
         k2: "Detailed Solve (2 credits) — Scan with step-by-step explanations",
         k3: "Full-Page Scan (Extension) — Solve multiple questions in one pass",
         k4: "Hide / Show — Instantly toggle the Haquiz answer pill",
-        termsTitle: "Terms of Service & Privacy",
-        t1t: "1. Intended Use", t1d: "Haquiz is an AI study and explanation assistant. Users are responsible for following academic policies at their institution.",
-        t2t: "2. Data Privacy", t2d: "Only sends screenshots/text when you trigger a shortcut. No passwords or personal data beyond your Google email for credit tracking.",
-        t3t: "3. Accounts & Credits", t3d: "Each new account receives up to 15 free credits (anti-abuse protected). SePay/PayPal top-ups are credited automatically 24/7.",
-        t4t: "4. Support & Refunds", t4d: "Spent credits are non-refundable. In case of payment or system issues, our team will verify and restore credits promptly.",
-        contactAuthor: "Developed by Haruki (<span style=\"color:#67e8f9;\">@haruki_kino</span>)",
-        contactDesc: "Designed and engineered by Haruki Studio · Part of Haru Ecosystem (HaruBot · HaruMod · Harune · Rublox · Haquiz). Reach out on Discord or GitHub for payment support or bug reports."
+        contactAuthor: "Developed by Haruki (<span style=\"color:var(--ice);\">@haruki_kino</span>)",
+        contactDesc: "Part of Haru Ecosystem. Full AI transparency, screenshot privacy, and credit top-up policies are published in the unified Legal Center.",
+        btnLegal: "Terms & Privacy"
       }
     };
+
+    function selectSetup(tab) {
+      const isChrome = tab === "chrome";
+      document.getElementById("stabDesk").classList.toggle("active", !isChrome);
+      document.getElementById("stabChrome").classList.toggle("active", isChrome);
+      document.getElementById("spanelDesk").classList.toggle("active", !isChrome);
+      document.getElementById("spanelChrome").classList.toggle("active", isChrome);
+    }
 
     function setLang(l) {
       const active = l === "en" ? "en" : "vi";
       localStorage.setItem("haruki_lang", active);
-      localStorage.setItem("haruki_dash_lang", active);
       document.documentElement.lang = active;
       document.getElementById("lang-vi").classList.toggle("active", active === "vi");
       document.getElementById("lang-en").classList.toggle("active", active === "en");
@@ -378,8 +623,104 @@
       });
     }
 
+    function initFx() {
+      document.querySelectorAll("#demoTabs .sm-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#demoTabs .sm-tab").forEach((t) => t.classList.toggle("active", t === b));
+          const d = DEMOS[b.dataset.demo] || DEMOS.math;
+          document.getElementById("demoQ").innerHTML = d.q;
+          document.getElementById("demoAns").textContent = d.a;
+          document.getElementById("demoExp").textContent = d.e;
+        });
+      });
+
+      document.addEventListener("pointermove", (e) => {
+        const btn = e.target.closest?.(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+          btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
+        }
+        const card = e.target.closest?.(".feat-card");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".fx-matrix-card").forEach((card) => {
+        const canvas = card.querySelector(".fx-matrix-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const parseRgb = (s, fb) => { const a = String(s || "").split(",").map((n) => parseInt(n.trim(), 10)).filter((n) => !Number.isNaN(n)); return a.length === 3 ? a : fb; };
+        const primary = parseRgb(card.dataset.fxRgb, [45, 212, 191]);
+        const alt = parseRgb(card.dataset.fxAlt, [103, 232, 249]);
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, spread = 0, mx = 0, my = 0, raf = 0;
+
+        const build = () => {
+          const r = card.getBoundingClientRect();
+          w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dots = [];
+          for (let y = 4; y < h; y += 6) {
+            for (let x = 4; x < w; x += 6) {
+              const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+              const rand = seed - Math.floor(seed);
+              if (rand < 0.16) continue;
+              dots.push({ x, y, phase: rand * Math.PI * 2, speed: 2.0 + rand * 3.6, size: rand > 0.84 ? 3.2 : 2.5, tone: rand > 0.84 ? 2 : (rand > 0.52 ? 1 : 0) });
+            }
+          }
+        };
+        const frame = (now) => {
+          if (document.hidden) { hovering = false; op = 0; spread = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
+          const maxRad = Math.hypot(w, h) + 32;
+          if (hovering) { op += (1 - op) * 0.22; spread = Math.min(maxRad, spread + Math.max(4.5, (maxRad - spread) * 0.055)); }
+          else { op += (0 - op) * 0.16; spread = Math.max(0, spread * 0.88); }
+          ctx.clearRect(0, 0, w, h);
+          if (op < 0.01 && !hovering) { op = 0; spread = 0; raf = 0; card.classList.remove("is-fx-active"); return; }
+          const t = now * 0.001, rad = Math.max(w, h) * 0.85, feather = 48;
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i], dist = Math.hypot(d.x - mx, d.y - my);
+            if (dist > spread) continue;
+            const edgeDist = spread - dist, reveal = Math.min(1, edgeDist / feather), smoothReveal = reveal * reveal * (3 - 2 * reveal);
+            const ringBoost = edgeDist < 36 ? (1 - edgeDist / 36) * 0.58 : 0;
+            const prox = Math.max(0, 1 - dist / rad), wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+            const intensity = ((0.24 + prox * prox * 0.76) * (0.35 + wave * 0.65) + ringBoost) * smoothReveal * op;
+            if (intensity < 0.04) continue;
+            let r, g, b, a;
+            if (d.tone === 2 || ringBoost > 0.38) { r = 255; g = 255; b = 255; a = Math.min(0.96, intensity * 0.94); }
+            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.92, intensity * 0.85); }
+            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.95, intensity * 0.9); }
+            ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          }
+          raf = requestAnimationFrame(frame);
+        };
+        const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
+        card.addEventListener("pointerenter", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+          if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          spread = 0; hovering = true; card.classList.add("is-fx-active"); start();
+        });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
-      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
+      setLang(localStorage.getItem("haruki_lang") || "vi");
+      if (location.hash === "#chrome-install") selectSetup("chrome");
+      initFx();
     });
   </script>
 </body>
