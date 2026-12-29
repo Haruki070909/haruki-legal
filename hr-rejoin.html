@@ -113,6 +113,9 @@
     .dot.ok { background: var(--green); }
     .dot.err { background: var(--red); }
 
+    .lang-pill { display:inline-flex; align-items:center; gap:2px; padding:3px; background:var(--surface); border:1px solid var(--line); border-radius:999px; }
+    .lang-pill button { background:transparent; border:0; color:var(--muted); font-size:0.74rem; font-weight:700; padding:4px 9px; border-radius:999px; cursor:pointer; }
+    .lang-pill button.active { background:var(--sky); color:#06121f; }
     /* Main Container */
     .wrap {
       max-width: 1200px;
@@ -365,6 +368,7 @@
           <span class="dot" id="apiDot"></span>
           <span id="apiLabel">Đang kết nối...</span>
         </button>
+        <div class="lang-pill" role="group" aria-label="Language"><button type="button" id="hrLangVi" class="active" onclick="setHrLang('vi')">VI</button><button type="button" id="hrLangEn" onclick="setHrLang('en')">EN</button></div>
         <a class="btn btn-secondary btn-sm" href="./index.html">Trang chủ</a>
       </div>
     </div>
@@ -748,7 +752,7 @@
     $("inspectKeyInput").addEventListener("keydown", e => { if (e.key === "Enter") inspectKey(); });
 
     async function resetKeyHwid(licenseKey, hwid = "") {
-      if (!confirm(hwid ? `Gỡ thiết bị ${hwid} khỏi Key ${licenseKey}?` : `Reset toàn bộ HWID của Key ${licenseKey}?`)) return;
+      if (!confirm(hrLang === 'en' ? (hwid ? `Unbind device ${hwid} from key ${licenseKey}?` : `Reset all HWID bindings for ${licenseKey}?`) : (hwid ? `Gỡ thiết bị ${hwid} khỏi Key ${licenseKey}?` : `Reset toàn bộ HWID của Key ${licenseKey}?`))) return;
       const { ok, data } = await apiFetch("/api/hr-rejoin/key/reset-hwid", {
         method: "POST",
         body: { license_key: licenseKey, hwid: hwid || undefined, actor: "portal_web" },
@@ -1019,6 +1023,194 @@
       toast(`Đã cấp Key: ${data.license_key}`, "ok");
       loadAdminOverview();
     });
+
+
+    // ==================== COMPLETE VI / EN TRANSLATION ENGINE ====================
+    let hrLang = localStorage.getItem("haruki_lang") === "en" ? "en" : "vi";
+    const HR_EN_EXACT = {
+      "Đang kết nối...": "Connecting...",
+      "Mất kết nối API": "API Disconnected",
+      "Trang chủ": "Home",
+      "Cấu hình địa chỉ API Server": "Configure API Server URL",
+      "Địa chỉ Backend API": "Backend API URL",
+      "Tự động nhận localhost khi chạy local hoặc SePay Cloud khi mở trên GitHub Pages.": "Auto-detects localhost locally or SePay Cloud on GitHub Pages.",
+      "Lưu & Kết nối lại": "Save & Reconnect",
+      "Mặc định": "Default",
+      "Kho Key & Reset HWID": "Keys & HWID Reset",
+      "Remote Cloudphone": "Remote Cloudphone",
+      "Mua Key (HaruShop)": "Buy Key (HaruShop)",
+      "Admin Panel": "Admin Panel",
+      "Kiểm tra Key & Thiết bị HWID đang liên kết": "Check Key & Bound HWID Devices",
+      "Tương đương lệnh": "Same as command",
+      "trên Discord — xem ngay Key đang gắn với Cloudphone nào, còn hạn bao lâu và Reset HWID khi đổi máy.": "on Discord — inspect bound Cloudphone, remaining time, and reset HWID when switching devices.",
+      "Nhập mã Key (VD: HRRJ-XXXX-XXXX-XXXX)": "Enter license key (e.g. HRRJ-XXXX-XXXX-XXXX)",
+      "Kiểm tra HWID": "Check HWID",
+      "Kho Key theo tài khoản HaruShop": "HaruShop Account Keys",
+      "Chưa có phiên tài khoản. Hãy nhập Key ở trên hoặc mở link từ lệnh": "No active session. Enter a key above or open the link from",
+      "trên Discord.": "on Discord.",
+      "Dùng lệnh": "Use command",
+      "trên Discord để lấy link tự động đăng nhập tài khoản, hoặc nhập Key để quản lý nhanh.": "on Discord to get an auto-login link, or enter a key to manage directly.",
+      "Cài đặt 1 lệnh trên Termux (Cloudphone)": "1-Line Setup on Termux (Cloudphone)",
+      "Hỗ trợ UgPhone, Redfinger, LDCloud (Root / Shizuku / ADB). Gõ": "Supports UgPhone, Redfinger, LDCloud (Root / Shizuku / ADB). Run",
+      "để kiểm tra HWID ngay trên máy.": "to inspect the HWID directly on the device.",
+      "Điều khiển Cloudphone từ xa": "Remote Cloudphone Control",
+      "Tự làm mới trạng thái mỗi 5 giây. Đổi PlaceId / Private VIP Server & gửi lệnh Rejoin tới từng máy hoặc tất cả máy cùng lúc.": "Auto-refreshes every 5 seconds. Change PlaceId / Private VIP Server & send Rejoin commands per device or all at once.",
+      "Làm mới": "Refresh",
+      "Link Private / VIP Server (tùy chọn)": "Private / VIP Server Link (optional)",
+      "Áp dụng & Rejoin tất cả": "Apply & Rejoin All",
+      "Chưa có thiết bị Cloudphone nào liên kết với Key của bạn.": "No Cloudphone devices are bound to your key yet.",
+      "Mua Key HR Rejoin — Liên kết HaruShop": "Buy HR Rejoin Key — Linked to HaruShop",
+      "Nhập Discord ID để Key được lưu tự động vào tài khoản HaruShop (": "Enter your Discord ID to automatically save the key to your HaruShop account (",
+      ") ngay khi thanh toán VietQR thành công.": ") once VietQR payment succeeds.",
+      "Discord User ID của bạn (VD: 1028500296059596961)": "Your Discord User ID (e.g. 1028500296059596961)",
+      "Tên hiển thị (tùy chọn)": "Display name (optional)",
+      "Thanh toán VietQR": "VietQR Payment",
+      "Hệ thống tự kiểm tra giao dịch mỗi 4 giây và hiển thị Key ngay khi tiền vào tài khoản.": "Auto-checks payment every 4 seconds and reveals your key immediately after transfer.",
+      "Đang chờ thanh toán...": "Waiting for payment...",
+      "Đã thanh toán": "Paid",
+      "Ngân hàng:": "Bank:",
+      "Số tài khoản:": "Account No:",
+      "Chủ tài khoản:": "Account Name:",
+      "Số tiền:": "Amount:",
+      "Nội dung CK:": "Transfer Memo:",
+      "Thanh toán thành công! Key của bạn:": "Payment successful! Your key:",
+      "Hoặc mua trực tiếp trong Discord HaruShop": "Or purchase directly inside Discord HaruShop",
+      "→ chọn danh mục": "→ select category",
+      "→ quét QR là HaruBot tự gửi Key vào DM và lưu vĩnh viễn vào tài khoản Discord của bạn.": "→ scan the QR code and HaruBot will DM your key and save it permanently to your Discord account.",
+      "Cấp Key, kiểm tra toàn bộ HWID, Force Reset bỏ qua cooldown, gia hạn hoặc khóa Key.": "Issue keys, inspect all HWIDs, force-reset ignoring cooldown, extend, or ban keys.",
+      "Nhập Admin / Bridge Secret": "Enter Admin / Bridge Secret",
+      "Đăng nhập & Tải dữ liệu": "Sign In & Load Data",
+      "Cấp Key mới": "Issue New Key",
+      "7 Ngày (1 máy)": "7 Days (1 device)",
+      "30 Ngày (1 máy)": "30 Days (1 device)",
+      "30 Ngày Pro (3 máy)": "30 Days Pro (3 devices)",
+      "Vĩnh Viễn VIP (5 máy)": "Lifetime VIP (5 devices)",
+      "Discord ID khách": "Customer Discord ID",
+      "Số ngày (tùy chỉnh)": "Custom days",
+      "Max máy": "Max devices",
+      "Ghi chú": "Note",
+      "Cấp Key": "Issue Key",
+      "Danh sách Key": "License Keys",
+      "Gói": "Plan",
+      "Chủ sở hữu": "Owner",
+      "HWID / Thiết bị": "HWID / Device",
+      "Hạn": "Expires",
+      "Trạng thái": "Status",
+      "Thao tác": "Actions",
+      "Lịch sử HWID gần nhất": "Recent HWID History",
+      "Thời gian": "Time",
+      "Sự kiện": "Event",
+      "Chi tiết": "Details",
+      "Tác nhân": "Actor",
+      "HWID cũ / mới": "Old / New HWID",
+      "Đã đặt lại API mặc định.": "Reset to default API URL.",
+      "Đã copy lệnh cài Termux!": "Copied Termux install command!",
+      "Sẵn sàng Reset": "Ready to reset",
+      "Chủ Key:": "Key Owner:",
+      "Chưa gắn Discord": "No Discord linked",
+      "Slot máy:": "Device Slots:",
+      "Hết hạn:": "Expires:",
+      "Đã Reset:": "Resets:",
+      "Thiết bị HWID đang liên kết:": "Bound HWID Devices:",
+      "Gỡ máy này": "Unbind device",
+      "Chưa có thiết bị nào liên kết với Key này.": "No devices bound to this key yet.",
+      "Lịch sử HWID gần nhất:": "Recent HWID History:",
+      "Vui lòng nhập mã Key.": "Please enter a license key.",
+      "Không tìm thấy Key.": "Key not found.",
+      "Reset thất bại.": "Reset failed.",
+      "Đã reset HWID!": "HWID reset!",
+      "Đã đăng nhập Portal": "Portal Signed In",
+      "Thoát": "Sign Out",
+      "Đang xem theo Key": "Viewing by Key",
+      "Tài khoản chưa có Key HR Rejoin nào.": "This account has no HR Rejoin keys yet.",
+      "Đã đăng xuất. Mở lại từ lệnh /hrkey hoặc nhập Key để tra cứu.": "Signed out. Reopen via /hrkey or enter a key to inspect.",
+      "Chưa có thiết bị Cloudphone nào kết nối. Cài HR Rejoin trên Termux và chạy `hr` để máy hiện lên đây.": "No Cloudphone devices connected yet. Install HR Rejoin on Termux and run `hr`.",
+      "Rejoin Ngay": "Rejoin Now",
+      "Tiếp tục": "Resume",
+      "Tạm dừng": "Pause",
+      "Dọn RAM": "Clean RAM",
+      "RAM đang dùng": "RAM Used",
+      "RAM trống": "Free RAM",
+      "Tổng Rejoin": "Total Rejoins",
+      "(mặc định)": "(default)",
+      "Chưa có clone Roblox nào được cấu hình trên máy này.": "No Roblox clones configured on this device yet.",
+      "Không gửi được lệnh.": "Failed to send command.",
+      "Chưa có thiết bị nào để gửi lệnh.": "No devices available for this command.",
+      "Mua qua VietQR": "Buy via VietQR",
+      "Không tạo được đơn hàng.": "Failed to create order.",
+      "Thanh toán thành công! Đã cấp Key tự động.": "Payment successful! Key issued automatically.",
+      "Sai Admin Secret.": "Invalid Admin Secret.",
+      "Tổng Key": "Total Keys",
+      "Key đang hoạt động": "Active Keys",
+      "Doanh thu Web": "Web Revenue",
+      "Chưa gắn": "Unbound",
+      "Thao tác lỗi.": "Action failed.",
+      "Nhập Admin Secret trước.": "Enter Admin Secret first.",
+      "Cấp key thất bại.": "Failed to issue key.",
+      "Đã copy": "Copied"
+    };
+    const hrOrigText = new WeakMap();
+    const hrOrigAttrs = new WeakMap();
+    function hrTrStr(s) {
+      const t = String(s || "").trim();
+      if (!t) return s;
+      if (hrLang !== "en") return s;
+      if (HR_EN_EXACT[t]) return s.replace(t, HR_EN_EXACT[t]);
+      let out = t;
+      out = out.replace(/^Đang xem dữ liệu tài khoản \((.+)\)$/, "Viewing account data ($1)");
+      out = out.replace(/^Đợi (\d+)g (\d+)p$/, "Wait $1h $2m");
+      out = out.replace(/còn (\d+) ngày/, "$1 days left");
+      out = out.replace(/(\d+) lần$/, "$1 times");
+      out = out.replace(/^Tối đa (\d+) Cloudphone · Reset (\d+)h$/, "Up to $1 Cloudphone(s) · Reset $2h");
+      out = out.replace(/^Reset HWID \(Sẵn sàng Reset\)$/, "Reset HWID (Ready)");
+      out = out.replace(/^Reset HWID \(Đợi (.+)\)$/, "Reset HWID (Wait $1)");
+      out = out.replace(/^Đã gửi lệnh '(.+)' tới (.+) \(thực thi trong vài giây\)\.$/, "Sent '$1' to $2 (runs in a few seconds).");
+      out = out.replace(/^Đã thực hiện '(.+)' cho (.+)\.$/, "Executed '$1' on $2.");
+      out = out.replace(/^Đã cấp Key: (.+)$/, "Issued key: $1");
+      return out === t ? s : s.replace(t, out);
+    }
+    function applyHrLang(root = document.body) {
+      if (!root) return;
+      document.documentElement.lang = hrLang;
+      const viBtn = $("hrLangVi"), enBtn = $("hrLangEn");
+      if (viBtn) viBtn.classList.toggle("active", hrLang === "vi");
+      if (enBtn) enBtn.classList.toggle("active", hrLang === "en");
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = tw.nextNode())) {
+        const p = node.parentNode;
+        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") continue;
+        if (!hrOrigText.has(node)) hrOrigText.set(node, node.nodeValue);
+        const orig = hrOrigText.get(node);
+        node.nodeValue = hrLang === "en" ? hrTrStr(orig) : orig;
+      }
+      root.querySelectorAll("[placeholder],[title]").forEach(el => {
+        let rec = hrOrigAttrs.get(el);
+        if (!rec) { rec = {}; hrOrigAttrs.set(el, rec); }
+        ["placeholder", "title"].forEach(a => {
+          if (el.hasAttribute(a)) {
+            if (!(a in rec)) rec[a] = el.getAttribute(a);
+            el.setAttribute(a, hrLang === "en" ? hrTrStr(rec[a]) : rec[a]);
+          }
+        });
+      });
+    }
+    function setHrLang(l) {
+      hrLang = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", hrLang);
+      localStorage.setItem("haruki_dash_lang", hrLang);
+      applyHrLang(document.body);
+    }
+    window.setHrLang = setHrLang;
+    const _hrOrigToast = toast;
+    toast = function(msg, kind = "ok") {
+      return _hrOrigToast(hrLang === "en" ? hrTrStr(msg) : msg, kind);
+    };
+    const _hrObs = new MutationObserver(() => {
+      if (hrLang === "en") applyHrLang(document.body);
+    });
+    _hrObs.observe(document.body, { childList: true, subtree: true });
+    if (hrLang === "en") applyHrLang(document.body);
 
     // Init
     if (adminSecret) $("adminSecretInput").value = adminSecret;

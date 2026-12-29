@@ -837,10 +837,10 @@
       50% { transform: translateY(calc(-50% - 5px)) rotate(4deg); }
     }
     .fx-matrix-card:hover .matrix-icon {
-      animation: none;
+      animation-play-state: paused;
       color: rgb(var(--fx-rgb));
-      transform: translateY(-54%) rotate(0deg) scale(1.18);
-      filter: drop-shadow(0 0 22px rgba(var(--fx-rgb), 0.78));
+      transform: translateY(-52%) rotate(0deg) scale(1.07);
+      filter: drop-shadow(0 0 16px rgba(var(--fx-rgb), 0.55));
     }
     .matrix-copy { position: relative; z-index: 3; max-width: 74%; }
     .matrix-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; line-height: 1.25; white-space: nowrap; }
@@ -1394,7 +1394,7 @@
                 <div id="ecoDmHandle" class="dm-handle">@user</div>
               </div>
             </div>
-            <button type="button" class="dm-item" onclick="copyEcoDiscordId()"><i class="fa-regular fa-id-badge fa-ico"></i><span id="ecoDmCopyId">Sao chép User ID</span></button>
+            <button type="button" class="dm-item" onclick="copyEcoDiscordId()"><i class="fa-regular fa-id-badge fa-ico"></i><span id="ecoDmCopyId" data-i18n="btnCopyUserId">Sao chép User ID</span></button>
             <a href="./shop.html" class="dm-item"><i class="fa-solid fa-bag-shopping fa-ico"></i><span>Haru Store</span></a>
             <a href="./harubot-dashboard.html" class="dm-item"><i class="fa-solid fa-sliders fa-ico"></i><span>HaruBot Dashboard</span></a>
             <a href="./dashboard.html" class="dm-item"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod Dashboard</span></a>
@@ -1412,7 +1412,7 @@
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
-      <a href="./shop.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="mobStore">Haru Store (27 gói)</span></a>
+      <a href="./shop.html" onclick="closeMobileMenu()"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="navStoreCount">Haru Store (27 gói)</span></a>
       <a href="./shop.html?tab=robux" onclick="closeMobileMenu()"><i class="fa-solid fa-gem fa-ico" style="color:#f5c451;"></i><span>Robux Live 24/7</span></a>
       <a href="#products" onclick="closeMobileMenu()"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
       <a href="./rublox/" onclick="closeMobileMenu()"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox (Win &amp; Mac)</span></a>
@@ -1421,7 +1421,7 @@
       <a href="#legal" onclick="closeMobileMenu()"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
     </div>
     <div class="drawer-actions">
-      <button type="button" id="ecoMobDiscordBtn" class="btn btn-primary btn-sm" onclick="closeMobileMenu();ecoDiscordLogin()"><i class="fa-brands fa-discord fa-ico"></i><span id="ecoMobDiscordTxt">Đăng nhập Discord</span></button>
+      <button type="button" id="ecoMobDiscordBtn" class="btn btn-primary btn-sm" onclick="closeMobileMenu();ecoDiscordLogin()"><i class="fa-brands fa-discord fa-ico"></i><span id="ecoMobDiscordTxt" data-i18n="btnLoginDiscordFull">Đăng nhập Discord</span></button>
       <a href="./harubot-dashboard.html" class="btn btn-secondary btn-sm" data-i18n="heroBtnBotDash">HaruBot Dashboard</a>
       <a href="./dashboard.html" class="btn btn-secondary btn-sm" data-i18n="heroBtnModDash">HaruMod Dashboard</a>
     </div>
@@ -1459,7 +1459,7 @@
           <div class="keydeck-cols">
             <!-- Col 1 (edge) -->
             <div class="keydeck-col col-edge">
-              <a href="./harubot.html" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="HaruBot" data-kc-sub="Nhạc 48kHz · 14 FX · ACS Roles" title="HaruBot">
+              <a href="#harubot" onclick="event.preventDefault();openEcoProductModal('harubot')" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="HaruBot" data-kc-sub="Nhạc 48kHz · 14 FX · ACS Roles" title="HaruBot">
                 <span class="keycap-face"><img src="./haru-avatar.webp" alt="HaruBot" /></span>
               </a>
               <a href="./harubot-dashboard.html" class="keycap" style="--kc-rgb:34,211,238;" data-kc-name="HaruBot Dashboard" data-kc-sub="Cấu hình Bot &amp; Role trực tuyến" title="HaruBot Dashboard">
@@ -1472,7 +1472,7 @@
 
             <!-- Col 2 (mid) -->
             <div class="keydeck-col col-mid">
-              <a href="./harumod.html" class="keycap" style="--kc-rgb:245,158,11;" data-kc-name="HaruMod" data-kc-sub="Anti-Nuke · Honeypot · 36 Logs" title="HaruMod">
+              <a href="#harumod" onclick="event.preventDefault();openEcoProductModal('harumod')" class="keycap" style="--kc-rgb:245,158,11;" data-kc-name="HaruMod" data-kc-sub="Anti-Nuke · Honeypot · 36 Logs" title="HaruMod">
                 <span class="keycap-face"><i class="fa-solid fa-shield-halved"></i></span>
               </a>
               <a href="./rublox/" class="keycap" style="--kc-rgb:56,189,248;" data-kc-name="Rublox Hub" data-kc-sub="Multi-Account Roblox · Win &amp; macOS Universal" title="Rublox Hub">
@@ -1501,7 +1501,7 @@
               <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="keycap" style="--kc-rgb:186,230,253;" data-kc-name="Harune Hi-Fi" data-kc-sub="Wave 60 FPS · AI DJ · Phòng Jam" title="Harune Hi-Fi">
                 <span class="keycap-face"><img src="https://haruki070909.github.io/harune/icons/harune-logo.png?v=3" alt="Harune" onerror="this.src='./harune/icons/icon-192.png';" /></span>
               </a>
-              <a href="./haquiz/" class="keycap" style="--kc-rgb:45,212,191;" data-kc-name="Haquiz AI" data-kc-sub="Giải bài tập phím tắt Alt+Q / Alt+A" title="Haquiz AI">
+              <a href="#haquiz" onclick="event.preventDefault();openEcoProductModal('haquiz')" class="keycap" style="--kc-rgb:45,212,191;" data-kc-name="Haquiz AI" data-kc-sub="Giải bài tập phím tắt Alt+Q / Alt+A" title="Haquiz AI">
                 <span class="keycap-face"><img src="./haquiz/haquiz-logo.png?v=2" alt="Haquiz AI" /></span>
               </a>
               <a href="#watcher" class="keycap" style="--kc-rgb:192,132,252;" data-kc-name="Haru Watcher" data-kc-sub="Giám sát Heartbeat 99.99% Uptime" title="Haru Watcher">
@@ -1634,7 +1634,7 @@
                 <a href="./fishing.html" class="btn btn-secondary btn-sm">
                   <i class="fa-solid fa-fish fa-ico"></i><span>Fishing RPG</span>
                 </a>
-                <a href="./harubot.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openEcoProductModal('harubot')"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></button>
               </div>
               <div class="prod-legal">
                 <a href="./harubot-terms.html" data-i18n="linkTerms">Điều khoản</a>
@@ -1672,7 +1672,7 @@
                 <a href="./dashboard.html" class="btn btn-secondary btn-sm">
                   <i class="fa-solid fa-shield-halved fa-ico"></i><span>Dashboard</span>
                 </a>
-                <a href="./harumod.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></a>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openEcoProductModal('harumod')"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></button>
               </div>
               <div class="prod-legal">
                 <a href="./harumod-terms.html" data-i18n="linkTerms">Điều khoản</a>
@@ -1732,7 +1732,7 @@
               <div class="app-links">
                 <span><i class="fa-brands fa-android fa-ico"></i> Termux / Android</span>
                 <span>·</span>
-                <span data-i18n="hrMeta">Watchdog 3 lớp · Reset HWID 24/7 · Web Remote</span>
+                <span data-i18n="hrLinksTag">Watchdog 3 lớp · Reset HWID 24/7 · Web Remote</span>
               </div>
             </div>
             <div class="app-cta">
@@ -1769,7 +1769,7 @@
               <a id="harune-dl-setup" href="https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                 <i class="fa-solid fa-download fa-ico"></i><span data-i18n="btnDlPC">Tải PC (.exe)</span>
               </a>
-              <a href="https://haruki070909.github.io/harune/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openEcoProductModal('harune')"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></button>
             </div>
           </div>
 
@@ -1799,7 +1799,7 @@
               <a href="./haquiz/haquiz-extension-v1.3.0.zip" download class="btn btn-secondary btn-sm">
                 <i class="fa-brands fa-chrome fa-ico"></i><span>Extension</span>
               </a>
-              <a href="./haquiz/" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></a>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openEcoProductModal('haquiz')"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="btnDetails">Xem thêm</span></button>
             </div>
           </div>
         </div>
@@ -1883,13 +1883,12 @@
             <span class="kicker"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="legalKicker">Trung tâm pháp lý &amp; xác minh Discord</span></span>
             <h2 data-i18n="legalTitle">Điều khoản dịch vụ &amp; Chính sách bảo mật</h2>
           </div>
-          <a href="./legal.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="btnOpenLegalCenter">Mở Trung Tâm Pháp Lý (7 App)</span></a>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th data-i18n="thService">Dịch vụ / App</th>
+                <th data-i18n="thService">Dịch vụ / Bot</th>
                 <th data-i18n="thDoc">Tài liệu</th>
                 <th data-i18n="thUrl">Đường dẫn chính thức (Public URL)</th>
                 <th style="text-align:right;" data-i18n="thAction">Thao tác</th>
@@ -1897,64 +1896,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Haru Ecosystem</strong><span class="id-tag sky">ALL 7 APPS</span></td>
-                <td>Master Terms &amp; Privacy (NĐ 13/2023)</td>
-                <td><a href="./legal.html" class="url-chip" id="url-eco-legal">https://haruki070909.github.io/haruki-legal/legal.html</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-eco-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
                 <td><strong>HaruBot</strong><span class="id-tag sky">1559...</span></td>
                 <td>Terms of Service</td>
-                <td><a href="./harubot-terms.html" class="url-chip" id="url-bot-tos">https://haruki070909.github.io/haruki-legal/harubot-terms.html</a></td>
+                <td><span class="url-chip" id="url-bot-tos">https://haruki070909.github.io/haruki-legal/harubot-terms.html</span></td>
                 <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-bot-tos')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
               </tr>
               <tr>
                 <td><strong>HaruBot</strong><span class="id-tag sky">1559...</span></td>
                 <td>Privacy Policy</td>
-                <td><a href="./harubot-privacy.html" class="url-chip" id="url-bot-privacy">https://haruki070909.github.io/haruki-legal/harubot-privacy.html</a></td>
+                <td><span class="url-chip" id="url-bot-privacy">https://haruki070909.github.io/haruki-legal/harubot-privacy.html</span></td>
                 <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-bot-privacy')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
               </tr>
               <tr>
                 <td><strong>HaruMod</strong><span class="id-tag gold">1573...</span></td>
                 <td>Terms of Service</td>
-                <td><a href="./harumod-terms.html" class="url-chip" id="url-mod-tos">https://haruki070909.github.io/haruki-legal/harumod-terms.html</a></td>
+                <td><span class="url-chip" id="url-mod-tos">https://haruki070909.github.io/haruki-legal/harumod-terms.html</span></td>
                 <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-mod-tos')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
               </tr>
               <tr>
                 <td><strong>HaruMod</strong><span class="id-tag gold">1573...</span></td>
                 <td>Privacy Policy</td>
-                <td><a href="./harumod-privacy.html" class="url-chip" id="url-mod-privacy">https://haruki070909.github.io/haruki-legal/harumod-privacy.html</a></td>
+                <td><span class="url-chip" id="url-mod-privacy">https://haruki070909.github.io/haruki-legal/harumod-privacy.html</span></td>
                 <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-mod-privacy')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
-                <td><strong>Rublox</strong><span class="id-tag sky">WIN / MAC</span></td>
-                <td>Terms, Vault Security &amp; Editions</td>
-                <td><a href="./legal.html#rublox" class="url-chip" id="url-rublox-legal">https://haruki070909.github.io/haruki-legal/legal.html#rublox</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-rublox-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
-                <td><strong>HR Rejoin</strong><span class="id-tag sky">CLOUDPHONE</span></td>
-                <td>Key / HWID &amp; Fair-Use Terms</td>
-                <td><a href="./legal.html#hr-rejoin" class="url-chip" id="url-hr-legal">https://haruki070909.github.io/haruki-legal/legal.html#hr-rejoin</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-hr-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
-                <td><strong>Haru Store</strong><span class="id-tag gold">SEPAY 24/7</span></td>
-                <td>Payment, Warranty &amp; Refund Policy</td>
-                <td><a href="./legal.html#shop" class="url-chip" id="url-shop-legal">https://haruki070909.github.io/haruki-legal/legal.html#shop</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-shop-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
-                <td><strong>Harune Hi-Fi</strong><span class="id-tag sky">WEB / PC</span></td>
-                <td>Terms, DMCA &amp; AI DJ Policy</td>
-                <td><a href="./legal.html#harune" class="url-chip" id="url-harune-legal">https://haruki070909.github.io/haruki-legal/legal.html#harune</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-harune-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
-              </tr>
-              <tr>
-                <td><strong>Haquiz AI</strong><span class="id-tag sky">AI STUDY</span></td>
-                <td>AI Transparency, Privacy &amp; Credits</td>
-                <td><a href="./legal.html#haquiz" class="url-chip" id="url-haquiz-legal">https://haruki070909.github.io/haruki-legal/legal.html#haquiz</a></td>
-                <td style="text-align:right;"><button class="btn btn-secondary btn-sm" type="button" onclick="copyTextById('url-haquiz-legal')"><i class="fa-regular fa-copy fa-ico"></i><span data-i18n="btnCopy">Sao chép</span></button></td>
               </tr>
             </tbody>
           </table>
@@ -1976,7 +1939,6 @@
         <div>
           <div class="foot-title" data-i18n="footLegal">Pháp lý</div>
           <div class="foot-links">
-            <a href="./legal.html" data-i18n="footAllLegal">Trung Tâm Pháp Lý (Tất cả App)</a>
             <a href="./harubot-terms.html" data-i18n="footBotTos">Điều khoản HaruBot</a>
             <a href="./harubot-privacy.html" data-i18n="footBotPriv">Bảo mật HaruBot</a>
             <a href="./harumod-terms.html" data-i18n="footModTos">Điều khoản HaruMod</a>
@@ -1986,7 +1948,7 @@
         <div>
           <div class="foot-title" data-i18n="footNav">Điều hướng</div>
           <div class="foot-links">
-            <a href="./shop.html" data-i18n="mobStore">Haru Store (27 gói)</a>
+            <a href="./shop.html" data-i18n="navStoreCount">Haru Store (27 gói)</a>
             <a href="./shop.html?tab=robux">Robux Live 24/7</a>
             <a href="./rublox/">Rublox (Win &amp; Mac)</a>
             <a href="./hr-rejoin.html">HR Rejoin Cloudphone</a>
@@ -2028,12 +1990,12 @@
       </div>
       <div class="em-body">
         <div class="em-sec">
-          <div class="em-sec-title"><i class="fa-solid fa-circle-info fa-ico" style="color:var(--accent);"></i><span>Giới thiệu &amp; tính năng chính</span></div>
+          <div class="em-sec-title"><i class="fa-solid fa-circle-info fa-ico" style="color:var(--accent);"></i><span data-i18n="emIntroTitle">Giới thiệu &amp; tính năng chính</span></div>
           <p id="emDesc" style="font-size:0.84rem;color:var(--text-2);line-height:1.58;"></p>
           <div id="emPills" class="em-pills"></div>
         </div>
         <div class="em-sec">
-          <div class="em-sec-title"><i class="fa-solid fa-list-check fa-ico" style="color:#fbbf24;"></i><span>Cách cài đặt &amp; sử dụng nhanh</span></div>
+          <div class="em-sec-title"><i class="fa-solid fa-list-check fa-ico" style="color:#fbbf24;"></i><span data-i18n="emSetupTitle">Cách cài đặt &amp; sử dụng nhanh</span></div>
           <ol id="emSteps" class="em-steps"></ol>
         </div>
         <div id="emActions" class="em-actions"></div>
@@ -2069,11 +2031,14 @@
         navLegal: "Pháp lý",
         navDash: "Dashboard",
         btnLoginDiscord: "Đăng nhập",
+        btnLoginDiscordFull: "Đăng nhập Discord",
         btnLogout: "Đăng xuất",
-        mobStore: "Haru Store (27 gói)",
-        hrMeta: "Watchdog 3 lớp · Reset HWID 24/7 · Web Remote",
-        btnOpenLegalCenter: "Mở Trung Tâm Pháp Lý (7 App)",
-        footAllLegal: "Trung Tâm Pháp Lý (Tất cả App)",
+        btnCopyUserId: "Sao chép User ID",
+        navStoreCount: "Haru Store (27 gói)",
+        hrLinksTag: "Watchdog 3 lớp · Reset HWID 24/7 · Web Remote",
+        emIntroTitle: "Giới thiệu & tính năng chính",
+        emSetupTitle: "Cách cài đặt & sử dụng nhanh",
+        emCloseBtn: "Đóng",
         btnInstall: "Cài App",
         heroEyebrow: "6 sản phẩm · Chạy thực 24/7",
         heroTitle: "Hệ sinh thái bot & ứng dụng gọn gàng, chạy thật 24/7.",
@@ -2147,9 +2112,9 @@
         mxRobuxSub: "LIVE 24/7 · Stock & Rates",
         mxEcoAppsTitle: "Bots & Apps",
         storeHeading: "Haru Store & Robux Live 24/7",
-        storeSub: "Buy HaruBot services directly on the web via automated SePay VietQR, or open Robux Live for real-time stock & USD/VNĐ rates.",
+        storeSub: "Buy HaruBot services directly on the web via automated SePay VietQR, or open Robux Live for real-time stock & USD/VND rates.",
         btnAllStore: "Open full Haru Store",
-        robuxCardDesc: "Real-time Robux account showroom with instant USD / VNĐ switching plus VIA In-game & VIA Plus rate estimator.",
+        robuxCardDesc: "Real-time Robux account showroom with instant USD / VND switching plus VIA In-game & VIA Plus rate estimator.",
         rkStock: "Ready Stock",
         rkBest: "Best Rate",
         btnOpenRobux: "Open Robux Live",
@@ -2160,11 +2125,14 @@
         navLegal: "Legal",
         navDash: "Dashboard",
         btnLoginDiscord: "Sign in",
+        btnLoginDiscordFull: "Sign in with Discord",
         btnLogout: "Log out",
-        mobStore: "Haru Store (27 plans)",
-        hrMeta: "3-Layer Watchdog · 24/7 HWID Reset · Web Remote",
-        btnOpenLegalCenter: "Open Legal Center (All 7 Apps)",
-        footAllLegal: "Unified Legal Center (All Apps)",
+        btnCopyUserId: "Copy User ID",
+        navStoreCount: "Haru Store (27 plans)",
+        hrLinksTag: "3-Layer Watchdog · 24/7 HWID Reset · Web Remote",
+        emIntroTitle: "Overview & key features",
+        emSetupTitle: "Quick setup & usage",
+        emCloseBtn: "Close",
         btnInstall: "Install App",
         heroEyebrow: "6 products · Live 24/7",
         heroTitle: "Clean Discord bots & desktop apps, live 24/7.",
@@ -2248,6 +2216,29 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const KC_SUB_EN = {
+        "Nhạc 48kHz · 14 FX · ACS Roles": "48kHz Audio · 14 FX · ACS Roles",
+        "Cấu hình Bot & Role trực tuyến": "Configure Bot & Roles online",
+        "40+ loài cá · Minigame tương tác": "40+ fish species · Interactive minigame",
+        "Anti-Nuke · Honeypot · 36 Logs": "Anti-Nuke · Honeypot · 36 Logs",
+        "Multi-Account Roblox · Win & macOS Universal": "Multi-Account Roblox · Win & macOS Universal",
+        "Bảng điều khiển Anti-Nuke & Ticket V2": "Anti-Nuke & Ticket V2 dashboard",
+        "27 gói Nitro, Netflix, Spotify · SePay 24/7": "27 Nitro, Netflix, Spotify plans · 24/7 SePay",
+        "Script Manager · Lua Editor · Autoexec": "Script Manager · Lua Editor · Autoexec",
+        "Zero-Injection · Tải ngay v4.8.4": "Zero-Injection · Download v4.8.4",
+        "Wave 60 FPS · AI DJ · Phòng Jam": "60 FPS Wave · AI DJ · Jam Rooms",
+        "Giải bài tập phím tắt Alt+Q / Alt+A": "Solve homework via Alt+Q / Alt+A",
+        "Giám sát Heartbeat 99.99% Uptime": "99.99% Uptime heartbeat monitor",
+        "Cộng đồng hỗ trợ trực tiếp trên Discord": "Live community support on Discord",
+        "Liên hệ trực tiếp nhà phát triển": "Contact the developer directly",
+        "Kho Robux trực tiếp · Rate USD & VNĐ": "Live Robux stock · USD & VND rates"
+      };
+      document.querySelectorAll("[data-kc-sub]").forEach((el) => {
+        if (!el.dataset.kcSubVi) el.dataset.kcSubVi = el.getAttribute("data-kc-sub");
+        const viVal = el.dataset.kcSubVi;
+        el.setAttribute("data-kc-sub", currentLang === "en" ? (KC_SUB_EN[viVal] || viVal) : viVal);
       });
       if (lastLanyard) renderPresence(lastLanyard);
       if (typeof renderEcoDiscordUi === "function") renderEcoDiscordUi();
@@ -2899,8 +2890,98 @@
       }
     };
 
+    const ECO_PRODUCT_GUIDES_EN = {
+      harubot: {
+        title: "HaruBot",
+        sub: "Discord Bot · Entertainment, 48kHz Music & Automated Shop",
+        logo: "./haru-avatar.webp",
+        desc: "All-in-one 24/7 Discord bot on VibeHost: 48kHz Opus music with 14 Studio FX filters, 24/7 Top 50 VN Radio, Level & Ascension (ACS 1–20) auto-roles, 40+ species Fishing RPG, and automated SePay VietQR shop.",
+        pills: ["48kHz Music + 14 FX", "24/7 Radio", "ACS 1–20 Auto Roles", "Fishing RPG", "SePay Shop"],
+        steps: [
+          "Click 'Invite HaruBot' and select a Discord server where you have Administrator permission.",
+          "Join a voice channel and type !play <song> or /play for Hi-Fi audio, and !fx to toggle 14 audio effects.",
+          "Use !shop to browse the store or open HaruBot Dashboard to configure levels, ACS roles, and settings on the web.",
+          "Use !fish or open the Fishing RPG web app to fish, upgrade rods, and climb the leaderboard."
+        ],
+        actions: [
+          { label: "Invite HaruBot", href: "https://discord.com/oauth2/authorize?client_id=1559612562008572084&permissions=8&scope=bot%20applications.commands", cls: "btn-primary", ico: "fa-brands fa-discord", ext: true },
+          { label: "HaruBot Dashboard", href: "./harubot-dashboard.html", cls: "btn-secondary", ico: "fa-solid fa-sliders" },
+          { label: "Open Haru Store", href: "./shop.html", cls: "btn-secondary", ico: "fa-solid fa-bag-shopping" }
+        ]
+      },
+      harumod: {
+        title: "HaruMod",
+        sub: "Discord Bot · Anti-Nuke Security & Moderation",
+        logo: "./harumod-avatar.png",
+        desc: "Deep Discord server security shield: Anti-Nuke protection against mass bans/channel wipes, automatic Honeypot anti-raid traps, multi-layer Auto-Mod, 36 separated audit logs, Welcome/Goodbye, AutoRespond, and Ticket V2 with transcripts.",
+        pills: ["Anti-Nuke", "Honeypot Anti-Raid", "36 Action Logs", "Auto-Mod", "Ticket V2 Transcript"],
+        steps: [
+          "Click 'Invite HaruMod' and drag HaruMod's role above member and moderator roles.",
+          "Open HaruMod Dashboard and sign in with Discord to select your server.",
+          "Enable Anti-Nuke, assign log channels, and publish Ticket V2 panels in a few clicks — changes apply instantly."
+        ],
+        actions: [
+          { label: "Invite HaruMod", href: "https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands", cls: "btn-primary", ico: "fa-brands fa-discord", ext: true },
+          { label: "HaruMod Dashboard", href: "./dashboard.html", cls: "btn-secondary", ico: "fa-solid fa-shield-halved" }
+        ]
+      },
+      rublox: {
+        title: "Rublox v4.8.4",
+        sub: "Windows & macOS Universal · Native Rust Roblox Multi-Account Hub",
+        logo: "./rublox/rublox-logo.svg",
+        desc: "Ultra-lightweight Roblox multi-account manager built in Rust (~2 MB RAM): 4 free slots, auto grid tiling, Streamer Mode, Remove Textures, 4-digit PIN lock, encrypted .rublox backups, Discord remote control, and two independent editions (Zero-Injection Standard & Executor with Lua Script Manager + Autoexec).",
+        pills: ["Rust Core ~2 MB RAM", "4 Free Slots", "Grid & Anti-AFK", ".rublox Backup", "Silent Auto-Update"],
+        steps: [
+          "Choose Standard (.zip) for regular multi-account farming, or Executor (.zip) for Lua Script Manager & autoexec sync.",
+          "Extract and run Rublox.exe (Windows 10/11 x64) or drag Rublox.app into Applications (macOS Universal).",
+          "Click '+ Add Account' to sign in safely (encrypted locally via DPAPI / AES-256-GCM), pick a game, then launch & tile.",
+          "Open the Optimizer tab to enable 1-click low RAM/CPU AFK presets."
+        ],
+        actions: [
+          { label: "Win Standard (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip", cls: "btn-primary", ico: "fa-brands fa-windows" },
+          { label: "Win Executor (.zip)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip", cls: "btn-violet", ico: "fa-solid fa-code" },
+          { label: "macOS Standard", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-macOS-v4.8.4.zip", cls: "btn-secondary", ico: "fa-brands fa-apple" },
+          { label: "macOS Executor", href: "https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-macOS-v4.8.4.zip", cls: "btn-secondary", ico: "fa-brands fa-apple" },
+          { label: "Full Rublox Page", href: "./rublox/", cls: "btn-secondary", ico: "fa-solid fa-arrow-up-right-from-square" }
+        ]
+      },
+      harune: {
+        title: "Harune Hi-Fi",
+        sub: "Web, PWA & Windows App · 24/7 Hi-Fi Music Streaming",
+        logo: "https://haruki070909.github.io/harune/icons/harune-logo.png?v=3",
+        desc: "Ad-free Hi-Fi music player running on Cloudflare Edge: 60 FPS Wave Stage, AI DJ smooth remix transitions, synced Karaoke lyrics, and real-time Jam listening rooms with friends.",
+        pills: ["60 FPS Wave Stage", "AI DJ Remix", "Karaoke Lyrics", "Jam Rooms", "PC / iOS / Android"],
+        steps: [
+          "Click 'Open Web App' to listen immediately in your browser with zero installation.",
+          "On iOS/Android: open the Web App and tap 'Add to Home Screen' to use it like a native app.",
+          "On Windows: download the Setup (.exe) for system media hotkeys and lightweight background playback."
+        ],
+        actions: [
+          { label: "Open Web App", href: "https://haruki070909.github.io/harune/", cls: "btn-primary", ico: "fa-solid fa-play", ext: true },
+          { label: "Download PC (.exe)", href: "https://github.com/Haruki070909/harune/releases/download/v1.2.55/Harune-Setup-1.2.55.exe", cls: "btn-secondary", ico: "fa-solid fa-download", ext: true }
+        ]
+      },
+      haquiz: {
+        title: "Haquiz AI v1.3.0",
+        sub: "Windows App & Chrome Extension · AI Study Assistant",
+        logo: "./haquiz/haquiz-logo.png?v=2",
+        desc: "Study assistant that solves Math, Physics, Chemistry, and English via instant screen hotkeys (Alt+Q capture / Alt+A step-by-step explanation). Includes 15 free credits with 24/7 SePay & PayPal top-up.",
+        pills: ["Alt+Q / Alt+A Hotkeys", "Math · Physics · Chem · Eng", "15 Free Credits", "24/7 SePay & PayPal"],
+        steps: [
+          "Download Haquiz-Desktop.exe (or install the Chrome Extension from the .zip file).",
+          "Open the app and sign in to claim 15 free solving credits.",
+          "Press Alt+Q to select a question on screen, then press Alt+A for the answer and step-by-step breakdown."
+        ],
+        actions: [
+          { label: "Download Desktop (.exe)", href: "https://github.com/Haruki070909/haruki-legal/releases/download/haquiz-v1.3.0/Haquiz-Desktop.exe", cls: "btn-primary", ico: "fa-solid fa-download" },
+          { label: "Chrome Extension (.zip)", href: "./haquiz/haquiz-extension-v1.3.0.zip", cls: "btn-secondary", ico: "fa-brands fa-chrome" },
+          { label: "Detailed Guide", href: "./haquiz/", cls: "btn-secondary", ico: "fa-solid fa-arrow-up-right-from-square" }
+        ]
+      }
+    };
+
     function openEcoProductModal(key) {
-      const p = ECO_PRODUCT_GUIDES[key];
+      const p = (currentLang === "en" ? ECO_PRODUCT_GUIDES_EN[key] : null) || ECO_PRODUCT_GUIDES[key];
       if (!p) return;
       document.getElementById("emLogo").src = p.logo;
       document.getElementById("emTitle").textContent = p.title;
@@ -2908,8 +2989,9 @@
       document.getElementById("emDesc").textContent = p.desc;
       document.getElementById("emPills").innerHTML = p.pills.map(x => `<span class="em-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${x}</span>`).join("");
       document.getElementById("emSteps").innerHTML = p.steps.map((s, i) => `<li><span class="em-snum">${i + 1}</span><span>${s}</span></li>`).join("");
+      const closeLbl = currentLang === "en" ? "Close" : "Đóng";
       document.getElementById("emActions").innerHTML = p.actions.map(a => `<a href="${a.href}" ${a.ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn ${a.cls} btn-sm"><i class="${a.ico} fa-ico"></i><span>${a.label}</span></a>`).join("")
-        + `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;" onclick="closeEcoProductModal()">Đóng</button>`;
+        + `<button type="button" class="btn btn-secondary btn-sm" style="margin-left:auto;" onclick="closeEcoProductModal()">${closeLbl}</button>`;
       document.getElementById("ecoProdModal").classList.add("open");
     }
     function closeEcoProductModal() { document.getElementById("ecoProdModal").classList.remove("open"); }
