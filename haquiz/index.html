@@ -363,10 +363,10 @@
             <span><kbd>Alt + Q</kbd> → <kbd>Alt + A</kbd></span>
           </div>
           <div class="sm-tabs" id="demoTabs">
-            <button type="button" class="sm-tab active" data-demo="math">Toán 12</button>
-            <button type="button" class="sm-tab" data-demo="phys">Vật Lý</button>
-            <button type="button" class="sm-tab" data-demo="eng">Tiếng Anh</button>
-            <button type="button" class="sm-tab" data-demo="tf">Đúng / Sai 4 ý</button>
+            <button type="button" class="sm-tab active" data-demo="math" data-i18n="dmMath">Toán 12</button>
+            <button type="button" class="sm-tab" data-demo="phys" data-i18n="dmPhys">Vật Lý</button>
+            <button type="button" class="sm-tab" data-demo="eng" data-i18n="dmEng">Tiếng Anh</button>
+            <button type="button" class="sm-tab" data-demo="tf" data-i18n="dmTf">Đúng / Sai 4 ý</button>
           </div>
           <div class="sm-body">
             <div id="demoQ" class="q-box">Đạo hàm của hàm số <span class="mono">f(x) = x³ - 3x + 2</span> tại điểm <span class="mono">x = 2</span> là bao nhiêu?</div>
@@ -376,7 +376,7 @@
               <div id="demoExp" class="ans-sub">f'(x) = 3x² - 3 → thay x = 2 được 3(4) - 3 = 9.</div>
             </div>
           </div>
-          <div class="sm-foot"><span>Free Starter: 15 lượt</span><span style="color:var(--ice);">SePay / PayPal 24/7</span></div>
+          <div class="sm-foot"><span data-i18n="freeStarter">Free Starter: 15 lượt</span><span style="color:var(--ice);">SePay / PayPal 24/7</span></div>
         </div>
       </div>
     </section>
@@ -392,7 +392,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
               <div class="matrix-title">Desktop App</div>
-              <div class="matrix-sub">v1.3.0 · Alt+Q toàn màn hình</div>
+              <div class="matrix-sub" data-i18n="mxDesk">v1.3.0 · Alt+Q toàn màn hình</div>
             </div>
           </a>
           <a href="#chrome-install" onclick="selectSetup('chrome')" class="fx-matrix-card" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
@@ -402,7 +402,7 @@
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
               <div class="matrix-title">Chrome Extension</div>
-              <div class="matrix-sub">Alt+A quét toàn trang</div>
+              <div class="matrix-sub" data-i18n="mxExt">Alt+A quét toàn trang</div>
             </div>
           </a>
           <a href="#shortcuts" class="fx-matrix-card" data-fx-rgb="167,139,250" data-fx-alt="56,189,248" style="--fx-rgb:167,139,250;">
@@ -411,8 +411,8 @@
             <i class="fa-solid fa-keyboard matrix-icon" aria-hidden="true"></i>
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
-              <div class="matrix-title">Phím tắt nhanh</div>
-              <div class="matrix-sub">Alt+Q · Alt+A · Alt+H ẩn ngay</div>
+              <div class="matrix-title" data-i18n="mxKeysTitle">Phím tắt nhanh</div>
+              <div class="matrix-sub" data-i18n="mxKeysSub">Alt+Q · Alt+A · Alt+H ẩn ngay</div>
             </div>
           </a>
           <a href="../legal.html#haquiz" class="fx-matrix-card" data-fx-rgb="245,158,11" data-fx-alt="253,230,138" style="--fx-rgb:245,158,11;">
@@ -421,8 +421,8 @@
             <i class="fa-solid fa-shield-halved matrix-icon" aria-hidden="true"></i>
             <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
             <div class="matrix-copy">
-              <div class="matrix-title">Pháp lý &amp; Bảo mật</div>
-              <div class="matrix-sub">Minh bạch AI · NĐ 13/2023</div>
+              <div class="matrix-title" data-i18n="mxLegalTitle">Pháp lý &amp; Bảo mật</div>
+              <div class="matrix-sub" data-i18n="mxLegalSub">Minh bạch AI · NĐ 13/2023</div>
             </div>
           </a>
         </div>
@@ -525,26 +525,30 @@
   <script>
     const DEMOS = {
       math: {
-        q: "Đạo hàm của hàm số <span class='mono'>f(x) = x³ - 3x + 2</span> tại điểm <span class='mono'>x = 2</span> là bao nhiêu?",
-        a: "f'(2) = 9",
-        e: "f'(x) = 3x² - 3 → thay x = 2 được 3(4) - 3 = 9."
+        vi: { q: "Đạo hàm của hàm số <span class='mono'>f(x) = x³ - 3x + 2</span> tại điểm <span class='mono'>x = 2</span> là bao nhiêu?", a: "f'(2) = 9", e: "f'(x) = 3x² - 3 → thay x = 2 được 3(4) - 3 = 9." },
+        en: { q: "What is the derivative of <span class='mono'>f(x) = x³ - 3x + 2</span> at <span class='mono'>x = 2</span>?", a: "f'(2) = 9", e: "f'(x) = 3x² - 3 → plug in x = 2 to get 3(4) - 3 = 9." }
       },
       phys: {
-        q: "Một con lắc lò xo có <span class='mono'>k = 100 N/m</span>, <span class='mono'>m = 1 kg</span>. Tần số góc dao động riêng ω là:",
-        a: "ω = 10 rad/s",
-        e: "Áp dụng công thức ω = √(k/m) = √(100/1) = 10 rad/s."
+        vi: { q: "Một con lắc lò xo có <span class='mono'>k = 100 N/m</span>, <span class='mono'>m = 1 kg</span>. Tần số góc dao động riêng ω là:", a: "ω = 10 rad/s", e: "Áp dụng công thức ω = √(k/m) = √(100/1) = 10 rad/s." },
+        en: { q: "A spring-mass system has <span class='mono'>k = 100 N/m</span> and <span class='mono'>m = 1 kg</span>. Find angular frequency ω:", a: "ω = 10 rad/s", e: "Using ω = √(k/m) = √(100/1) = 10 rad/s." }
       },
       eng: {
-        q: "She suggested ______ to the museum this weekend. (A. go / B. going / C. to go / D. went)",
-        a: "B. going",
-        e: "Cấu trúc 'suggest + V-ing' diễn tả lời đề nghị làm việc gì đó."
+        vi: { q: "She suggested ______ to the museum this weekend. (A. go / B. going / C. to go / D. went)", a: "B. going", e: "Cấu trúc 'suggest + V-ing' diễn tả lời đề nghị làm việc gì đó." },
+        en: { q: "She suggested ______ to the museum this weekend. (A. go / B. going / C. to go / D. went)", a: "B. going", e: "The verb 'suggest' is followed by a gerund (V-ing)." }
       },
       tf: {
-        q: "Cho hàm số <span class='mono'>y = (2x - 1)/(x + 1)</span>. Xét tính Đúng / Sai của 4 mệnh đề a, b, c, d:",
-        a: "a) Đúng · b) Sai · c) Đúng · d) Đúng",
-        e: "Tiệm cận đứng x = -1, tiệm cận ngang y = 2, y' = 3/(x+1)² > 0 trên từng khoảng xác định."
+        vi: { q: "Cho hàm số <span class='mono'>y = (2x - 1)/(x + 1)</span>. Xét tính Đúng / Sai của 4 mệnh đề a, b, c, d:", a: "a) Đúng · b) Sai · c) Đúng · d) Đúng", e: "Tiệm cận đứng x = -1, tiệm cận ngang y = 2, y' = 3/(x+1)² > 0 trên từng khoảng xác định." },
+        en: { q: "Given <span class='mono'>y = (2x - 1)/(x + 1)</span>, evaluate True / False for statements a, b, c, d:", a: "a) True · b) False · c) True · d) True", e: "Vertical asymptote x = -1, horizontal asymptote y = 2, and y' = 3/(x+1)² > 0 on each interval." }
       }
     };
+    let currentLang = "vi";
+    let currentDemo = "math";
+    function renderDemo() {
+      const pack = (DEMOS[currentDemo] || DEMOS.math)[currentLang] || DEMOS.math.vi;
+      document.getElementById("demoQ").innerHTML = pack.q;
+      document.getElementById("demoAns").textContent = pack.a;
+      document.getElementById("demoExp").textContent = pack.e;
+    }
 
     const DICT = {
       vi: {
@@ -572,7 +576,9 @@
         k4: "Ẩn / Hiện — Ẩn hoặc hiện lại ô đáp án Haquiz tức thì",
         contactAuthor: "Phát triển bởi Haruki (<span style=\"color:var(--ice);\">@haruki_kino</span>)",
         contactDesc: "Thuộc hệ sinh thái Haru Ecosystem. Mọi quy định về minh bạch AI, quyền riêng tư ảnh chụp màn hình và chính sách nạp lượt được công bố đầy đủ tại Trung Tâm Pháp Lý.",
-        btnLegal: "Điều khoản & Bảo mật"
+        btnLegal: "Điều khoản & Bảo mật",
+        dmMath: "Toán 12", dmPhys: "Vật Lý", dmEng: "Tiếng Anh", dmTf: "Đúng / Sai 4 ý", freeStarter: "Free Starter: 15 lượt",
+        mxDesk: "v1.3.0 · Alt+Q toàn màn hình", mxExt: "Alt+A quét toàn trang", mxKeysTitle: "Phím tắt nhanh", mxKeysSub: "Alt+Q · Alt+A · Alt+H ẩn ngay", mxLegalTitle: "Pháp lý & Bảo mật", mxLegalSub: "Minh bạch AI · NĐ 13/2023"
       },
       en: {
         navPortal: "Portal", navFeat: "Features", navSetup: "Setup", navTerms: "Legal", backHome: "Portal",
@@ -599,7 +605,9 @@
         k4: "Hide / Show — Instantly toggle the Haquiz answer pill",
         contactAuthor: "Developed by Haruki (<span style=\"color:var(--ice);\">@haruki_kino</span>)",
         contactDesc: "Part of Haru Ecosystem. Full AI transparency, screenshot privacy, and credit top-up policies are published in the unified Legal Center.",
-        btnLegal: "Terms & Privacy"
+        btnLegal: "Terms & Privacy",
+        dmMath: "Math", dmPhys: "Physics", dmEng: "English", dmTf: "4-Part True/False", freeStarter: "Free Starter: 15 credits",
+        mxDesk: "v1.3.0 · Full-screen Alt+Q", mxExt: "Alt+A full-page scan", mxKeysTitle: "Quick Hotkeys", mxKeysSub: "Alt+Q · Alt+A · Alt+H instant hide", mxLegalTitle: "Legal & Privacy", mxLegalSub: "AI Transparency · Decree 13"
       }
     };
 
@@ -612,25 +620,24 @@
     }
 
     function setLang(l) {
-      const active = l === "en" ? "en" : "vi";
-      localStorage.setItem("haruki_lang", active);
-      document.documentElement.lang = active;
-      document.getElementById("lang-vi").classList.toggle("active", active === "vi");
-      document.getElementById("lang-en").classList.toggle("active", active === "en");
+      currentLang = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.getElementById("lang-vi").classList.toggle("active", currentLang === "vi");
+      document.getElementById("lang-en").classList.toggle("active", currentLang === "en");
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
-        if (DICT[active][k]) el.innerHTML = DICT[active][k];
+        if (DICT[currentLang][k]) el.innerHTML = DICT[currentLang][k];
       });
+      renderDemo();
     }
 
     function initFx() {
       document.querySelectorAll("#demoTabs .sm-tab").forEach((b) => {
         b.addEventListener("click", () => {
           document.querySelectorAll("#demoTabs .sm-tab").forEach((t) => t.classList.toggle("active", t === b));
-          const d = DEMOS[b.dataset.demo] || DEMOS.math;
-          document.getElementById("demoQ").innerHTML = d.q;
-          document.getElementById("demoAns").textContent = d.a;
-          document.getElementById("demoExp").textContent = d.e;
+          currentDemo = b.dataset.demo || "math";
+          renderDemo();
         });
       });
 
