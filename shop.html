@@ -902,7 +902,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <div class="curr-switch" role="group" aria-label="Tiền tệ Robux">
-              <button type="button" class="curr-btn active" data-curr="VND" onclick="setRobuxCurrency('VND')">VNĐ</button>
+              <button type="button" id="currBtnVnd" class="curr-btn active" data-curr="VND" onclick="setRobuxCurrency('VND')">VNĐ</button>
               <button type="button" class="curr-btn" data-curr="USD" onclick="setRobuxCurrency('USD')">USD</button>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="loadRobuxStock(true)">
@@ -1173,7 +1173,7 @@
           </div>
 
           <div class="poll-banner">
-            <span id="pollStatusText"><i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i>Đang chờ SePay xác nhận tự động (kiểm tra mỗi 4.5s)...</span>
+            <span id="pollStatusText"><i class="fa-solid fa-spinner fa-spin fa-ico" style="margin-right:6px;"></i><span data-i18n="pollWaiting">Đang chờ SePay xác nhận tự động (kiểm tra mỗi 4.5s)...</span></span>
             <button id="btnManualCheck" type="button" class="btn btn-secondary btn-sm" onclick="checkActiveOrderStatus(true)">
               <i class="fa-solid fa-rotate fa-ico"></i><span data-i18n="btnCheckNow">Kiểm tra ngay</span>
             </button>
@@ -1283,6 +1283,8 @@
         dtlDefaultTitle: "Chi tiết sản phẩm",
         lblDeliveryInfo: "Thông tin nhận hàng",
         toastCopied: "Đã sao chép!",
+        pollWaiting: "Đang chờ SePay xác nhận tự động (kiểm tra mỗi 4.5s)...",
+        rbxNotePh: "VD: Mình muốn kiểm tra acc này còn sẵn không...",
         navHome: "Trang chủ",
         navBackEco: "Ecosystem",
         rbxUtilHint: "Chuyển đổi đơn vị tiền tệ VNĐ / USD hoặc làm mới kho trực tiếp",
@@ -1377,7 +1379,9 @@
         navHome: "Home",
         footLegal: "Terms & Warranty",
         navBackEco: "Ecosystem",
-        rbxUtilHint: "Switch VNĐ / USD currency or refresh live Robux stock",
+        pollWaiting: "Waiting for automatic SePay confirmation (checking every 4.5s)...",
+        rbxNotePh: "e.g. Checking if this account is still available...",
+        rbxUtilHint: "Switch VND / USD currency or refresh live Robux stock",
         btnLearnMore: "Details",
         dtlIntroTitle: "Product Overview",
         dtlHowTitle: "How to Buy & Use",
@@ -1575,7 +1579,7 @@
         "1 Family Share slot — NOT full Family owner account ownership.",
         "Never change the account email or password under any circumstance.",
         "Do not leave the Family group after receiving your slot.",
-        "Lifetime plans carry a 150,000đ/slot annual maintenance fee."
+        "Lifetime plans carry a 150,000 VND/slot annual maintenance fee."
       ];
       if (k === "youtube") return [
         "1 YouTube Family Share slot invited to your submitted Gmail.",
@@ -1602,7 +1606,7 @@
       if (k === "canva") return [
         "Delivered within 1–2 days after payment confirmation.",
         "Full Pro/Edu templates, AI background remover, watermark-free exports.",
-        "Lifetime plans carry a 150,000đ/account annual maintenance fee."
+        "Lifetime plans carry a 150,000 VND/account annual maintenance fee."
       ];
       if (k === "capcut") return [
         "Sign in on PC or Mobile using the delivered credentials.",
@@ -1610,7 +1614,7 @@
         "Full-term warranty included."
       ];
       if (k === "locket") return [
-        "Open the install link in Safari (not Chrome/Cốc Cốc).",
+        "Open the install link in Safari (not Chrome or other browsers).",
         "Download the DNS profile → Settings → Downloaded Profile → Install.",
         "Enable Certificate Trust in Settings → General → About → Certificate Trust Settings, then restart Locket."
       ];
@@ -1817,7 +1821,7 @@
           lastErr = (data && data.error) || ("HTTP " + res.status);
         } catch (e) { lastErr = e && e.message ? e.message : "Network error"; }
       }
-      return { ok: false, status: 503, data: { ok: false, error: lastErr || "Không kết nối được máy chủ thanh toán." } };
+      return { ok: false, status: 503, data: { ok: false, error: lastErr || (state.lang === "vi" ? "Không kết nối được máy chủ thanh toán." : "Could not reach payment server.") } };
     }
 
     /* ==================== DIGITAL SERVICES CATALOG ==================== */
@@ -2441,11 +2445,17 @@
         description: state.lang === "vi"
           ? `Tài khoản Robux sẵn ${Number(p.robux).toLocaleString("en-US")} R$ (${p.category}). Quét SePay VietQR tự động xác nhận và nhận acc qua Discord.`
           : `Ready account with ${Number(p.robux).toLocaleString("en-US")} R$ (${p.category}). Pay via automated SePay VietQR and receive via Discord.`,
-        delivery_notes: [
-          "Kiểm tra kỹ số dư Robux và thông tin tài khoản vừa nhận ngay sau khi đăng nhập.",
-          "Đổi mật khẩu và bật bảo mật 2 lớp (2FA) ngay sau khi nhận tài khoản để an toàn tuyệt đối.",
-          "Đơn thanh toán tự động đối soát qua SePay trong 5–15 giây và báo ngay cho Owner giao hàng."
-        ]
+        delivery_notes: state.lang === "vi"
+          ? [
+              "Kiểm tra kỹ số dư Robux và thông tin tài khoản vừa nhận ngay sau khi đăng nhập.",
+              "Đổi mật khẩu và bật bảo mật 2 lớp (2FA) ngay sau khi nhận tài khoản để an toàn tuyệt đối.",
+              "Đơn thanh toán tự động đối soát qua SePay trong 5–15 giây và báo ngay cho Owner giao hàng."
+            ]
+          : [
+              "Verify your Robux balance and credentials immediately after signing in.",
+              "Change the password and enable 2FA right after receiving the account.",
+              "Payments confirm automatically via SePay within 5–15 seconds and alert the Owner for delivery."
+            ]
       });
     }
 
@@ -2479,11 +2489,17 @@
         description: state.lang === "vi"
           ? `Đặt mua ${qty.toLocaleString("en-US")} R$ qua hình thức ${cur.title}${mLabel}. Tự động xác nhận thanh toán SePay VietQR 24/7.`
           : `Order ${qty.toLocaleString("en-US")} R$ via ${cur.title}${mLabel}. Automated 24/7 SePay VietQR confirmation.`,
-        delivery_notes: [
-          "Nhập đúng tên tài khoản Roblox hoặc link Gamepass/Shirt (nếu chọn VIA In-game).",
-          "Sau khi SePay xác nhận thanh toán, Owner Haruki sẽ tiến hành chuyển Robux và báo lại qua Discord.",
-          "Mọi đơn hàng đều lưu mã HARU để tra cứu trạng thái trực tiếp trên Haru Store."
-        ]
+        delivery_notes: state.lang === "vi"
+          ? [
+              "Nhập đúng tên tài khoản Roblox hoặc link Gamepass/Shirt (nếu chọn VIA In-game).",
+              "Sau khi SePay xác nhận thanh toán, Owner Haruki sẽ tiến hành chuyển Robux và báo lại qua Discord.",
+              "Mọi đơn hàng đều lưu mã HARU để tra cứu trạng thái trực tiếp trên Haru Store."
+            ]
+          : [
+              "Provide your exact Roblox username or Gamepass/Shirt link (for VIA In-game).",
+              "Once SePay confirms payment, Owner Haruki fulfills your Robux and notifies you via Discord.",
+              "Every order gets a HARU code for live status tracking on Haru Store."
+            ]
       });
     }
 
@@ -2574,18 +2590,114 @@
       }
     };
 
+    const PRODUCT_GUIDES_EN = {
+      nitro: {
+        highlights: ["2 Free Server Boosts", "Animated Emoji & Stickers Everywhere", "500MB Uploads · 4K 60fps Streaming", "Custom Profile Banner & Avatar FX"],
+        steps: [
+          "Click 'Buy Now', enter your Discord Username/ID (or sign in with Discord to autofill), and scan the SePay VietQR.",
+          "Keep the exact HARU... memo so SePay confirms automatically within 5–15 seconds.",
+          "For your security, NEVER enter your password on the web. After payment confirms, Owner @haruki_kino messages you privately on Discord/Ticket to handle Login & 4–5 backup codes.",
+          "Once Nitro is active (usually same day, max 48h), change your Discord password for full security."
+        ]
+      },
+      boost: {
+        highlights: ["Upgrade to Server Level 1 / Level 3", "384kbps Audio & Server Banner", "Zero impact on admin permissions", "Full 30-day warranty"],
+        steps: [
+          "Create a permanent (Never Expire) Discord Server invite link and temporarily pause Anti-Raid / Anti-Alt if active.",
+          "Click 'Buy Now', enter your Discord contact, and paste the Server Invite Link.",
+          "Scan the SePay VietQR code for automatic order confirmation.",
+          "Our Boost accounts join and upgrade your server (usually same day, max 48h). Do not kick/ban them to keep warranty."
+        ]
+      },
+      spotify: {
+        highlights: ["Official Family Share Slot", "Lossless 320kbps Audio", "Ad-free · Offline Downloads", "Smooth on PC, iOS & Android"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and complete the SePay VietQR transfer.",
+          "This is 1 Family Share slot (not full Family owner account ownership).",
+          "Pre-made plans: Shop delivers pre-made credentials already in a Family Share slot via Discord.",
+          "Own-Account plans: Provide your personal Gmail/Spotify email and accept the Family Share invite email to keep all playlists.",
+          "Do not change email/password (pre-made accounts) and do not leave the Family group."
+        ]
+      },
+      netflix: {
+        highlights: ["4K Ultra HD + HDR Resolution", "Dolby Atmos Surround Sound", "Private PIN-Protected Profile", "Multi-language & Vietnamese Subtitles"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and scan the automated SePay VietQR.",
+          "After confirmation, we send your Email, Password, assigned Profile name, and personal PIN via Discord.",
+          "Sign in to Netflix on TV/PC/Phone and select only your own PIN-locked Profile.",
+          "Never change password/email or access other profiles to keep full-term warranty."
+        ]
+      },
+      youtube: {
+        highlights: ["Family Share Slot · Zero Ads", "Background Play with Screen Off", "Includes YouTube Music Premium", "Invited Directly to Your Gmail"],
+        steps: [
+          "Prepare a Gmail account that has not joined another Google Family in the last 12 months (excluding our shop's group).",
+          "Click 'Buy Now', enter your Discord contact, and provide the exact Gmail to receive the Family Share slot.",
+          "Scan the SePay VietQR for instant automatic payment verification.",
+          "Open Gmail (check Promotions/Spam too) and click 'Accept Invitation' to activate YouTube Premium immediately."
+        ]
+      },
+      canva: {
+        highlights: ["Unlock Pro/Edu Template Library", "1-Click AI Background Remover", "Watermark-Free Fonts & Stock Assets", "Works on Web, PC & Mobile"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and complete SePay VietQR payment.",
+          "Your order is processed (fastest same day, max 1–2 days) and Canva Education login details are sent via Discord.",
+          "Sign in on canva.com or the Canva mobile app to access full Pro/Edu design tools.",
+          "Lifetime plans include a 150,000 VND/account annual maintenance fee with continuous warranty."
+        ]
+      },
+      capcut: {
+        highlights: ["Unlock All Pro/VIP Effects", "AI Cutout & Auto Captions", "Watermark-Free 4K 60FPS Export", "Works on CapCut PC & Mobile"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and scan the automated SePay VietQR.",
+          "Once confirmed, we deliver your CapCut Pro login credentials via Discord.",
+          "Sign in on CapCut PC or Mobile and edit videos without watermarks.",
+          "Do not change the password or exceed device limits to preserve full-term warranty."
+        ]
+      },
+      locket: {
+        highlights: ["Locket Gold Upgrade for iPhone", "High-Quality Photo & Video Sharing", "Gold Badge & Unlimited Features", "Full Plan Warranty Included"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and scan the SePay VietQR.",
+          "We send your activation CDK + step-by-step setup guide via Discord (usually within 24h).",
+          "On iPhone, open our setup link in Safari (not Chrome), tap Download Locket Gold DNS Profile -> Allow.",
+          "Go to Settings -> Profile Downloaded -> Install -> then General -> About -> Certificate Trust Settings -> trust Locket and restart the app."
+        ]
+      },
+      tinder: {
+        highlights: ["See Who Likes You Instantly", "Global Passport Location Switch", "Unlimited Likes & 5 Super Likes/wk", "Platinum: Message Before Matching"],
+        steps: [
+          "Click 'Buy Now', enter your Discord contact, and complete SePay VietQR payment.",
+          "We deliver pre-made Tinder Gold/Platinum login credentials via Discord (within 24h).",
+          "Sign in to the Tinder app and enjoy full perks for 6 months.",
+          "NEVER change Email, Phone Number, or Password to maintain full-term warranty."
+        ]
+      }
+    };
+
     function openItemDetail(itemId) {
       const it = state.items.find(x => x.id === Number(itemId));
       if (!it) return;
+      state.detailItemId = it.id;
       const guideKey = resolveBrandKey(it.category, it.name, it.profile_key);
-      const guide = PRODUCT_GUIDES[guideKey] || {
-        highlights: ["Kích hoạt chính hãng", "Thanh toán SePay tự động 24/7", "Bảo hành uy tín tại Haru Store"],
-        steps: [
-          "Bấm 'Mua ngay' và nhập Discord Username hoặc User ID của bạn.",
-          "Quét mã SePay VietQR và giữ nguyên nội dung HARU... để xác nhận tự động.",
-          "Nhận thông tin tài khoản / dịch vụ trực tiếp qua Discord từ Owner @haruki_kino."
-        ]
-      };
+      const guideMap = state.lang === "en" ? PRODUCT_GUIDES_EN : PRODUCT_GUIDES;
+      const guide = guideMap[guideKey] || (state.lang === "en"
+        ? {
+            highlights: ["Official activation", "Automated 24/7 SePay checkout", "Trusted Haru Store warranty"],
+            steps: [
+              "Click 'Buy Now' and enter your Discord Username or User ID.",
+              "Scan the SePay VietQR code keeping the exact HARU... memo for auto confirmation.",
+              "Receive your slot/account directly on Discord from Owner @haruki_kino."
+            ]
+          }
+        : {
+            highlights: ["Kích hoạt chính hãng", "Thanh toán SePay tự động 24/7", "Bảo hành uy tín tại Haru Store"],
+            steps: [
+              "Bấm 'Mua ngay' và nhập Discord Username hoặc User ID của bạn.",
+              "Quét mã SePay VietQR và giữ nguyên nội dung HARU... để xác nhận tự động.",
+              "Nhận thông tin tài khoản / dịch vụ trực tiếp qua Discord từ Owner @haruki_kino."
+            ]
+          });
       document.getElementById("dtlLogo").src = it.logo;
       document.getElementById("dtlTitle").textContent = locShopName(it.name);
       document.getElementById("dtlCat").textContent = it.category;
@@ -2596,12 +2708,8 @@
         <span class="pc-stock"><i class="fa-solid fa-check" style="font-size:0.75em;"></i>${esc(t("inStock"))}</span>
       `;
       document.getElementById("dtlDesc").textContent = locShopDesc(it);
-      document.getElementById("dtlHighlights").innerHTML = (state.lang === "en" ? ["Official activation", "Automated 24/7 SePay checkout", "Haru Store warranty"] : guide.highlights).map(h => `<span class="dh-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${esc(h)}</span>`).join("");
-      document.getElementById("dtlSteps").innerHTML = (state.lang === "en" ? [
-        "Click 'Buy Now' and enter your Discord Username or User ID.",
-        "Scan the SePay VietQR code keeping the exact HARU... memo for auto confirmation.",
-        "Receive your slot/account directly on Discord from Owner @haruki_kino."
-      ] : guide.steps).map((s, idx) => `<li><span class="step-num">${idx + 1}</span><span>${esc(s)}</span></li>`).join("");
+      document.getElementById("dtlHighlights").innerHTML = guide.highlights.map(h => `<span class="dh-pill"><i class="fa-solid fa-check" style="font-size:0.7em;"></i>${esc(h)}</span>`).join("");
+      document.getElementById("dtlSteps").innerHTML = guide.steps.map((s, idx) => `<li><span class="step-num">${idx + 1}</span><span>${esc(s)}</span></li>`).join("");
       const rules = locShopRules(it);
       document.getElementById("dtlRulesWrap").style.display = rules.length ? "block" : "none";
       document.getElementById("dtlRules").innerHTML = rules.map(r => `<li><i class="fa-solid fa-shield-halved"></i><span>${esc(r)}</span></li>`).join("");
@@ -2610,7 +2718,7 @@
       document.getElementById("itemDetailModal").classList.add("open");
       syncModalScrollLock();
     }
-    function closeItemDetail() { document.getElementById("itemDetailModal").classList.remove("open"); syncModalScrollLock(); }
+    function closeItemDetail() { state.detailItemId = null; document.getElementById("itemDetailModal").classList.remove("open"); syncModalScrollLock(); }
 
     function syncModalScrollLock() {
       const anyOpen = !!document.querySelector(".modal-backdrop.open");
@@ -2765,7 +2873,7 @@
           const data = await r.json().catch(() => null);
           res = { ok: r.ok && !!(data && data.ok), data };
         } catch (e) {
-          res = { ok: false, data: { ok: false, error: (e && e.message) || "Không kết nối được máy chủ SePay." } };
+          res = { ok: false, data: { ok: false, error: (e && e.message) || (state.lang === "vi" ? "Không kết nối được máy chủ SePay." : "Could not reach SePay server.") } };
         }
       } else {
         res = await shopApiFetch("/order", {
@@ -2881,7 +2989,7 @@
             <strong>#${esc(o.order_code)}</strong> · ${esc(o.item_name)} (${fmtVnd(o.amount_vnd)})
             <div style="font-size:0.74rem;opacity:0.86;margin-top:2px;">${paid ? (state.lang === "vi" ? "Đã thanh toán qua SePay — đang bàn giao." : "Paid via SePay — ready for delivery.") : (state.lang === "vi" ? "Đang chờ thanh toán VietQR." : "Awaiting VietQR transfer.")}</div>
           </div>
-          ${!paid && o.vietqr_url ? `<button type="button" class="btn btn-secondary btn-sm" onclick="reopenQrFromLookup('${esc(o.order_code)}')"><i class="fa-solid fa-qrcode fa-ico"></i><span>Mở QR</span></button>` : ""}
+          ${!paid && o.vietqr_url ? `<button type="button" class="btn btn-secondary btn-sm" onclick="reopenQrFromLookup('${esc(o.order_code)}')"><i class="fa-solid fa-qrcode fa-ico"></i><span>${state.lang === "vi" ? "Mở QR" : "Open QR"}</span></button>` : ""}
         </div>
       `;
       window._lastLookedUpOrder = o;
@@ -2909,11 +3017,14 @@
         const key = el.getAttribute("data-i18n");
         if (STORE_I18N[state.lang][key]) el.textContent = STORE_I18N[state.lang][key];
       });
+      const vndBtn = document.getElementById("currBtnVnd");
+      if (vndBtn) vndBtn.textContent = state.lang === "en" ? "VND" : "VNĐ";
       document.getElementById("searchInput").placeholder = t("searchPh");
       document.getElementById("lookupInput").placeholder = t("lookupPh");
       document.getElementById("inputContact").placeholder = t("contactPh");
       document.getElementById("inputNote").placeholder = t("notePh");
       document.getElementById("rbxInqContact").placeholder = t("contactPh");
+      document.getElementById("rbxInqNote").placeholder = t("rbxNotePh");
       document.getElementById("rbxSearchInput").placeholder = t("rbxSearchPh");
       document.getElementById("rbxRngAll").textContent = t("rbxRngAll");
       document.getElementById("optRbxRateAsc").textContent = state.lang === "vi" ? "Rate thấp → cao" : "Rate: Low → High";
@@ -2924,6 +3035,9 @@
       renderCategories();
       renderCatalog();
       if (state.rbxData) renderRobuxAll();
+      if (state.detailItemId && document.getElementById("itemDetailModal")?.classList.contains("open")) {
+        openItemDetail(state.detailItemId);
+      }
       requestAnimationFrame(() => positionTopNavSlider(true));
     }
 
@@ -3148,5 +3262,6 @@
       }
     });
   </script>
+  <script src="./haru-ai-mascot.js?v=1" defer></script>
 </body>
 </html>
