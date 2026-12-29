@@ -5,157 +5,323 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HaruMod — Anti-Nuke, Honeypot, 36 Logs &amp; Ticket V2 | Haru Ecosystem</title>
   <meta name="description" content="HaruMod: Bot bảo mật &amp; kiểm duyệt Discord với Anti-Nuke, Honeypot, Auto-Mod đa tầng, 36 kênh log tách biệt, Greeting/Goodbye, AutoRespond, AFK và Ticket V2." />
-  <meta name="theme-color" content="#080e1a" />
+  <meta name="theme-color" content="#06070a" />
   <link rel="icon" type="image/png" href="./harumod-avatar.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     :root {
-      --bg: #080e1a;
-      --surface: #0e1729;
-      --surface-2: #15223a;
-      --line: rgba(91, 200, 250, 0.12);
-      --line-hi: rgba(229, 184, 75, 0.28);
-      --text: #f8fafc;
-      --text-2: #cbd5e1;
-      --muted: #8fa3bd;
-      --accent: #e5b84b;
-      --gold-text: #f3cf72;
-      --holo: #5bc8fa;
+      --bg: #06070a;
+      --surface: #0c0e14;
+      --surface-2: #12151f;
+      --surface-3: #181c29;
+      --recess: #080a0f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-2: #b4bccd;
+      --muted: #768096;
+      --gold: #f59e0b;
+      --gold-hi: #fbbf24;
+      --sky: #38bdf8;
+      --emerald: #4ade80;
+      --violet: #a78bfa;
+      --rose: #fb7185;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #24324a transparent; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #252a3a transparent; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      line-height: 1.62;
+      line-height: 1.64;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .fa-ico { font-size: 0.9em; flex-shrink: 0; line-height: 1; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
 
     @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
-      a, button, [role="button"], summary, label[for] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23e5b84b%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2306070a%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, [role="button"], summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23f59e0b%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
       input[type="text"], input[type="search"], textarea { cursor: text; }
     }
 
+    /* ==================== TOPBAR ==================== */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(8, 14, 26, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); object-fit: cover; }
-    .nav { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; color: var(--text-2); }
-    .nav a:hover { color: var(--text); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
-    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; }
-    .lang button.active { background: var(--surface-2); color: var(--text); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap; }
-    .btn-accent { background: var(--accent); color: #1a1204; }
-    .btn-accent:hover { background: #f3cf72; }
-    .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-hi); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-2); }
-    .btn-sm { padding: 8px 13px; font-size: 0.81rem; border-radius: 8px; }
-    .menu-btn { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); align-items: center; justify-content: center; }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(245, 158, 11, 0.45); object-fit: cover; }
+    .brand-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.36); color: var(--gold-hi);
+    }
+    .nav {
+      display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .nav a {
+      font-size: 0.82rem; color: var(--text-2); font-weight: 500; padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: all 0.14s ease; }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .menu-btn { display: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); align-items: center; justify-content: center; }
 
-    .mobile-drawer { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 59; background: rgba(8, 14, 26, 0.98); border-bottom: 1px solid var(--line-hi); padding: 16px 24px 22px; backdrop-filter: blur(18px); }
+    .mobile-drawer { display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 59; background: rgba(6, 7, 10, 0.98); border-bottom: 1px solid var(--line-hi); padding: 14px 22px 20px; backdrop-filter: blur(18px); }
     .mobile-drawer.open { display: block; }
     .drawer-links { display: flex; flex-direction: column; gap: 4px; }
-    .drawer-links a { padding: 12px 14px; border-radius: 9px; font-size: 0.95rem; font-weight: 500; color: var(--text-2); }
-    .drawer-links a:hover { background: var(--surface-2); color: var(--text); }
+    .drawer-links a { padding: 11px 14px; border-radius: 10px; font-size: 0.94rem; font-weight: 500; color: var(--text-2); display: flex; align-items: center; gap: 10px; }
+    .drawer-links a:hover { background: var(--surface-2); color: #ffffff; }
 
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      position: relative; overflow: hidden; --bx: 50%; --by: 50%; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 41px; padding: 0 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(120px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 0;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+    .btn > * { position: relative; z-index: 1; }
+    .btn-gold {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      color: #140d02; border-color: rgba(254, 243, 199, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px -10px rgba(245, 158, 11, 0.62);
+    }
+    .btn-gold:hover { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
+      color: #09090b; border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -10px rgba(255, 255, 255, 0.42);
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-secondary {
+      background: linear-gradient(180deg, #1b1e2a 0%, #12141d 100%);
+      border-color: rgba(255, 255, 255, 0.14); color: #f4f4f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.28); color: #ffffff; }
+    .btn-sm { height: 34px; padding: 0 14px; font-size: 0.8rem; border-radius: 999px; }
+
+    /* ==================== HERO & LIVE SECURITY CONSOLE ==================== */
     .hero {
-      position: relative; padding: 74px 0 68px; border-bottom: 1px solid var(--line); overflow: hidden;
+      position: relative; padding: 64px 0 46px; overflow: hidden;
       background:
-        radial-gradient(ellipse 65% 60% at 75% 0%, rgba(91, 200, 250, 0.14), transparent 65%),
-        radial-gradient(ellipse 40% 40% at 15% 10%, rgba(229, 184, 75, 0.08), transparent 65%);
+        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(245, 158, 11, 0.14), transparent 64%),
+        radial-gradient(ellipse 42% 48% at 14% 12%, rgba(56, 189, 248, 0.10), transparent 62%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 50px; align-items: center; }
-    .eyebrow { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.34); font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-text); margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-bottom: 18px; }
-    .lead { color: var(--text-2); font-size: 1rem; max-width: 52ch; margin-bottom: 28px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 46px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid rgba(245, 158, 11, 0.34);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-hi); margin-bottom: 18px;
+    }
+    .dot-live {
+      position: relative; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--gold-hi); box-shadow: 0 0 8px rgba(245, 158, 11, 0.9); flex-shrink: 0;
+    }
+    .dot-live::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 1.5px solid var(--gold-hi); opacity: 0; animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes pulseRing { 0% { transform: scale(0.75); opacity: 0.8; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.1; text-wrap: balance; margin-bottom: 16px; color: #ffffff;
+    }
+    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 26px; line-height: 1.66; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .feed { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
-    .feed-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
-    .feed-row { display: grid; grid-template-columns: 50px 94px 1fr; gap: 10px; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: 0.81rem; }
-    .feed-row:last-child { border-bottom: 0; }
+    /* Live Security Feed Console */
+    .feed {
+      background: linear-gradient(180deg, #11131e 0%, #090b11 100%);
+      border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.84), 0 0 0 1px rgba(245, 158, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .feed-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+    }
+    .feed-row {
+      display: grid; grid-template-columns: 48px 94px 1fr; gap: 10px; align-items: center;
+      padding: 13px 18px; border-bottom: 1px solid var(--line); font-size: 0.82rem;
+      transition: background-color 0.14s ease;
+    }
+    .feed-row:hover { background: rgba(255, 255, 255, 0.025); }
+    .feed-row:last-of-type { border-bottom: 0; }
     .feed-time { font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
-    .feed-tag { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; text-align: center; background: rgba(91, 200, 250, 0.12); color: #7dd3fc; border: 1px solid rgba(91, 200, 250, 0.32); }
-    .feed-tag.warn { background: rgba(229, 184, 75, 0.14); color: var(--gold-text); border-color: rgba(229, 184, 75, 0.36); }
+    .feed-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; text-align: center;
+      background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .feed-tag.warn { background: rgba(245, 158, 11, 0.14); color: var(--gold-hi); border-color: rgba(245, 158, 11, 0.38); }
+    .feed-tag.crit { background: rgba(251, 113, 133, 0.14); color: #fda4af; border-color: rgba(251, 113, 133, 0.38); }
     .feed-msg { color: var(--text-2); }
+    .feed-foot {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 11px 18px; background: rgba(255, 255, 255, 0.02); border-top: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-2);
+    }
 
-    .section { padding: 70px 0; border-bottom: 1px solid var(--line); }
+    /* ==================== PIXEL-MATRIX QUICK STRIP ==================== */
+    .matrix-strip { padding: 8px 0 54px; border-bottom: 1px solid var(--line); }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fx-matrix-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --fx-rgb: 245, 158, 11; isolation: isolate; contain: layout style;
+      border-radius: 16px; background: #0e1017; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 126px; padding: 18px 20px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .fx-matrix-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.96), rgba(var(--fx-rgb), 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; pointer-events: none; z-index: 4; transition: opacity 0.2s ease;
+    }
+    .fx-matrix-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.16), transparent 70%);
+      opacity: 0; pointer-events: none; z-index: 0; transition: opacity 0.22s ease;
+    }
+    .fx-matrix-card:hover::before, .fx-matrix-card:hover::after,
+    .fx-matrix-card.is-fx-active::before, .fx-matrix-card.is-fx-active::after { opacity: 1; }
+    .fx-matrix-card:hover { transform: translateY(-2px); border-color: rgba(var(--fx-rgb), 0.54); box-shadow: 0 18px 38px -18px rgba(var(--fx-rgb), 0.42); }
+    .fx-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .matrix-wm { position: absolute; left: 14px; bottom: 6px; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; color: rgba(255, 255, 255, 0.028); pointer-events: none; user-select: none; z-index: 0; white-space: nowrap; transition: color 0.22s ease, transform 0.26s ease; }
+    .fx-matrix-card:hover .matrix-wm { color: rgba(var(--fx-rgb), 0.11); transform: translateX(4px); }
+    .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.86rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
+    .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
+    .matrix-icon { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(8deg); font-size: 2.55rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none; transition: color 0.22s ease, transform 0.24s ease, filter 0.22s ease; }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-54%) rotate(0deg) scale(1.18); filter: drop-shadow(0 0 22px rgba(var(--fx-rgb), 0.78)); }
+    .matrix-copy { position: relative; z-index: 3; max-width: 76%; }
+    .matrix-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .matrix-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
+
+    /* ==================== SECTIONS ==================== */
+    .section { padding: 68px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
     .section-head { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-    .section-head h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
-    .section-head p { color: var(--text-2); font-size: 0.94rem; }
+    .kicker { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-hi); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .section-head p { color: var(--text-2); font-size: 0.92rem; }
 
+    /* Defense Grid */
     .defense-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .defense { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 22px; }
-    .d-ico { width: 36px; height: 36px; border-radius: 9px; background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.28); color: var(--accent); display: grid; place-items: center; margin-bottom: 14px; }
-    .defense h3 { font-size: 1.04rem; font-weight: 700; margin-bottom: 6px; }
-    .defense p { color: var(--text-2); font-size: 0.88rem; line-height: 1.58; }
+    .defense {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --dc-rgb: 245, 158, 11;
+      background: linear-gradient(180deg, #0f121b 0%, #0a0c12 100%);
+      border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+    .defense::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--dc-rgb), 0.14), transparent 65%);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .defense:hover::before { opacity: 1; }
+    .defense:hover { border-color: rgba(var(--dc-rgb), 0.44); transform: translateY(-2px); box-shadow: 0 18px 36px -22px rgba(var(--dc-rgb), 0.45); }
+    .defense > * { position: relative; z-index: 1; }
+    .d-ico {
+      width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 14px;
+      background: rgba(var(--dc-rgb), 0.12); border: 1px solid rgba(var(--dc-rgb), 0.34);
+      color: rgb(var(--dc-rgb)); font-size: 1rem;
+    }
+    .defense h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 7px; color: #ffffff; }
+    .defense p { color: var(--text-2); font-size: 0.88rem; line-height: 1.62; }
 
-    .cmd-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .cmd-toolbar { display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px; background: var(--surface-2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
-    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
-    .cmd-tab { background: none; border: 0; color: var(--muted); font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; transition: all 0.14s ease; }
-    .cmd-tab:hover { color: var(--text-2); }
-    .cmd-tab.active { background: var(--bg); color: var(--text); }
-    .cmd-search-wrap { position: relative; min-width: 220px; flex: 0 1 280px; }
-    .cmd-search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
-    .cmd-search { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 8px 34px; color: var(--text); font-size: 0.82rem; outline: none; }
-    .cmd-search:focus { border-color: rgba(229, 184, 75, 0.5); }
+    /* Command Explorer */
+    .cmd-box {
+      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 18px; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
+    }
+    .cmd-toolbar {
+      display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px;
+      background: var(--surface-2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center;
+    }
+    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--recess); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+    .cmd-tab { background: none; border: 0; color: var(--muted); font-size: 0.79rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; transition: all 0.14s ease; }
+    .cmd-tab:hover { color: #ffffff; }
+    .cmd-tab.active { background: #ffffff; color: #09090b; font-weight: 700; }
+    .cmd-search-wrap { position: relative; min-width: 220px; flex: 0 1 300px; }
+    .cmd-search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--muted); pointer-events: none; }
+    .cmd-search {
+      width: 100%; height: 36px; background: var(--recess); border: 1px solid var(--line-hi);
+      border-radius: 10px; padding: 0 12px 0 34px; color: var(--text); font-size: 0.83rem; outline: none;
+    }
+    .cmd-search:focus { border-color: rgba(245, 158, 11, 0.6); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.12); }
     .cmd-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 580px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 580px; }
+    tbody tr { transition: background-color 0.14s ease; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     tr:last-child td { border-bottom: 0; }
-    td.cmd { width: 195px; font-family: var(--font-mono); color: #7dd3fc; font-weight: 500; font-size: 0.82rem; white-space: nowrap; }
+    td.cmd { width: 195px; font-family: var(--font-mono); color: #7dd3fc; font-weight: 600; font-size: 0.83rem; white-space: nowrap; }
     td.desc { color: var(--text-2); }
-    td.perm { width: 115px; text-align: right; }
-    .perm-badge { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: rgba(229, 184, 75, 0.13); color: var(--gold-text); border: 1px solid rgba(229, 184, 75, 0.3); }
-    .perm-badge.all { background: rgba(91, 200, 250, 0.12); color: #7dd3fc; border-color: rgba(91, 200, 250, 0.3); }
-    td.act { width: 92px; text-align: right; }
-    .copy-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--text-2); border-radius: 7px; padding: 5px 10px; font-size: 0.74rem; font-weight: 600; }
-    .copy-btn:hover { border-color: var(--line-hi); color: var(--text); }
-    .copy-btn.done { border-color: rgba(229, 184, 75, 0.6); color: var(--gold-text); }
-    .count-pill { font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold-text); background: rgba(229, 184, 75, 0.12); border: 1px solid rgba(229, 184, 75, 0.34); padding: 4px 11px; border-radius: 999px; }
+    td.perm { width: 118px; text-align: right; }
+    .perm-badge { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.13); color: var(--gold-hi); border: 1px solid rgba(245, 158, 11, 0.34); }
+    .perm-badge.all { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3); }
+    td.act { width: 100px; text-align: right; }
+    .copy-btn { background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text-2); border-radius: 8px; padding: 5px 11px; font-size: 0.74rem; font-weight: 600; transition: all 0.14s ease; }
+    .copy-btn:hover { border-color: rgba(245, 158, 11, 0.55); color: #ffffff; }
+    .copy-btn.done { border-color: rgba(245, 158, 11, 0.7); color: var(--gold-hi); }
+    .count-pill { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--gold-hi); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.34); padding: 5px 12px; border-radius: 999px; }
 
-    footer { padding: 34px 0 42px; font-size: 0.84rem; color: var(--muted); }
+    footer { padding: 34px 0 42px; font-size: 0.83rem; color: var(--muted); }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-links a:hover { color: var(--text); }
+    .foot-links a:hover { color: #ffffff; }
 
+    @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 920px) {
+      .topbar-inner { grid-template-columns: auto 1fr; }
       .hero-grid, .defense-grid { grid-template-columns: 1fr; }
       .nav, .nav-dash-desktop { display: none; }
       .menu-btn { display: inline-flex; }
     }
     @media (max-width: 600px) {
       .container { padding: 0 18px; }
-      .hero { padding: 52px 0 46px; }
-      .section { padding: 52px 0; }
+      .hero { padding: 48px 0 38px; }
+      .section { padding: 48px 0; }
+      .matrix-grid { grid-template-columns: 1fr; }
       .feed-row { grid-template-columns: 44px 86px 1fr; gap: 8px; padding: 11px 13px; }
     }
   </style>
@@ -166,22 +332,23 @@
       <a href="./index.html" class="brand">
         <img src="./harumod-avatar.png" alt="HaruMod" />
         <span>HaruMod</span>
+        <span class="brand-tag">PRO SHIELD</span>
       </a>
       <nav class="nav">
-        <a href="./index.html" data-i18n="navPortal">Portal</a>
-        <a href="#features" data-i18n="navModules">Lớp bảo vệ</a>
-        <a href="#commands" data-i18n="navCommands">Lệnh</a>
-        <a href="./harubot.html">HaruBot</a>
+        <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
+        <a href="#features" class="nav-active"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="navModules">Lớp bảo vệ</span></a>
+        <a href="#commands"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
+        <a href="./harubot.html"><i class="fa-solid fa-music fa-ico"></i><span>HaruBot</span></a>
       </nav>
       <div class="topbar-right">
         <div class="lang">
           <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a href="./dashboard.html" class="btn btn-accent btn-sm nav-dash-desktop" data-i18n="btnOpenDash">Mở Dashboard</a>
+        <a href="./dashboard.html" class="btn btn-gold btn-sm nav-dash-desktop"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="btnOpenDash">Dashboard</span></a>
         <button class="menu-btn" type="button" aria-label="Menu" onclick="toggleDrawer()">
-          <svg id="ico-bars" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <svg id="ico-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <i id="ico-bars" class="fa-solid fa-bars"></i>
+          <i id="ico-close" class="fa-solid fa-xmark" style="display:none;"></i>
         </button>
       </div>
     </div>
@@ -189,11 +356,11 @@
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
-      <a href="./index.html" data-i18n="navPortal">Portal</a>
-      <a href="#features" onclick="toggleDrawer()" data-i18n="navModules">Lớp bảo vệ</a>
-      <a href="#commands" onclick="toggleDrawer()" data-i18n="navCommands">Lệnh</a>
-      <a href="./dashboard.html" data-i18n="btnOpenDash">Mở Dashboard</a>
-      <a href="./harubot.html">HaruBot</a>
+      <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
+      <a href="#features" onclick="toggleDrawer()"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="navModules">Lớp bảo vệ</span></a>
+      <a href="#commands" onclick="toggleDrawer()"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
+      <a href="./dashboard.html"><i class="fa-solid fa-sliders fa-ico" style="color:var(--gold-hi);"></i><span data-i18n="btnOpenDash">Mở Dashboard</span></a>
+      <a href="./harubot.html"><i class="fa-solid fa-music fa-ico"></i><span>HaruBot</span></a>
     </div>
   </div>
 
@@ -201,24 +368,87 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow" data-i18n="heroEyebrow">Discord Bot · Bảo mật &amp; Kiểm duyệt</span>
+          <span class="eyebrow"><span class="dot-live"></span><span data-i18n="heroEyebrow">Discord Bot · Bảo mật &amp; Kiểm duyệt 24/7</span></span>
           <h1 data-i18n="heroTitle">Bảo vệ server trước raid, spam và phá hoại.</h1>
           <p class="lead" data-i18n="heroLead">Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.</p>
           <div class="actions">
-            <a href="./dashboard.html" class="btn btn-accent" data-i18n="btnWebDash">Mở Web Dashboard</a>
-            <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btnInvite">Thêm HaruMod</a>
-            <a href="./harumod-terms.html" class="btn btn-outline" data-i18n="linkTos">Điều khoản</a>
-            <a href="./harumod-privacy.html" class="btn btn-outline" data-i18n="linkPriv">Bảo mật</a>
+            <a href="./dashboard.html" class="btn btn-gold">
+              <i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="btnWebDash">Mở Web Dashboard</span>
+            </a>
+            <a href="https://discord.com/oauth2/authorize?client_id=1573727590538289283&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-discord fa-ico"></i><span data-i18n="btnInvite">Thêm HaruMod</span>
+            </a>
+            <a href="./harumod-terms.html" class="btn btn-secondary"><i class="fa-regular fa-file-lines fa-ico"></i><span data-i18n="linkTos">Điều khoản</span></a>
+            <a href="./harumod-privacy.html" class="btn btn-secondary"><i class="fa-solid fa-lock fa-ico"></i><span data-i18n="linkPriv">Bảo mật</span></a>
           </div>
         </div>
 
         <div class="feed" aria-label="Audit stream preview">
-          <div class="feed-head"><span>AUDIT STREAM · LIVE</span><span style="color:#f3cf72;">ARMED</span></div>
-          <div class="feed-row"><span class="feed-time">13:24</span><span class="feed-tag">ANTI-NUKE</span><span class="feed-msg" data-i18n="ev1">Khóa quyền xóa kênh bất thường · 0ms</span></div>
+          <div class="feed-head">
+            <span><i class="fa-solid fa-radar fa-ico" style="color:var(--gold-hi);margin-right:6px;"></i>AUDIT STREAM · LIVE</span>
+            <span style="color:var(--emerald);font-weight:700;"><i class="fa-solid fa-circle" style="font-size:0.55em;margin-right:5px;vertical-align:middle;"></i>ARMED</span>
+          </div>
+          <div class="feed-row"><span class="feed-time">13:24</span><span class="feed-tag crit">ANTI-NUKE</span><span class="feed-msg" data-i18n="ev1">Khóa quyền xóa kênh bất thường · 0ms</span></div>
           <div class="feed-row"><span class="feed-time">13:19</span><span class="feed-tag warn">HONEYPOT</span><span class="feed-msg" data-i18n="ev2">Chặn bot spam gửi tin vào kênh bẫy</span></div>
           <div class="feed-row"><span class="feed-time">13:11</span><span class="feed-tag">TICKET V2</span><span class="feed-msg" data-i18n="ev3">Xuất transcript ticket #0428 thành công</span></div>
-          <div class="feed-row"><span class="feed-time">13:02</span><span class="feed-tag">AUTO-MOD</span><span class="feed-msg" data-i18n="ev4">Gỡ link lừa đảo &amp; ghi log #mod-audit</span></div>
-          <div class="feed-row"><span class="feed-time">12:55</span><span class="feed-tag">LOGS</span><span class="feed-msg" data-i18n="ev5">Đồng bộ đủ 36 kênh nhật ký hệ thống</span></div>
+          <div class="feed-row"><span class="feed-time">13:02</span><span class="feed-tag warn">AUTO-MOD</span><span class="feed-msg" data-i18n="ev4">Gỡ link lừa đảo &amp; ghi log #mod-audit</span></div>
+          <div class="feed-row"><span class="feed-time">12:55</span><span class="feed-tag">36 LOGS</span><span class="feed-msg" data-i18n="ev5">Đồng bộ đủ 36 kênh nhật ký hệ thống</span></div>
+          <div class="feed-foot">
+            <span><i class="fa-solid fa-bolt fa-ico" style="color:var(--gold-hi);margin-right:5px;"></i>Response: 0ms</span>
+            <span style="color:#86efac;">Honeypot: ACTIVE</span>
+            <span style="color:#7dd3fc;">Logs: 36 / 36</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Pixel-Matrix Strip -->
+    <section class="matrix-strip" aria-label="HaruMod quick links">
+      <div class="container">
+        <div class="matrix-grid">
+          <a href="#features" class="fx-matrix-card" data-fx-rgb="251,113,133" data-fx-alt="245,158,11" style="--fx-rgb:251,113,133;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">NUKE</span>
+            <i class="fa-solid fa-shield-halved matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Anti-Nuke</div>
+              <div class="matrix-sub">Chặn phá kênh/role 0ms</div>
+            </div>
+          </a>
+
+          <a href="#commands" onclick="setCat('defense')" class="fx-matrix-card" data-fx-rgb="245,158,11" data-fx-alt="253,230,138" style="--fx-rgb:245,158,11;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">TRAP</span>
+            <i class="fa-solid fa-bug-slash matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Honeypot</div>
+              <div class="matrix-sub">Bẫy bot raid vô hình</div>
+            </div>
+          </a>
+
+          <a href="#commands" onclick="setCat('sync')" class="fx-matrix-card" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">LOGS</span>
+            <i class="fa-solid fa-list-check matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">36 Action Logs</div>
+              <div class="matrix-sub">Ghi vết + xuất file .txt</div>
+            </div>
+          </a>
+
+          <a href="./dashboard.html" class="fx-matrix-card" data-fx-rgb="74,222,128" data-fx-alt="56,189,248" style="--fx-rgb:74,222,128;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">DASH</span>
+            <i class="fa-solid fa-sliders matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Web Dashboard</div>
+              <div class="matrix-sub">Ticket V2 · Auto-Mod</div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -227,17 +457,18 @@
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="kicker"><i class="fa-solid fa-shield-halved fa-ico"></i><span data-i18n="modKicker">Hệ thống phòng thủ</span></span>
             <h2 data-i18n="modTitle">Sáu lớp vận hành</h2>
             <p data-i18n="modDesc">Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.</p>
           </div>
         </div>
         <div class="defense-grid">
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3 data-i18n="m1t">Honeypot &amp; Anti-Nuke</h3><p data-i18n="m1d">Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.</p></div>
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3 data-i18n="m2t">Auto-Mod đa tầng</h3><p data-i18n="m2d">Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.</p></div>
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3 data-i18n="m3t">36 Action Logs</h3><p data-i18n="m3d">Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.</p></div>
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h18"/></svg></div><h3 data-i18n="m4t">Case Manager &amp; Kỷ luật</h3><p data-i18n="m4d">Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.</p></div>
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div><h3 data-i18n="m5t">Ticket V2 &amp; Modal Forms</h3><p data-i18n="m5d">Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.</p></div>
-          <div class="defense"><div class="d-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 data-i18n="m6t">Greeting, AutoRespond &amp; AFK</h3><p data-i18n="m6d">Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.</p></div>
+          <div class="defense" style="--dc-rgb:251,113,133;"><div class="d-ico"><i class="fa-solid fa-shield-halved"></i></div><h3 data-i18n="m1t">Honeypot &amp; Anti-Nuke</h3><p data-i18n="m1d">Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.</p></div>
+          <div class="defense" style="--dc-rgb:245,158,11;"><div class="d-ico"><i class="fa-solid fa-filter-circle-xmark"></i></div><h3 data-i18n="m2t">Auto-Mod đa tầng</h3><p data-i18n="m2d">Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.</p></div>
+          <div class="defense" style="--dc-rgb:56,189,248;"><div class="d-ico"><i class="fa-solid fa-list-ul"></i></div><h3 data-i18n="m3t">36 Action Logs</h3><p data-i18n="m3d">Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.</p></div>
+          <div class="defense" style="--dc-rgb:167,139,250;"><div class="d-ico"><i class="fa-solid fa-scale-balanced"></i></div><h3 data-i18n="m4t">Case Manager &amp; Kỷ luật</h3><p data-i18n="m4d">Lưu hồ sơ Case #ID tự động cho warn, timeout, mute, hardmute, kick, ban, tempban và softban.</p></div>
+          <div class="defense" style="--dc-rgb:74,222,128;"><div class="d-ico"><i class="fa-solid fa-ticket"></i></div><h3 data-i18n="m5t">Ticket V2 &amp; Modal Forms</h3><p data-i18n="m5d">Bảng mở ticket phân loại, claim nhân viên, form câu hỏi Modal và xuất transcript HTML/TXT đầy đủ.</p></div>
+          <div class="defense" style="--dc-rgb:45,212,191;"><div class="d-ico"><i class="fa-solid fa-comments"></i></div><h3 data-i18n="m6t">Greeting, AutoRespond &amp; AFK</h3><p data-i18n="m6d">Chào mừng/tạm biệt, phản hồi tự động theo từ khóa, AFK báo 5s khi bị ping, Smart Roles và Temp-Voice.</p></div>
         </div>
       </div>
     </section>
@@ -246,6 +477,7 @@
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="kicker"><i class="fa-solid fa-terminal fa-ico"></i><span>COMMAND EXPLORER</span></span>
             <h2 data-i18n="cmdTitle">Bảng lệnh HaruMod</h2>
             <p data-i18n="cmdDesc">Hỗ trợ song song Prefix <span class="mono">h?</span> và Slash Commands <span class="mono">/</span>.</p>
           </div>
@@ -262,7 +494,7 @@
               <button class="cmd-tab" type="button" data-cat="sync" onclick="setCat('sync')" data-i18n="catSync">Đồng bộ &amp; Logs</button>
             </div>
             <div class="cmd-search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <i class="fa-solid fa-magnifying-glass"></i>
               <input id="cmd-search" class="cmd-search" type="search" placeholder="Tìm lệnh (vd: /ban, /honeypot, /ticket)..." oninput="renderCmds()" />
             </div>
           </div>
@@ -282,6 +514,7 @@
       <div class="foot-links">
         <a href="./harumod-terms.html" data-i18n="linkTos">Điều khoản</a>
         <a href="./harumod-privacy.html" data-i18n="linkPriv">Bảo mật</a>
+        <a href="./legal.html#harumod">Legal Center</a>
         <a href="./dashboard.html">Dashboard</a>
         <a href="./index.html" data-i18n="linkBack">Về Portal</a>
       </div>
@@ -322,8 +555,8 @@
 
     const DICT = {
       vi: {
-        navPortal: "Portal", navModules: "Lớp bảo vệ", navCommands: "Lệnh", btnOpenDash: "Mở Dashboard",
-        heroEyebrow: "Discord Bot · Bảo mật & Kiểm duyệt",
+        navPortal: "Portal", navModules: "Lớp bảo vệ", navCommands: "Lệnh", btnOpenDash: "Dashboard",
+        heroEyebrow: "Discord Bot · Bảo mật & Kiểm duyệt 24/7",
         heroTitle: "Bảo vệ server trước raid, spam và phá hoại.",
         heroLead: "Mọi thao tác được ghi vết trên 36 kênh log riêng biệt. Bật Anti-Nuke, đặt bẫy Honeypot, cấu hình Ticket V2, Greeting/Goodbye, AutoRespond và AFK trực tiếp trên web.",
         btnWebDash: "Mở Web Dashboard", btnInvite: "Thêm HaruMod", linkTos: "Điều khoản", linkPriv: "Bảo mật", linkBack: "Về Portal",
@@ -332,7 +565,7 @@
         ev3: "Xuất transcript ticket #0428 thành công",
         ev4: "Gỡ link lừa đảo & ghi log #mod-audit",
         ev5: "Đồng bộ đủ 36 kênh nhật ký hệ thống",
-        modTitle: "Sáu lớp vận hành", modDesc: "Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.",
+        modKicker: "Hệ thống phòng thủ", modTitle: "Sáu lớp vận hành", modDesc: "Chỉnh riêng từng ngưỡng bảo vệ cho mỗi máy chủ trên Web Dashboard.",
         m1t: "Honeypot & Anti-Nuke", m1d: "Chặn xóa kênh, xóa role hoặc ban hàng loạt trong vài giây; kênh bẫy vô hình tự động xử lý bot raid.",
         m2t: "Auto-Mod đa tầng", m2d: "Chặn từ cấm, link mời trái phép, link phishing, spam Caps và file độc hại (.exe, .bat, .scr) tức thì.",
         m3t: "36 Action Logs", m3d: "Tách riêng log tin nhắn, voice, role, kênh, mod, raid và vào/rời server kèm xuất file .txt khi purge.",
@@ -344,8 +577,8 @@
         searchPh: "Tìm lệnh (vd: /ban, /honeypot, /ticket)...", copy: "Sao chép", copied: "Đã chép", empty: "Không tìm thấy lệnh phù hợp."
       },
       en: {
-        navPortal: "Portal", navModules: "Defense layers", navCommands: "Commands", btnOpenDash: "Open Dashboard",
-        heroEyebrow: "Discord Bot · Security & Moderation",
+        navPortal: "Portal", navModules: "Defense layers", navCommands: "Commands", btnOpenDash: "Dashboard",
+        heroEyebrow: "Discord Bot · 24/7 Security & Moderation",
         heroTitle: "Defend your server from raids, spam, and nukes.",
         heroLead: "Every action is recorded across 36 separated audit streams. Manage Anti-Nuke, Honeypot traps, Ticket V2, Greeting/Goodbye, AutoRespond, and AFK live on the web.",
         btnWebDash: "Open Web Dashboard", btnInvite: "Invite HaruMod", linkTos: "Terms", linkPriv: "Privacy", linkBack: "Back to Portal",
@@ -354,7 +587,7 @@
         ev3: "Exported ticket #0428 transcript",
         ev4: "Removed phishing link & logged #mod-audit",
         ev5: "Synced all 36 audit log channels",
-        modTitle: "Six defense layers", modDesc: "Tune each protection threshold per server inside the Web Dashboard.",
+        modKicker: "Defense Architecture", modTitle: "Six defense layers", modDesc: "Tune each protection threshold per server inside the Web Dashboard.",
         m1t: "Honeypot & Anti-Nuke", m1d: "Stops mass channel/role deletion or bans in seconds; invisible bait channels catch raid bots automatically.",
         m2t: "Multi-layer Auto-Mod", m2d: "Filters banned words, rogue invites, phishing links, Caps spam, and dangerous files (.exe, .bat, .scr).",
         m3t: "36 Action Logs", m3d: "Separates message, voice, role, channel, mod, raid, and join/leave logs with .txt purge exports.",
@@ -373,8 +606,8 @@
     function toggleDrawer() {
       const d = document.getElementById("mobile-drawer");
       const open = d.classList.toggle("open");
-      document.getElementById("ico-bars").style.display = open ? "none" : "block";
-      document.getElementById("ico-close").style.display = open ? "block" : "none";
+      document.getElementById("ico-bars").style.display = open ? "none" : "inline-block";
+      document.getElementById("ico-close").style.display = open ? "inline-block" : "none";
     }
 
     function setLang(l) {
@@ -438,8 +671,105 @@
       }).join("");
     }
 
+    function initInteractiveFx() {
+      document.addEventListener("pointermove", (e) => {
+        const btn = e.target.closest?.(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+          btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
+        }
+        const card = e.target.closest?.(".defense");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".fx-matrix-card").forEach((card) => {
+        const canvas = card.querySelector(".fx-matrix-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const parseRgb = (s, fb) => {
+          const a = String(s || "").split(",").map((n) => parseInt(n.trim(), 10)).filter((n) => !Number.isNaN(n));
+          return a.length === 3 ? a : fb;
+        };
+        const primary = parseRgb(card.dataset.fxRgb, [245, 158, 11]);
+        const alt = parseRgb(card.dataset.fxAlt, [253, 230, 138]);
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, spread = 0, mx = 0, my = 0, raf = 0;
+
+        const build = () => {
+          const r = card.getBoundingClientRect();
+          w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dots = [];
+          for (let y = 4; y < h; y += 6) {
+            for (let x = 4; x < w; x += 6) {
+              const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+              const rand = seed - Math.floor(seed);
+              if (rand < 0.16) continue;
+              dots.push({ x, y, phase: rand * Math.PI * 2, speed: 2.0 + rand * 3.6, size: rand > 0.84 ? 3.2 : 2.5, tone: rand > 0.84 ? 2 : (rand > 0.52 ? 1 : 0) });
+            }
+          }
+        };
+        const frame = (now) => {
+          if (document.hidden) { hovering = false; op = 0; spread = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
+          const maxRad = Math.hypot(w, h) + 32;
+          if (hovering) {
+            op += (1 - op) * 0.22;
+            spread = Math.min(maxRad, spread + Math.max(4.5, (maxRad - spread) * 0.055));
+          } else {
+            op += (0 - op) * 0.16;
+            spread = Math.max(0, spread * 0.88);
+          }
+          ctx.clearRect(0, 0, w, h);
+          if (op < 0.01 && !hovering) { op = 0; spread = 0; raf = 0; card.classList.remove("is-fx-active"); return; }
+          const t = now * 0.001, rad = Math.max(w, h) * 0.85, feather = 48;
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            const dist = Math.hypot(d.x - mx, d.y - my);
+            if (dist > spread) continue;
+            const edgeDist = spread - dist;
+            const reveal = Math.min(1, edgeDist / feather);
+            const smoothReveal = reveal * reveal * (3 - 2 * reveal);
+            const ringBoost = edgeDist < 36 ? (1 - edgeDist / 36) * 0.58 : 0;
+            const prox = Math.max(0, 1 - dist / rad);
+            const wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+            const intensity = ((0.24 + prox * prox * 0.76) * (0.35 + wave * 0.65) + ringBoost) * smoothReveal * op;
+            if (intensity < 0.04) continue;
+            let r, g, b, a;
+            if (d.tone === 2 || ringBoost > 0.38) { r = 255; g = 255; b = 255; a = Math.min(0.96, intensity * 0.94); }
+            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.92, intensity * 0.85); }
+            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.95, intensity * 0.9); }
+            ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          }
+          raf = requestAnimationFrame(frame);
+        };
+        const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
+        card.addEventListener("pointerenter", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+          if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          spread = 0; hovering = true; card.classList.add("is-fx-active"); start();
+        });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
+      initInteractiveFx();
     });
   </script>
 </body>
