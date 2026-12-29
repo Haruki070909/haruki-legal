@@ -266,7 +266,7 @@
         <div class="info-grid">
           <div class="info-box">
             <div class="info-k" data-i18n="opLabel">Đơn vị phát triển &amp; vận hành</div>
-            <div class="info-v">Haruki Studio (Cá nhân phát triển độc lập — @haruki_kino)</div>
+            <div class="info-v" data-i18n="opVal">Haruki Studio (Cá nhân phát triển độc lập — @haruki_kino)</div>
           </div>
           <div class="info-box">
             <div class="info-k" data-i18n="supLabel">Cổng hỗ trợ &amp; tiếp nhận khiếu nại</div>
@@ -299,9 +299,9 @@
         </div>
         <p data-i18n="prIntro">Chính sách này được xây dựng nhằm tuân thủ <strong>Nghị định 13/2023/NĐ-CP</strong> của Chính phủ Việt Nam về bảo vệ dữ liệu cá nhân, <strong>Luật An ninh mạng</strong> và các nguyên tắc bảo mật quốc tế (GDPR).</p>
         <div class="law-tags">
-          <span class="law-tag">Nghị định 13/2023/NĐ-CP</span>
-          <span class="law-tag">Luật Giao dịch điện tử 2023</span>
-          <span class="law-tag">Luật Bảo vệ quyền lợi NTD 2023</span>
+          <span class="law-tag" data-i18n="law1">Nghị định 13/2023/NĐ-CP</span>
+          <span class="law-tag" data-i18n="law2">Luật Giao dịch điện tử 2023</span>
+          <span class="law-tag" data-i18n="law3">Luật Bảo vệ quyền lợi NTD 2023</span>
           <span class="law-tag">Discord Developer Policy</span>
         </div>
 
@@ -402,7 +402,7 @@
           <li><i class="fa-solid fa-check"></i><span data-i18n="rbL3"><strong>Gói nâng cấp (PLUS / VIP) &amp; Bản quyền:</strong> Gói miễn phí hỗ trợ tối đa 4 tài khoản song song. Gói trả phí gắn với mã máy/tài khoản, nghiêm cấm chia sẻ key công khai hoặc tái phân phối thương mại.</span></li>
         </ul>
         <div class="ext-links">
-          <a href="./rublox/" class="ext-btn"><i class="fa-solid fa-cubes fa-ico"></i>Mở trang Rublox</a>
+          <a href="./rublox/" class="ext-btn"><i class="fa-solid fa-cubes fa-ico"></i><span data-i18n="openRublox">Mở trang Rublox</span></a>
         </div>
       </article>
 
@@ -419,7 +419,7 @@
           <li><i class="fa-solid fa-check"></i><span data-i18n="hrL2"><strong>Hành vi vi phạm:</strong> Dùng chung 1 key cho nhiều người trái phép, bán lại key hoặc cố tình tấn công API xác thực sẽ dẫn tới thu hồi key không hoàn tiền.</span></li>
         </ul>
         <div class="ext-links">
-          <a href="./hr-rejoin.html" class="ext-btn"><i class="fa-solid fa-sliders fa-ico"></i>Mở HR Rejoin Portal</a>
+          <a href="./hr-rejoin.html" class="ext-btn"><i class="fa-solid fa-sliders fa-ico"></i><span data-i18n="openHr">Mở HR Rejoin Portal</span></a>
         </div>
       </article>
 
@@ -443,7 +443,7 @@
           Nếu bạn chuyển khoản sai nội dung <code>HARU...</code> hoặc chuyển nhầm số tiền, hãy giữ lại biên lai giao dịch và nhắn ngay cho <strong>@haruki_kino</strong> hoặc mở Ticket tại <strong>Garden of Dream</strong> để được đối soát thủ công 100%.
         </div>
         <div class="ext-links">
-          <a href="./shop.html" class="ext-btn"><i class="fa-solid fa-bag-shopping fa-ico"></i>Mở Haru Store</a>
+          <a href="./shop.html" class="ext-btn"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="openShop">Mở Haru Store</span></a>
         </div>
       </article>
 
@@ -475,7 +475,7 @@
           <li><i class="fa-solid fa-check"></i><span data-i18n="hqL3"><strong>Lượt miễn phí &amp; Chính sách nạp lượt:</strong> Mỗi tài khoản Google hợp lệ nhận tối đa 15 lượt miễn phí (có cơ chế chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7, không quy đổi ngược thành tiền mặt sau khi đã tiêu thụ; trường hợp lỗi cổng thanh toán sẽ được đối soát và bù lượt đầy đủ.</span></li>
         </ul>
         <div class="ext-links">
-          <a href="./haquiz/" class="ext-btn"><i class="fa-solid fa-graduation-cap fa-ico"></i>Mở trang Haquiz AI</a>
+          <a href="./haquiz/" class="ext-btn"><i class="fa-solid fa-graduation-cap fa-ico"></i><span data-i18n="openHaquiz">Mở trang Haquiz AI</span></a>
         </div>
       </article>
 
@@ -526,7 +526,9 @@
         tGeneral: "1. Điều khoản chung", tPrivacy: "2. Bảo vệ dữ liệu (NĐ 13)", tAi: "3. Minh bạch AI & Cookie", tDispute: "4. Giới hạn & Tranh chấp", tContact: "Kênh hỗ trợ & Xóa dữ liệu",
         gTitle: "1. Điều Khoản Sử Dụng Chung — Haru Ecosystem",
         gIntro: "Bằng việc truy cập trang web, mời bot Discord, cài đặt phần mềm desktop/extension hoặc thực hiện giao dịch trên <strong>Haru Ecosystem</strong>, bạn xác nhận đã đọc, hiểu và đồng ý chịu sự ràng buộc bởi Điều khoản này. Nếu bạn dưới 16 tuổi (hoặc dưới độ tuổi vị thành niên theo pháp luật nơi cư trú), bạn phải có sự đồng ý của cha mẹ hoặc người giám hộ hợp pháp.",
-        opLabel: "Đơn vị phát triển & vận hành", supLabel: "Cổng hỗ trợ & tiếp nhận khiếu nại",
+        opLabel: "Đơn vị phát triển & vận hành", opVal: "Haruki Studio (Cá nhân phát triển độc lập — @haruki_kino)", supLabel: "Cổng hỗ trợ & tiếp nhận khiếu nại",
+        law1: "Nghị định 13/2023/NĐ-CP", law2: "Luật Giao dịch điện tử 2023", law3: "Luật Bảo vệ quyền lợi NTD 2023",
+        openRublox: "Mở trang Rublox", openHr: "Mở HR Rejoin Portal", openShop: "Mở Haru Store", openHaquiz: "Mở trang Haquiz AI",
         gH1: "1.1. Quyền sở hữu trí tuệ & Giấy phép sử dụng",
         gL1: "Toàn bộ mã nguồn, giao diện, thương hiệu, đồ họa và kiến trúc kỹ thuật của HaruBot, HaruMod, Rublox, HR Rejoin, Harune, Haquiz AI và Haru Store thuộc quyền sở hữu của Haruki Studio.",
         gL2: "Bạn được cấp giấy phép sử dụng cá nhân, không độc quyền và không thể chuyển nhượng (trừ khi có thỏa thuận khác bằng văn bản).",
@@ -589,7 +591,9 @@
         tGeneral: "1. Master Terms", tPrivacy: "2. Personal Data Policy", tAi: "3. AI & Browser Storage", tDispute: "4. Liability & Disputes", tContact: "Support & Data Deletion",
         gTitle: "1. Master Terms of Service — Haru Ecosystem",
         gIntro: "By accessing our websites, inviting our Discord bots, installing desktop/extension apps, or placing orders on <strong>Haru Ecosystem</strong>, you agree to be bound by these Terms. Users under 16 (or the age of digital consent in their jurisdiction) must obtain parental or legal guardian consent.",
-        opLabel: "Developer & Operator", supLabel: "Official Support & Dispute Channel",
+        opLabel: "Developer & Operator", opVal: "Haruki Studio (Independent Developer — @haruki_kino)", supLabel: "Official Support & Dispute Channel",
+        law1: "Vietnam Decree 13/2023/ND-CP", law2: "E-Transactions Law 2023", law3: "Consumer Protection Law 2023",
+        openRublox: "Open Rublox Page", openHr: "Open HR Rejoin Portal", openShop: "Open Haru Store", openHaquiz: "Open Haquiz AI Page",
         gH1: "1.1. Intellectual Property & License",
         gL1: "All source code, UI designs, branding, assets, and technical architecture across HaruBot, HaruMod, Rublox, HR Rejoin, Harune, Haquiz AI, and Haru Store belong to Haruki Studio.",
         gL2: "You are granted a personal, non-exclusive, non-transferable license to use our software in compliance with these Terms.",
