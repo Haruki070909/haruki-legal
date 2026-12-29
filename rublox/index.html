@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Rublox — Multi-Account Roblox Hub | Haru Ecosystem</title>
+  <meta name="description" content="Rublox — Trình quản lý đa tài khoản Roblox Zero-Injection thuộc Haru Ecosystem: Multi-Instance Mutex, chia lưới Borderless, Auto Reconnect 3s và mã hóa DPAPI / AES-256." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/svg+xml" href="./rublox-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0c0d12;
+      --surface-2: #12141c;
+      --surface-3: #181b26;
+      --line: rgba(255, 255, 255, 0.072);
+      --line-hi: rgba(255, 255, 255, 0.145);
+      --text: #fafafa;
+      --text-2: #a1a7b6;
+      --muted: #6c7384;
+      --accent: #38bdf8;
+      --sky: #7dd3fc;
+      --violet: #a78bfa;
+      --emerald: #4ade80;
+      --gold: #f59e0b;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #232736 transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .fa-ico { font-size: 0.88em; flex-shrink: 0; line-height: 1; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2306070a%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, [role="button"], summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      input, textarea { cursor: text; }
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .nav {
+      display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .nav a {
+      font-size: 0.82rem; color: var(--text-2); font-weight: 500; padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: background-color 0.14s ease, color 0.14s ease; }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .back { display: inline-flex; align-items: center; gap: 7px; font-size: 0.81rem; font-weight: 600; color: var(--text-2); height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-hi); background: var(--surface-2); white-space: nowrap; transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease; }
+    .back:hover { color: var(--text); background: var(--surface-3); border-color: rgba(255, 255, 255, 0.26); }
+
+    .hero {
+      position: relative; padding: 66px 0 46px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 60% 58% at 76% 18%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(ellipse 46% 48% at 20% 10%, rgba(167, 139, 250, 0.10), transparent 62%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 46px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-hi); font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-2); margin-bottom: 18px; }
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.09; text-wrap: balance; margin-bottom: 18px;
+      color: #ffffff;
+    }
+    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+    .hero-sub-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-2); transition: color 0.15s ease; }
+    .hero-sub-link:hover { color: #ffffff; }
+
+    /* Unified Clean Buttons */
+    .btn {
+      position: relative; overflow: hidden; --bx: 50%; --by: 50%; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 40px; padding: 0 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(110px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05) 45%, transparent 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 0;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+    .btn > * { position: relative; z-index: 1; }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
+      color: #09090b;
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -10px rgba(255, 255, 255, 0.42);
+    }
+    .btn-primary:hover { background: #ffffff; box-shadow: 0 10px 28px -8px rgba(255, 255, 255, 0.5); }
+    .btn-primary::before { background: radial-gradient(110px circle at var(--bx) var(--by), rgba(56, 189, 248, 0.28), transparent 70%); }
+    .btn-exec {
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.22) 0%, rgba(139, 92, 246, 0.12) 100%);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #ede9fe;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 0 rgba(0, 0, 0, 0.55), 0 8px 20px -8px rgba(139, 92, 246, 0.42);
+    }
+    .btn-exec:hover { background: linear-gradient(180deg, rgba(167, 139, 250, 0.32) 0%, rgba(139, 92, 246, 0.18) 100%); border-color: rgba(167, 139, 250, 0.72); color: #ffffff; }
+    .btn-outline {
+      background: linear-gradient(180deg, #1b1e2a 0%, #12141d 100%);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #f4f4f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-outline:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.26); }
+
+    .hub-mock { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+    .hm-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    .hm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px; }
+    .inst { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 13px; transition: border-color 0.16s ease; }
+    .inst:hover { border-color: var(--line-hi); }
+    .inst-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.71rem; margin-bottom: 6px; }
+    .inst-name { font-weight: 600; color: var(--text); }
+    .inst-st { color: var(--accent); font-weight: 700; }
+    .inst-meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); }
+    .hm-foot { display: flex; justify-content: space-between; padding: 11px 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-2); }
+
+    /* Pixel-Matrix Interactive Showcase Strip */
+    .matrix-strip { padding: 10px 0 58px; border-bottom: 1px solid var(--line); }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fx-matrix-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --fx-rgb: 56, 189, 248; isolation: isolate; contain: layout style;
+      border-radius: 16px; background: #0e1017; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 138px; padding: 18px 20px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .fx-matrix-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.96), rgba(var(--fx-rgb), 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; pointer-events: none; z-index: 4; transition: opacity 0.2s ease;
+    }
+    .fx-matrix-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.16), transparent 70%);
+      opacity: 0; pointer-events: none; z-index: 0; transition: opacity 0.22s ease;
+    }
+    .fx-matrix-card:hover::before, .fx-matrix-card:hover::after,
+    .fx-matrix-card.is-fx-active::before, .fx-matrix-card.is-fx-active::after { opacity: 1; }
+    .fx-matrix-card:hover { transform: translateY(-2px); border-color: rgba(var(--fx-rgb), 0.54); box-shadow: 0 18px 38px -18px rgba(var(--fx-rgb), 0.42); }
+    .fx-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .matrix-wm { position: absolute; left: 14px; bottom: 6px; font-size: 2.7rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; color: rgba(255, 255, 255, 0.028); pointer-events: none; user-select: none; z-index: 0; white-space: nowrap; transition: color 0.22s ease, transform 0.26s ease; }
+    .fx-matrix-card:hover .matrix-wm { color: rgba(var(--fx-rgb), 0.11); transform: translateX(4px); }
+    .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.88rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
+    .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
+    .matrix-icon { position: absolute; right: 26px; top: 50%; transform: translateY(-50%) rotate(8deg); font-size: 2.8rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none; transition: color 0.22s ease, transform 0.24s ease, filter 0.22s ease; }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-52%) rotate(0deg) scale(1.07); filter: drop-shadow(0 0 16px rgba(var(--fx-rgb), 0.55)); }
+    .matrix-copy { position: relative; z-index: 3; max-width: 74%; }
+    .matrix-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .matrix-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
+
+    .section { padding: 66px 0; border-bottom: 1px solid var(--line); }
+    .section h2 { font-size: 1.72rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .arch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .arch-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; contain: layout style;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .arch-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.10), transparent 65%);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .arch-card:hover::before { opacity: 1; }
+    .arch-card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
+    .arch-card > * { position: relative; z-index: 1; }
+    .idx { font-family: var(--font-mono); font-size: 0.69rem; color: var(--accent); margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px; }
+    .arch-card h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .arch-card p { color: var(--text-2); font-size: 0.88rem; }
+    .arch-card code { font-family: var(--font-mono); color: var(--sky); font-size: 0.79rem; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color 0.18s ease; }
+    .step:hover { border-color: var(--line-hi); }
+    .step-n { font-family: var(--font-mono); font-size: 0.69rem; color: var(--accent); margin-bottom: 8px; display: block; }
+    .step h4 { font-size: 1rem; margin-bottom: 6px; font-weight: 700; }
+    .step p { color: var(--text-2); font-size: 0.87rem; }
+    .step code { font-family: var(--font-mono); color: var(--sky); font-size: 0.79rem; }
+
+    footer { padding: 34px 0 42px; font-size: 0.83rem; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-right { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-inner a:hover { color: var(--text); }
+    .foot-credit { display: inline-flex; align-items: center; gap: 6px; font-size: 0.77rem; color: var(--muted); }
+    .foot-credit a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-2); padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .foot-credit a:hover { color: #ffffff; border-color: var(--line-hi); }
+
+    @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .topbar-inner { grid-template-columns: auto 1fr; } .nav { display: none; } .hero-grid, .arch-grid, .steps { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .hero { padding: 48px 0 38px; }
+      .section { padding: 48px 0; }
+      .matrix-grid { grid-template-columns: 1fr; }
+      .back { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="brand">
+        <img src="../icons/haru-app-icon-512.png" alt="Haru Ecosystem" style="border:1px solid var(--line-hi);" />
+        <span>Haru Ecosystem</span>
+      </a>
+      <nav class="nav" aria-label="Điều hướng chính">
+        <a href="../index.html#products"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="navProducts">Sản phẩm</span></a>
+        <a href="./index.html" class="nav-active"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox</span></a>
+        <a href="../index.html#watcher"><i class="fa-solid fa-heart-pulse fa-ico"></i><span data-i18n="navWatcher">Watcher</span></a>
+        <a href="../index.html#about"><i class="fa-solid fa-user fa-ico"></i><span data-i18n="navAbout">Tác giả</span></a>
+        <a href="../index.html#legal"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="navLegal">Pháp lý</span></a>
+      </nav>
+      <div class="topbar-right">
+        <div class="lang">
+          <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="../harubot-dashboard.html" class="back"><i class="fa-solid fa-gauge-high fa-ico"></i><span>Dashboard</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow"><i class="fa-brands fa-windows fa-ico" style="color:var(--accent);"></i> Windows 10/11 x64 &amp; macOS (Apple Silicon / Intel) · v4.8.4 · Native Rust Core</span>
+          <h1 data-i18n="heroTitle">Multi-account Roblox, gọn và không inject.</h1>
+          <p class="lead" data-i18n="heroLead">2 phiên bản tách biệt từ lõi Native Rust (~2 MB RAM): <strong>Rublox Standard</strong> (100% Zero-Injection) và <strong>Rublox Executor</strong> (Script Manager, Lua Editor &amp; tự nhận diện Executor Windows mới nhất).</p>
+          <div class="actions">
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip" class="btn btn-primary">
+              <i class="fa-brands fa-windows fa-ico"></i><span data-i18n="btnDl">Windows Standard v4.8.4 (.zip)</span>
+            </a>
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip" class="btn btn-exec">
+              <i class="fa-solid fa-code fa-ico"></i><span data-i18n="btnDlExec">Windows Executor v4.8.4 (.zip)</span>
+            </a>
+          </div>
+          <div class="actions" style="margin-top:10px;">
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-macOS-v4.8.4.zip" class="btn btn-primary" style="background:#181b25;color:#f4f4f5;border:1px solid rgba(56,189,248,0.42);">
+              <i class="fa-brands fa-apple fa-ico"></i><span data-i18n="btnDlMac">macOS Standard v4.8.4 (Universal)</span>
+            </a>
+            <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-macOS-v4.8.4.zip" class="btn btn-exec">
+              <i class="fa-brands fa-apple fa-ico"></i><span data-i18n="btnDlMacExec">macOS Executor v4.8.4 (Universal)</span>
+            </a>
+          </div>
+          <a href="https://github.com/Haruki070909/haruki-legal/releases/tag/hablox-v4.8.4" target="_blank" rel="noopener noreferrer" class="hero-sub-link">
+            <i class="fa-brands fa-github fa-ico"></i><span data-i18n="btnNotes">Xem Release Notes trên GitHub</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.72em;opacity:0.65;"></i>
+          </a>
+        </div>
+
+        <div class="hub-mock" aria-label="Rublox live hub preview">
+          <div class="hm-head"><span><i class="fa-solid fa-microchip fa-ico" style="color:var(--accent);margin-right:6px;"></i>RUBLOX · v4.8.4</span><span style="color:#7dd3fc;">Standard &amp; Executor</span></div>
+          <div class="hm-grid">
+            <div class="inst"><div class="inst-top"><span class="inst-name">CORE RAM</span><span class="inst-st">~2 MB</span></div><div class="inst-meta">Native Rust · Watchdog</div></div>
+            <div class="inst"><div class="inst-top"><span class="inst-name">OPTIMIZER</span><span class="inst-st">3 TIERS</span></div><div class="inst-meta">FREE / PLUS / VIP MAX</div></div>
+            <div class="inst"><div class="inst-top"><span class="inst-name">DEEP-AFK</span><span class="inst-st">AUTO</span></div><div class="inst-meta">Keep-Awake · SendInput</div></div>
+            <div class="inst"><div class="inst-top"><span class="inst-name">ANTI-LAG</span><span class="inst-st">CLEAN</span></div><div class="inst-meta">Fast Flags · FPS Cap</div></div>
+          </div>
+          <div class="hm-foot"><span><i class="fa-solid fa-lock fa-ico" style="margin-right:5px;color:var(--gold);"></i>Vault: DPAPI + AES-256</span><span style="color:#7dd3fc;">Reconnect: 3s</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Pixel-Matrix Edition & Feature Strip -->
+    <section class="matrix-strip" aria-label="Rublox editions and highlights">
+      <div class="container">
+        <div class="matrix-grid">
+          <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip" class="fx-matrix-card" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">STD</span>
+            <i class="fa-solid fa-shield-halved matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Standard</div>
+              <div class="matrix-sub" data-i18n="mxStd">Zero-Injection · .zip</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip" class="fx-matrix-card" data-fx-rgb="167,139,250" data-fx-alt="56,189,248" style="--fx-rgb:167,139,250;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">SCRIPT</span>
+            <i class="fa-solid fa-code matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Executor</div>
+              <div class="matrix-sub" data-i18n="mxExec">Script &amp; Lua Editor</div>
+            </div>
+          </a>
+
+          <a href="#architecture" class="fx-matrix-card" data-fx-rgb="74,222,128" data-fx-alt="56,189,248" style="--fx-rgb:74,222,128;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">BOOST</span>
+            <i class="fa-solid fa-bolt matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Optimizer</div>
+              <div class="matrix-sub" data-i18n="mxOpt">EcoQoS · Deep-AFK</div>
+            </div>
+          </a>
+
+          <a href="#setup" class="fx-matrix-card" data-fx-rgb="245,158,11" data-fx-alt="251,191,36" style="--fx-rgb:245,158,11;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">VAULT</span>
+            <i class="fa-solid fa-vault matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Vault &amp; Sync</div>
+              <div class="matrix-sub" data-i18n="mxVault">DPAPI · Auto-Update</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <h2 data-i18n="archTitle">Tính năng &amp; Kiến trúc lõi</h2>
+        <div class="arch-grid">
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-cubes"></i> 01 · ENGINE</span><h3 data-i18n="c1t">Zero-Injection Multi-Account</h3><p data-i18n="c1d">Miễn phí 4 tài khoản song song bằng lock <code>ROBLOX_singletonMutex</code> ở mức OS, không inject DLL. Launch trực tiếp qua Auth Ticket.</p></div>
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-table-cells-large"></i> 02 · LAYOUT</span><h3 data-i18n="c2t">Borderless Grid &amp; Game Picker</h3><p data-i18n="c2d">Tự động chia lưới 3:2, Borderless vượt giới hạn 800×600, ẩn Taskbar, Fast Flags allowlist và chọn game nhanh ngay trong hub.</p></div>
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-rotate"></i> 03 · STABILITY</span><h3 data-i18n="c3t">Crash Breaker &amp; Watchdog</h3><p data-i18n="c3d">Auto Reconnect 3s (lỗi 256/266/267/273/277/278/279), Crash Breaker chống lặp vô tận và Watchdog tự khởi động lại backend nếu gặp sự cố.</p></div>
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-mobile-screen"></i> 04 · REMOTE</span><h3 data-i18n="c4t">Remote Screen Pro &amp; Discord Bot</h3><p data-i18n="c4d">Theo dõi trực tiếp màn hình các phiên từ điện thoại qua mạng nội bộ, Focus/Minimize/Kill từ xa hoặc qua Bot Discord.</p></div>
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-lock"></i> 05 · SECURITY</span><h3 data-i18n="c5t">DPAPI &amp; AES-256-GCM Vault</h3><p data-i18n="c5d">Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ và tự động backup 10 bản gần nhất.</p></div>
+          <div class="arch-card"><span class="idx"><i class="fa-solid fa-gauge-high"></i> 06 · OPTIMIZER</span><h3 data-i18n="c6t">3 Gói Tối Ưu &amp; Deep-AFK</h3><p data-i18n="c6d">Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID chống nghẽn Disk, Job CPU Cap, Low I/O &amp; E-cores Apple Silicon), Deep-AFK sau 3 phút idle, chống ngủ &amp; Anti-Lag Fast Flags.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup">
+      <div class="container">
+        <h2 data-i18n="stepsTitle"><i class="fa-brands fa-windows" style="color:var(--accent);margin-right:8px;"></i>Cài đặt nhanh trên Windows</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n" data-i18n="s1n">BƯỚC 01</span><h4 data-i18n="s1t">Tải &amp; Giải nén</h4><p data-i18n="s1d">Giải nén <code>Rublox-Standard-v4.8.4.zip</code> (bản thường) hoặc <code>Rublox-Executor-v4.8.4.zip</code> (có Script Manager &amp; Executor auto-detect) vào thư mục cố định.</p></div>
+          <div class="step"><span class="step-n" data-i18n="s2n">BƯỚC 02</span><h4 data-i18n="s2t">Chạy Rublox.exe</h4><p data-i18n="s2d">Mặc định mở chế độ Cơ bản (9 mục thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...); bật Nâng cao bất cứ lúc nào để mở thêm Bot Discord &amp; Fast Flags sâu.</p></div>
+          <div class="step"><span class="step-n" data-i18n="s3n">BƯỚC 03</span><h4 data-i18n="s3t">Đăng nhập &amp; Mở đa cửa sổ</h4><p data-i18n="s3d">Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup-macos">
+      <div class="container">
+        <h2 data-i18n="macTitle"><i class="fa-brands fa-apple" style="color:var(--accent);margin-right:8px;"></i>Hướng dẫn sử dụng trên MacBook (macOS)</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n" data-i18n="m1n">MACOS · BƯỚC 01</span><h4 data-i18n="m1t">Cài đặt &amp; Vượt Gatekeeper</h4><p data-i18n="m1d">Giải nén bản <code>macOS</code> rồi kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào <strong>Applications</strong>. Nếu macOS chặn lần đầu, mở Terminal chạy: <code>xattr -cr /Applications/Rublox-Standard.app</code> rồi mở lại.</p></div>
+          <div class="step"><span class="step-n" data-i18n="m2n">MACOS · BƯỚC 02</span><h4 data-i18n="m2t">Cấp quyền Hệ thống</h4><p data-i18n="m2d">Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <code>Accessibility</code> (Chia lưới, Anti-AFK, chuột/phím từ xa) và <code>Screen Recording</code> (Remote Screen &amp; lệnh <code>/shot</code> Discord). Sau đó bấm <code>Cmd + Q</code> và mở lại app.</p></div>
+          <div class="step"><span class="step-n" data-i18n="m3n">MACOS · BƯỚC 03</span><h4 data-i18n="m3t">Tối ưu Apple Silicon &amp; Executor</h4><p data-i18n="m3d">Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong> (M1–M4). Bật Anti-AFK (<code>caffeinate</code> chống ngủ), đặt FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup-discord" style="border-bottom:0;">
+      <div class="container">
+        <h2 data-i18n="disTitle"><i class="fa-brands fa-discord" style="color:#818cf8;margin-right:8px;"></i>Hướng dẫn Discord Bot &amp; Webhook (Windows &amp; Mac)</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n" data-i18n="d1n">DISCORD · BƯỚC 01</span><h4 data-i18n="d1t">Kết nối Bot Official hoặc Bot Riêng</h4><p data-i18n="d1d">Chuyển sang chế độ <strong>Nâng cao</strong> → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code> (thêm <code>Owner User ID</code> để giới hạn quyền gõ lệnh).</p></div>
+          <div class="step"><span class="step-n" data-i18n="d2n">DISCORD · BƯỚC 02</span><h4 data-i18n="d2t">Bật Cảnh Báo Webhook 24/7</h4><p data-i18n="d2d">Vào <em>Edit Channel → Integrations → Webhooks</em> copy <code>Webhook URL</code> dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, Khóa acc, RAM máy &gt;90% hoặc Cookie hết hạn.</p></div>
+          <div class="step"><span class="step-n" data-i18n="d3n">DISCORD · LỆNH SLASH (/)</span><h4 data-i18n="d3t">Điều khiển từ xa mọi lúc</h4><p data-i18n="d3d">Hỗ trợ đầy đủ: <code>/status</code>, <code>/shot</code> (chụp màn hình, Mac cần Screen Recording), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top:1px solid var(--line);">
+    <div class="container foot-inner">
+      <span>Rublox · Haru Ecosystem (&copy; 2026 Haruki)</span>
+      <div class="foot-right">
+        <a href="../index.html" data-i18n="back">Về Haru Ecosystem</a>
+        <span class="foot-credit">
+          <span>Icons by</span>
+          <a href="https://fontawesome.com/" target="_blank" rel="noopener noreferrer" title="Font Awesome Icons">
+            <i class="fa-brands fa-font-awesome"></i> Font Awesome
+          </a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      vi: {
+        navProducts: "Sản phẩm",
+        navWatcher: "Watcher",
+        navAbout: "Tác giả",
+        navLegal: "Pháp lý",
+        back: "Về Haru Ecosystem",
+        heroTitle: "Multi-account Roblox, gọn và không inject.",
+        heroLead: "2 phiên bản tách biệt từ lõi Native Rust (~2 MB RAM): <strong>Rublox Standard</strong> (100% Zero-Injection) và <strong>Rublox Executor</strong> (Script Manager, Lua Editor &amp; tự nhận diện Executor Windows mới nhất).",
+        btnDl: "Windows Standard v4.8.4 (.zip)",
+        btnDlExec: "Windows Executor v4.8.4 (.zip)",
+        btnDlMac: "macOS Standard v4.8.4 (Universal)",
+        btnDlMacExec: "macOS Executor v4.8.4 (Universal)",
+        btnNotes: "Xem Release Notes trên GitHub",
+        mxStd: "Zero-Injection · .zip",
+        mxExec: "Script & Lua Editor",
+        mxOpt: "EcoQoS · Deep-AFK",
+        mxVault: "DPAPI · Auto-Update",
+        archTitle: "Tính năng & Kiến trúc lõi",
+        c1t: "Zero-Injection Multi-Account",
+        c1d: "Miễn phí 4 tài khoản song song bằng lock <code>ROBLOX_singletonMutex</code> ở mức OS, không inject DLL. Launch trực tiếp qua Auth Ticket.",
+        c2t: "Borderless Grid & Game Picker",
+        c2d: "Tự động chia lưới 3:2, Borderless vượt giới hạn 800×600, ẩn Taskbar, Fast Flags allowlist và chọn game nhanh ngay trong hub.",
+        c3t: "Crash Breaker & Watchdog",
+        c3d: "Auto Reconnect 3s (lỗi 256/266/267/273/277/278/279), Crash Breaker chống lặp vô tận và Watchdog tự khởi động lại backend nếu gặp sự cố.",
+        c4t: "Remote Screen Pro & Discord Bot",
+        c4d: "Theo dõi trực tiếp màn hình các phiên từ điện thoại qua mạng nội bộ, Focus/Minimize/Kill từ xa hoặc qua Bot Discord.",
+        c5t: "DPAPI & AES-256-GCM Vault",
+        c5d: "Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ và tự động backup 10 bản gần nhất.",
+        c6t: "3 Gói Tối Ưu & Deep-AFK",
+        c6d: "Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID chống nghẽn Disk, Job CPU Cap, Low I/O &amp; E-cores Apple Silicon), Deep-AFK sau 3 phút idle, chống ngủ &amp; Anti-Lag Fast Flags.",
+        stepsTitle: "<i class=\"fa-brands fa-windows\" style=\"color:var(--accent);margin-right:8px;\"></i>Cài đặt nhanh trên Windows",
+        s1n: "BƯỚC 01", s1t: "Tải & Giải nén", s1d: "Giải nén <code>Rublox-Standard-v4.8.4.zip</code> (bản thường) hoặc <code>Rublox-Executor-v4.8.4.zip</code> (có Script Manager &amp; Executor auto-detect) vào thư mục cố định.",
+        s2n: "BƯỚC 02", s2t: "Chạy Rublox.exe", s2d: "Mặc định mở chế độ Cơ bản (9 mục thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...); bật Nâng cao bất cứ lúc nào để mở thêm Bot Discord &amp; Fast Flags sâu.",
+        s3n: "BƯỚC 03", s3t: "Đăng nhập & Mở đa cửa sổ", s3d: "Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà.",
+        macTitle: "<i class=\"fa-brands fa-apple\" style=\"color:var(--accent);margin-right:8px;\"></i>Hướng dẫn sử dụng trên MacBook (macOS)",
+        m1n: "MACOS · BƯỚC 01", m1t: "Cài đặt & Vượt Gatekeeper", m1d: "Giải nén bản <code>macOS</code> rồi kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào <strong>Applications</strong>. Nếu macOS chặn lần đầu, mở Terminal chạy: <code>xattr -cr /Applications/Rublox-Standard.app</code> rồi mở lại.",
+        m2n: "MACOS · BƯỚC 02", m2t: "Cấp quyền Hệ thống", m2d: "Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <code>Accessibility</code> (Chia lưới, Anti-AFK, chuột/phím từ xa) và <code>Screen Recording</code> (Remote Screen &amp; lệnh <code>/shot</code> Discord). Sau đó bấm <code>Cmd + Q</code> và mở lại app.",
+        m3n: "MACOS · BƯỚC 03", m3t: "Tối ưu Apple Silicon & Executor", m3d: "Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong> (M1–M4). Bật Anti-AFK (<code>caffeinate</code> chống ngủ), đặt FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.",
+        disTitle: "<i class=\"fa-brands fa-discord\" style=\"color:#818cf8;margin-right:8px;\"></i>Hướng dẫn Discord Bot & Webhook (Windows & Mac)",
+        d1n: "DISCORD · BƯỚC 01", d1t: "Kết nối Bot Official hoặc Bot Riêng", d1d: "Chuyển sang chế độ <strong>Nâng cao</strong> → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code> (thêm <code>Owner User ID</code> để giới hạn quyền gõ lệnh).",
+        d2n: "DISCORD · BƯỚC 02", d2t: "Bật Cảnh Báo Webhook 24/7", d2d: "Vào <em>Edit Channel → Integrations → Webhooks</em> copy <code>Webhook URL</code> dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, Khóa acc, RAM máy &gt;90% hoặc Cookie hết hạn.",
+        d3n: "DISCORD · LỆNH SLASH (/)", d3t: "Điều khiển từ xa mọi lúc", d3d: "Hỗ trợ đầy đủ: <code>/status</code>, <code>/shot</code> (chụp màn hình, Mac cần Screen Recording), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>."
+      },
+      en: {
+        navProducts: "Products",
+        navWatcher: "Watcher",
+        navAbout: "Author",
+        navLegal: "Legal",
+        back: "Back to Haru Ecosystem",
+        heroTitle: "Multi-account Roblox, clean and zero-injection.",
+        heroLead: "2 independent editions on a Native Rust core (~2 MB RAM): <strong>Rublox Standard</strong> (100% Zero-Injection) and <strong>Rublox Executor</strong> (Script Manager, Lua Editor &amp; auto-detect for latest Windows executors).",
+        btnDl: "Windows Standard v4.8.4 (.zip)",
+        btnDlExec: "Windows Executor v4.8.4 (.zip)",
+        btnDlMac: "macOS Standard v4.8.4 (Universal)",
+        btnDlMacExec: "macOS Executor v4.8.4 (Universal)",
+        btnNotes: "View Release Notes on GitHub",
+        mxStd: "Zero-Injection · .zip",
+        mxExec: "Script & Lua Editor",
+        mxOpt: "EcoQoS · Deep-AFK",
+        mxVault: "DPAPI · Auto-Update",
+        archTitle: "Features & Core Architecture",
+        c1t: "Zero-Injection Multi-Account",
+        c1d: "4 free parallel slots via OS-level <code>ROBLOX_singletonMutex</code> with zero DLL injection. Launches directly via Auth Ticket.",
+        c2t: "Borderless Grid & Game Picker",
+        c2d: "Automatic 3:2 grid tiling, Borderless past 800×600, Taskbar hiding, Fast Flags allowlist, and built-in Game Picker.",
+        c3t: "Crash Breaker & Watchdog",
+        c3d: "3s Auto Reconnect (Error 256/266/267/273/277/278/279), smart Crash Breaker against infinite loops, and an auto-restart backend Watchdog.",
+        c4t: "Remote Screen Pro & Discord Bot",
+        c4d: "Monitor live window previews from your phone, Focus/Minimize/Kill remotely, or manage via the official Discord bot.",
+        c5t: "DPAPI & AES-256-GCM Vault",
+        c5d: "Isolated browser login (CDP) or bulk cookie import; encrypted locally with 10 automatic rolling backups.",
+        c6t: "3-Tier Optimizer & Deep-AFK",
+        c6d: "Strict FREE/PLUS/VIP tiers (EcoQoS, staggered per-PID RAM trim, Job CPU Cap, Low I/O &amp; Apple Silicon E-cores), Deep-AFK after 3 min idle, keep-awake &amp; clean Fast Flags.",
+        stepsTitle: "<i class=\"fa-brands fa-windows\" style=\"color:var(--accent);margin-right:8px;\"></i>Quick Windows Setup",
+        s1n: "STEP 01", s1t: "Download & Extract", s1d: "Extract <code>Rublox-Standard-v4.8.4.zip</code> (standard) or <code>Rublox-Executor-v4.8.4.zip</code> (with Script Manager &amp; executor auto-detect) to a fixed folder.",
+        s2n: "STEP 02", s2t: "Run Rublox.exe", s2d: "Opens in full Normal mode (9 essential tabs: Launcher, Grid, Playtime, Optimizer, Remote...); switch to Advanced anytime for Discord Bot &amp; deep Fast Flags.",
+        s3n: "STEP 03", s3t: "Sign In & Multi-Launch", s3d: "Click Add Account (CDP or cookie), pick a game in Game Picker, and launch multiple instances cleanly.",
+        macTitle: "<i class=\"fa-brands fa-apple\" style=\"color:var(--accent);margin-right:8px;\"></i>MacBook Setup Guide (macOS)",
+        m1n: "MACOS · STEP 01", m1t: "Install & Clear Gatekeeper", m1d: "Extract the <code>macOS</code> ZIP and drag <code>Rublox-Standard.app</code> (or <code>Rublox-Executor.app</code>) to <strong>Applications</strong>. On first launch, run <code>xattr -cr /Applications/Rublox-Standard.app</code> in Terminal if macOS warns about an unidentified developer.",
+        m2n: "MACOS · STEP 02", m2t: "Grant System Permissions", m2d: "Open <strong>System Settings → Privacy &amp; Security</strong> and enable <code>Accessibility</code> (Grid, Anti-AFK, remote mouse/keyboard) and <code>Screen Recording</code> (Remote Screen &amp; Discord <code>/shot</code>). Quit with <code>Cmd + Q</code> and reopen.",
+        m3n: "MACOS · STEP 03", m3t: "Apple Silicon & Executor Tips", m3d: "Closing the window minimizes to the <strong>Menu Bar</strong> and shifts the core onto <strong>E-cores</strong> (M1–M4). Enable Anti-AFK (<code>caffeinate</code> keep-awake) and cap FPS at 15–30. Executor edition auto-detects <strong>MacSploit, Hydrogen, Delta</strong>.",
+        disTitle: "<i class=\"fa-brands fa-discord\" style=\"color:#818cf8;margin-right:8px;\"></i>Discord Bot & Webhook Guide (Windows & Mac)",
+        d1n: "DISCORD · STEP 01", d1t: "Connect Official or Custom Bot", d1d: "Switch to <strong>Advanced</strong> mode → open <strong>Discord Bot</strong> (VIP). Invite the <strong>Rublox Official Bot</strong> or paste your own <code>Bot Token</code> + <code>Channel ID</code> (add <code>Owner User ID</code> to restrict commands).",
+        d2n: "DISCORD · STEP 02", d2t: "Enable 24/7 Webhook Alerts", d2d: "In Discord go to <em>Edit Channel → Integrations → Webhooks</em>, copy the <code>Webhook URL</code> into Rublox for instant alerts on Crash, Auto-Reconnect, Account Lock, RAM &gt;90%, or Expired Cookie.",
+        d3n: "DISCORD · SLASH COMMANDS", d3t: "Remote Control Anywhere", d3d: "Full slash commands: <code>/status</code>, <code>/shot</code> (live screenshot; needs Screen Recording on Mac), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>."
+      }
+    };
+
+    function setLang(l) {
+      const active = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", active);
+      localStorage.setItem("haruki_dash_lang", active);
+      document.documentElement.lang = active;
+      document.getElementById("lang-vi").classList.toggle("active", active === "vi");
+      document.getElementById("lang-en").classList.toggle("active", active === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (DICT[active][k]) el.innerHTML = DICT[active][k];
+      });
+    }
+
+    function initRubloxPageFx() {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.addEventListener("pointermove", (e) => {
+        const btn = e.target.closest?.(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+          btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
+        }
+        const card = e.target.closest?.(".arch-card");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".fx-matrix-card").forEach((card) => {
+        const canvas = card.querySelector(".fx-matrix-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const parseRgb = (s, fb) => {
+          const a = String(s || "").split(",").map((n) => parseInt(n.trim(), 10)).filter((n) => !Number.isNaN(n));
+          return a.length === 3 ? a : fb;
+        };
+        const primary = parseRgb(card.dataset.fxRgb, [56, 189, 248]);
+        const alt = parseRgb(card.dataset.fxAlt, [167, 139, 250]);
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, mx = 0, my = 0, raf = 0;
+
+        const build = () => {
+          const r = card.getBoundingClientRect();
+          w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dots = [];
+          for (let y = 4; y < h; y += 6.5) {
+            for (let x = 4; x < w; x += 6.5) {
+              const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+              const rand = seed - Math.floor(seed);
+              if (rand < 0.2) continue;
+              dots.push({ x, y, phase: rand * Math.PI * 2, speed: 1.8 + rand * 3.4, size: rand > 0.87 ? 2.8 : 2.2, tone: rand > 0.85 ? 2 : (rand > 0.54 ? 1 : 0) });
+            }
+          }
+        };
+        const frame = (now) => {
+          if (document.hidden) { hovering = false; op = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
+          op += ((hovering ? 1 : 0) - op) * (hovering ? 0.18 : 0.13);
+          ctx.clearRect(0, 0, w, h);
+          if (op < 0.01 && !hovering) { op = 0; raf = 0; card.classList.remove("is-fx-active"); return; }
+          const t = now * 0.001, rad = Math.max(w, h) * 0.72;
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i], prox = Math.max(0, 1 - Math.hypot(d.x - mx, d.y - my) / rad);
+            const wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+            const intensity = (0.18 + prox * prox * 0.82) * (0.28 + wave * 0.72) * op;
+            if (intensity < 0.04) continue;
+            let r, g, b, a;
+            if (d.tone === 2) { r = 255; g = 255; b = 255; a = Math.min(0.95, intensity * 0.92); }
+            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.86, intensity * 0.78); }
+            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.92, intensity * 0.84); }
+            ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          }
+          raf = requestAnimationFrame(frame);
+        };
+        const start = () => { if (!reduced && !raf) raf = requestAnimationFrame(frame); };
+        card.addEventListener("pointerenter", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+          if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          hovering = true; card.classList.add("is-fx-active"); start();
+        });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
+      initRubloxPageFx();
+    });
+  </script>
+</body>
+</html>
