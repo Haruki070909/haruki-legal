@@ -66,6 +66,7 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
     .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(56, 189, 248, 0.45); object-fit: cover; }
     .brand-tag {
+      display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.34); color: var(--sky);
     }
@@ -200,6 +201,7 @@
     .bar-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
     .fx-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
     .fx-chip {
+      display: inline-flex; align-items: center; white-space: nowrap;
       font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600;
       padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--text-2);
       border: 1px solid var(--line); transition: all 0.15s ease;
@@ -313,14 +315,14 @@
     tr:last-child td { border-bottom: 0; }
     td.cmd { width: 205px; font-family: var(--font-mono); color: var(--sky); font-weight: 600; font-size: 0.83rem; white-space: nowrap; }
     td.desc { color: var(--text-2); }
-    td.badge-col { width: 92px; text-align: right; }
-    .cmd-badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3); }
+    td.badge-col { width: 100px; text-align: right; white-space: nowrap; }
+    .cmd-badge { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3); }
     .cmd-badge.admin { background: rgba(245, 158, 11, 0.13); color: #fbbf24; border-color: rgba(245, 158, 11, 0.36); }
-    td.act { width: 100px; text-align: right; }
-    .copy-btn { background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text-2); border-radius: 8px; padding: 5px 11px; font-size: 0.74rem; font-weight: 600; transition: all 0.14s ease; }
+    td.act { width: 108px; text-align: right; white-space: nowrap; }
+    .copy-btn { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text-2); border-radius: 8px; padding: 5px 11px; font-size: 0.74rem; font-weight: 600; transition: all 0.14s ease; }
     .copy-btn:hover { border-color: rgba(56, 189, 248, 0.55); color: #ffffff; }
     .copy-btn.done { border-color: rgba(45, 212, 191, 0.55); color: #5eead4; }
-    .count-pill { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--sky); background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.3); padding: 5px 12px; border-radius: 999px; }
+    .count-pill { display: inline-flex; align-items: center; white-space: nowrap; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--sky); background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.3); padding: 5px 12px; border-radius: 999px; }
 
     footer { padding: 34px 0 42px; font-size: 0.83rem; color: var(--muted); }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
@@ -352,7 +354,7 @@
       </a>
       <nav class="nav">
         <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
-        <a href="#features" class="nav-active"><i class="fa-solid fa-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
+        <a href="#features" class="nav-active"><i class="fa-solid fa-wand-magic-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
         <a href="#commands"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
         <a href="./harumod.html"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod</span></a>
         <a href="./fishing.html"><i class="fa-solid fa-fish fa-ico"></i><span>Fishing RPG</span></a>
@@ -374,7 +376,7 @@
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
       <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
-      <a href="#features" onclick="toggleDrawer()"><i class="fa-solid fa-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
+      <a href="#features" onclick="toggleDrawer()"><i class="fa-solid fa-wand-magic-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
       <a href="#commands" onclick="toggleDrawer()"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
       <a href="./harubot-dashboard.html"><i class="fa-solid fa-sliders fa-ico" style="color:var(--accent);"></i><span data-i18n="btnOpenDash">Mở Dashboard</span></a>
       <a href="./fishing.html"><i class="fa-solid fa-fish fa-ico"></i><span>Fishing RPG</span></a>
@@ -429,7 +431,7 @@
               <div id="fxStatusLine" class="fx-status"><i class="fa-solid fa-sliders fa-ico" style="margin-right:6px;"></i>DSP: Studio Hi-Fi · +2dB Air · Crystal EQ</div>
             </div>
             <div class="acs-mini">
-              <div><div class="acs-mini-tag"><i class="fa-solid fa-crown fa-ico" style="margin-right:5px;"></i>ASCENSION REWARD</div><div class="acs-mini-name">ACS 09 · Valkyrie Hoàng Kim</div></div>
+              <div><div class="acs-mini-tag"><i class="fa-solid fa-crown fa-ico" style="margin-right:5px;"></i>ASCENSION REWARD</div><div class="acs-mini-name" data-i18n="acsSample">ACS 09 · Valkyrie Hoàng Kim</div></div>
               <div class="acs-mini-right">+150,000 RC<br /><span style="color:#5eead4;">Auto-Role ON</span></div>
             </div>
           </div>
@@ -618,6 +620,7 @@
         cmdTitle: "Danh sách lệnh đầy đủ", cmdDesc: "Hỗ trợ song song prefix <span class=\"mono\">h!</span> và Slash Commands <span class=\"mono\">/</span>.",
         catAll: "Tất cả", catMusic: "Âm nhạc", catFish: "Câu cá RPG", catEco: "Kinh tế & Level", catOther: "Hệ thống",
         linkTos: "Điều khoản", linkPriv: "Bảo mật", linkBack: "Về Portal",
+        acsSample: "ACS 09 · Valkyrie Hoàng Kim",
         searchPh: "Tìm tên lệnh hoặc mô tả...", copy: "Sao chép", copied: "Đã chép", empty: "Không tìm thấy lệnh phù hợp."
       },
       en: {
@@ -634,6 +637,7 @@
         cmdTitle: "Full command catalog", cmdDesc: "Dual support for <span class=\"mono\">h!</span> prefix and <span class=\"mono\">/</span> Slash Commands.",
         catAll: "All", catMusic: "Music", catFish: "Fishing RPG", catEco: "Economy & Level", catOther: "System",
         linkTos: "Terms", linkPriv: "Privacy", linkBack: "Back to Portal",
+        acsSample: "ACS 09 · Golden Valkyrie",
         searchPh: "Search command name or description...", copy: "Copy", copied: "Copied", empty: "No matching commands found."
       }
     };
@@ -660,6 +664,8 @@
         if (DICT[lang][k]) el.innerHTML = DICT[lang][k];
       });
       document.getElementById("cmd-search").placeholder = DICT[lang].searchPh;
+      const cntEl = document.getElementById("cmd-count");
+      if (cntEl) cntEl.textContent = cntEl.textContent.replace(/(lệnh|commands)/i, lang === "en" ? "commands" : "lệnh");
       renderCmds();
     }
 
