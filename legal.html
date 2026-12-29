@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Trung Tâm Pháp Lý &amp; Điều Khoản Dịch Vụ — Haru Ecosystem</title>
+  <meta name="description" content="Điều khoản dịch vụ (Terms of Service), Chính sách bảo mật dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP), Chính sách thanh toán, bảo hành và minh bạch AI cho toàn bộ ứng dụng thuộc Haru Ecosystem." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="icon" type="image/png" href="./icons/haru-app-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0c0e14;
+      --surface-2: #12151f;
+      --surface-3: #181c29;
+      --recess: #080a0f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-2: #b4bccd;
+      --muted: #768096;
+      --accent: #38bdf8;
+      --sky: #7dd3fc;
+      --violet: #a78bfa;
+      --emerald: #4ade80;
+      --gold: #f59e0b;
+      --rose: #fb7185;
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #252a3a transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .fa-ico { font-size: 0.9em; flex-shrink: 0; line-height: 1; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 26px; }
+
+    /* ==================== TOPBAR ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(6, 7, 10, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line-hi); }
+    .brand-pill {
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 999px; background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.32); color: var(--sky);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: all 0.14s ease; }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .back {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.81rem; font-weight: 600;
+      color: var(--text-2); height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--line-hi); background: var(--surface-2); white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .back:hover { color: #ffffff; background: var(--surface-3); border-color: rgba(255, 255, 255, 0.28); }
+
+    /* ==================== HERO ==================== */
+    .hero {
+      padding: 54px 0 38px; border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 52% 66% at 82% 10%, rgba(56, 189, 248, 0.13), transparent 64%),
+        radial-gradient(ellipse 42% 54% at 14% 12%, rgba(167, 139, 250, 0.09), transparent 62%);
+    }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .meta-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line-hi);
+      font-family: var(--font-mono); font-size: 0.71rem; color: var(--text-2);
+    }
+    .meta-chip.ok { border-color: rgba(74, 222, 128, 0.35); color: #86efac; background: rgba(74, 222, 128, 0.08); }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.14; margin-bottom: 12px; }
+    .hero p { color: var(--text-2); font-size: 0.95rem; max-width: 70ch; }
+
+    /* Quick App Jump Pills */
+    .app-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .app-pill {
+      display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line); color: var(--text-2);
+      font-size: 0.8rem; font-weight: 600; transition: all 0.15s ease;
+    }
+    .app-pill:hover { color: #ffffff; border-color: rgba(56, 189, 248, 0.5); background: var(--surface-2); transform: translateY(-1px); }
+
+    /* ==================== TWO-COLUMN LEGAL LAYOUT ==================== */
+    .legal-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 32px;
+      padding: 40px 0 72px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky; top: 76px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+      max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    .toc-group { font-family: var(--font-mono); font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 8px 10px 5px; }
+    .toc a {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+      font-size: 0.81rem; color: var(--text-2); font-weight: 500; transition: all 0.14s ease;
+    }
+    .toc a:hover { background: var(--surface-2); color: #ffffff; }
+    .toc a.active { background: rgba(56, 189, 248, 0.13); color: var(--sky); font-weight: 600; }
+
+    .legal-main { display: flex; flex-direction: column; gap: 24px; }
+
+    .doc-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px 30px;
+      scroll-margin-top: 76px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    }
+    .doc-card.accent-sky { border-top: 2px solid rgba(56, 189, 248, 0.55); }
+    .doc-card.accent-violet { border-top: 2px solid rgba(167, 139, 250, 0.55); }
+    .doc-card.accent-gold { border-top: 2px solid rgba(245, 158, 11, 0.55); }
+    .doc-card.accent-emerald { border-top: 2px solid rgba(74, 222, 128, 0.55); }
+
+    .doc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .doc-kicker { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .doc-card h2 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.025em; color: #ffffff; line-height: 1.25; }
+    .doc-card h3 { font-size: 1rem; font-weight: 700; color: #ffffff; margin: 18px 0 8px; }
+    .doc-card p { font-size: 0.9rem; color: var(--text-2); margin-bottom: 10px; }
+    .doc-card strong { color: #ffffff; font-weight: 600; }
+
+    .doc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
+    .doc-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 0.89rem; color: var(--text-2); line-height: 1.62; }
+    .doc-list li i { color: var(--accent); font-size: 0.78rem; margin-top: 6px; flex-shrink: 0; }
+    .doc-list.warn li i { color: var(--gold); }
+
+    .callout {
+      padding: 14px 16px; border-radius: 12px; margin: 14px 0;
+      background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.24);
+      font-size: 0.86rem; color: #dbeafe; line-height: 1.6;
+    }
+    .callout.warn { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3); color: #fde68a; }
+    .callout.legal-note { background: rgba(167, 139, 250, 0.08); border-color: rgba(167, 139, 250, 0.28); color: #e9d5ff; }
+
+    .law-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .law-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; padding: 3px 9px; border-radius: 6px;
+      background: var(--recess); border: 1px solid var(--line-hi); color: var(--sky);
+    }
+
+    .ext-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .ext-btn {
+      display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text);
+      font-size: 0.79rem; font-weight: 600; transition: all 0.15s ease;
+    }
+    .ext-btn:hover { background: var(--surface-3); border-color: rgba(56, 189, 248, 0.55); color: #ffffff; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+    .info-box { padding: 14px 16px; border-radius: 12px; background: var(--recess); border: 1px solid var(--line); }
+    .info-k { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .info-v { font-size: 0.88rem; color: #ffffff; font-weight: 600; }
+
+    footer { padding: 32px 0 42px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .foot-inner a:hover { color: #ffffff; }
+
+    @media (max-width: 960px) {
+      .legal-shell { grid-template-columns: 1fr; }
+      .toc { position: static; max-height: none; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .doc-card { padding: 22px 18px; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./icons/haru-app-icon-192.png" alt="Haru Ecosystem" />
+        <span>Haru Ecosystem</span>
+        <span class="brand-pill">LEGAL CENTER</span>
+      </a>
+      <div class="topbar-right">
+        <div class="lang" role="group" aria-label="Language switch">
+          <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
+        </div>
+        <a href="./index.html" class="back"><i class="fa-solid fa-arrow-left fa-ico"></i><span data-i18n="btnBack">Về Portal</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="meta-chip ok"><i class="fa-solid fa-scale-balanced fa-ico"></i><span data-i18n="chipScope">Áp dụng cho toàn bộ 7 sản phẩm</span></span>
+        <span class="meta-chip"><i class="fa-regular fa-calendar fa-ico"></i><span data-i18n="chipDate">Cập nhật: 30/12/2026</span></span>
+        <span class="meta-chip"><i class="fa-solid fa-shield-halved fa-ico"></i><span>NĐ 13/2023/NĐ-CP · GDPR Ready</span></span>
+      </div>
+      <h1 data-i18n="heroTitle">Điều Khoản Dịch Vụ &amp; Chính Sách Pháp Lý Toàn Hệ Sinh Thái</h1>
+      <p data-i18n="heroDesc">Tài liệu pháp lý thống nhất quy định quyền, nghĩa vụ, bảo vệ dữ liệu cá nhân, thanh toán, bảo hành và minh bạch AI cho toàn bộ ứng dụng, bot Discord và cửa hàng do Haruki (@haruki_kino) phát triển và vận hành.</p>
+
+      <div class="app-pills">
+        <a href="#general" class="app-pill"><i class="fa-solid fa-file-contract fa-ico" style="color:var(--accent);"></i><span data-i18n="pGeneral">Điều khoản chung</span></a>
+        <a href="#privacy" class="app-pill"><i class="fa-solid fa-user-shield fa-ico" style="color:var(--emerald);"></i><span data-i18n="pPrivacy">Bảo vệ dữ liệu (NĐ 13)</span></a>
+        <a href="#harubot" class="app-pill"><i class="fa-solid fa-music fa-ico" style="color:var(--sky);"></i>HaruBot</a>
+        <a href="#harumod" class="app-pill"><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--gold);"></i>HaruMod</a>
+        <a href="#rublox" class="app-pill"><i class="fa-solid fa-cubes fa-ico" style="color:var(--accent);"></i>Rublox</a>
+        <a href="#hr-rejoin" class="app-pill"><i class="fa-solid fa-bolt fa-ico" style="color:#38bdf8;"></i>HR Rejoin</a>
+        <a href="#shop" class="app-pill"><i class="fa-solid fa-bag-shopping fa-ico" style="color:#fbbf24;"></i>Haru Store &amp; Robux</a>
+        <a href="#harune" class="app-pill"><i class="fa-solid fa-wave-square fa-ico" style="color:var(--violet);"></i>Harune Hi-Fi</a>
+        <a href="#haquiz" class="app-pill"><i class="fa-solid fa-graduation-cap fa-ico" style="color:#2dd4bf;"></i>Haquiz AI</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container legal-shell">
+    <aside class="toc" aria-label="Mục lục pháp lý">
+      <div class="toc-group" data-i18n="tocMaster">Khung Pháp Lý Chung</div>
+      <a href="#general" class="active"><i class="fa-solid fa-file-contract fa-ico"></i><span data-i18n="tGeneral">1. Điều khoản chung</span></a>
+      <a href="#privacy"><i class="fa-solid fa-user-shield fa-ico"></i><span data-i18n="tPrivacy">2. Bảo vệ dữ liệu (NĐ 13)</span></a>
+      <a href="#ai-policy"><i class="fa-solid fa-microchip fa-ico"></i><span data-i18n="tAi">3. Minh bạch AI &amp; Cookie</span></a>
+      <a href="#dispute"><i class="fa-solid fa-gavel fa-ico"></i><span data-i18n="tDispute">4. Giới hạn &amp; Tranh chấp</span></a>
+
+      <div class="toc-group" data-i18n="tocApps">Điều Khoản Riêng Từng App</div>
+      <a href="#harubot"><i class="fa-solid fa-music fa-ico"></i>HaruBot &amp; Fishing RPG</a>
+      <a href="#harumod"><i class="fa-solid fa-shield-halved fa-ico"></i>HaruMod Security</a>
+      <a href="#rublox"><i class="fa-solid fa-cubes fa-ico"></i>Rublox (Win &amp; macOS)</a>
+      <a href="#hr-rejoin"><i class="fa-solid fa-bolt fa-ico"></i>HR Rejoin Cloudphone</a>
+      <a href="#shop"><i class="fa-solid fa-bag-shopping fa-ico"></i>Haru Store &amp; Robux Live</a>
+      <a href="#harune"><i class="fa-solid fa-wave-square fa-ico"></i>Harune Hi-Fi</a>
+      <a href="#haquiz"><i class="fa-solid fa-graduation-cap fa-ico"></i>Haquiz AI</a>
+
+      <div class="toc-group" data-i18n="tocContact">Liên Hệ Pháp Lý</div>
+      <a href="#contact"><i class="fa-brands fa-discord fa-ico"></i><span data-i18n="tContact">Kênh hỗ trợ &amp; Xóa dữ liệu</span></a>
+    </aside>
+
+    <main class="legal-main">
+      <!-- 1. GENERAL TERMS -->
+      <article id="general" class="doc-card accent-sky">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-solid fa-file-contract"></i> MASTER TERMS OF SERVICE</span>
+            <h2 data-i18n="gTitle">1. Điều Khoản Sử Dụng Chung — Haru Ecosystem</h2>
+          </div>
+        </div>
+        <p data-i18n="gIntro">Bằng việc truy cập trang web, mời bot Discord, cài đặt phần mềm desktop/extension hoặc thực hiện giao dịch trên <strong>Haru Ecosystem</strong>, bạn xác nhận đã đọc, hiểu và đồng ý chịu sự ràng buộc bởi Điều khoản này. Nếu bạn dưới 16 tuổi (hoặc dưới độ tuổi vị thành niên theo pháp luật nơi cư trú), bạn phải có sự đồng ý của cha mẹ hoặc người giám hộ hợp pháp.</p>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <div class="info-k" data-i18n="opLabel">Đơn vị phát triển &amp; vận hành</div>
+            <div class="info-v">Haruki Studio (Cá nhân phát triển độc lập — @haruki_kino)</div>
+          </div>
+          <div class="info-box">
+            <div class="info-k" data-i18n="supLabel">Cổng hỗ trợ &amp; tiếp nhận khiếu nại</div>
+            <div class="info-v">Discord: @haruki_kino · Server Garden of Dream</div>
+          </div>
+        </div>
+
+        <h3 data-i18n="gH1">1.1. Quyền sở hữu trí tuệ &amp; Giấy phép sử dụng</h3>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="gL1">Toàn bộ mã nguồn, giao diện, thương hiệu, đồ họa và kiến trúc kỹ thuật của HaruBot, HaruMod, Rublox, HR Rejoin, Harune, Haquiz AI và Haru Store thuộc quyền sở hữu của Haruki Studio.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="gL2">Bạn được cấp giấy phép sử dụng cá nhân, không độc quyền và không thể chuyển nhượng (trừ khi có thỏa thuận khác bằng văn bản).</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="gL3">Mọi nhãn hiệu bên thứ ba (Discord, Roblox, Spotify, Netflix, YouTube, Canva, CapCut, Apple, Microsoft...) thuộc sở hữu của chủ sở hữu tương ứng. Haru Ecosystem hoạt động độc lập và không có quan hệ liên kết chính thức với các tổ chức này.</span></li>
+        </ul>
+
+        <h3 data-i18n="gH2">1.2. Hành vi bị nghiêm cấm</h3>
+        <ul class="doc-list warn">
+          <li><i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="gB1">Dịch ngược (reverse engineering), bẻ khóa (crack), bypass kiểm tra bản quyền/HWID hoặc phát tán lại bản chỉnh sửa trái phép của phần mềm.</span></li>
+          <li><i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="gB2">Tấn công từ chối dịch vụ (DDoS), spam API, khai thác lỗ hổng thanh toán, tạo hàng loạt tài khoản ảo để trục lợi lượt miễn phí hoặc ưu đãi.</span></li>
+          <li><i class="fa-solid fa-triangle-exclamation"></i><span data-i18n="gB3">Sử dụng bot, phần mềm hoặc dịch vụ vào mục đích lừa đảo, phát tán mã độc, xâm phạm quyền riêng tư hay vi phạm pháp luật Việt Nam và quốc tế.</span></li>
+        </ul>
+      </article>
+
+      <!-- 2. PRIVACY POLICY (ND 13/2023/ND-CP) -->
+      <article id="privacy" class="doc-card accent-emerald">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--emerald);"><i class="fa-solid fa-user-shield"></i> PERSONAL DATA PROTECTION</span>
+            <h2 data-i18n="prTitle">2. Chính Sách Bảo Vệ Dữ Liệu Cá Nhân</h2>
+          </div>
+        </div>
+        <p data-i18n="prIntro">Chính sách này được xây dựng nhằm tuân thủ <strong>Nghị định 13/2023/NĐ-CP</strong> của Chính phủ Việt Nam về bảo vệ dữ liệu cá nhân, <strong>Luật An ninh mạng</strong> và các nguyên tắc bảo mật quốc tế (GDPR).</p>
+        <div class="law-tags">
+          <span class="law-tag">Nghị định 13/2023/NĐ-CP</span>
+          <span class="law-tag">Luật Giao dịch điện tử 2023</span>
+          <span class="law-tag">Luật Bảo vệ quyền lợi NTD 2023</span>
+          <span class="law-tag">Discord Developer Policy</span>
+        </div>
+
+        <h3 data-i18n="prH1">2.1. Loại dữ liệu được thu thập &amp; Mục đích xử lý</h3>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="prL1"><strong>Dữ liệu định danh Discord / Google:</strong> User ID, username, avatar và danh sách máy chủ có quyền quản trị (chỉ khi bạn chủ động đăng nhập OAuth2) để đồng bộ Dashboard, Fishing RPG, đặt hàng Shop và quản lý lượt dùng Haquiz AI.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="prL2"><strong>Dữ liệu cấu hình máy chủ &amp; giao dịch:</strong> ID kênh, ID role, cài đặt bot, mã đơn hàng SePay (<code>HARU...</code>), mã thiết bị băm một chiều (HWID hash) cho HR Rejoin / Rublox VIP.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="prL3"><strong>Dữ liệu lưu cục bộ trên máy bạn:</strong> Mật khẩu/Cookie Roblox trên Rublox được mã hóa cục bộ bằng Windows DPAPI / macOS Keychain &amp; AES-256-GCM và <strong>KHÔNG BAO GIỜ</strong> gửi lên máy chủ Haruki.</span></li>
+        </ul>
+
+        <h3 data-i18n="prH2">2.2. Chia sẻ với bên thứ ba &amp; Thời gian lưu trữ</h3>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="prL4">Chúng tôi <strong>không bán, cho thuê hoặc trao đổi</strong> dữ liệu cá nhân cho mục đích quảng cáo. Dữ liệu chỉ truyền qua hạ tầng kỹ thuật cần thiết: Discord API, SePay / PayPal (đối soát thanh toán), Cloudflare Edge và máy chủ vận hành VibeHost / Render.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="prL5">Dữ liệu cấu hình được lưu trong thời gian bạn sử dụng dịch vụ; log giao dịch được lưu tối thiểu 12 tháng phục vụ đối soát và bảo hành.</span></li>
+        </ul>
+
+        <h3 data-i18n="prH3">2.3. Quyền của chủ thể dữ liệu (Điều 9, NĐ 13/2023/NĐ-CP)</h3>
+        <p data-i18n="prRights">Bạn có đầy đủ quyền: <strong>(1)</strong> Được biết về hoạt động xử lý dữ liệu; <strong>(2)</strong> Đồng ý hoặc rút lại sự đồng ý; <strong>(3)</strong> Truy cập, xem và yêu cầu chỉnh sửa dữ liệu cá nhân; <strong>(4)</strong> Yêu cầu xóa dữ liệu hoặc hạn chế xử lý; <strong>(5)</strong> Khiếu nại, tố cáo khi phát hiện vi phạm. Yêu cầu xóa dữ liệu gửi qua kênh liên hệ mục 11 sẽ được xử lý trong vòng <strong>72 giờ</strong> (tối đa 07 ngày làm việc).</p>
+      </article>
+
+      <!-- 3. AI TRANSPARENCY & COOKIES -->
+      <article id="ai-policy" class="doc-card accent-violet">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--violet);"><i class="fa-solid fa-microchip"></i> AI TRANSPARENCY &amp; STORAGE</span>
+            <h2 data-i18n="aiTitle">3. Minh Bạch Trí Tuệ Nhân Tạo (AI) &amp; Chính Sách Lưu Trữ Trình Duyệt</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="aiL1"><strong>Thông báo tương tác AI:</strong> Các tính năng <strong>Haquiz AI</strong>, lệnh <strong>/question</strong> trên HaruBot và <strong>AI DJ</strong> trên Harune sử dụng mô hình trí tuệ nhân tạo tự động tạo câu trả lời/gợi ý. Nội dung do AI sinh ra chỉ mang tính tham khảo học tập &amp; giải trí, có thể phát sinh sai sót — người dùng cần tự kiểm chứng trước khi sử dụng.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="aiL2"><strong>Không dùng Tracking quảng cáo:</strong> Website Haru Ecosystem không cài đặt Facebook Pixel, Google Ads tracking hay cookie theo dõi chéo trang. Chúng tôi chỉ dùng <code>localStorage</code> / <code>sessionStorage</code> để lưu ngôn ngữ (VI/EN), phiên đăng nhập OAuth2, đơn hàng gần đây và tiền tệ hiển thị.</span></li>
+        </ul>
+      </article>
+
+      <!-- 4. LIMITATION & DISPUTE -->
+      <article id="dispute" class="doc-card">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-solid fa-gavel"></i> LIABILITY &amp; GOVERNING LAW</span>
+            <h2 data-i18n="dpTitle">4. Giới Hạn Trách Nhiệm, Bất Khả Kháng &amp; Giải Quyết Tranh Chấp</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="dpL1">Các dịch vụ được cung cấp theo nguyên trạng ("AS IS"). Dù luôn duy trì giám sát 24/7 (Haru Watcher), chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ gián đoạn của bên thứ ba (Discord, Roblox, Cloudflare, ngân hàng, nhà mạng).</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="dpL2"><strong>Sửa đổi điều khoản:</strong> Khi có thay đổi quan trọng, ngày cập nhật ở đầu trang sẽ được điều chỉnh và thông báo tại máy chủ Garden of Dream. Việc tiếp tục sử dụng sau thay đổi đồng nghĩa bạn chấp nhận phiên bản mới.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="dpL3"><strong>Luật áp dụng:</strong> Mọi tranh chấp ưu tiên giải quyết bằng thương lượng thiện chí trong vòng 15 ngày. Trường hợp không đạt thỏa thuận, tranh chấp được giải quyết theo quy định của <strong>Pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam</strong>.</span></li>
+        </ul>
+      </article>
+
+      <!-- 5. HARUBOT -->
+      <article id="harubot" class="doc-card accent-sky">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-solid fa-music"></i> APP 01 · DISCORD BOT</span>
+            <h2>5. HaruBot &amp; Haru Fishing RPG</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hbL1"><strong>Tiền tệ ảo RuCoin &amp; Vật phẩm RPG:</strong> Toàn bộ RuCoin, cá, cần câu, điểm kinh nghiệm (XP) và bậc Ascension (ACS 01–20) là tài sản ảo trong trò chơi, không có giá trị quy đổi ra tiền mặt hoặc tài sản thực.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hbL2"><strong>Chống gian lận:</strong> Hành vi dùng macro/auto-click bất hợp pháp, bug kinh tế hoặc chuyển tiền ảo rửa tài khoản có thể bị reset dữ liệu game hoặc chặn sử dụng bot.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hbL3"><strong>Âm nhạc &amp; Nội dung:</strong> HaruBot chỉ phát luồng âm thanh theo yêu cầu người dùng từ nền tảng công khai và không lưu trữ tệp bản quyền trên máy chủ.</span></li>
+        </ul>
+        <div class="ext-links">
+          <a href="./harubot-terms.html" class="ext-btn"><i class="fa-regular fa-file-lines fa-ico"></i>HaruBot Terms (Discord Verified)</a>
+          <a href="./harubot-privacy.html" class="ext-btn"><i class="fa-solid fa-shield-halved fa-ico"></i>HaruBot Privacy (Discord Verified)</a>
+        </div>
+      </article>
+
+      <!-- 6. HARUMOD -->
+      <article id="harumod" class="doc-card accent-gold">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--gold);"><i class="fa-solid fa-shield-halved"></i> APP 02 · DISCORD SECURITY</span>
+            <h2>6. HaruMod Security &amp; Moderation</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hmL1"><strong>Trách nhiệm Quản trị viên máy chủ:</strong> Quản trị viên chịu trách nhiệm đối với các cấu hình Anti-Nuke, Honeypot, Auto-Mod và hành động xử phạt (ban/kick/timeout) thực thi trong máy chủ của mình.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hmL2"><strong>Nhật ký &amp; Transcript Ticket:</strong> Dữ liệu log 36 kênh và bản ghi Ticket V2 chỉ được gửi về kênh nội bộ do Quản trị viên chỉ định. Haruki không truy cập hay khai thác nội dung trò chuyện riêng tư của máy chủ.</span></li>
+        </ul>
+        <div class="ext-links">
+          <a href="./harumod-terms.html" class="ext-btn"><i class="fa-regular fa-file-lines fa-ico"></i>HaruMod Terms (Discord Verified)</a>
+          <a href="./harumod-privacy.html" class="ext-btn"><i class="fa-solid fa-shield-halved fa-ico"></i>HaruMod Privacy (Discord Verified)</a>
+        </div>
+      </article>
+
+      <!-- 7. RUBLOX -->
+      <article id="rublox" class="doc-card accent-sky">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-solid fa-cubes"></i> APP 03 · DESKTOP (WINDOWS &amp; MACOS)</span>
+            <h2>7. Rublox Multi-Account Hub</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="rbL1"><strong>Phân biệt 2 phiên bản:</strong> <strong>Rublox Standard</strong> hoạt động hoàn toàn ở mức hệ điều hành (OS Mutex, chia lưới, tối ưu RAM/CPU), không can thiệp bộ nhớ game. <strong>Rublox Executor</strong> bổ sung trình quản lý script Lua và nhận diện công cụ bên thứ ba — người dùng hoàn toàn tự chịu trách nhiệm đối với mọi script hoặc công cụ bên thứ ba mà mình sử dụng cùng tài khoản Roblox.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="rbL2"><strong>Bảo mật tài khoản tuyệt đối cục bộ:</strong> Cookie và phiên đăng nhập được mã hóa ngay trên máy cá nhân (DPAPI / Keychain + AES-256-GCM). Haruki không thu thập, không lưu trữ và không thể truy cập tài khoản Roblox của bạn.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="rbL3"><strong>Gói nâng cấp (PLUS / VIP) &amp; Bản quyền:</strong> Gói miễn phí hỗ trợ tối đa 4 tài khoản song song. Gói trả phí gắn với mã máy/tài khoản, nghiêm cấm chia sẻ key công khai hoặc tái phân phối thương mại.</span></li>
+        </ul>
+        <div class="ext-links">
+          <a href="./rublox/" class="ext-btn"><i class="fa-solid fa-cubes fa-ico"></i>Mở trang Rublox</a>
+        </div>
+      </article>
+
+      <!-- 8. HR REJOIN -->
+      <article id="hr-rejoin" class="doc-card accent-sky">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-solid fa-bolt"></i> APP 04 · CLOUDPHONE AUTOMATION</span>
+            <h2>8. HR Rejoin Cloudphone</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hrL1"><strong>Quản lý Key &amp; HWID:</strong> Mỗi gói Key HR Rejoin liên kết với tài khoản HaruShop và giới hạn số lượng thiết bị (HWID) tương ứng gói đã mua. Bạn có quyền tự Reset HWID 24/7 khi đổi máy Cloudphone theo hạn mức chống lạm dụng của hệ thống.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hrL2"><strong>Hành vi vi phạm:</strong> Dùng chung 1 key cho nhiều người trái phép, bán lại key hoặc cố tình tấn công API xác thực sẽ dẫn tới thu hồi key không hoàn tiền.</span></li>
+        </ul>
+        <div class="ext-links">
+          <a href="./hr-rejoin.html" class="ext-btn"><i class="fa-solid fa-sliders fa-ico"></i>Mở HR Rejoin Portal</a>
+        </div>
+      </article>
+
+      <!-- 9. HARU STORE & ROBUX LIVE -->
+      <article id="shop" class="doc-card accent-gold">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--gold);"><i class="fa-solid fa-bag-shopping"></i> APP 05 · E-COMMERCE &amp; DIGITAL SERVICES</span>
+            <h2>9. Haru Store &amp; Robux Live 24/7</h2>
+          </div>
+        </div>
+        <p data-i18n="shIntro">Quy định minh bạch về giao dịch, giao nhận, bảo hành và hoàn tiền đối với các gói dịch vụ số trên Haru Store (tham chiếu Nghị định 52/2013/NĐ-CP, Nghị định 85/2021/NĐ-CP và Luật Bảo vệ quyền lợi người tiêu dùng 2023).</p>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="shL1"><strong>Giá niêm yết &amp; Thanh toán SePay VietQR:</strong> Mọi mức giá hiển thị trên Haru Store là giá thanh toán cuối cùng (VNĐ), không phụ phí ẩn. Người mua cần giữ nguyên chính xác số tiền và nội dung mã đơn <code>HARU...</code> để hệ thống đối soát tự động trong 5–15 giây.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="shL2"><strong>Bảo mật thông tin:</strong> Đối với các gói cần đăng nhập (như Discord Nitro Log In), người mua <strong>KHÔNG</strong> nhập mật khẩu trên website; việc bàn giao thực hiện riêng tư qua Discord DM / Ticket chính thức với Owner <code>@haruki_kino</code>.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="shL3"><strong>Chính sách Bảo hành &amp; Hoàn tiền:</strong> Bảo hành đúng thời hạn ghi trên từng gói (hoàn tiền 100% hoặc cấp bù tương đương nếu shop không thể bàn giao hoặc lỗi phát sinh từ hệ thống shop). <strong>Từ chối bảo hành</strong> nếu khách hàng tự ý đổi email/mật khẩu tài khoản cấp sẵn, chia sẻ quá số thiết bị, hoặc kick/ban tài khoản Boost ra khỏi máy chủ.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="shL4"><strong>Kho Robux Live:</strong> Bảng số lượng acc và bộ tính giá VIA hiển thị theo thời gian thực mang tính tham khảo; đơn hàng chỉ được xác nhận sau khi Admin kiểm tra tồn kho thực tế qua Discord DM.</span></li>
+        </ul>
+        <div class="callout warn" data-i18n="shWarn">
+          <i class="fa-solid fa-circle-info fa-ico" style="margin-right:6px;"></i>
+          Nếu bạn chuyển khoản sai nội dung <code>HARU...</code> hoặc chuyển nhầm số tiền, hãy giữ lại biên lai giao dịch và nhắn ngay cho <strong>@haruki_kino</strong> hoặc mở Ticket tại <strong>Garden of Dream</strong> để được đối soát thủ công 100%.
+        </div>
+        <div class="ext-links">
+          <a href="./shop.html" class="ext-btn"><i class="fa-solid fa-bag-shopping fa-ico"></i>Mở Haru Store</a>
+        </div>
+      </article>
+
+      <!-- 10. HARUNE HI-FI -->
+      <article id="harune" class="doc-card accent-violet">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--violet);"><i class="fa-solid fa-wave-square"></i> APP 06 · WEB / PWA / DESKTOP MUSIC</span>
+            <h2>10. Harune Hi-Fi Music</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hnL1"><strong>Bản quyền &amp; Quy trình gỡ bỏ (DMCA):</strong> Harune là trình phát đa phương tiện cá nhân, không lưu trữ bản sao âm thanh thương mại trái phép. Chủ sở hữu bản quyền có yêu cầu gỡ bỏ liên kết/nội dung vui lòng liên hệ trực tiếp mục 11 để được xử lý trong vòng 48 giờ.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hnL2"><strong>Phòng Jam &amp; AI DJ:</strong> Người dùng tự chịu trách nhiệm với danh sách phát chia sẻ trong Phòng Jam chung và không sử dụng tên phòng chứa nội dung phản cảm, vi phạm pháp luật.</span></li>
+        </ul>
+      </article>
+
+      <!-- 11. HAQUIZ AI -->
+      <article id="haquiz" class="doc-card accent-emerald">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker" style="color:var(--emerald);"><i class="fa-solid fa-graduation-cap"></i> APP 07 · AI STUDY ASSISTANT</span>
+            <h2>11. Haquiz AI (Windows Desktop &amp; Chrome Extension)</h2>
+          </div>
+        </div>
+        <ul class="doc-list">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hqL1"><strong>Mục đích học tập &amp; Liêm chính học thuật:</strong> Haquiz AI là công cụ hỗ trợ giải thích kiến thức và ôn luyện. Người dùng hoàn toàn tự chịu trách nhiệm tuân thủ quy chế thi cử và quy định học thuật tại cơ sở giáo dục của mình.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hqL2"><strong>Quyền riêng tư ảnh chụp màn hình:</strong> Ứng dụng chỉ chụp vùng màn hình/nội dung câu hỏi khi bạn chủ động nhấn phím tắt (<code>Alt+Q</code> / <code>Alt+A</code>) để gửi tới mô hình AI xử lý tức thời; không ghi hình ngầm và không lưu ảnh chụp lâu dài.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="hqL3"><strong>Lượt miễn phí &amp; Chính sách nạp lượt:</strong> Mỗi tài khoản Google hợp lệ nhận tối đa 15 lượt miễn phí (có cơ chế chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7, không quy đổi ngược thành tiền mặt sau khi đã tiêu thụ; trường hợp lỗi cổng thanh toán sẽ được đối soát và bù lượt đầy đủ.</span></li>
+        </ul>
+        <div class="ext-links">
+          <a href="./haquiz/" class="ext-btn"><i class="fa-solid fa-graduation-cap fa-ico"></i>Mở trang Haquiz AI</a>
+        </div>
+      </article>
+
+      <!-- 12. CONTACT & DATA REQUESTS -->
+      <article id="contact" class="doc-card accent-sky">
+        <div class="doc-head">
+          <div>
+            <span class="doc-kicker"><i class="fa-brands fa-discord"></i> LEGAL CONTACT &amp; DATA RIGHTS</span>
+            <h2 data-i18n="ctTitle">12. Kênh Liên Hệ Pháp Lý, Khiếu Nại &amp; Yêu Cầu Xóa Dữ Liệu</h2>
+          </div>
+        </div>
+        <p data-i18n="ctDesc">Mọi yêu cầu liên quan đến quyền chủ thể dữ liệu (truy cập, chỉnh sửa, xóa dữ liệu theo Nghị định 13/2023/NĐ-CP), khiếu nại đơn hàng Haru Store, báo lỗi bản quyền (DMCA) hoặc câu hỏi pháp lý xin vui lòng gửi trực tiếp qua:</p>
+        <div class="ext-links">
+          <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="ext-btn"><i class="fa-brands fa-discord fa-ico" style="color:#818cf8;"></i>Discord Owner: @haruki_kino</a>
+          <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="ext-btn"><i class="fa-solid fa-headset fa-ico" style="color:var(--accent);"></i>Support Server: Garden of Dream</a>
+          <a href="https://github.com/Haruki070909/haruki-legal" target="_blank" rel="noopener noreferrer" class="ext-btn"><i class="fa-brands fa-github fa-ico"></i>GitHub: haruki-legal</a>
+        </div>
+        <div class="callout legal-note" style="margin-top:16px;" data-i18n="ctNote">
+          <strong>Lưu ý:</strong> Tài liệu này áp dụng thống nhất cho toàn hệ sinh thái Haru Ecosystem. Đối với HaruBot và HaruMod, các bản Điều khoản &amp; Bảo mật riêng đã xác minh trên Discord Developer Portal vẫn song song có hiệu lực và bổ sung chi tiết kỹ thuật cho từng bot.
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>&copy; 2026 Haruki (@haruki_kino) · Haru Ecosystem Legal Center</span>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="./index.html">Portal</a>
+        <a href="./shop.html">Haru Store</a>
+        <a href="./rublox/">Rublox</a>
+        <a href="./harubot-terms.html">HaruBot ToS</a>
+        <a href="./harumod-terms.html">HaruMod ToS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      vi: {
+        btnBack: "Về Portal",
+        chipScope: "Áp dụng cho toàn bộ 7 sản phẩm",
+        chipDate: "Cập nhật: 30/12/2026",
+        heroTitle: "Điều Khoản Dịch Vụ & Chính Sách Pháp Lý Toàn Hệ Sinh Thái",
+        heroDesc: "Tài liệu pháp lý thống nhất quy định quyền, nghĩa vụ, bảo vệ dữ liệu cá nhân, thanh toán, bảo hành và minh bạch AI cho toàn bộ ứng dụng, bot Discord và cửa hàng do Haruki (@haruki_kino) phát triển và vận hành.",
+        pGeneral: "Điều khoản chung", pPrivacy: "Bảo vệ dữ liệu (NĐ 13)",
+        tocMaster: "Khung Pháp Lý Chung", tocApps: "Điều Khoản Riêng Từng App", tocContact: "Liên Hệ Pháp Lý",
+        tGeneral: "1. Điều khoản chung", tPrivacy: "2. Bảo vệ dữ liệu (NĐ 13)", tAi: "3. Minh bạch AI & Cookie", tDispute: "4. Giới hạn & Tranh chấp", tContact: "Kênh hỗ trợ & Xóa dữ liệu",
+        gTitle: "1. Điều Khoản Sử Dụng Chung — Haru Ecosystem",
+        gIntro: "Bằng việc truy cập trang web, mời bot Discord, cài đặt phần mềm desktop/extension hoặc thực hiện giao dịch trên <strong>Haru Ecosystem</strong>, bạn xác nhận đã đọc, hiểu và đồng ý chịu sự ràng buộc bởi Điều khoản này. Nếu bạn dưới 16 tuổi (hoặc dưới độ tuổi vị thành niên theo pháp luật nơi cư trú), bạn phải có sự đồng ý của cha mẹ hoặc người giám hộ hợp pháp.",
+        opLabel: "Đơn vị phát triển & vận hành", supLabel: "Cổng hỗ trợ & tiếp nhận khiếu nại",
+        gH1: "1.1. Quyền sở hữu trí tuệ & Giấy phép sử dụng",
+        gL1: "Toàn bộ mã nguồn, giao diện, thương hiệu, đồ họa và kiến trúc kỹ thuật của HaruBot, HaruMod, Rublox, HR Rejoin, Harune, Haquiz AI và Haru Store thuộc quyền sở hữu của Haruki Studio.",
+        gL2: "Bạn được cấp giấy phép sử dụng cá nhân, không độc quyền và không thể chuyển nhượng (trừ khi có thỏa thuận khác bằng văn bản).",
+        gL3: "Mọi nhãn hiệu bên thứ ba (Discord, Roblox, Spotify, Netflix, YouTube, Canva, CapCut, Apple, Microsoft...) thuộc sở hữu của chủ sở hữu tương ứng. Haru Ecosystem hoạt động độc lập và không có quan hệ liên kết chính thức với các tổ chức này.",
+        gH2: "1.2. Hành vi bị nghiêm cấm",
+        gB1: "Dịch ngược (reverse engineering), bẻ khóa (crack), bypass kiểm tra bản quyền/HWID hoặc phát tán lại bản chỉnh sửa trái phép của phần mềm.",
+        gB2: "Tấn công từ chối dịch vụ (DDoS), spam API, khai thác lỗ hổng thanh toán, tạo hàng loạt tài khoản ảo để trục lợi lượt miễn phí hoặc ưu đãi.",
+        gB3: "Sử dụng bot, phần mềm hoặc dịch vụ vào mục đích lừa đảo, phát tán mã độc, xâm phạm quyền riêng tư hay vi phạm pháp luật Việt Nam và quốc tế.",
+        prTitle: "2. Chính Sách Bảo Vệ Dữ Liệu Cá Nhân",
+        prIntro: "Chính sách này được xây dựng nhằm tuân thủ <strong>Nghị định 13/2023/NĐ-CP</strong> của Chính phủ Việt Nam về bảo vệ dữ liệu cá nhân, <strong>Luật An ninh mạng</strong> và các nguyên tắc bảo mật quốc tế (GDPR).",
+        prH1: "2.1. Loại dữ liệu được thu thập & Mục đích xử lý",
+        prL1: "<strong>Dữ liệu định danh Discord / Google:</strong> User ID, username, avatar và danh sách máy chủ có quyền quản trị (chỉ khi bạn chủ động đăng nhập OAuth2) để đồng bộ Dashboard, Fishing RPG, đặt hàng Shop và quản lý lượt dùng Haquiz AI.",
+        prL2: "<strong>Dữ liệu cấu hình máy chủ & giao dịch:</strong> ID kênh, ID role, cài đặt bot, mã đơn hàng SePay (<code>HARU...</code>), mã thiết bị băm một chiều (HWID hash) cho HR Rejoin / Rublox VIP.",
+        prL3: "<strong>Dữ liệu lưu cục bộ trên máy bạn:</strong> Mật khẩu/Cookie Roblox trên Rublox được mã hóa cục bộ bằng Windows DPAPI / macOS Keychain & AES-256-GCM và <strong>KHÔNG BAO GIỜ</strong> gửi lên máy chủ Haruki.",
+        prH2: "2.2. Chia sẻ với bên thứ ba & Thời gian lưu trữ",
+        prL4: "Chúng tôi <strong>không bán, cho thuê hoặc trao đổi</strong> dữ liệu cá nhân cho mục đích quảng cáo. Dữ liệu chỉ truyền qua hạ tầng kỹ thuật cần thiết: Discord API, SePay / PayPal (đối soát thanh toán), Cloudflare Edge và máy chủ vận hành VibeHost / Render.",
+        prL5: "Dữ liệu cấu hình được lưu trong thời gian bạn sử dụng dịch vụ; log giao dịch được lưu tối thiểu 12 tháng phục vụ đối soát và bảo hành.",
+        prH3: "2.3. Quyền của chủ thể dữ liệu (Điều 9, NĐ 13/2023/NĐ-CP)",
+        prRights: "Bạn có đầy đủ quyền: <strong>(1)</strong> Được biết về hoạt động xử lý dữ liệu; <strong>(2)</strong> Đồng ý hoặc rút lại sự đồng ý; <strong>(3)</strong> Truy cập, xem và yêu cầu chỉnh sửa dữ liệu cá nhân; <strong>(4)</strong> Yêu cầu xóa dữ liệu hoặc hạn chế xử lý; <strong>(5)</strong> Khiếu nại, tố cáo khi phát hiện vi phạm. Yêu cầu xóa dữ liệu gửi qua kênh liên hệ mục 12 sẽ được xử lý trong vòng <strong>72 giờ</strong> (tối đa 07 ngày làm việc).",
+        aiTitle: "3. Minh Bạch Trí Tuệ Nhân Tạo (AI) & Chính Sách Lưu Trữ Trình Duyệt",
+        aiL1: "<strong>Thông báo tương tác AI:</strong> Các tính năng <strong>Haquiz AI</strong>, lệnh <strong>/question</strong> trên HaruBot và <strong>AI DJ</strong> trên Harune sử dụng mô hình trí tuệ nhân tạo tự động tạo câu trả lời/gợi ý. Nội dung do AI sinh ra chỉ mang tính tham khảo học tập & giải trí, có thể phát sinh sai sót — người dùng cần tự kiểm chứng trước khi sử dụng.",
+        aiL2: "<strong>Không dùng Tracking quảng cáo:</strong> Website Haru Ecosystem không cài đặt Facebook Pixel, Google Ads tracking hay cookie theo dõi chéo trang. Chúng tôi chỉ dùng <code>localStorage</code> / <code>sessionStorage</code> để lưu ngôn ngữ (VI/EN), phiên đăng nhập OAuth2, đơn hàng gần đây và tiền tệ hiển thị.",
+        dpTitle: "4. Giới Hạn Trách Nhiệm, Bất Khả Kháng & Giải Quyết Tranh Chấp",
+        dpL1: "Các dịch vụ được cung cấp theo nguyên trạng (\"AS IS\"). Dù luôn duy trì giám sát 24/7 (Haru Watcher), chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp phát sinh từ gián đoạn của bên thứ ba (Discord, Roblox, Cloudflare, ngân hàng, nhà mạng).",
+        dpL2: "<strong>Sửa đổi điều khoản:</strong> Khi có thay đổi quan trọng, ngày cập nhật ở đầu trang sẽ được điều chỉnh và thông báo tại máy chủ Garden of Dream. Việc tiếp tục sử dụng sau thay đổi đồng nghĩa bạn chấp nhận phiên bản mới.",
+        dpL3: "<strong>Luật áp dụng:</strong> Mọi tranh chấp ưu tiên giải quyết bằng thương lượng thiện chí trong vòng 15 ngày. Trường hợp không đạt thỏa thuận, tranh chấp được giải quyết theo quy định của <strong>Pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam</strong>.",
+        hbL1: "<strong>Tiền tệ ảo RuCoin & Vật phẩm RPG:</strong> Toàn bộ RuCoin, cá, cần câu, điểm kinh nghiệm (XP) và bậc Ascension (ACS 01–20) là tài sản ảo trong trò chơi, không có giá trị quy đổi ra tiền mặt hoặc tài sản thực.",
+        hbL2: "<strong>Chống gian lận:</strong> Hành vi dùng macro/auto-click bất hợp pháp, bug kinh tế hoặc chuyển tiền ảo rửa tài khoản có thể bị reset dữ liệu game hoặc chặn sử dụng bot.",
+        hbL3: "<strong>Âm nhạc & Nội dung:</strong> HaruBot chỉ phát luồng âm thanh theo yêu cầu người dùng từ nền tảng công khai và không lưu trữ tệp bản quyền trên máy chủ.",
+        hmL1: "<strong>Trách nhiệm Quản trị viên máy chủ:</strong> Quản trị viên chịu trách nhiệm đối với các cấu hình Anti-Nuke, Honeypot, Auto-Mod và hành động xử phạt (ban/kick/timeout) thực thi trong máy chủ của mình.",
+        hmL2: "<strong>Nhật ký & Transcript Ticket:</strong> Dữ liệu log 36 kênh và bản ghi Ticket V2 chỉ được gửi về kênh nội bộ do Quản trị viên chỉ định. Haruki không truy cập hay khai thác nội dung trò chuyện riêng tư của máy chủ.",
+        rbL1: "<strong>Phân biệt 2 phiên bản:</strong> <strong>Rublox Standard</strong> hoạt động hoàn toàn ở mức hệ điều hành (OS Mutex, chia lưới, tối ưu RAM/CPU), không can thiệp bộ nhớ game. <strong>Rublox Executor</strong> bổ sung trình quản lý script Lua và nhận diện công cụ bên thứ ba — người dùng hoàn toàn tự chịu trách nhiệm đối với mọi script hoặc công cụ bên thứ ba mà mình sử dụng cùng tài khoản Roblox.",
+        rbL2: "<strong>Bảo mật tài khoản tuyệt đối cục bộ:</strong> Cookie và phiên đăng nhập được mã hóa ngay trên máy cá nhân (DPAPI / Keychain + AES-256-GCM). Haruki không thu thập, không lưu trữ và không thể truy cập tài khoản Roblox của bạn.",
+        rbL3: "<strong>Gói nâng cấp (PLUS / VIP) & Bản quyền:</strong> Gói miễn phí hỗ trợ tối đa 4 tài khoản song song. Gói trả phí gắn với mã máy/tài khoản, nghiêm cấm chia sẻ key công khai hoặc tái phân phối thương mại.",
+        hrL1: "<strong>Quản lý Key & HWID:</strong> Mỗi gói Key HR Rejoin liên kết với tài khoản HaruShop và giới hạn số lượng thiết bị (HWID) tương ứng gói đã mua. Bạn có quyền tự Reset HWID 24/7 khi đổi máy Cloudphone theo hạn mức chống lạm dụng của hệ thống.",
+        hrL2: "<strong>Hành vi vi phạm:</strong> Dùng chung 1 key cho nhiều người trái phép, bán lại key hoặc cố tình tấn công API xác thực sẽ dẫn tới thu hồi key không hoàn tiền.",
+        shIntro: "Quy định minh bạch về giao dịch, giao nhận, bảo hành và hoàn tiền đối với các gói dịch vụ số trên Haru Store (tham chiếu Nghị định 52/2013/NĐ-CP, Nghị định 85/2021/NĐ-CP và Luật Bảo vệ quyền lợi người tiêu dùng 2023).",
+        shL1: "<strong>Giá niêm yết & Thanh toán SePay VietQR:</strong> Mọi mức giá hiển thị trên Haru Store là giá thanh toán cuối cùng (VNĐ), không phụ phí ẩn. Người mua cần giữ nguyên chính xác số tiền và nội dung mã đơn <code>HARU...</code> để hệ thống đối soát tự động trong 5–15 giây.",
+        shL2: "<strong>Bảo mật thông tin:</strong> Đối với các gói cần đăng nhập (như Discord Nitro Log In), người mua <strong>KHÔNG</strong> nhập mật khẩu trên website; việc bàn giao thực hiện riêng tư qua Discord DM / Ticket chính thức với Owner <code>@haruki_kino</code>.",
+        shL3: "<strong>Chính sách Bảo hành & Hoàn tiền:</strong> Bảo hành đúng thời hạn ghi trên từng gói (hoàn tiền 100% hoặc cấp bù tương đương nếu shop không thể bàn giao hoặc lỗi phát sinh từ hệ thống shop). <strong>Từ chối bảo hành</strong> nếu khách hàng tự ý đổi email/mật khẩu tài khoản cấp sẵn, chia sẻ quá số thiết bị, hoặc kick/ban tài khoản Boost ra khỏi máy chủ.",
+        shL4: "<strong>Kho Robux Live:</strong> Bảng số lượng acc và bộ tính giá VIA hiển thị theo thời gian thực mang tính tham khảo; đơn hàng chỉ được xác nhận sau khi Admin kiểm tra tồn kho thực tế qua Discord DM.",
+        shWarn: "<i class=\"fa-solid fa-circle-info fa-ico\" style=\"margin-right:6px;\"></i>Nếu bạn chuyển khoản sai nội dung <code>HARU...</code> hoặc chuyển nhầm số tiền, hãy giữ lại biên lai giao dịch và nhắn ngay cho <strong>@haruki_kino</strong> hoặc mở Ticket tại <strong>Garden of Dream</strong> để được đối soát thủ công 100%.",
+        hnL1: "<strong>Bản quyền & Quy trình gỡ bỏ (DMCA):</strong> Harune là trình phát đa phương tiện cá nhân, không lưu trữ bản sao âm thanh thương mại trái phép. Chủ sở hữu bản quyền có yêu cầu gỡ bỏ liên kết/nội dung vui lòng liên hệ trực tiếp mục 12 để được xử lý trong vòng 48 giờ.",
+        hnL2: "<strong>Phòng Jam & AI DJ:</strong> Người dùng tự chịu trách nhiệm với danh sách phát chia sẻ trong Phòng Jam chung và không sử dụng tên phòng chứa nội dung phản cảm, vi phạm pháp luật.",
+        hqL1: "<strong>Mục đích học tập & Liêm chính học thuật:</strong> Haquiz AI là công cụ hỗ trợ giải thích kiến thức và ôn luyện. Người dùng hoàn toàn tự chịu trách nhiệm tuân thủ quy chế thi cử và quy định học thuật tại cơ sở giáo dục của mình.",
+        hqL2: "<strong>Quyền riêng tư ảnh chụp màn hình:</strong> Ứng dụng chỉ chụp vùng màn hình/nội dung câu hỏi khi bạn chủ động nhấn phím tắt (<code>Alt+Q</code> / <code>Alt+A</code>) để gửi tới mô hình AI xử lý tức thời; không ghi hình ngầm và không lưu ảnh chụp lâu dài.",
+        hqL3: "<strong>Lượt miễn phí & Chính sách nạp lượt:</strong> Mỗi tài khoản Google hợp lệ nhận tối đa 15 lượt miễn phí (có cơ chế chống tạo tài khoản ảo). Lượt nạp qua SePay/PayPal cộng tự động 24/7, không quy đổi ngược thành tiền mặt sau khi đã tiêu thụ; trường hợp lỗi cổng thanh toán sẽ được đối soát và bù lượt đầy đủ.",
+        ctTitle: "12. Kênh Liên Hệ Pháp Lý, Khiếu Nại & Yêu Cầu Xóa Dữ Liệu",
+        ctDesc: "Mọi yêu cầu liên quan đến quyền chủ thể dữ liệu (truy cập, chỉnh sửa, xóa dữ liệu theo Nghị định 13/2023/NĐ-CP), khiếu nại đơn hàng Haru Store, báo lỗi bản quyền (DMCA) hoặc câu hỏi pháp lý xin vui lòng gửi trực tiếp qua:",
+        ctNote: "<strong>Lưu ý:</strong> Tài liệu này áp dụng thống nhất cho toàn hệ sinh thái Haru Ecosystem. Đối với HaruBot và HaruMod, các bản Điều khoản & Bảo mật riêng đã xác minh trên Discord Developer Portal vẫn song song có hiệu lực và bổ sung chi tiết kỹ thuật cho từng bot."
+      },
+      en: {
+        btnBack: "Back to Portal",
+        chipScope: "Applies to all 7 products",
+        chipDate: "Updated: Dec 30, 2026",
+        heroTitle: "Unified Terms of Service & Legal Compliance Center",
+        heroDesc: "Comprehensive legal terms, personal data protection policy (Vietnam Decree 13/2023/ND-CP & GDPR-aligned), payment/warranty rules, and AI transparency covering every app, Discord bot, and store service operated by Haruki (@haruki_kino).",
+        pGeneral: "Master Terms", pPrivacy: "Privacy & Data",
+        tocMaster: "Master Legal Framework", tocApps: "Per-App Specific Terms", tocContact: "Legal Contact",
+        tGeneral: "1. Master Terms", tPrivacy: "2. Personal Data Policy", tAi: "3. AI & Browser Storage", tDispute: "4. Liability & Disputes", tContact: "Support & Data Deletion",
+        gTitle: "1. Master Terms of Service — Haru Ecosystem",
+        gIntro: "By accessing our websites, inviting our Discord bots, installing desktop/extension apps, or placing orders on <strong>Haru Ecosystem</strong>, you agree to be bound by these Terms. Users under 16 (or the age of digital consent in their jurisdiction) must obtain parental or legal guardian consent.",
+        opLabel: "Developer & Operator", supLabel: "Official Support & Dispute Channel",
+        gH1: "1.1. Intellectual Property & License",
+        gL1: "All source code, UI designs, branding, assets, and technical architecture across HaruBot, HaruMod, Rublox, HR Rejoin, Harune, Haquiz AI, and Haru Store belong to Haruki Studio.",
+        gL2: "You are granted a personal, non-exclusive, non-transferable license to use our software in compliance with these Terms.",
+        gL3: "All third-party trademarks (Discord, Roblox, Spotify, Netflix, YouTube, Canva, CapCut, Apple, Microsoft, etc.) belong to their respective owners. Haru Ecosystem operates independently and is not officially affiliated with them.",
+        gH2: "1.2. Prohibited Conduct",
+        gB1: "Reverse engineering, cracking, bypassing license/HWID verification, or redistributing modified builds without written permission.",
+        gB2: "Launching DDoS attacks, spamming APIs, exploiting payment flows, or creating bulk fake accounts to abuse free credits or promotions.",
+        gB3: "Using any bot, software, or service for fraud, malware distribution, privacy violations, or any unlawful activity.",
+        prTitle: "2. Personal Data Protection & Privacy Policy",
+        prIntro: "This policy aligns with Vietnam's <strong>Decree 13/2023/ND-CP</strong> on Personal Data Protection, the <strong>Cybersecurity Law</strong>, and international privacy standards (GDPR).",
+        prH1: "2.1. Data Collected & Purpose",
+        prL1: "<strong>Discord / Google Identifiers:</strong> User ID, username, avatar, and manageable guild list (only when you sign in via OAuth2) to power Dashboards, Fishing RPG sync, Store orders, and Haquiz AI credits.",
+        prL2: "<strong>Configuration & Transaction Records:</strong> Channel/role IDs, bot settings, SePay order codes (<code>HARU...</code>), and one-way hashed device IDs (HWID hash) for HR Rejoin / Rublox VIP.",
+        prL3: "<strong>Strictly Local Credentials:</strong> Roblox cookies/sessions inside Rublox are encrypted locally via Windows DPAPI / macOS Keychain & AES-256-GCM and are <strong>NEVER</strong> uploaded to Haruki servers.",
+        prH2: "2.2. Third-Party Processors & Retention",
+        prL4: "We <strong>never sell, rent, or trade</strong> personal data for advertising. Data is only processed via essential infrastructure: Discord API, SePay / PayPal (payment verification), Cloudflare Edge, and VibeHost / Render.",
+        prL5: "Configuration data is retained while you use the service; transaction logs are retained for at least 12 months for verification and warranty support.",
+        prH3: "2.3. Data Subject Rights (Article 9, Decree 13/2023/ND-CP)",
+        prRights: "You have the right to: <strong>(1)</strong> Be informed of data processing; <strong>(2)</strong> Consent or withdraw consent; <strong>(3)</strong> Access and rectify your personal data; <strong>(4)</strong> Request erasure or restriction of processing; <strong>(5)</strong> File complaints. Data deletion requests submitted via Section 12 are processed within <strong>72 hours</strong> (up to 7 business days).",
+        aiTitle: "3. AI Transparency & Browser Storage Policy",
+        aiL1: "<strong>AI Disclosure:</strong> <strong>Haquiz AI</strong>, HaruBot's <strong>/question</strong> command, and Harune's <strong>AI DJ</strong> rely on automated AI models. Outputs are for study and entertainment reference only and may contain inaccuracies—please verify before relying on them.",
+        aiL2: "<strong>Zero Ad Tracking:</strong> Haru Ecosystem uses no Facebook Pixel, Google Ads trackers, or cross-site advertising cookies. Only <code>localStorage</code> / <code>sessionStorage</code> is used for language preference, OAuth2 session, recent order lookup, and currency display.",
+        dpTitle: "4. Limitation of Liability, Force Majeure & Dispute Resolution",
+        dpL1: "Services are provided \"AS IS\". Despite 24/7 uptime monitoring (Haru Watcher), we are not liable for indirect damages caused by third-party outages (Discord, Roblox, Cloudflare, banks, or ISPs).",
+        dpL2: "<strong>Updates:</strong> Material changes update the effective date above and are announced in Garden of Dream. Continued use constitutes acceptance of the revised Terms.",
+        dpL3: "<strong>Governing Law:</strong> Disputes are resolved first via good-faith negotiation within 15 days, and otherwise governed by the <strong>Laws of the Socialist Republic of Vietnam</strong>.",
+        hbL1: "<strong>Virtual Currency & RPG Items:</strong> RuCoin, fish, rods, XP, and Ascension tiers (ACS 01–20) are virtual items with zero real-world monetary value.",
+        hbL2: "<strong>Fair Play:</strong> Exploiting bugs, unauthorized macros/auto-clickers, or laundering virtual currency may result in data reset or bot blacklist.",
+        hbL3: "<strong>Audio Streaming:</strong> HaruBot streams public audio sources on user request and does not host copyrighted media files.",
+        hmL1: "<strong>Server Admin Responsibility:</strong> Server administrators are solely responsible for Anti-Nuke, Honeypot, Auto-Mod settings and moderation actions executed in their guilds.",
+        hmL2: "<strong>Audit Logs & Transcripts:</strong> The 36 audit log channels and Ticket V2 transcripts are delivered strictly to channels configured by guild admins.",
+        rbL1: "<strong>Standard vs. Executor Editions:</strong> <strong>Rublox Standard</strong> operates purely at OS level (Mutex, window tiling, RAM/CPU optimization) with zero memory injection. <strong>Rublox Executor</strong> adds a Lua Script Manager and third-party executor detection—users assume full responsibility for any third-party scripts or tools used with Roblox accounts.",
+        rbL2: "<strong>Local-Only Vault Security:</strong> Cookies and sessions stay encrypted on your own device (DPAPI / Keychain + AES-256-GCM). Haruki cannot access or recover your Roblox accounts.",
+        rbL3: "<strong>Tiers & Licensing:</strong> Free tier supports up to 4 parallel accounts. Paid PLUS/VIP licenses are bound to your account/device and may not be shared publicly or resold.",
+        hrL1: "<strong>Key & HWID Binding:</strong> Each HR Rejoin key is linked to your HaruShop account with device limits matching your plan. Self-service 24/7 HWID resets are available within fair-use limits.",
+        hrL2: "<strong>Violations:</strong> Sharing keys across multiple users, unauthorized resale, or attacking verification APIs results in permanent revocation without refund.",
+        shIntro: "Transparent rules for digital orders, delivery, warranty, and refunds on Haru Store (aligned with Vietnam E-commerce Decrees 52/2013 & 85/2021 and Consumer Protection Law 2023).",
+        shL1: "<strong>Final Pricing & SePay VietQR:</strong> Displayed VND prices are final with no hidden fees. Keep the exact transfer amount and <code>HARU...</code> memo for automated 5–15s confirmation.",
+        shL2: "<strong>Account Security:</strong> For login-based upgrades (e.g. Discord Nitro Log In), <strong>NEVER</strong> enter your password on the website; activation is handled privately via official Discord DM / Ticket with <code>@haruki_kino</code>.",
+        shL3: "<strong>Warranty & Refunds:</strong> Full warranty for the stated duration (100% refund or replacement if we cannot deliver or a shop-side issue occurs). <strong>Warranty is void</strong> if you change email/password on pre-provisioned accounts, exceed device limits, or kick/ban Boost accounts.",
+        shL4: "<strong>Robux Live Showroom:</strong> Live stock and VIA estimates are for reference; orders are confirmed only after Admin verifies real-time stock via Discord DM.",
+        shWarn: "<i class=\"fa-solid fa-circle-info fa-ico\" style=\"margin-right:6px;\"></i>If you sent the wrong transfer memo or amount, keep your bank receipt and DM <strong>@haruki_kino</strong> or open a Ticket in <strong>Garden of Dream</strong> for manual verification.",
+        hnL1: "<strong>Copyright & DMCA Takedown:</strong> Harune is a personal media player and does not host pirated audio libraries. Copyright holders may contact Section 12 for takedown within 48 hours.",
+        hnL2: "<strong>Jam Rooms & AI DJ:</strong> Users are responsible for playlists and room names shared in public Jam sessions.",
+        hqL1: "<strong>Study Purpose & Academic Integrity:</strong> Haquiz AI is an educational explanation assistant. Users are solely responsible for following exam and academic policies at their institution.",
+        hqL2: "<strong>Screenshot Privacy:</strong> Captures are sent only when you press a hotkey (<code>Alt+Q</code> / <code>Alt+A</code>) for instant AI processing; no background recording or long-term screenshot storage.",
+        hqL3: "<strong>Credits & Top-Ups:</strong> Each valid Google account receives up to 15 free credits (anti-abuse protected). SePay/PayPal top-ups are credited 24/7 and are non-refundable once consumed; payment gateway errors are verified and credited in full.",
+        ctTitle: "12. Legal Contact, Complaints & Data Deletion Requests",
+        ctDesc: "For personal data rights requests (access, rectification, erasure under Decree 13/2023/ND-CP), Haru Store order disputes, DMCA notices, or legal inquiries, please contact:",
+        ctNote: "<strong>Note:</strong> This document governs the entire Haru Ecosystem. For HaruBot and HaruMod, their standalone Discord-verified Terms & Privacy pages remain concurrently in effect."
+      }
+    };
+
+    function setLang(l) {
+      const active = l === "en" ? "en" : "vi";
+      localStorage.setItem("haruki_lang", active);
+      document.documentElement.lang = active;
+      document.getElementById("lang-vi").classList.toggle("active", active === "vi");
+      document.getElementById("lang-en").classList.toggle("active", active === "en");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (DICT[active][k]) el.innerHTML = DICT[active][k];
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setLang(localStorage.getItem("haruki_lang") || "vi");
+      const links = Array.from(document.querySelectorAll(".toc a"));
+      const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const syncToc = () => {
+        const y = window.scrollY + 120;
+        let cur = sections[0];
+        for (const s of sections) {
+          if (s.offsetTop <= y) cur = s;
+        }
+        if (cur) {
+          links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + cur.id));
+        }
+      };
+      window.addEventListener("scroll", syncToc, { passive: true });
+      syncToc();
+    });
+  </script>
+</body>
+</html>
