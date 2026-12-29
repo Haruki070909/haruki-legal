@@ -28,6 +28,7 @@
       --violet: #a78bfa;
       --emerald: #4ade80;
       --gold: #f59e0b;
+      --blurple: #818cf8;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
@@ -108,18 +109,19 @@
     .btn-primary:hover { background: #ffffff; box-shadow: 0 10px 28px -8px rgba(255, 255, 255, 0.5); }
     .btn-primary::before { background: radial-gradient(110px circle at var(--bx) var(--by), rgba(56, 189, 248, 0.28), transparent 70%); }
     .btn-exec {
-      background: linear-gradient(180deg, rgba(167, 139, 250, 0.22) 0%, rgba(139, 92, 246, 0.12) 100%);
-      border-color: rgba(167, 139, 250, 0.45); color: #ede9fe;
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.24) 0%, rgba(139, 92, 246, 0.12) 100%);
+      border-color: rgba(167, 139, 250, 0.48); color: #ede9fe;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px -10px rgba(139, 92, 246, 0.42);
     }
-    .btn-exec:hover { background: linear-gradient(180deg, rgba(167, 139, 250, 0.32) 0%, rgba(139, 92, 246, 0.18) 100%); border-color: rgba(167, 139, 250, 0.72); color: #ffffff; }
+    .btn-exec:hover { background: linear-gradient(180deg, rgba(167, 139, 250, 0.34) 0%, rgba(139, 92, 246, 0.2) 100%); border-color: rgba(167, 139, 250, 0.74); color: #ffffff; }
+    .btn-sm { height: 34px; padding: 0 13px; font-size: 0.79rem; border-radius: 9px; }
 
     /* ==================== HERO ==================== */
     .hero {
       position: relative; padding: 62px 0 46px; overflow: hidden;
       background:
-        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(56, 189, 248, 0.14), transparent 64%),
-        radial-gradient(ellipse 44% 50% at 16% 12%, rgba(167, 139, 250, 0.09), transparent 62%);
+        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(56, 189, 248, 0.15), transparent 64%),
+        radial-gradient(ellipse 44% 50% at 16% 12%, rgba(167, 139, 250, 0.11), transparent 62%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -137,7 +139,7 @@
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2); margin-bottom: 18px;
     }
     .eyebrow .ver-pill {
-      padding: 1px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: var(--sky); font-weight: 700;
+      padding: 1px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); color: var(--sky); font-weight: 700;
     }
     h1 {
       font-size: clamp(2.1rem, 3.8vw, 3.1rem); font-weight: 800; letter-spacing: -0.035em;
@@ -145,10 +147,10 @@
     }
     .lead { color: var(--text-2); font-size: 0.96rem; max-width: 52ch; margin-bottom: 24px; line-height: 1.68; }
 
-    /* Clean OS Switcher + Download Box */
+    /* OS-Tabbed Download Box */
     .dl-panel {
       background: var(--surface); border: 1px solid var(--line-hi); border-radius: 16px;
-      padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 20px 44px -22px rgba(0, 0, 0, 0.8);
+      padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 44px -22px rgba(0, 0, 0, 0.8);
       margin-bottom: 14px;
     }
     .dl-panel-top {
@@ -181,17 +183,18 @@
 
     /* Telemetry Preview Card */
     .hub-mock {
-      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 16px; overflow: hidden;
-      box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, #10131d 0%, #0b0d14 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
     .hm-head {
       display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
-      background: var(--surface-2); border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.025); border-bottom: 1px solid var(--line);
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
     }
     .hm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px; }
-    .inst { background: var(--recess); border: 1px solid var(--line); border-radius: 12px; padding: 14px; transition: border-color 0.16s ease; }
-    .inst:hover { border-color: var(--line-hi); }
+    .inst { background: var(--recess); border: 1px solid var(--line); border-radius: 12px; padding: 14px; transition: border-color 0.16s ease, transform 0.16s ease; }
+    .inst:hover { border-color: rgba(56, 189, 248, 0.36); transform: translateY(-1px); }
     .inst-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; margin-bottom: 5px; }
     .inst-name { font-weight: 600; color: var(--text); }
     .inst-st { color: var(--sky); font-weight: 700; }
@@ -231,48 +234,54 @@
     .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.86rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
     .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
     .matrix-icon { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(8deg); font-size: 2.55rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none; transition: color 0.22s ease, transform 0.24s ease, filter 0.22s ease; }
-    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-52%) rotate(0deg) scale(1.07); filter: drop-shadow(0 0 16px rgba(var(--fx-rgb), 0.55)); }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-54%) rotate(0deg) scale(1.18); filter: drop-shadow(0 0 22px rgba(var(--fx-rgb), 0.78)); }
     .matrix-copy { position: relative; z-index: 3; max-width: 76%; }
     .matrix-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
     .matrix-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
 
     /* ==================== SECTIONS ==================== */
-    .section { padding: 64px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 28px; }
+    .section { padding: 66px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 30px; }
     .sec-kicker {
       font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em;
       color: var(--accent); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px;
     }
-    .sec-head h2 { font-size: clamp(1.5rem, 2.5vw, 1.95rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
-    .sec-sub { color: var(--text-2); font-size: 0.9rem; margin-top: 5px; max-width: 56ch; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+    .sec-sub { color: var(--text-2); font-size: 0.91rem; margin-top: 6px; max-width: 56ch; }
 
-    /* Architecture Cards */
+    /* ==================== ARCHITECTURE BENTO ==================== */
     .arch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .arch-card {
-      position: relative; overflow: hidden; --mx: 50%; --my: 50%; contain: layout style;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --ac-rgb: 56, 189, 248; contain: layout style;
+      background: linear-gradient(180deg, #0f121b 0%, #0a0c12 100%);
+      border: 1px solid var(--line); border-radius: 16px; padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
     }
     .arch-card::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.10), transparent 65%);
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--ac-rgb), 0.14), transparent 65%);
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .arch-card:hover::before { opacity: 1; }
-    .arch-card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
-    .arch-card > * { position: relative; z-index: 1; }
-    .idx { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); margin-bottom: 10px; display: inline-flex; align-items: center; gap: 6px; }
-    .arch-card h3 { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: #ffffff; }
-    .arch-card p { color: var(--text-2); font-size: 0.89rem; line-height: 1.64; }
-    .arch-card code {
-      font-family: var(--font-mono); color: var(--sky); font-size: 0.8rem;
-      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.2);
-      padding: 1px 6px; border-radius: 5px;
+    .arch-card:hover {
+      border-color: rgba(var(--ac-rgb), 0.42); transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 36px -22px rgba(var(--ac-rgb), 0.45);
     }
+    .arch-card > * { position: relative; z-index: 1; }
+    .arch-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .arch-ico {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(var(--ac-rgb), 0.12); border: 1px solid rgba(var(--ac-rgb), 0.32);
+      color: rgb(var(--ac-rgb)); font-size: 0.96rem;
+    }
+    .arch-tag { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.06em; }
+    .arch-card h3 { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; color: #ffffff; }
+    .arch-card p { color: var(--text-2); font-size: 0.88rem; line-height: 1.64; }
+    .arch-card code { font-family: var(--font-mono); color: var(--sky); font-size: 0.82rem; }
 
-    /* ==================== UNIFIED TABBED SETUP GUIDE ==================== */
+    /* ==================== INTERACTIVE SPLIT SETUP STUDIO ==================== */
     .guide-tabs {
       display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--line-hi);
@@ -283,67 +292,172 @@
       font-size: 0.83rem; font-weight: 600; transition: all 0.16s ease;
     }
     .guide-tab:hover { color: #ffffff; }
-    .guide-tab.active { background: #ffffff; color: #09090b; font-weight: 700; }
+    .guide-tab.active { background: #ffffff; color: #09090b; font-weight: 700; box-shadow: 0 4px 14px -4px rgba(255, 255, 255, 0.35); }
 
     .guide-panel { display: none; }
-    .guide-panel.active { display: block; animation: fadeInPanel 0.22s ease; }
-    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .guide-panel.active { display: block; animation: fadeInPanel 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .step {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      transition: border-color 0.18s ease;
+    .guide-split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: start;
     }
-    .step:hover { border-color: var(--line-hi); }
-    .step-top { display: flex; align-items: center; gap: 10px; }
-    .step-num {
-      width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
-      display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.32); color: var(--sky);
-    }
-    .step-tag { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .step h4 { font-size: 1.04rem; font-weight: 700; color: #ffffff; line-height: 1.3; }
-    .step p { color: var(--text-2); font-size: 0.89rem; line-height: 1.66; }
-    .step strong { color: #ffffff; font-weight: 600; }
-    .step code {
-      font-family: var(--font-mono); color: var(--sky); font-size: 0.8rem;
-      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.2);
-      padding: 1px 6px; border-radius: 5px;
-    }
-    .step-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .step-bullets li {
-      display: flex; align-items: flex-start; gap: 8px; font-size: 0.87rem; color: var(--text-2); line-height: 1.56;
-    }
-    .step-bullets li i { color: var(--accent); font-size: 0.75rem; margin-top: 5px; flex-shrink: 0; }
 
-    /* Copyable Terminal / Command Block */
-    .cmd-snippet {
+    /* Left: Vertical Connected Timeline */
+    .timeline {
+      --tl-rgb: 56, 189, 248;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 32px;
+      bottom: 32px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.55) 0%, rgba(var(--tl-rgb), 0.18) 65%, rgba(255, 255, 255, 0.06) 100%);
+      pointer-events: none;
+    }
+    .tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      padding: 20px 22px 20px 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(var(--tl-rgb), 0.05) 0%, rgba(12, 14, 20, 0.92) 48%);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+    .tl-item:hover {
+      border-color: rgba(var(--tl-rgb), 0.45);
+      transform: translateX(3px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px -20px rgba(var(--tl-rgb), 0.5);
+    }
+    .tl-badge-col {
+      display: flex; justify-content: center; padding-top: 2px; position: relative; z-index: 1;
+    }
+    .tl-num {
+      width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.34) 0%, rgba(var(--tl-rgb), 0.14) 100%);
+      border: 1px solid rgba(var(--tl-rgb), 0.58);
+      box-shadow: 0 0 18px -4px rgba(var(--tl-rgb), 0.65);
+    }
+    .tl-kicker {
+      font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: rgb(var(--tl-rgb)); margin-bottom: 4px; display: block;
+    }
+    .tl-item h4 { font-size: 1.06rem; font-weight: 700; color: #ffffff; margin-bottom: 6px; line-height: 1.3; }
+    .tl-item p { font-size: 0.89rem; color: var(--text-2); line-height: 1.65; }
+    .tl-item strong { color: #ffffff; font-weight: 600; }
+    .tl-item .inline-code {
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--sky);
+    }
+
+    /* Right: Showcase Companion Window (Terminal / Permissions / Discord Mockup) */
+    .companion-stack { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 80px; }
+    .win-frame {
+      background: linear-gradient(180deg, #10131e 0%, #090b11 100%);
+      border: 1px solid var(--line-hi);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .win-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 10px; background: var(--recess); border: 1px solid var(--line-hi);
-      margin-top: auto;
+      padding: 11px 16px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
     }
-    .cmd-snippet code {
-      background: transparent; border: 0; padding: 0; font-size: 0.76rem; color: #bae6fd;
-      overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+    .win-dots { display: inline-flex; align-items: center; gap: 7px; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .win-dots i:nth-child(1) { background: #ff5f56; }
+    .win-dots i:nth-child(2) { background: #ffbd2e; }
+    .win-dots i:nth-child(3) { background: #27c93f; }
+    .win-title { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .win-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Terminal Command Rows (Full Width, Never Cut Off!) */
+    .term-block {
+      background: #06080d; border: 1px solid rgba(56, 189, 248, 0.22); border-radius: 12px; padding: 13px 14px;
+      display: flex; flex-direction: column; gap: 9px;
     }
-    .cmd-snippet code::-webkit-scrollbar { display: none; }
+    .term-block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .term-lbl { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+    .term-cmd {
+      font-family: var(--font-mono); font-size: 0.81rem; line-height: 1.55; color: #bae6fd;
+      word-break: break-all;
+    }
+    .term-cmd .prompt { color: var(--emerald); user-select: none; margin-right: 6px; }
     .copy-cmd-btn {
-      flex-shrink: 0; height: 28px; padding: 0 10px; border-radius: 7px;
+      flex-shrink: 0; height: 27px; padding: 0 11px; border-radius: 7px;
       border: 1px solid var(--line-hi); background: var(--surface-2); color: var(--text-2);
       font-size: 0.72rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
       transition: all 0.14s ease;
     }
-    .copy-cmd-btn:hover { color: #ffffff; border-color: rgba(56, 189, 248, 0.55); background: var(--surface-3); }
-    .copy-cmd-btn.copied { border-color: rgba(74, 222, 128, 0.55); color: #86efac; }
+    .copy-cmd-btn:hover { color: #ffffff; border-color: rgba(56, 189, 248, 0.6); background: var(--surface-3); }
+    .copy-cmd-btn.copied { border-color: rgba(74, 222, 128, 0.6); color: #86efac; }
 
-    .slash-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .slash-chip {
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
-      padding: 4px 9px; border-radius: 7px; background: var(--recess);
-      border: 1px solid rgba(129, 140, 248, 0.3); color: #c7d2fe;
+    /* macOS Permission Toggle Visual */
+    .perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: var(--recess); border: 1px solid var(--line);
     }
+    .perm-info { display: flex; align-items: center; gap: 11px; }
+    .perm-ico {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      background: rgba(167, 139, 250, 0.14); border: 1px solid rgba(167, 139, 250, 0.34); color: #ddd6fe; flex-shrink: 0;
+    }
+    .perm-name { font-size: 0.86rem; font-weight: 700; color: #ffffff; line-height: 1.25; }
+    .perm-desc { font-size: 0.75rem; color: var(--muted); }
+    .fake-switch {
+      width: 38px; height: 22px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #4ade80);
+      position: relative; flex-shrink: 0; box-shadow: 0 0 12px -2px rgba(74, 222, 128, 0.6);
+    }
+    .fake-switch::after {
+      content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px;
+      border-radius: 50%; background: #ffffff;
+    }
+
+    /* Windows Edition Comparison Card */
+    .ed-card {
+      padding: 15px 16px; border-radius: 12px; background: var(--recess); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .ed-card.exec { border-color: rgba(167, 139, 250, 0.35); background: linear-gradient(135deg, rgba(167, 139, 250, 0.08), rgba(8, 10, 15, 0.96)); }
+    .ed-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ed-title { font-size: 0.94rem; font-weight: 700; color: #ffffff; display: inline-flex; align-items: center; gap: 8px; }
+    .ed-badge {
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .ed-card.exec .ed-badge { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border-color: rgba(167, 139, 250, 0.36); }
+    .ed-desc { font-size: 0.81rem; color: var(--text-2); line-height: 1.55; }
+
+    /* Interactive Discord Slash Command Preview */
+    .slash-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .slash-chip {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600;
+      padding: 5px 11px; border-radius: 8px; background: var(--recess);
+      border: 1px solid rgba(129, 140, 248, 0.28); color: #c7d2fe;
+      transition: all 0.14s ease;
+    }
+    .slash-chip:hover { border-color: rgba(129, 140, 248, 0.65); color: #ffffff; transform: translateY(-1px); }
+    .slash-chip.active { background: rgba(129, 140, 248, 0.22); border-color: #818cf8; color: #ffffff; box-shadow: 0 0 14px -4px rgba(129, 140, 248, 0.7); }
+    .dc-preview {
+      background: #0b0d14; border: 1px solid rgba(129, 140, 248, 0.28); border-left: 3px solid #818cf8;
+      border-radius: 10px; padding: 13px 15px;
+    }
+    .dc-preview-cmd { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: #a5b4fc; margin-bottom: 5px; }
+    .dc-preview-desc { font-size: 0.83rem; color: var(--text-2); line-height: 1.55; }
 
     /* Footer */
     footer { padding: 34px 0 42px; font-size: 0.83rem; color: var(--muted); }
@@ -358,7 +472,8 @@
     @media (max-width: 900px) {
       .topbar-inner { grid-template-columns: auto 1fr; }
       .nav { display: none; }
-      .hero-grid, .arch-grid, .steps { grid-template-columns: 1fr; }
+      .hero-grid, .arch-grid, .guide-split { grid-template-columns: 1fr; }
+      .companion-stack { position: static; }
     }
     @media (max-width: 600px) {
       .container { padding: 0 18px; }
@@ -405,7 +520,6 @@
           <h1 data-i18n="heroTitle">Multi-account Roblox, gọn và không inject.</h1>
           <p class="lead" data-i18n="heroLead">Lõi Native Rust siêu nhẹ (~2 MB RAM) với 2 bản riêng biệt: <strong>Standard</strong> (100% Zero-Injection) và <strong>Executor</strong> (Script Manager, Lua Editor &amp; tự nhận diện Executor).</p>
 
-          <!-- Clean OS-Tabbed Download Card -->
           <div class="dl-panel">
             <div class="dl-panel-top">
               <div class="os-seg" role="tablist" aria-label="Chọn hệ điều hành">
@@ -416,7 +530,7 @@
                   <i class="fa-brands fa-apple fa-ico"></i><span>macOS Universal</span>
                 </button>
               </div>
-              <span id="dlOsMeta" class="dl-os-meta">x64 · Auto-Update</span>
+              <span id="dlOsMeta" class="dl-os-meta">Windows 10/11 x64 · .zip · Auto-Update</span>
             </div>
 
             <div class="dl-btns">
@@ -515,24 +629,48 @@
           </div>
         </div>
         <div class="arch-grid">
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-cubes"></i> 01 · ENGINE</span><h3 data-i18n="c1t">Zero-Injection Multi-Account</h3><p data-i18n="c1d">Miễn phí 4 tài khoản song song qua khóa <code>ROBLOX_singletonMutex</code> ở mức OS, không inject DLL. Launch trực tiếp qua Auth Ticket.</p></div>
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-table-cells-large"></i> 02 · LAYOUT</span><h3 data-i18n="c2t">Borderless Grid &amp; Game Picker</h3><p data-i18n="c2d">Tự động chia lưới 3:2, Borderless vượt giới hạn 800×600, ẩn Taskbar, Fast Flags allowlist và chọn game nhanh ngay trong hub.</p></div>
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-rotate"></i> 03 · STABILITY</span><h3 data-i18n="c3t">Crash Breaker &amp; Watchdog</h3><p data-i18n="c3d">Auto Reconnect 3s (lỗi 256/266/267/273/277/278/279), Crash Breaker chống lặp vô tận và Watchdog tự khởi động lại backend.</p></div>
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-mobile-screen"></i> 04 · REMOTE</span><h3 data-i18n="c4t">Remote Screen &amp; Discord Bot</h3><p data-i18n="c4d">Xem trực tiếp màn hình các phiên từ điện thoại qua mạng nội bộ, Focus / Minimize / Kill từ xa hoặc điều khiển bằng lệnh Discord.</p></div>
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-lock"></i> 05 · SECURITY</span><h3 data-i18n="c5t">DPAPI &amp; AES-256-GCM Vault</h3><p data-i18n="c5d">Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ an toàn và tự động backup 10 bản gần nhất.</p></div>
-          <div class="arch-card"><span class="idx"><i class="fa-solid fa-gauge-high"></i> 06 · OPTIMIZER</span><h3 data-i18n="c6t">3 Gói Tối Ưu &amp; Deep-AFK</h3><p data-i18n="c6d">Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID, Job CPU Cap, E-cores Apple Silicon), Deep-AFK sau 3 phút idle &amp; Anti-Lag.</p></div>
+          <div class="arch-card" style="--ac-rgb:56,189,248;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-cubes"></i></span><span class="arch-tag">01 · ENGINE</span></div>
+            <h3 data-i18n="c1t">Zero-Injection Multi-Account</h3>
+            <p data-i18n="c1d">Miễn phí 4 tài khoản song song qua khóa <code>ROBLOX_singletonMutex</code> ở mức OS, không inject DLL. Launch trực tiếp qua Auth Ticket.</p>
+          </div>
+          <div class="arch-card" style="--ac-rgb:167,139,250;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-table-cells-large"></i></span><span class="arch-tag">02 · LAYOUT</span></div>
+            <h3 data-i18n="c2t">Borderless Grid &amp; Game Picker</h3>
+            <p data-i18n="c2d">Tự động chia lưới 3:2, Borderless vượt giới hạn 800×600, ẩn Taskbar, Fast Flags allowlist và chọn game nhanh ngay trong hub.</p>
+          </div>
+          <div class="arch-card" style="--ac-rgb:45,212,191;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-rotate"></i></span><span class="arch-tag">03 · STABILITY</span></div>
+            <h3 data-i18n="c3t">Crash Breaker &amp; Watchdog</h3>
+            <p data-i18n="c3d">Auto Reconnect 3s (lỗi 256/266/267/273/277/278/279), Crash Breaker chống lặp vô tận và Watchdog tự khởi động lại backend.</p>
+          </div>
+          <div class="arch-card" style="--ac-rgb:129,140,248;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-mobile-screen"></i></span><span class="arch-tag">04 · REMOTE</span></div>
+            <h3 data-i18n="c4t">Remote Screen &amp; Discord Bot</h3>
+            <p data-i18n="c4d">Xem trực tiếp màn hình các phiên từ điện thoại qua mạng nội bộ, Focus / Minimize / Kill từ xa hoặc điều khiển bằng lệnh Discord.</p>
+          </div>
+          <div class="arch-card" style="--ac-rgb:245,158,11;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-lock"></i></span><span class="arch-tag">05 · SECURITY</span></div>
+            <h3 data-i18n="c5t">DPAPI &amp; AES-256-GCM Vault</h3>
+            <p data-i18n="c5d">Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ an toàn và tự động backup 10 bản gần nhất.</p>
+          </div>
+          <div class="arch-card" style="--ac-rgb:74,222,128;">
+            <div class="arch-top"><span class="arch-ico"><i class="fa-solid fa-gauge-high"></i></span><span class="arch-tag">06 · OPTIMIZER</span></div>
+            <h3 data-i18n="c6t">3 Gói Tối Ưu &amp; Deep-AFK</h3>
+            <p data-i18n="c6d">Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID, Job CPU Cap, E-cores Apple Silicon), Deep-AFK sau 3 phút idle &amp; Anti-Lag.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- UNIFIED TABBED SETUP GUIDE -->
+    <!-- INTERACTIVE SPLIT SETUP STUDIO -->
     <section class="section" id="setup" style="border-bottom:0;">
       <div class="container">
         <div class="sec-head">
           <div>
-            <span class="sec-kicker"><i class="fa-solid fa-book-open fa-ico"></i><span data-i18n="guideKicker">Hướng dẫn nhanh</span></span>
+            <span class="sec-kicker"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="guideKicker">Hướng dẫn trực quan</span></span>
             <h2 data-i18n="guideTitle">Cài đặt &amp; Sử dụng</h2>
-            <p class="sec-sub" data-i18n="guideSub">Chọn nền tảng bạn đang dùng để xem đúng 3 bước cần thiết — gọn gàng và dễ copy lệnh.</p>
+            <p class="sec-sub" data-i18n="guideSub">Chọn đúng nền tảng bạn dùng — bên trái là 3 bước làm theo, bên phải là lệnh &amp; minh họa trực tiếp.</p>
           </div>
           <div class="guide-tabs" role="tablist" aria-label="Chọn hướng dẫn">
             <button type="button" id="gtabWin" class="guide-tab active" onclick="selectGuide('win')"><i class="fa-brands fa-windows fa-ico"></i><span>Windows</span></button>
@@ -543,112 +681,210 @@
 
         <!-- PANEL 1: WINDOWS -->
         <div id="gpanelWin" class="guide-panel active">
-          <div class="steps">
-            <div class="step">
-              <div class="step-top"><span class="step-num">01</span><span class="step-tag">WINDOWS</span></div>
-              <h4 data-i18n="w1t">Tải &amp; Giải nén</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w1b1">Tải <code>Rublox-Standard-v4.8.4.zip</code> nếu chỉ treo nhiều acc bình thường.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w1b2">Hoặc tải <code>Rublox-Executor-v4.8.4.zip</code> nếu cần Script Manager &amp; auto-detect Executor.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w1b3">Giải nén vào một thư mục cố định (không chạy trực tiếp trong file nén).</span></li>
-              </ul>
+          <div class="guide-split">
+            <div class="timeline" style="--tl-rgb:56,189,248;">
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">01</span></div>
+                <div>
+                  <span class="tl-kicker">WINDOWS · BƯỚC 01</span>
+                  <h4 data-i18n="w1t">Tải &amp; Giải nén ra thư mục riêng</h4>
+                  <p data-i18n="w1p">Chọn bản <strong>Standard</strong> nếu treo nhiều acc bình thường, hoặc bản <strong>Executor</strong> nếu dùng Script Lua. Giải nén toàn bộ file <span class="inline-code">.zip</span> ra một thư mục cố định trước khi chạy.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">02</span></div>
+                <div>
+                  <span class="tl-kicker">WINDOWS · BƯỚC 02</span>
+                  <h4 data-i18n="w2t">Chạy Rublox.exe &amp; Chọn chế độ</h4>
+                  <p data-i18n="w2p">App mặc định mở chế độ <strong>Cơ bản</strong> (9 tab thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...). Bật <strong>Nâng cao</strong> bất cứ lúc nào để mở Bot Discord &amp; Fast Flags sâu.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">03</span></div>
+                <div>
+                  <span class="tl-kicker">WINDOWS · BƯỚC 03</span>
+                  <h4 data-i18n="w3t">Thêm tài khoản &amp; Chia lưới tự động</h4>
+                  <p data-i18n="w3p">Bấm <strong>Add Account</strong> (đăng nhập trình duyệt cách ly CDP hoặc dán cookie hàng loạt), chọn game trong <strong>Game Picker</strong> rồi bấm Launch để mở song song.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="step">
-              <div class="step-top"><span class="step-num">02</span><span class="step-tag">WINDOWS</span></div>
-              <h4 data-i18n="w2t">Mở Rublox.exe</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w2b1">Mặc định mở chế độ <strong>Cơ bản</strong> với 9 tab thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w2b2">Bật chế độ <strong>Nâng cao</strong> bất cứ lúc nào để mở thêm Bot Discord và Fast Flags sâu.</span></li>
-              </ul>
-            </div>
-
-            <div class="step">
-              <div class="step-top"><span class="step-num">03</span><span class="step-tag">WINDOWS</span></div>
-              <h4 data-i18n="w3t">Đăng nhập &amp; Mở đa cửa sổ</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w3b1">Bấm <strong>Add Account</strong> (đăng nhập trình duyệt CDP hoặc dán cookie hàng loạt).</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="w3b2">Chọn game qua <strong>Game Picker</strong> và bấm khởi chạy song song + tự động chia lưới.</span></li>
-              </ul>
+            <div class="companion-stack">
+              <div class="win-frame">
+                <div class="win-bar">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <span class="win-title">Windows 10 / 11 x64 · v4.8.4</span>
+                </div>
+                <div class="win-body">
+                  <div class="ed-card">
+                    <div class="ed-head">
+                      <span class="ed-title"><i class="fa-solid fa-shield-halved" style="color:var(--sky);"></i>Rublox Standard</span>
+                      <span class="ed-badge">Zero-Injection</span>
+                    </div>
+                    <p class="ed-desc" data-i18n="edStdDesc">100% không can thiệp bộ nhớ, dùng khóa Mutex cấp hệ điều hành. Nhẹ ~2 MB RAM, lý tưởng cho treo game dài hạn.</p>
+                    <div>
+                      <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Standard-v4.8.4.zip" class="btn btn-primary btn-sm"><i class="fa-solid fa-download fa-ico"></i><span>Rublox-Standard-v4.8.4.zip</span></a>
+                    </div>
+                  </div>
+                  <div class="ed-card exec">
+                    <div class="ed-head">
+                      <span class="ed-title"><i class="fa-solid fa-code" style="color:var(--violet);"></i>Rublox Executor</span>
+                      <span class="ed-badge">Lua + Autoexec</span>
+                    </div>
+                    <p class="ed-desc" data-i18n="edExecDesc">Tích hợp sẵn Script Manager, trình soạn Lua, quản lý thư mục autoexec và tự nhận diện các Executor Windows mới nhất.</p>
+                    <div>
+                      <a href="https://github.com/Haruki070909/haruki-legal/releases/download/hablox-v4.8.4/Rublox-Executor-v4.8.4.zip" class="btn btn-exec btn-sm"><i class="fa-solid fa-code fa-ico"></i><span>Rublox-Executor-v4.8.4.zip</span></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- PANEL 2: MACOS -->
         <div id="gpanelMac" class="guide-panel">
-          <div class="steps">
-            <div class="step">
-              <div class="step-top"><span class="step-num">01</span><span class="step-tag">MACOS · GATEKEEPER</span></div>
-              <h4 data-i18n="m1t">Cài đặt &amp; Vượt cảnh báo lần đầu</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m1b1">Giải nén file ZIP macOS và kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào thư mục <strong>Applications</strong>.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m1b2">Nếu macOS báo <em>Unidentified Developer</em>, mở <strong>Terminal</strong> và chạy lệnh dưới đây rồi mở lại app:</span></li>
-              </ul>
-              <div class="cmd-snippet">
-                <code id="macGateCmd">xattr -cr /Applications/Rublox-Standard.app</code>
-                <button type="button" class="copy-cmd-btn" onclick="copySnippet('macGateCmd', this)"><i class="fa-regular fa-copy"></i><span data-i18n="btnCopy">Copy</span></button>
+          <div class="guide-split">
+            <div class="timeline" style="--tl-rgb:167,139,250;">
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">01</span></div>
+                <div>
+                  <span class="tl-kicker">MACOS · GATEKEEPER</span>
+                  <h4 data-i18n="m1t">Kéo vào Applications &amp; Vượt cảnh báo</h4>
+                  <p data-i18n="m1p">Giải nén bản macOS Universal và kéo file <strong>.app</strong> vào thư mục <strong>Applications</strong>. Nếu lần đầu macOS báo <em>Unidentified Developer</em>, copy lệnh bên phải dán vào <strong>Terminal</strong> là mở được ngay.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">02</span></div>
+                <div>
+                  <span class="tl-kicker">MACOS · PERMISSIONS</span>
+                  <h4 data-i18n="m2t">Bật 2 quyền trong System Settings</h4>
+                  <p data-i18n="m2p">Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <strong>Accessibility</strong> và <strong>Screen Recording</strong> cho Rublox, sau đó bấm <span class="inline-code">Cmd + Q</span> thoát hẳn rồi mở lại.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">03</span></div>
+                <div>
+                  <span class="tl-kicker">APPLE SILICON · M1–M4</span>
+                  <h4 data-i18n="m3t">Chạy ngầm Menu Bar &amp; Tối ưu E-cores</h4>
+                  <p data-i18n="m3p">Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong>. Bật Anti-AFK (<span class="inline-code">caffeinate</span> chống ngủ) và khóa FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.</p>
+                </div>
               </div>
             </div>
 
-            <div class="step">
-              <div class="step-top"><span class="step-num">02</span><span class="step-tag">MACOS · PERMISSIONS</span></div>
-              <h4 data-i18n="m2t">Cấp quyền trong System Settings</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m2b1">Mở <strong>System Settings → Privacy &amp; Security</strong>.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m2b2">Bật <code>Accessibility</code> để dùng Chia lưới, Anti-AFK và chuột/phím từ xa.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m2b3">Bật <code>Screen Recording</code> để dùng Remote Screen &amp; lệnh <code>/shot</code> Discord, sau đó bấm <code>Cmd + Q</code> mở lại.</span></li>
-              </ul>
-            </div>
+            <div class="companion-stack">
+              <!-- macOS Terminal Window -->
+              <div class="win-frame">
+                <div class="win-bar">
+                  <div class="win-dots"><i></i><i></i><i></i></div>
+                  <span class="win-title">Terminal — zsh (Clear Gatekeeper)</span>
+                </div>
+                <div class="win-body">
+                  <div class="term-block">
+                    <div class="term-block-head">
+                      <span class="term-lbl"><i class="fa-solid fa-shield-halved" style="color:var(--sky);"></i>Rublox Standard</span>
+                      <button type="button" class="copy-cmd-btn" onclick="copySnippet('macStdCmd', this)"><i class="fa-regular fa-copy"></i><span data-i18n="btnCopy">Copy</span></button>
+                    </div>
+                    <div class="term-cmd"><span class="prompt">$</span><span id="macStdCmd">xattr -cr /Applications/Rublox-Standard.app</span></div>
+                  </div>
 
-            <div class="step">
-              <div class="step-top"><span class="step-num">03</span><span class="step-tag">APPLE SILICON · M1–M4</span></div>
-              <h4 data-i18n="m3t">Tối ưu pin, nhiệt &amp; Executor</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m3b1">Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong>.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m3b2">Bật Anti-AFK (<code>caffeinate</code> chống ngủ) và giới hạn FPS 15–30 khi treo máy lâu.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="m3b3">Bản Executor tự động nhận <strong>MacSploit, Hydrogen, Delta</strong>.</span></li>
-              </ul>
+                  <div class="term-block" style="border-color:rgba(167,139,250,0.28);">
+                    <div class="term-block-head">
+                      <span class="term-lbl"><i class="fa-solid fa-code" style="color:var(--violet);"></i>Rublox Executor</span>
+                      <button type="button" class="copy-cmd-btn" onclick="copySnippet('macExecCmd', this)"><i class="fa-regular fa-copy"></i><span data-i18n="btnCopy">Copy</span></button>
+                    </div>
+                    <div class="term-cmd"><span class="prompt">$</span><span id="macExecCmd">xattr -cr /Applications/Rublox-Executor.app</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- macOS Privacy & Security Visual Card -->
+              <div class="win-frame">
+                <div class="win-bar">
+                  <span class="win-title"><i class="fa-solid fa-sliders fa-ico" style="color:var(--violet);margin-right:6px;"></i>Privacy &amp; Security Checklist</span>
+                  <span class="win-title" style="color:var(--emerald);">2 / 2 ON</span>
+                </div>
+                <div class="win-body" style="gap:10px;">
+                  <div class="perm-row">
+                    <div class="perm-info">
+                      <span class="perm-ico"><i class="fa-solid fa-universal-access"></i></span>
+                      <div>
+                        <div class="perm-name">Accessibility</div>
+                        <div class="perm-desc" data-i18n="permAccDesc">Chia lưới cửa sổ, Anti-AFK &amp; chuột/phím từ xa</div>
+                      </div>
+                    </div>
+                    <span class="fake-switch" aria-hidden="true"></span>
+                  </div>
+                  <div class="perm-row">
+                    <div class="perm-info">
+                      <span class="perm-ico"><i class="fa-solid fa-display"></i></span>
+                      <div>
+                        <div class="perm-name">Screen Recording</div>
+                        <div class="perm-desc" data-i18n="permScrDesc">Remote Screen điện thoại &amp; chụp ảnh /shot Discord</div>
+                      </div>
+                    </div>
+                    <span class="fake-switch" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- PANEL 3: DISCORD BOT -->
         <div id="gpanelDis" class="guide-panel">
-          <div class="steps">
-            <div class="step">
-              <div class="step-top"><span class="step-num">01</span><span class="step-tag">DISCORD · BOT</span></div>
-              <h4 data-i18n="d1t">Kết nối Bot Official hoặc Bot Riêng</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="d1b1">Bật chế độ <strong>Nâng cao</strong> trong Rublox → mở tab <strong>Bot Discord</strong> (VIP).</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="d1b2">Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code>.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="d1b3">Điền thêm <code>Owner User ID</code> để chỉ mình bạn được phép gõ lệnh điều khiển.</span></li>
-              </ul>
+          <div class="guide-split">
+            <div class="timeline" style="--tl-rgb:129,140,248;">
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">01</span></div>
+                <div>
+                  <span class="tl-kicker">DISCORD · BOT CONNECTION</span>
+                  <h4 data-i18n="d1t">Kết nối Bot Official hoặc Bot Riêng</h4>
+                  <p data-i18n="d1p">Bật chế độ <strong>Nâng cao</strong> trong Rublox → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <span class="inline-code">Bot Token</span> + <span class="inline-code">Channel ID</span> (thêm <span class="inline-code">Owner User ID</span> để khóa quyền lệnh).</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">02</span></div>
+                <div>
+                  <span class="tl-kicker">DISCORD · WEBHOOK 24/7</span>
+                  <h4 data-i18n="d2t">Bật cảnh báo sự cố tức thì</h4>
+                  <p data-i18n="d2p">Vào <em>Edit Channel → Integrations → Webhooks</em> copy <span class="inline-code">Webhook URL</span> dán vào Rublox để tự báo khi Crash, Auto-Reconnect, khóa acc, RAM &gt;90% hoặc Cookie hết hạn.</p>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-badge-col"><span class="tl-num">03</span></div>
+                <div>
+                  <span class="tl-kicker">DISCORD · REMOTE CONTROL</span>
+                  <h4 data-i18n="d3t">Điều khiển máy treo từ điện thoại</h4>
+                  <p data-i18n="d3p">Bấm thử bất kỳ lệnh Slash nào ở khung bên phải để xem chức năng chi tiết. Trên MacBook cần bật quyền <strong>Screen Recording</strong> để dùng lệnh <span class="inline-code">/shot</span>.</p>
+                </div>
+              </div>
             </div>
 
-            <div class="step">
-              <div class="step-top"><span class="step-num">02</span><span class="step-tag">DISCORD · WEBHOOK</span></div>
-              <h4 data-i18n="d2t">Bật cảnh báo Webhook 24/7</h4>
-              <ul class="step-bullets">
-                <li><i class="fa-solid fa-check"></i><span data-i18n="d2b1">Trong Discord chọn <em>Edit Channel → Integrations → Webhooks</em> rồi copy <code>Webhook URL</code>.</span></li>
-                <li><i class="fa-solid fa-check"></i><span data-i18n="d2b2">Dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, khóa acc, RAM &gt;90% hoặc Cookie hết hạn.</span></li>
-              </ul>
-            </div>
-
-            <div class="step">
-              <div class="step-top"><span class="step-num">03</span><span class="step-tag">SLASH COMMANDS</span></div>
-              <h4 data-i18n="d3t">Điều khiển từ xa mọi lúc</h4>
-              <p data-i18n="d3p">Gõ trực tiếp trong kênh Discord đã liên kết (Mac cần bật Screen Recording cho <code>/shot</code>):</p>
-              <div class="slash-chips">
-                <span class="slash-chip">/status</span>
-                <span class="slash-chip">/shot</span>
-                <span class="slash-chip">/launch</span>
-                <span class="slash-chip">/relaunch</span>
-                <span class="slash-chip">/stop</span>
-                <span class="slash-chip">/arrange</span>
-                <span class="slash-chip">/afk</span>
-                <span class="slash-chip">/flush</span>
-                <span class="slash-chip">/playtime</span>
-                <span class="slash-chip">/help</span>
+            <div class="companion-stack">
+              <div class="win-frame">
+                <div class="win-bar">
+                  <span class="win-title"><i class="fa-brands fa-discord fa-ico" style="color:var(--blurple);margin-right:6px;"></i>#rublox-control · Slash Commands</span>
+                  <span class="win-title" style="color:var(--emerald);">ONLINE</span>
+                </div>
+                <div class="win-body">
+                  <div class="slash-chips" id="slashChipBar">
+                    <button type="button" class="slash-chip active" data-cmd="/status">/status</button>
+                    <button type="button" class="slash-chip" data-cmd="/shot">/shot</button>
+                    <button type="button" class="slash-chip" data-cmd="/launch">/launch</button>
+                    <button type="button" class="slash-chip" data-cmd="/relaunch">/relaunch</button>
+                    <button type="button" class="slash-chip" data-cmd="/stop">/stop</button>
+                    <button type="button" class="slash-chip" data-cmd="/arrange">/arrange</button>
+                    <button type="button" class="slash-chip" data-cmd="/afk">/afk</button>
+                    <button type="button" class="slash-chip" data-cmd="/flush">/flush</button>
+                    <button type="button" class="slash-chip" data-cmd="/playtime">/playtime</button>
+                    <button type="button" class="slash-chip" data-cmd="/help">/help</button>
+                  </div>
+                  <div class="dc-preview">
+                    <div id="dcPrevCmd" class="dc-preview-cmd">/status</div>
+                    <div id="dcPrevDesc" class="dc-preview-desc">Xem tổng quan CPU, RAM, danh sách tài khoản đang chạy, thời gian treo và trạng thái Watchdog theo thời gian thực.</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -686,6 +922,49 @@
       }
     };
 
+    const SLASH_HELP = {
+      "/status": {
+        vi: "Xem tổng quan CPU, RAM, danh sách tài khoản đang chạy, thời gian treo và trạng thái Watchdog theo thời gian thực.",
+        en: "Inspect live CPU, RAM, running accounts, uptime, and Watchdog health."
+      },
+      "/shot": {
+        vi: "Chụp ảnh màn hình trực tiếp máy treo gửi về Discord (trên MacBook cần bật quyền Screen Recording).",
+        en: "Capture and send a live desktop screenshot to Discord (needs Screen Recording on macOS)."
+      },
+      "/launch": {
+        vi: "Khởi chạy một hoặc toàn bộ tài khoản vào Place ID chỉ định ngay từ điện thoại.",
+        en: "Launch one or all accounts into a target Place ID remotely."
+      },
+      "/relaunch": {
+        vi: "Tự động đóng và mở lại các phiên bị kẹt hoặc mất kết nối.",
+        en: "Restart stuck or disconnected Roblox instances automatically."
+      },
+      "/stop": {
+        vi: "Dừng an toàn một tài khoản cụ thể hoặc toàn bộ phiên Roblox đang chạy.",
+        en: "Cleanly terminate a specific account or all running Roblox windows."
+      },
+      "/arrange": {
+        vi: "Sắp xếp lại toàn bộ cửa sổ Roblox theo lưới Borderless 3:2 gọn gàng.",
+        en: "Re-tile all active Roblox windows into a clean Borderless grid."
+      },
+      "/afk": {
+        vi: "Bật / tắt chế độ chống kick AFK và giữ máy không ngủ (Deep-AFK / caffeinate).",
+        en: "Toggle Anti-AFK and system keep-awake protection."
+      },
+      "/flush": {
+        vi: "Dọn RAM luân phiên từng PID (Smart RAM Trim) giúp máy chạy mượt khi treo lâu.",
+        en: "Trigger staggered per-PID RAM trimming to free memory smoothly."
+      },
+      "/playtime": {
+        vi: "Thống kê tổng giờ treo của từng tài khoản trong ngày / tuần.",
+        en: "Show total session playtime per account."
+      },
+      "/help": {
+        vi: "Hiển thị danh sách đầy đủ toàn bộ lệnh Slash và trạng thái kết nối Bot.",
+        en: "Display all available slash commands and bot connection status."
+      }
+    };
+
     const DICT = {
       vi: {
         navProducts: "Sản phẩm", navFeatures: "Tính năng", navGuide: "Hướng dẫn", navBack: "Portal",
@@ -702,38 +981,30 @@
         c4t: "Remote Screen & Discord Bot", c4d: "Xem trực tiếp màn hình các phiên từ điện thoại qua mạng nội bộ, Focus / Minimize / Kill từ xa hoặc điều khiển bằng lệnh Discord.",
         c5t: "DPAPI & AES-256-GCM Vault", c5d: "Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ an toàn và tự động backup 10 bản gần nhất.",
         c6t: "3 Gói Tối Ưu & Deep-AFK", c6d: "Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID, Job CPU Cap, E-cores Apple Silicon), Deep-AFK sau 3 phút idle &amp; Anti-Lag.",
-        guideKicker: "Hướng dẫn nhanh", guideTitle: "Cài đặt & Sử dụng",
-        guideSub: "Chọn nền tảng bạn đang dùng để xem đúng 3 bước cần thiết — gọn gàng và dễ copy lệnh.",
-        w1t: "Tải & Giải nén",
-        w1b1: "Tải <code>Rublox-Standard-v4.8.4.zip</code> nếu chỉ treo nhiều acc bình thường.",
-        w1b2: "Hoặc tải <code>Rublox-Executor-v4.8.4.zip</code> nếu cần Script Manager &amp; auto-detect Executor.",
-        w1b3: "Giải nén vào một thư mục cố định (không chạy trực tiếp trong file nén).",
-        w2t: "Mở Rublox.exe",
-        w2b1: "Mặc định mở chế độ <strong>Cơ bản</strong> với 9 tab thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...",
-        w2b2: "Bật chế độ <strong>Nâng cao</strong> bất cứ lúc nào để mở thêm Bot Discord và Fast Flags sâu.",
-        w3t: "Đăng nhập & Mở đa cửa sổ",
-        w3b1: "Bấm <strong>Add Account</strong> (đăng nhập trình duyệt CDP hoặc dán cookie hàng loạt).",
-        w3b2: "Chọn game qua <strong>Game Picker</strong> và bấm khởi chạy song song + tự động chia lưới.",
-        m1t: "Cài đặt & Vượt cảnh báo lần đầu",
-        m1b1: "Giải nén file ZIP macOS và kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào thư mục <strong>Applications</strong>.",
-        m1b2: "Nếu macOS báo <em>Unidentified Developer</em>, mở <strong>Terminal</strong> và chạy lệnh dưới đây rồi mở lại app:",
-        m2t: "Cấp quyền trong System Settings",
-        m2b1: "Mở <strong>System Settings → Privacy &amp; Security</strong>.",
-        m2b2: "Bật <code>Accessibility</code> để dùng Chia lưới, Anti-AFK và chuột/phím từ xa.",
-        m2b3: "Bật <code>Screen Recording</code> để dùng Remote Screen &amp; lệnh <code>/shot</code> Discord, sau đó bấm <code>Cmd + Q</code> mở lại.",
-        m3t: "Tối ưu pin, nhiệt & Executor",
-        m3b1: "Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong>.",
-        m3b2: "Bật Anti-AFK (<code>caffeinate</code> chống ngủ) và giới hạn FPS 15–30 khi treo máy lâu.",
-        m3b3: "Bản Executor tự động nhận <strong>MacSploit, Hydrogen, Delta</strong>.",
+        guideKicker: "Hướng dẫn trực quan", guideTitle: "Cài đặt & Sử dụng",
+        guideSub: "Chọn đúng nền tảng bạn dùng — bên trái là 3 bước làm theo, bên phải là lệnh &amp; minh họa trực tiếp.",
+        w1t: "Tải & Giải nén ra thư mục riêng",
+        w1p: "Chọn bản <strong>Standard</strong> nếu treo nhiều acc bình thường, hoặc bản <strong>Executor</strong> nếu dùng Script Lua. Giải nén toàn bộ file <span class=\"inline-code\">.zip</span> ra một thư mục cố định trước khi chạy.",
+        w2t: "Chạy Rublox.exe & Chọn chế độ",
+        w2p: "App mặc định mở chế độ <strong>Cơ bản</strong> (9 tab thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...). Bật <strong>Nâng cao</strong> bất cứ lúc nào để mở Bot Discord &amp; Fast Flags sâu.",
+        w3t: "Thêm tài khoản & Chia lưới tự động",
+        w3p: "Bấm <strong>Add Account</strong> (đăng nhập trình duyệt cách ly CDP hoặc dán cookie hàng loạt), chọn game trong <strong>Game Picker</strong> rồi bấm Launch để mở song song.",
+        edStdDesc: "100% không can thiệp bộ nhớ, dùng khóa Mutex cấp hệ điều hành. Nhẹ ~2 MB RAM, lý tưởng cho treo game dài hạn.",
+        edExecDesc: "Tích hợp sẵn Script Manager, trình soạn Lua, quản lý thư mục autoexec và tự nhận diện các Executor Windows mới nhất.",
+        m1t: "Kéo vào Applications & Vượt cảnh báo",
+        m1p: "Giải nén bản macOS Universal và kéo file <strong>.app</strong> vào thư mục <strong>Applications</strong>. Nếu lần đầu macOS báo <em>Unidentified Developer</em>, copy lệnh bên phải dán vào <strong>Terminal</strong> là mở được ngay.",
+        m2t: "Bật 2 quyền trong System Settings",
+        m2p: "Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <strong>Accessibility</strong> và <strong>Screen Recording</strong> cho Rublox, sau đó bấm <span class=\"inline-code\">Cmd + Q</span> thoát hẳn rồi mở lại.",
+        m3t: "Chạy ngầm Menu Bar & Tối ưu E-cores",
+        m3p: "Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong>. Bật Anti-AFK (<span class=\"inline-code\">caffeinate</span> chống ngủ) và khóa FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.",
+        permAccDesc: "Chia lưới cửa sổ, Anti-AFK & chuột/phím từ xa",
+        permScrDesc: "Remote Screen điện thoại & chụp ảnh /shot Discord",
         d1t: "Kết nối Bot Official hoặc Bot Riêng",
-        d1b1: "Bật chế độ <strong>Nâng cao</strong> trong Rublox → mở tab <strong>Bot Discord</strong> (VIP).",
-        d1b2: "Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code>.",
-        d1b3: "Điền thêm <code>Owner User ID</code> để chỉ mình bạn được phép gõ lệnh điều khiển.",
-        d2t: "Bật cảnh báo Webhook 24/7",
-        d2b1: "Trong Discord chọn <em>Edit Channel → Integrations → Webhooks</em> rồi copy <code>Webhook URL</code>.",
-        d2b2: "Dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, khóa acc, RAM &gt;90% hoặc Cookie hết hạn.",
-        d3t: "Điều khiển từ xa mọi lúc",
-        d3p: "Gõ trực tiếp trong kênh Discord đã liên kết (Mac cần bật Screen Recording cho <code>/shot</code>):",
+        d1p: "Bật chế độ <strong>Nâng cao</strong> trong Rublox → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <span class=\"inline-code\">Bot Token</span> + <span class=\"inline-code\">Channel ID</span> (thêm <span class=\"inline-code\">Owner User ID</span> để khóa quyền lệnh).",
+        d2t: "Bật cảnh báo sự cố tức thì",
+        d2p: "Vào <em>Edit Channel → Integrations → Webhooks</em> copy <span class=\"inline-code\">Webhook URL</span> dán vào Rublox để tự báo khi Crash, Auto-Reconnect, khóa acc, RAM &gt;90% hoặc Cookie hết hạn.",
+        d3t: "Điều khiển máy treo từ điện thoại",
+        d3p: "Bấm thử bất kỳ lệnh Slash nào ở khung bên phải để xem chức năng chi tiết. Trên MacBook cần bật quyền <strong>Screen Recording</strong> để dùng lệnh <span class=\"inline-code\">/shot</span>.",
         btnCopy: "Copy", btnCopied: "Đã chép"
       },
       en: {
@@ -751,44 +1022,37 @@
         c4t: "Remote Screen & Discord Bot", c4d: "Monitor live window previews from your phone over LAN, Focus / Minimize / Kill remotely, or control via Discord slash commands.",
         c5t: "DPAPI & AES-256-GCM Vault", c5d: "Isolated browser login (CDP) or bulk cookie import; encrypted locally with 10 automatic rolling backups.",
         c6t: "3-Tier Optimizer & Deep-AFK", c6d: "Strict FREE/PLUS/VIP tiers (EcoQoS, staggered per-PID RAM trim, Job CPU Cap, Apple Silicon E-cores), Deep-AFK after 3 min idle &amp; Anti-Lag.",
-        guideKicker: "Quick Guide", guideTitle: "Setup & Usage",
-        guideSub: "Pick your platform to view the exact 3 steps — clean, scannable, and easy to copy.",
-        w1t: "Download & Extract",
-        w1b1: "Download <code>Rublox-Standard-v4.8.4.zip</code> for clean multi-account play.",
-        w1b2: "Or grab <code>Rublox-Executor-v4.8.4.zip</code> for Script Manager &amp; executor auto-detect.",
-        w1b3: "Extract to a permanent folder (do not run directly inside the ZIP archive).",
-        w2t: "Run Rublox.exe",
-        w2b1: "Opens in <strong>Basic</strong> mode with 9 essential tabs: Launcher, Grid, Playtime, Optimizer, Remote...",
-        w2b2: "Switch to <strong>Advanced</strong> mode anytime for Discord Bot &amp; deep Fast Flags.",
-        w3t: "Sign In & Multi-Launch",
-        w3b1: "Click <strong>Add Account</strong> (isolated CDP browser login or bulk cookie import).",
-        w3b2: "Pick a game via <strong>Game Picker</strong> and launch multiple tiled windows cleanly.",
-        m1t: "Install & Clear Gatekeeper",
-        m1b1: "Extract the macOS ZIP and drag <code>Rublox-Standard.app</code> (or <code>Rublox-Executor.app</code>) into <strong>Applications</strong>.",
-        m1b2: "If macOS warns about an <em>Unidentified Developer</em>, open <strong>Terminal</strong> and run this command once:",
-        m2t: "Grant System Permissions",
-        m2b1: "Open <strong>System Settings → Privacy &amp; Security</strong>.",
-        m2b2: "Enable <code>Accessibility</code> for Grid tiling, Anti-AFK, and remote input.",
-        m2b3: "Enable <code>Screen Recording</code> for Remote Screen &amp; Discord <code>/shot</code>, then quit (<code>Cmd + Q</code>) and reopen.",
-        m3t: "Apple Silicon & Executor Tips",
-        m3b1: "Closing the window minimizes to the <strong>Menu Bar</strong> and shifts the core onto <strong>E-cores</strong>.",
-        m3b2: "Enable Anti-AFK (<code>caffeinate</code> keep-awake) and cap FPS at 15–30 for long sessions.",
-        m3b3: "Executor edition auto-detects <strong>MacSploit, Hydrogen, Delta</strong>.",
+        guideKicker: "Visual Guide", guideTitle: "Setup & Usage",
+        guideSub: "Pick your platform — 3 clear steps on the left, live copyable commands & previews on the right.",
+        w1t: "Download & Extract to a folder",
+        w1p: "Pick <strong>Standard</strong> for clean multi-account play, or <strong>Executor</strong> for Lua scripts. Extract the full <span class=\"inline-code\">.zip</span> into a permanent folder before launching.",
+        w2t: "Run Rublox.exe & Choose Mode",
+        w2p: "Opens in <strong>Basic</strong> mode (9 essential tabs: Launcher, Grid, Playtime, Optimizer, Remote...). Switch to <strong>Advanced</strong> anytime for Discord Bot &amp; deep Fast Flags.",
+        w3t: "Add Accounts & Auto-Tile",
+        w3p: "Click <strong>Add Account</strong> (isolated CDP browser login or bulk cookie import), select your game in <strong>Game Picker</strong>, and launch multiple windows.",
+        edStdDesc: "100% zero memory injection using OS-level Mutex locking. Ultra-light ~2 MB RAM for long AFK sessions.",
+        edExecDesc: "Built-in Script Manager, Lua Editor, autoexec folder management, and auto-detection for Windows executors.",
+        m1t: "Drag to Applications & Clear Gatekeeper",
+        m1p: "Extract the macOS Universal ZIP and drag the <strong>.app</strong> into <strong>Applications</strong>. If macOS warns about an <em>Unidentified Developer</em>, copy the Terminal command on the right and run it once.",
+        m2t: "Enable 2 Permissions in System Settings",
+        m2p: "Open <strong>System Settings → Privacy &amp; Security</strong>, toggle on <strong>Accessibility</strong> and <strong>Screen Recording</strong> for Rublox, then quit with <span class=\"inline-code\">Cmd + Q</span> and reopen.",
+        m3t: "Menu Bar Mode & Apple Silicon E-cores",
+        m3p: "Closing the window minimizes to the <strong>Menu Bar</strong> and shifts the core onto <strong>E-cores</strong>. Enable Anti-AFK (<span class=\"inline-code\">caffeinate</span>) and cap FPS at 15–30. Executor auto-detects <strong>MacSploit, Hydrogen, Delta</strong>.",
+        permAccDesc: "Grid tiling, Anti-AFK & remote mouse/keyboard",
+        permScrDesc: "Phone Remote Screen & Discord /shot captures",
         d1t: "Connect Official or Custom Bot",
-        d1b1: "Switch to <strong>Advanced</strong> mode in Rublox → open the <strong>Discord Bot</strong> (VIP) tab.",
-        d1b2: "Invite the <strong>Rublox Official Bot</strong> or paste your own <code>Bot Token</code> + <code>Channel ID</code>.",
-        d1b3: "Add your <code>Owner User ID</code> to restrict remote commands to yourself.",
+        d1p: "Switch to <strong>Advanced</strong> mode → open <strong>Discord Bot</strong> (VIP). Invite <strong>Rublox Official Bot</strong> or paste your own <span class=\"inline-code\">Bot Token</span> + <span class=\"inline-code\">Channel ID</span> (add <span class=\"inline-code\">Owner User ID</span> to lock access).",
         d2t: "Enable 24/7 Webhook Alerts",
-        d2b1: "In Discord go to <em>Edit Channel → Integrations → Webhooks</em> and copy the <code>Webhook URL</code>.",
-        d2b2: "Paste it into Rublox for instant alerts on Crash, Auto-Reconnect, Account Lock, RAM &gt;90%, or Expired Cookie.",
-        d3t: "Remote Control Anywhere",
-        d3p: "Run slash commands in your linked channel (Mac needs Screen Recording for <code>/shot</code>):",
+        d2p: "In Discord go to <em>Edit Channel → Integrations → Webhooks</em>, copy the <span class=\"inline-code\">Webhook URL</span> into Rublox for instant alerts on Crash, Reconnect, RAM &gt;90%, or Expired Cookie.",
+        d3t: "Control Your Farm From Your Phone",
+        d3p: "Click any slash command on the right to preview what it does. macOS requires <strong>Screen Recording</strong> enabled for <span class=\"inline-code\">/shot</span>.",
         btnCopy: "Copy", btnCopied: "Copied"
       }
     };
 
     let currentLang = "vi";
     let currentOs = "win";
+    let currentSlash = "/status";
 
     function selectOs(os) {
       currentOs = os === "mac" ? "mac" : "win";
@@ -806,6 +1070,16 @@
         document.getElementById(tid).classList.toggle("active", k === tab);
         document.getElementById(pid).classList.toggle("active", k === tab);
       });
+    }
+
+    function selectSlash(cmd) {
+      currentSlash = cmd;
+      document.querySelectorAll("#slashChipBar .slash-chip").forEach((b) => {
+        b.classList.toggle("active", b.dataset.cmd === cmd);
+      });
+      document.getElementById("dcPrevCmd").textContent = cmd;
+      const info = SLASH_HELP[cmd] || SLASH_HELP["/status"];
+      document.getElementById("dcPrevDesc").textContent = info[currentLang] || info.vi;
     }
 
     function copySnippet(id, btn) {
@@ -834,6 +1108,7 @@
         if (DICT[currentLang][k]) el.innerHTML = DICT[currentLang][k];
       });
       selectOs(currentOs);
+      selectSlash(currentSlash);
     }
 
     function initRubloxPageFx() {
@@ -929,6 +1204,10 @@
           card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
         }, { passive: true });
         card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+
+      document.querySelectorAll("#slashChipBar .slash-chip").forEach((b) => {
+        b.addEventListener("click", () => selectSlash(b.dataset.cmd));
       });
     }
 
