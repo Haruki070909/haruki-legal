@@ -368,13 +368,35 @@
       </div>
     </section>
 
-    <section class="section" id="setup" style="border-bottom:0;">
+    <section class="section" id="setup">
       <div class="container">
-        <h2 data-i18n="stepsTitle">Cài đặt nhanh trên Windows</h2>
+        <h2 data-i18n="stepsTitle"><i class="fa-brands fa-windows" style="color:var(--accent);margin-right:8px;"></i>Cài đặt nhanh trên Windows</h2>
         <div class="steps">
           <div class="step"><span class="step-n" data-i18n="s1n">BƯỚC 01</span><h4 data-i18n="s1t">Tải &amp; Giải nén</h4><p data-i18n="s1d">Giải nén <code>Rublox-Standard-v4.8.4.zip</code> (bản thường) hoặc <code>Rublox-Executor-v4.8.4.zip</code> (có Script Manager &amp; Executor auto-detect) vào thư mục cố định.</p></div>
           <div class="step"><span class="step-n" data-i18n="s2n">BƯỚC 02</span><h4 data-i18n="s2t">Chạy Rublox.exe</h4><p data-i18n="s2d">Mặc định mở chế độ Cơ bản (9 mục thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...); bật Nâng cao bất cứ lúc nào để mở thêm Bot Discord &amp; Fast Flags sâu.</p></div>
           <div class="step"><span class="step-n" data-i18n="s3n">BƯỚC 03</span><h4 data-i18n="s3t">Đăng nhập &amp; Mở đa cửa sổ</h4><p data-i18n="s3d">Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup-macos">
+      <div class="container">
+        <h2 data-i18n="macTitle"><i class="fa-brands fa-apple" style="color:var(--accent);margin-right:8px;"></i>Hướng dẫn sử dụng trên MacBook (macOS)</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n" data-i18n="m1n">MACOS · BƯỚC 01</span><h4 data-i18n="m1t">Cài đặt &amp; Vượt Gatekeeper</h4><p data-i18n="m1d">Giải nén bản <code>macOS</code> rồi kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào <strong>Applications</strong>. Nếu macOS chặn lần đầu, mở Terminal chạy: <code>xattr -cr /Applications/Rublox-Standard.app</code> rồi mở lại.</p></div>
+          <div class="step"><span class="step-n" data-i18n="m2n">MACOS · BƯỚC 02</span><h4 data-i18n="m2t">Cấp quyền Hệ thống</h4><p data-i18n="m2d">Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <code>Accessibility</code> (Chia lưới, Anti-AFK, chuột/phím từ xa) và <code>Screen Recording</code> (Remote Screen &amp; lệnh <code>/shot</code> Discord). Sau đó bấm <code>Cmd + Q</code> và mở lại app.</p></div>
+          <div class="step"><span class="step-n" data-i18n="m3n">MACOS · BƯỚC 03</span><h4 data-i18n="m3t">Tối ưu Apple Silicon &amp; Executor</h4><p data-i18n="m3d">Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong> (M1–M4). Bật Anti-AFK (<code>caffeinate</code> chống ngủ), đặt FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="setup-discord" style="border-bottom:0;">
+      <div class="container">
+        <h2 data-i18n="disTitle"><i class="fa-brands fa-discord" style="color:#818cf8;margin-right:8px;"></i>Hướng dẫn Discord Bot &amp; Webhook (Windows &amp; Mac)</h2>
+        <div class="steps">
+          <div class="step"><span class="step-n" data-i18n="d1n">DISCORD · BƯỚC 01</span><h4 data-i18n="d1t">Kết nối Bot Official hoặc Bot Riêng</h4><p data-i18n="d1d">Chuyển sang chế độ <strong>Nâng cao</strong> → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code> (thêm <code>Owner User ID</code> để giới hạn quyền gõ lệnh).</p></div>
+          <div class="step"><span class="step-n" data-i18n="d2n">DISCORD · BƯỚC 02</span><h4 data-i18n="d2t">Bật Cảnh Báo Webhook 24/7</h4><p data-i18n="d2d">Vào <em>Edit Channel → Integrations → Webhooks</em> copy <code>Webhook URL</code> dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, Khóa acc, RAM máy &gt;90% hoặc Cookie hết hạn.</p></div>
+          <div class="step"><span class="step-n" data-i18n="d3n">DISCORD · LỆNH SLASH (/)</span><h4 data-i18n="d3t">Điều khiển từ xa mọi lúc</h4><p data-i18n="d3d">Hỗ trợ đầy đủ: <code>/status</code>, <code>/shot</code> (chụp màn hình, Mac cần Screen Recording), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>.</p></div>
         </div>
       </div>
     </section>
@@ -425,10 +447,18 @@
         c5d: "Đăng nhập trình duyệt cách ly (CDP) hoặc nhập cookie hàng loạt; mã hóa cục bộ và tự động backup 10 bản gần nhất.",
         c6t: "3 Gói Tối Ưu & Deep-AFK",
         c6d: "Tách rõ FREE/PLUS/VIP (EcoQoS, Trim RAM luân phiên từng PID chống nghẽn Disk, Job CPU Cap, Low I/O &amp; E-cores Apple Silicon), Deep-AFK sau 3 phút idle, chống ngủ &amp; Anti-Lag Fast Flags.",
-        stepsTitle: "Cài đặt nhanh trên Windows",
+        stepsTitle: "<i class=\"fa-brands fa-windows\" style=\"color:var(--accent);margin-right:8px;\"></i>Cài đặt nhanh trên Windows",
         s1n: "BƯỚC 01", s1t: "Tải & Giải nén", s1d: "Giải nén <code>Rublox-Standard-v4.8.4.zip</code> (bản thường) hoặc <code>Rublox-Executor-v4.8.4.zip</code> (có Script Manager &amp; Executor auto-detect) vào thư mục cố định.",
         s2n: "BƯỚC 02", s2t: "Chạy Rublox.exe", s2d: "Mặc định mở chế độ Cơ bản (9 mục thiết yếu: Launcher, Chia Lưới, Giờ Chơi, Tối Ưu, Remote...); bật Nâng cao bất cứ lúc nào để mở thêm Bot Discord &amp; Fast Flags sâu.",
-        s3n: "BƯỚC 03", s3t: "Đăng nhập & Mở đa cửa sổ", s3d: "Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà."
+        s3n: "BƯỚC 03", s3t: "Đăng nhập & Mở đa cửa sổ", s3d: "Bấm Add Account (CDP hoặc cookie), chọn game qua Game Picker và mở song song nhiều phiên mượt mà.",
+        macTitle: "<i class=\"fa-brands fa-apple\" style=\"color:var(--accent);margin-right:8px;\"></i>Hướng dẫn sử dụng trên MacBook (macOS)",
+        m1n: "MACOS · BƯỚC 01", m1t: "Cài đặt & Vượt Gatekeeper", m1d: "Giải nén bản <code>macOS</code> rồi kéo <code>Rublox-Standard.app</code> (hoặc <code>Rublox-Executor.app</code>) vào <strong>Applications</strong>. Nếu macOS chặn lần đầu, mở Terminal chạy: <code>xattr -cr /Applications/Rublox-Standard.app</code> rồi mở lại.",
+        m2n: "MACOS · BƯỚC 02", m2t: "Cấp quyền Hệ thống", m2d: "Vào <strong>System Settings → Privacy &amp; Security</strong>, bật <code>Accessibility</code> (Chia lưới, Anti-AFK, chuột/phím từ xa) và <code>Screen Recording</code> (Remote Screen &amp; lệnh <code>/shot</code> Discord). Sau đó bấm <code>Cmd + Q</code> và mở lại app.",
+        m3n: "MACOS · BƯỚC 03", m3t: "Tối ưu Apple Silicon & Executor", m3d: "Đóng cửa sổ sẽ tự thu gọn lên <strong>Menu Bar</strong> và đẩy lõi sang nhân tiết kiệm điện <strong>E-cores</strong> (M1–M4). Bật Anti-AFK (<code>caffeinate</code> chống ngủ), đặt FPS 15–30. Bản Executor tự nhận <strong>MacSploit, Hydrogen, Delta</strong>.",
+        disTitle: "<i class=\"fa-brands fa-discord\" style=\"color:#818cf8;margin-right:8px;\"></i>Hướng dẫn Discord Bot & Webhook (Windows & Mac)",
+        d1n: "DISCORD · BƯỚC 01", d1t: "Kết nối Bot Official hoặc Bot Riêng", d1d: "Chuyển sang chế độ <strong>Nâng cao</strong> → mở tab <strong>Bot Discord</strong> (VIP). Mời <strong>Rublox Official Bot</strong> hoặc dán <code>Bot Token</code> riêng + <code>Channel ID</code> (thêm <code>Owner User ID</code> để giới hạn quyền gõ lệnh).",
+        d2n: "DISCORD · BƯỚC 02", d2t: "Bật Cảnh Báo Webhook 24/7", d2d: "Vào <em>Edit Channel → Integrations → Webhooks</em> copy <code>Webhook URL</code> dán vào Rublox để tự động báo khi Crash, Auto-Reconnect, Khóa acc, RAM máy &gt;90% hoặc Cookie hết hạn.",
+        d3n: "DISCORD · LỆNH SLASH (/)", d3t: "Điều khiển từ xa mọi lúc", d3d: "Hỗ trợ đầy đủ: <code>/status</code>, <code>/shot</code> (chụp màn hình, Mac cần Screen Recording), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>."
       },
       en: {
         navProducts: "Products",
@@ -458,10 +488,18 @@
         c5d: "Isolated browser login (CDP) or bulk cookie import; encrypted locally with 10 automatic rolling backups.",
         c6t: "3-Tier Optimizer & Deep-AFK",
         c6d: "Strict FREE/PLUS/VIP tiers (EcoQoS, staggered per-PID RAM trim, Job CPU Cap, Low I/O &amp; Apple Silicon E-cores), Deep-AFK after 3 min idle, keep-awake &amp; clean Fast Flags.",
-        stepsTitle: "Quick Windows Setup",
+        stepsTitle: "<i class=\"fa-brands fa-windows\" style=\"color:var(--accent);margin-right:8px;\"></i>Quick Windows Setup",
         s1n: "STEP 01", s1t: "Download & Extract", s1d: "Extract <code>Rublox-Standard-v4.8.4.zip</code> (standard) or <code>Rublox-Executor-v4.8.4.zip</code> (with Script Manager &amp; executor auto-detect) to a fixed folder.",
         s2n: "STEP 02", s2t: "Run Rublox.exe", s2d: "Opens in full Normal mode (9 essential tabs: Launcher, Grid, Playtime, Optimizer, Remote...); switch to Advanced anytime for Discord Bot &amp; deep Fast Flags.",
-        s3n: "STEP 03", s3t: "Sign In & Multi-Launch", s3d: "Click Add Account (CDP or cookie), pick a game in Game Picker, and launch multiple instances cleanly."
+        s3n: "STEP 03", s3t: "Sign In & Multi-Launch", s3d: "Click Add Account (CDP or cookie), pick a game in Game Picker, and launch multiple instances cleanly.",
+        macTitle: "<i class=\"fa-brands fa-apple\" style=\"color:var(--accent);margin-right:8px;\"></i>MacBook Setup Guide (macOS)",
+        m1n: "MACOS · STEP 01", m1t: "Install & Clear Gatekeeper", m1d: "Extract the <code>macOS</code> ZIP and drag <code>Rublox-Standard.app</code> (or <code>Rublox-Executor.app</code>) to <strong>Applications</strong>. On first launch, run <code>xattr -cr /Applications/Rublox-Standard.app</code> in Terminal if macOS warns about an unidentified developer.",
+        m2n: "MACOS · STEP 02", m2t: "Grant System Permissions", m2d: "Open <strong>System Settings → Privacy &amp; Security</strong> and enable <code>Accessibility</code> (Grid, Anti-AFK, remote mouse/keyboard) and <code>Screen Recording</code> (Remote Screen &amp; Discord <code>/shot</code>). Quit with <code>Cmd + Q</code> and reopen.",
+        m3n: "MACOS · STEP 03", m3t: "Apple Silicon & Executor Tips", m3d: "Closing the window minimizes to the <strong>Menu Bar</strong> and shifts the core onto <strong>E-cores</strong> (M1–M4). Enable Anti-AFK (<code>caffeinate</code> keep-awake) and cap FPS at 15–30. Executor edition auto-detects <strong>MacSploit, Hydrogen, Delta</strong>.",
+        disTitle: "<i class=\"fa-brands fa-discord\" style=\"color:#818cf8;margin-right:8px;\"></i>Discord Bot & Webhook Guide (Windows & Mac)",
+        d1n: "DISCORD · STEP 01", d1t: "Connect Official or Custom Bot", d1d: "Switch to <strong>Advanced</strong> mode → open <strong>Discord Bot</strong> (VIP). Invite the <strong>Rublox Official Bot</strong> or paste your own <code>Bot Token</code> + <code>Channel ID</code> (add <code>Owner User ID</code> to restrict commands).",
+        d2n: "DISCORD · STEP 02", d2t: "Enable 24/7 Webhook Alerts", d2d: "In Discord go to <em>Edit Channel → Integrations → Webhooks</em>, copy the <code>Webhook URL</code> into Rublox for instant alerts on Crash, Auto-Reconnect, Account Lock, RAM &gt;90%, or Expired Cookie.",
+        d3n: "DISCORD · SLASH COMMANDS", d3t: "Remote Control Anywhere", d3d: "Full slash commands: <code>/status</code>, <code>/shot</code> (live screenshot; needs Screen Recording on Mac), <code>/launch</code>, <code>/relaunch</code>, <code>/stop</code>, <code>/arrange</code>, <code>/afk</code>, <code>/flush</code>, <code>/playtime</code>, <code>/help</code>."
       }
     };
 
