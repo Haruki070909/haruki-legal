@@ -591,10 +591,16 @@
     .via-total strong { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 800; color: var(--gold-hi); }
 
     /* ==================== MODALS (SEPAY CHECKOUT + ROBUX INQUIRY) ==================== */
+    html.modal-open,
+    body.modal-open {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 100; background: rgba(3, 4, 7, 0.78);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+      overflow: hidden; overscroll-behavior: contain;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
@@ -605,6 +611,7 @@
     .modal-head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 16px 20px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.015);
+      flex-shrink: 0;
     }
     .modal-title-wrap { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .modal-logo-box {
@@ -620,7 +627,7 @@
       background: var(--surface-2); color: var(--text-2); display: grid; place-items: center; flex-shrink: 0;
     }
     .modal-close:hover { color: #ffffff; border-color: var(--line-hi); }
-    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-body { padding: 20px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; }
     .order-summary-strip {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 13px 15px; border-radius: 12px; background: var(--recess); border: 1px solid var(--line);
@@ -2245,9 +2252,10 @@
       document.getElementById("rbxInqErr").classList.remove("show");
       document.getElementById("rbxInqSend").disabled = false;
       document.getElementById("rbxModal").classList.add("open");
+      syncModalScrollLock();
       setTimeout(() => document.getElementById("rbxInqContact").focus(), 80);
     }
-    function closeRbxModal() { document.getElementById("rbxModal").classList.remove("open"); }
+    function closeRbxModal() { document.getElementById("rbxModal").classList.remove("open"); syncModalScrollLock(); }
 
     async function submitRobuxInquiry() {
       const contact = document.getElementById("rbxInqContact").value.trim();
@@ -2480,8 +2488,23 @@
       document.getElementById("dtlBuyLbl").textContent = `${t("buyNow")} — ${fmtVnd(it.price)}`;
       document.getElementById("dtlBuyBtn").onclick = () => { closeItemDetail(); openCheckout(it.id); };
       document.getElementById("itemDetailModal").classList.add("open");
+      syncModalScrollLock();
     }
-    function closeItemDetail() { document.getElementById("itemDetailModal").classList.remove("open"); }
+    function closeItemDetail() { document.getElementById("itemDetailModal").classList.remove("open"); syncModalScrollLock(); }
+
+    function syncModalScrollLock() {
+      const anyOpen = !!document.querySelector(".modal-backdrop.open");
+      if (anyOpen) {
+        const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        document.documentElement.classList.add("modal-open");
+        document.body.classList.add("modal-open");
+        if (sbw > 0) document.body.style.paddingRight = sbw + "px";
+      } else {
+        document.documentElement.classList.remove("modal-open");
+        document.body.classList.remove("modal-open");
+        document.body.style.paddingRight = "";
+      }
+    }
 
     function openCheckout(itemId) {
       const it = state.items.find(x => x.id === Number(itemId));
@@ -2561,9 +2584,10 @@
       document.getElementById("stepPaid").style.display = "none";
       document.getElementById("btnCreateOrder").disabled = false;
       document.getElementById("checkoutModal").classList.add("open");
+      syncModalScrollLock();
       setTimeout(() => document.getElementById("inputContact").focus(), 80);
     }
-    function closeCheckoutModal() { stopOrderPoll(); document.getElementById("checkoutModal").classList.remove("open"); }
+    function closeCheckoutModal() { stopOrderPoll(); document.getElementById("checkoutModal").classList.remove("open"); syncModalScrollLock(); }
 
     async function submitShopOrder() {
       const it = state.selectedItem;
@@ -2747,6 +2771,7 @@
       if (!o || o.order_code !== code) return;
       document.getElementById("modalLogo").src = "./icons/haru-app-icon-192.png";
       document.getElementById("checkoutModal").classList.add("open");
+      syncModalScrollLock();
       showQrStep(o);
     }
 
@@ -2907,6 +2932,15 @@
       document.getElementById("checkoutModal").addEventListener("click", e => { if (e.target.id === "checkoutModal") closeCheckoutModal(); });
       document.getElementById("itemDetailModal").addEventListener("click", e => { if (e.target.id === "itemDetailModal") closeItemDetail(); });
       document.getElementById("rbxModal").addEventListener("click", e => { if (e.target.id === "rbxModal") closeRbxModal(); });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("wheel", e => {
+          const body = e.target.closest?.(".modal-body");
+          if (!body) { e.preventDefault(); return; }
+          const atTop = body.scrollTop <= 0 && e.deltaY < 0;
+          const atBot = body.scrollTop + body.clientHeight >= body.scrollHeight - 1 && e.deltaY > 0;
+          if (atTop || atBot) e.preventDefault();
+        }, { passive: false });
+      });
 
       // Integrated Robux Live listeners
       document.getElementById("rbxSortSelect").addEventListener("change", e => { state.rbxSort = e.target.value; state.rbxVisible = RBX_PAGE_SIZE; renderRobuxCards(); });
