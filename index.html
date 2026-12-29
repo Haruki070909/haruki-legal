@@ -1156,37 +1156,115 @@
     .about-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .garden-ico { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
 
-    /* ==================== LIVE GARDEN OF DREAM & OWNER HUB ==================== */
+    /* ==================== ADAPTIVE LIVE GARDEN OF DREAM & OWNER SHOWCASE ==================== */
+    .community-stage {
+      position: relative;
+      --god-c1: 129, 140, 248;
+      --god-c2: 244, 114, 182;
+      --god-ink: #08090f;
+      --own-c1: 56, 189, 248;
+      --own-c2: 251, 191, 36;
+      --own-ink: #08090f;
+    }
+    .community-ambient {
+      position: absolute;
+      inset: -44px -28px;
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 36px;
+      background:
+        radial-gradient(ellipse 46% 62% at 24% 38%, rgba(var(--god-c1), 0.16), transparent 72%),
+        radial-gradient(ellipse 36% 52% at 42% 72%, rgba(var(--god-c2), 0.12), transparent 72%),
+        radial-gradient(ellipse 44% 60% at 80% 35%, rgba(var(--own-c1), 0.16), transparent 72%),
+        radial-gradient(ellipse 34% 48% at 68% 76%, rgba(var(--own-c2), 0.11), transparent 72%);
+      filter: blur(26px);
+      transition: background 0.9s ease;
+    }
     .community-hub-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 1.18fr 0.82fr;
-      gap: 20px;
+      gap: 22px;
       align-items: stretch;
     }
+
+    /* Glass Obsidian Cards with Adaptive Luminous Rim */
     .god-card,
     .owner-card {
       position: relative;
-      background: linear-gradient(180deg, #0e111a 0%, #090b11 100%);
-      border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(180deg, rgba(16, 19, 29, 0.88) 0%, rgba(8, 10, 16, 0.96) 100%);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 30px 76px -26px rgba(0, 0, 0, 0.86),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .god-card { --spot-rgb: 244, 114, 182; }
-    .owner-card { --spot-rgb: 245, 158, 11; }
-    .god-card:hover { border-color: rgba(244, 114, 182, 0.38); }
-    .owner-card:hover { border-color: rgba(245, 158, 11, 0.38); }
+    .god-card {
+      --spot-rgb: var(--god-c1);
+      border-color: rgba(var(--god-c1), 0.24);
+      box-shadow:
+        0 30px 76px -26px rgba(0, 0, 0, 0.86),
+        0 0 0 1px rgba(var(--god-c2), 0.08) inset,
+        0 -1px 40px -16px rgba(var(--god-c1), 0.24);
+    }
+    .owner-card {
+      --spot-rgb: var(--own-c1);
+      border-color: rgba(var(--own-c1), 0.24);
+      box-shadow:
+        0 30px 76px -26px rgba(0, 0, 0, 0.86),
+        0 0 0 1px rgba(var(--own-c2), 0.08) inset,
+        0 -1px 40px -16px rgba(var(--own-c1), 0.24);
+    }
+    .god-card:hover {
+      border-color: rgba(var(--god-c1), 0.48);
+      transform: translateY(-3px);
+      box-shadow:
+        0 36px 86px -24px rgba(0, 0, 0, 0.9),
+        0 0 56px -18px rgba(var(--god-c1), 0.38);
+    }
+    .owner-card:hover {
+      border-color: rgba(var(--own-c1), 0.48);
+      transform: translateY(-3px);
+      box-shadow:
+        0 36px 86px -24px rgba(0, 0, 0, 0.9),
+        0 0 56px -18px rgba(var(--own-c1), 0.38);
+    }
 
+    /* Top Adaptive Gradient Hairline */
+    .god-card::before,
+    .owner-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 5;
+      pointer-events: none;
+      transition: background 0.9s ease;
+    }
+    .god-card::before {
+      background: linear-gradient(90deg, transparent 4%, rgba(var(--god-c1), 0.92) 38%, rgba(var(--god-c2), 0.92) 66%, transparent 96%);
+    }
+    .owner-card::before {
+      background: linear-gradient(90deg, transparent 4%, rgba(var(--own-c1), 0.92) 38%, rgba(var(--own-c2), 0.92) 66%, transparent 96%);
+    }
+
+    /* Cinematic Server Banner */
     .god-banner {
       position: relative;
-      height: 156px;
+      height: 192px;
       background:
-        radial-gradient(ellipse 80% 100% at 25% 0%, rgba(244, 114, 182, 0.28), transparent 65%),
-        radial-gradient(ellipse 70% 100% at 85% 20%, rgba(167, 139, 250, 0.22), transparent 70%),
-        #0b0d14;
+        radial-gradient(ellipse 85% 110% at 22% 10%, rgba(var(--god-c1), 0.42), transparent 68%),
+        radial-gradient(ellipse 75% 100% at 82% 20%, rgba(var(--god-c2), 0.34), transparent 72%),
+        #090b12;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -1196,23 +1274,26 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      opacity: 0.88;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0.92;
+      transform: scale(1.01);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
     }
-    .god-card:hover .god-banner img { transform: scale(1.03); opacity: 0.96; }
+    .god-card:hover .god-banner img { transform: scale(1.045); opacity: 1; }
     .god-banner::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(9, 11, 17, 0.18) 0%, rgba(9, 11, 17, 0.55) 60%, #0d1018 100%);
+      background:
+        linear-gradient(180deg, rgba(8, 10, 16, 0.24) 0%, rgba(8, 10, 16, 0.32) 48%, rgba(11, 13, 21, 0.94) 94%, #0b0e16 100%),
+        radial-gradient(ellipse 70% 60% at 20% 100%, rgba(var(--god-c1), 0.24), transparent 70%);
       pointer-events: none;
     }
     .god-banner-top {
       position: absolute;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      z-index: 2;
+      top: 15px;
+      left: 18px;
+      right: 18px;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1223,37 +1304,73 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(6, 7, 10, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(52, 211, 153, 0.42);
       color: #6ee7b7;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       white-space: nowrap;
+    }
+    .god-banner-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
     .god-boost-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(6, 7, 10, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(244, 114, 182, 0.45);
-      color: #f9a8d4;
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--god-c1), 0.48);
+      color: #f8fafc;
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.66rem;
       font-weight: 700;
       white-space: nowrap;
     }
+    .god-boost-pill i { color: rgb(var(--god-c2)); }
+
+    /* Live Adaptive Color Swatch Pill */
+    .swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 7, 10, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: rgba(255, 255, 255, 0.78);
+      white-space: nowrap;
+    }
+    .swatch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      transition: background-color 0.8s ease, box-shadow 0.8s ease;
+    }
+    .swatch-dot.g1 { background: rgb(var(--god-c1)); box-shadow: 0 0 8px rgba(var(--god-c1), 0.8); }
+    .swatch-dot.g2 { background: rgb(var(--god-c2)); box-shadow: 0 0 8px rgba(var(--god-c2), 0.8); }
+    .swatch-dot.o1 { background: rgb(var(--own-c1)); box-shadow: 0 0 8px rgba(var(--own-c1), 0.8); }
+    .swatch-dot.o2 { background: rgb(var(--own-c2)); box-shadow: 0 0 8px rgba(var(--own-c2), 0.8); }
 
     .god-body,
     .owner-body {
-      padding: 0 24px 24px;
+      padding: 0 26px 26px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -1263,50 +1380,53 @@
     .god-identity {
       display: flex;
       align-items: flex-end;
-      gap: 16px;
-      margin-top: -42px;
-      margin-bottom: 16px;
+      gap: 18px;
+      margin-top: -46px;
+      margin-bottom: 18px;
     }
     .god-avatar-ring {
       position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
+      width: 88px;
+      height: 88px;
+      border-radius: 26px;
       padding: 3px;
-      background: linear-gradient(135deg, #f472b6, #a78bfa, #38bdf8);
-      box-shadow: 0 12px 30px rgba(244, 114, 182, 0.28);
+      background: linear-gradient(135deg, rgb(var(--god-c1)), rgb(var(--god-c2)));
+      box-shadow:
+        0 14px 36px -6px rgba(var(--god-c1), 0.52),
+        0 0 0 5px #0b0e16;
       flex-shrink: 0;
+      transition: background 0.9s ease, box-shadow 0.9s ease;
     }
     .god-avatar-ring img {
       width: 100%;
       height: 100%;
-      border-radius: 19px;
+      border-radius: 23px;
       object-fit: cover;
-      background: #0b0d14;
+      background: #0b0e16;
       display: block;
     }
     .god-verified-dot {
       position: absolute;
-      right: -4px;
-      bottom: -4px;
-      width: 22px;
-      height: 22px;
+      right: -3px;
+      bottom: -3px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #10b981;
-      border: 3px solid #0d1018;
-      color: #03150e;
+      background: linear-gradient(135deg, rgb(var(--god-c1)), rgb(var(--god-c2)));
+      border: 3px solid #0b0e16;
+      color: var(--god-ink);
       display: grid;
       place-items: center;
-      font-size: 0.62rem;
+      font-size: 0.64rem;
     }
     .god-title-wrap { min-width: 0; padding-bottom: 2px; }
-    .god-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .god-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .god-name {
-      font-size: 1.42rem;
+      font-size: 1.58rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       color: #ffffff;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     .god-vanity {
       display: inline-flex;
@@ -1314,87 +1434,94 @@
       gap: 5px;
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: #f9a8d4;
-      background: rgba(244, 114, 182, 0.1);
-      border: 1px solid rgba(244, 114, 182, 0.26);
-      padding: 2px 9px;
+      font-weight: 600;
+      color: rgb(var(--god-c1));
+      background: rgba(var(--god-c1), 0.12);
+      border: 1px solid rgba(var(--god-c1), 0.34);
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      transition: color 0.8s ease, background 0.8s ease, border-color 0.8s ease;
     }
     .god-tagline {
-      margin-top: 5px;
-      font-size: 0.85rem;
+      margin-top: 7px;
+      font-size: 0.88rem;
       color: var(--text-2);
-      line-height: 1.55;
+      line-height: 1.6;
+      max-width: 58ch;
     }
 
+    /* Unified Frosted Telemetry Dock */
+    .god-telemetry-dock {
+      background: rgba(6, 8, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
     .god-kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-bottom: 12px;
     }
     .god-kpi {
-      background: rgba(6, 7, 10, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 13px;
-      padding: 12px 14px;
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 4px;
+      padding-left: 12px;
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
     }
+    .god-kpi:first-child { padding-left: 0; border-left: 0; }
     .god-kpi-label {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--muted);
       white-space: nowrap;
     }
     .god-kpi-val {
       font-family: var(--font-mono);
-      font-size: 1.32rem;
+      font-size: 1.44rem;
       font-weight: 700;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      transition: color 0.3s ease;
+      letter-spacing: -0.025em;
+      transition: color 0.35s ease;
     }
-    .god-kpi-val.is-flash { color: #6ee7b7; }
-
-    .god-ratio-box {
-      background: rgba(6, 7, 10, 0.56);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-    }
+    .god-kpi-val.is-flash { color: rgb(var(--god-c1)); }
     .god-ratio-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-2);
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
     .god-ratio-bar {
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
     .god-ratio-fill {
       height: 100%;
       width: 58%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #10b981 0%, #34d399 55%, #f472b6 100%);
-      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(90deg, rgb(var(--god-c1)) 0%, rgb(var(--god-c2)) 100%);
+      box-shadow: 0 0 14px rgba(var(--god-c1), 0.55);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), background 0.9s ease;
     }
     .god-refresh-btn {
       display: inline-flex;
@@ -1406,109 +1533,167 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text-2);
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .god-refresh-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; border-color: rgba(255, 255, 255, 0.22); }
+    .god-refresh-btn:hover { background: rgba(var(--god-c1), 0.16); color: #ffffff; border-color: rgba(var(--god-c1), 0.45); }
     .god-refresh-btn.spinning i { animation: godSpin 0.8s linear infinite; }
     @keyframes godSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    .god-perks {
+    .god-highlights {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--text-2);
+      margin-bottom: 20px;
     }
-    .god-perk {
+    .god-hl-item {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-2);
       white-space: nowrap;
     }
-    .god-perk i { font-size: 0.74rem; color: #f472b6; }
+    .god-hl-item i { color: rgb(var(--god-c1)); font-size: 0.76rem; transition: color 0.8s ease; }
+
     .god-actions {
       margin-top: auto;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .btn-garden {
-      background: linear-gradient(135deg, #f472b6 0%, #c084fc 100%);
-      color: #120618;
-      border: 1px solid rgba(249, 168, 212, 0.5);
+    .btn-garden-adaptive {
+      background: linear-gradient(135deg, rgb(var(--god-c1)) 0%, rgb(var(--god-c2)) 100%);
+      color: var(--god-ink);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       font-weight: 700;
-      box-shadow: 0 8px 24px -6px rgba(244, 114, 182, 0.5);
+      box-shadow: 0 10px 28px -8px rgba(var(--god-c1), 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.9s ease, color 0.4s ease;
     }
-    .btn-garden:hover {
-      background: linear-gradient(135deg, #f9a8d4 0%, #d8b4fe 100%);
-      color: #120618;
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px -6px rgba(244, 114, 182, 0.65);
+    .btn-garden-adaptive:hover {
+      color: var(--god-ink);
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 34px -8px rgba(var(--god-c1), 0.76);
     }
 
-    /* Owner Showcase Card */
+    /* ==================== OWNER NITRO-STYLE ADAPTIVE CARD ==================== */
     .owner-banner {
       position: relative;
-      height: 104px;
+      height: 132px;
       background:
-        radial-gradient(ellipse 75% 110% at 20% 0%, rgba(245, 158, 11, 0.28), transparent 68%),
-        radial-gradient(ellipse 65% 100% at 85% 15%, rgba(56, 189, 248, 0.2), transparent 70%),
-        linear-gradient(135deg, #12101a 0%, #090b12 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px 18px;
+        radial-gradient(ellipse 85% 120% at 18% 10%, rgba(var(--own-c1), 0.56), transparent 68%),
+        radial-gradient(ellipse 75% 115% at 88% 20%, rgba(var(--own-c2), 0.46), transparent 70%),
+        linear-gradient(135deg, rgba(var(--own-c1), 0.18) 0%, rgba(var(--own-c2), 0.12) 100%);
+      padding: 15px 18px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
+      overflow: hidden;
+      transition: background 0.9s ease;
     }
+    .owner-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 10, 16, 0.08) 0%, rgba(11, 14, 22, 0.85) 88%, #0b0e16 100%);
+      pointer-events: none;
+    }
+    .owner-banner > * { position: relative; z-index: 2; }
     .owner-crown-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      color: #fcd34d;
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(var(--own-c1), 0.48);
+      color: #ffffff;
       font-family: var(--font-mono);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.07em;
       white-space: nowrap;
     }
+    .owner-crown-pill i { color: rgb(var(--own-c2)); }
+
     .owner-head-row {
       display: flex;
       align-items: flex-end;
-      gap: 14px;
-      margin-top: -40px;
+      gap: 16px;
+      margin-top: -46px;
+      margin-bottom: 16px;
+    }
+    .owner-card .about-avatar-wrap { width: 88px; height: 88px; }
+    .owner-card .about-avatar {
+      width: 88px;
+      height: 88px;
+      border: 3px solid rgb(var(--own-c1));
+      box-shadow:
+        0 12px 32px -6px rgba(var(--own-c1), 0.55),
+        0 0 0 5px #0b0e16;
+      transition: border-color 0.9s ease, box-shadow 0.9s ease;
+    }
+    .owner-card .about-dot {
+      width: 18px;
+      height: 18px;
+      right: 3px;
+      bottom: 3px;
+      border: 3px solid #0b0e16;
+    }
+    .owner-presence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 7, 10, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .owner-activity-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(var(--own-c1), 0.1);
+      border: 1px solid rgba(var(--own-c1), 0.28);
+      color: #f1f5f9;
+      font-size: 0.78rem;
+      font-weight: 500;
       margin-bottom: 14px;
     }
+    .owner-activity-bar i { color: rgb(var(--own-c1)); }
     .owner-stats-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      padding: 12px 14px;
+      background: rgba(6, 8, 13, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
       margin-bottom: 16px;
     }
     .owner-stat {
-      background: rgba(6, 7, 10, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 11px;
-      padding: 9px 10px;
       text-align: center;
+      border-left: 1px solid rgba(255, 255, 255, 0.07);
     }
+    .owner-stat:first-child { border-left: 0; }
     .owner-stat-v {
       font-family: var(--font-mono);
-      font-size: 0.92rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #ffffff;
     }
@@ -1517,12 +1702,30 @@
       color: var(--muted);
       margin-top: 2px;
     }
+    .btn-owner-adaptive {
+      background: linear-gradient(135deg, rgb(var(--own-c1)) 0%, rgb(var(--own-c2)) 100%);
+      color: var(--own-ink);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-weight: 700;
+      box-shadow: 0 10px 28px -8px rgba(var(--own-c1), 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.9s ease, color 0.4s ease;
+    }
+    .btn-owner-adaptive:hover {
+      color: var(--own-ink);
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 14px 34px -8px rgba(var(--own-c1), 0.72);
+    }
+
     @media (max-width: 960px) {
       .community-hub-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .god-kpi-grid { grid-template-columns: 1fr; }
+      .god-kpi { padding-left: 0; border-left: 0; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+      .god-kpi:first-child { padding-top: 0; border-top: 0; }
       .god-body, .owner-body { padding: 0 18px 20px; }
+      .god-identity, .owner-head-row { flex-direction: column; align-items: flex-start; gap: 12px; }
     }
 
     /* Legal Table */
@@ -2204,174 +2407,195 @@
       </div>
     </section>
 
-    <!-- Live Community (Garden Of Dream) & Owner Showcase -->
+    <!-- Adaptive Live Community (Garden Of Dream) & Owner Showcase -->
     <section class="section" id="about">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker"><i class="fa-brands fa-discord fa-ico" style="color:#f472b6;"></i><span data-i18n="godKicker">Cộng đồng chính thức &amp; Nhà sáng lập</span></span>
-            <h2 data-i18n="godSectionTitle">Garden Of Dream &amp; Owner — Cập nhật trực tiếp</h2>
+        <div id="community-stage" class="community-stage">
+          <div class="community-ambient" aria-hidden="true"></div>
+
+          <div class="section-head" style="position:relative;z-index:1;">
+            <div>
+              <span class="kicker"><i class="fa-brands fa-discord fa-ico" style="color:rgb(var(--god-c1));"></i><span data-i18n="godKicker">Cộng đồng chính thức &amp; Nhà sáng lập</span></span>
+              <h2 data-i18n="godSectionTitle">Garden Of Dream &amp; Owner — Cập nhật trực tiếp</h2>
+            </div>
+            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden-adaptive btn-sm">
+              <i class="fa-brands fa-discord fa-ico"></i>
+              <span data-i18n="godBtnJoinShort">Vào Server ngay</span>
+            </a>
           </div>
-          <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden btn-sm">
-            <i class="fa-brands fa-discord fa-ico"></i>
-            <span data-i18n="godBtnJoinShort">Vào Server ngay</span>
-          </a>
-        </div>
 
-        <div class="community-hub-grid">
-          <!-- LEFT: GARDEN OF DREAM LIVE SERVER CARD -->
-          <article class="god-card spot-card" aria-label="Garden Of Dream Live Discord Server">
-            <div class="god-banner">
-              <img id="god-banner-img" src="https://cdn.discordapp.com/banners/1426554369393954969/a_6dd888f9d2289a1ae3707a12122569f0.gif?size=1024" alt="Garden Of Dream Banner" onerror="this.style.display='none';" />
-              <div class="god-banner-top">
-                <span class="god-live-pill">
-                  <span class="dot-live"></span>
-                  <span data-i18n="godLiveBadge">LIVE · TỰ ĐỘNG CẬP NHẬT</span>
-                </span>
-                <span id="god-boost-badge" class="god-boost-pill">
-                  <i class="fa-solid fa-gem"></i>
-                  <span>LEVEL 3 · 18 BOOSTS</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="god-body">
-              <div class="god-identity">
-                <div class="god-avatar-ring">
-                  <img id="god-avatar-img" src="./garden-avatar.gif" alt="Garden Of Dream" />
-                  <span class="god-verified-dot" title="Official Community"><i class="fa-solid fa-check"></i></span>
-                </div>
-                <div class="god-title-wrap">
-                  <div class="god-title-row">
-                    <h3 id="god-server-name" class="god-name">Garden Of Dream</h3>
-                    <span class="god-vanity"><i class="fa-solid fa-link"></i>discord.gg/gardenofdream</span>
-                  </div>
-                  <p class="god-tagline" data-i18n="godTagline">Trụ sở cộng đồng chính thức của Haru Ecosystem — nơi giao lưu, nghe nhạc 24/7, nhận hỗ trợ kỹ thuật trực tiếp, săn giveaway và trải nghiệm sớm các bản cập nhật mới nhất.</p>
-                </div>
-              </div>
-
-              <div class="god-kpi-grid">
-                <div class="god-kpi">
-                  <span class="god-kpi-label"><span class="dot-live" style="width:7px;height:7px;"></span><span data-i18n="godKpiOnline">Đang Online</span></span>
-                  <div id="god-online-count" class="god-kpi-val">1,073</div>
-                </div>
-                <div class="god-kpi">
-                  <span class="god-kpi-label"><i class="fa-solid fa-users" style="color:#a78bfa;"></i><span data-i18n="godKpiMembers">Thành viên</span></span>
-                  <div id="god-member-count" class="god-kpi-val">1,851</div>
-                </div>
-                <div class="god-kpi">
-                  <span class="god-kpi-label"><i class="fa-solid fa-rocket" style="color:#f472b6;"></i><span data-i18n="godKpiBoosts">Server Boost</span></span>
-                  <div id="god-boost-count" class="god-kpi-val">18</div>
-                </div>
-              </div>
-
-              <div class="god-ratio-box">
-                <div class="god-ratio-top">
-                  <span><i class="fa-solid fa-signal" style="color:#34d399;margin-right:6px;"></i><span id="god-ratio-text">58% đang hoạt động ngay lúc này</span></span>
-                  <div style="display:inline-flex;align-items:center;gap:8px;">
-                    <span id="god-sync-time" style="color:var(--muted);">--:--:--</span>
-                    <button id="god-refresh-btn" type="button" class="god-refresh-btn" onclick="fetchGardenLive(true)">
-                      <i class="fa-solid fa-rotate"></i>
-                      <span data-i18n="godBtnSync">Làm mới</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="god-ratio-bar">
-                  <div id="god-ratio-fill" class="god-ratio-fill"></div>
-                </div>
-              </div>
-
-              <div class="god-perks">
-                <span class="god-perk"><i class="fa-solid fa-headset"></i><span data-i18n="godPerk1">Hỗ trợ Ticket 24/7</span></span>
-                <span class="god-perk"><i class="fa-solid fa-shield-halved"></i><span data-i18n="godPerk2">Bảo vệ bởi HaruMod</span></span>
-                <span class="god-perk"><i class="fa-solid fa-music"></i><span data-i18n="godPerk3">Phòng nhạc HaruBot 48kHz</span></span>
-                <span class="god-perk"><i class="fa-solid fa-gift"></i><span data-i18n="godPerk4">Giveaway &amp; Early Access</span></span>
-              </div>
-
-              <div class="god-actions">
-                <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden btn-sm">
-                  <i class="fa-brands fa-discord fa-ico"></i>
-                  <span data-i18n="godBtnJoin">Tham gia Garden Of Dream</span>
-                </a>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="copyGardenInvite()">
-                  <i class="fa-regular fa-copy fa-ico"></i>
-                  <span data-i18n="godBtnCopyInvite">Sao chép Link mời</span>
-                </button>
-                <a href="./dashboard.html" class="btn btn-secondary btn-sm">
-                  <i class="fa-solid fa-shield-halved fa-ico"></i>
-                  <span>HaruMod Dashboard</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- RIGHT: OWNER LIVE PRESENCE CARD -->
-          <article class="owner-card spot-card" aria-label="Owner Haruki Live Presence">
-            <div class="owner-banner">
-              <span class="owner-crown-pill"><i class="fa-solid fa-crown"></i><span data-i18n="ownerBadge">OWNER &amp; FOUNDER</span></span>
-              <span class="pill-mini" style="background:rgba(6,7,10,0.72);backdrop-filter:blur(8px);"><span id="discord-live-dot" class="dot-live offline"></span><span id="discord-live-text">Discord: haruki_kino</span></span>
-            </div>
-
-            <div class="owner-body">
-              <div class="owner-head-row">
-                <div class="about-avatar-wrap">
-                  <img id="discord-avatar" src="./haru-avatar.webp" alt="Haruki" class="about-avatar" loading="lazy" />
-                  <img id="discord-decoration" src="" alt="" class="about-deco" style="display:none;" />
-                  <span id="discord-status-dot" class="about-dot" title="Discord: Offline"></span>
-                </div>
-                <div style="min-width:0;padding-bottom:2px;">
-                  <h3 id="discord-name-heading" class="about-name" style="margin-bottom:4px;">Haruki (<span>@haruki_kino</span>)</h3>
-                  <div class="about-badges" style="margin-bottom:0;">
-                    <span class="pill-mini"><i class="fa-solid fa-terminal fa-ico" style="color:var(--accent);"></i><span data-i18n="aboutRole">NHÀ PHÁT TRIỂN</span></span>
-                    <span id="discord-activity-pill" class="pill-mini" style="display:none;color:#bae6fd;"><span id="activity-text">Online</span></span>
+          <div class="community-hub-grid">
+            <!-- LEFT: GARDEN OF DREAM ADAPTIVE LIVE SERVER CARD -->
+            <article class="god-card spot-card" aria-label="Garden Of Dream Live Discord Server">
+              <div class="god-banner">
+                <img id="god-banner-img" src="https://cdn.discordapp.com/banners/1426554369393954969/a_6dd888f9d2289a1ae3707a12122569f0.gif?size=1024" alt="Garden Of Dream Banner" onerror="this.style.display='none';" />
+                <div class="god-banner-top">
+                  <span class="god-live-pill">
+                    <span class="dot-live"></span>
+                    <span data-i18n="godLiveBadge">LIVE · TỰ ĐỘNG CẬP NHẬT</span>
+                  </span>
+                  <div class="god-banner-right">
+                    <span class="swatch-pill" data-title-vi="Màu tự động trích xuất từ Server" data-title-en="Adaptive colors synced from Server" title="Màu tự động trích xuất từ Server">
+                      <span class="swatch-dot g1"></span>
+                      <span class="swatch-dot g2"></span>
+                      <span>AUTO THEME</span>
+                    </span>
+                    <span id="god-boost-badge" class="god-boost-pill">
+                      <i class="fa-solid fa-gem"></i>
+                      <span>LEVEL 3 · 18 BOOSTS</span>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <p class="about-bio" style="margin-bottom:14px;" data-i18n="aboutBio">Xin chào! Mình là Haruki, người sáng lập <strong>Garden Of Dream</strong> kiêm lập trình viên độc lập xây dựng toàn bộ HaruBot, HaruMod, Harune, Rublox, HR Rejoin và Haquiz AI.</p>
+              <div class="god-body">
+                <div class="god-identity">
+                  <div class="god-avatar-ring">
+                    <img id="god-avatar-img" src="./garden-avatar.gif" alt="Garden Of Dream" />
+                    <span class="god-verified-dot" title="Official Community"><i class="fa-solid fa-check"></i></span>
+                  </div>
+                  <div class="god-title-wrap">
+                    <div class="god-title-row">
+                      <h3 id="god-server-name" class="god-name">Garden Of Dream</h3>
+                      <span class="god-vanity"><i class="fa-solid fa-link"></i>discord.gg/gardenofdream</span>
+                    </div>
+                    <p class="god-tagline" data-i18n="godTagline">Trụ sở cộng đồng chính thức của Haru Ecosystem — nơi giao lưu, nghe nhạc 24/7, nhận hỗ trợ kỹ thuật trực tiếp, săn giveaway và trải nghiệm sớm các bản cập nhật mới nhất.</p>
+                  </div>
+                </div>
 
-              <div class="owner-stats-strip">
-                <div class="owner-stat">
-                  <div class="owner-stat-v">7+</div>
-                  <div class="owner-stat-k" data-i18n="ownerStatApps">Sản phẩm</div>
+                <div class="god-telemetry-dock">
+                  <div class="god-kpi-grid">
+                    <div class="god-kpi">
+                      <span class="god-kpi-label"><span class="dot-live" style="width:7px;height:7px;"></span><span data-i18n="godKpiOnline">Đang Online</span></span>
+                      <div id="god-online-count" class="god-kpi-val">1,073</div>
+                    </div>
+                    <div class="god-kpi">
+                      <span class="god-kpi-label"><i class="fa-solid fa-users" style="color:rgb(var(--god-c1));"></i><span data-i18n="godKpiMembers">Thành viên</span></span>
+                      <div id="god-member-count" class="god-kpi-val">1,851</div>
+                    </div>
+                    <div class="god-kpi">
+                      <span class="god-kpi-label"><i class="fa-solid fa-rocket" style="color:rgb(var(--god-c2));"></i><span data-i18n="godKpiBoosts">Server Boost</span></span>
+                      <div id="god-boost-count" class="god-kpi-val">18</div>
+                    </div>
+                  </div>
+
+                  <div class="god-ratio-top">
+                    <span><i class="fa-solid fa-signal" style="color:rgb(var(--god-c1));margin-right:6px;"></i><span id="god-ratio-text">58% đang hoạt động ngay lúc này</span></span>
+                    <div style="display:inline-flex;align-items:center;gap:8px;">
+                      <span id="god-sync-time" style="color:var(--muted);">--:--:--</span>
+                      <button id="god-refresh-btn" type="button" class="god-refresh-btn" onclick="fetchGardenLive(true)">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span data-i18n="godBtnSync">Làm mới</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="god-ratio-bar">
+                    <div id="god-ratio-fill" class="god-ratio-fill"></div>
+                  </div>
                 </div>
-                <div class="owner-stat">
-                  <div class="owner-stat-v">24/7</div>
-                  <div class="owner-stat-k" data-i18n="ownerStatHost">VibeHost · CF</div>
+
+                <div class="god-highlights">
+                  <span class="god-hl-item"><i class="fa-solid fa-headset"></i><span data-i18n="godPerk1">Hỗ trợ Ticket 24/7</span></span>
+                  <span class="god-hl-item"><i class="fa-solid fa-shield-halved"></i><span data-i18n="godPerk2">Bảo vệ bởi HaruMod</span></span>
+                  <span class="god-hl-item"><i class="fa-solid fa-music"></i><span data-i18n="godPerk3">Phòng nhạc HaruBot 48kHz</span></span>
+                  <span class="god-hl-item"><i class="fa-solid fa-gift"></i><span data-i18n="godPerk4">Giveaway &amp; Early Access</span></span>
                 </div>
-                <div class="owner-stat">
-                  <div class="owner-stat-v">Owner</div>
-                  <div class="owner-stat-k">Garden Of Dream</div>
+
+                <div class="god-actions">
+                  <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-garden-adaptive btn-sm">
+                    <i class="fa-brands fa-discord fa-ico"></i>
+                    <span data-i18n="godBtnJoin">Tham gia Garden Of Dream</span>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="copyGardenInvite()">
+                    <i class="fa-regular fa-copy fa-ico"></i>
+                    <span data-i18n="godBtnCopyInvite">Sao chép Link mời</span>
+                  </button>
+                  <a href="./dashboard.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-shield-halved fa-ico"></i>
+                    <span>HaruMod Dashboard</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- RIGHT: OWNER ADAPTIVE NITRO-STYLE LIVE CARD -->
+            <article class="owner-card spot-card" aria-label="Owner Haruki Live Presence">
+              <div class="owner-banner">
+                <span class="owner-crown-pill"><i class="fa-solid fa-crown"></i><span data-i18n="ownerBadge">OWNER &amp; FOUNDER</span></span>
+                <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="swatch-pill" data-title-vi="Màu tự động trích xuất từ Avatar Owner" data-title-en="Adaptive colors synced from Owner Avatar" title="Màu tự động trích xuất từ Avatar Owner">
+                    <span class="swatch-dot o1"></span>
+                    <span class="swatch-dot o2"></span>
+                  </span>
+                  <span class="owner-presence-pill"><span id="discord-live-dot" class="dot-live offline"></span><span id="discord-live-text">Discord: haruki_kino</span></span>
                 </div>
               </div>
 
-              <a id="spotify-card" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-card" style="max-width:none;">
-                <img id="spotify-art" src="" alt="Album Art" />
-                <div class="sp-meta">
-                  <div id="spotify-badge-text" class="sp-label"><i class="fa-brands fa-spotify fa-ico" style="margin-right:4px;"></i><span data-i18n="spLabel">ĐANG NGHE SPOTIFY</span></div>
-                  <div id="spotify-title" class="sp-title">Track</div>
-                  <div id="spotify-artist" class="sp-artist">Artist</div>
-                  <div class="sp-bar"><div id="spotify-progress-fill" class="sp-bar-fill"></div></div>
-                  <span id="spotify-time-label" class="sp-time">0:00 / 0:00</span>
+              <div class="owner-body">
+                <div class="owner-head-row">
+                  <div class="about-avatar-wrap">
+                    <img id="discord-avatar" src="./haru-avatar.webp" alt="Haruki" class="about-avatar" loading="lazy" />
+                    <img id="discord-decoration" src="" alt="" class="about-deco" style="display:none;" />
+                    <span id="discord-status-dot" class="about-dot" title="Discord: Offline"></span>
+                  </div>
+                  <div style="min-width:0;padding-bottom:4px;">
+                    <h3 id="discord-name-heading" class="about-name" style="margin-bottom:5px;">Haruki (<span>@haruki_kino</span>)</h3>
+                    <div class="about-badges" style="margin-bottom:0;">
+                      <span class="pill-mini"><i class="fa-solid fa-terminal fa-ico" style="color:rgb(var(--own-c1));"></i><span data-i18n="aboutRole">NHÀ PHÁT TRIỂN</span></span>
+                    </div>
+                  </div>
                 </div>
-              </a>
 
-              <div class="about-actions" style="margin-top:auto;">
-                <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <i class="fa-brands fa-discord fa-ico"></i>
-                  <span>Discord Profile</span>
+                <div id="discord-activity-pill" class="owner-activity-bar">
+                  <i class="fa-solid fa-bolt"></i>
+                  <span id="activity-text">Online</span>
+                </div>
+
+                <p class="about-bio" style="margin-bottom:16px;" data-i18n="aboutBio">Xin chào! Mình là Haruki, người sáng lập <strong>Garden Of Dream</strong> kiêm lập trình viên độc lập xây dựng toàn bộ HaruBot, HaruMod, Harune, Rublox, HR Rejoin và Haquiz AI.</p>
+
+                <div class="owner-stats-strip">
+                  <div class="owner-stat">
+                    <div class="owner-stat-v">7+</div>
+                    <div class="owner-stat-k" data-i18n="ownerStatApps">Sản phẩm</div>
+                  </div>
+                  <div class="owner-stat">
+                    <div class="owner-stat-v">24/7</div>
+                    <div class="owner-stat-k" data-i18n="ownerStatHost">VibeHost · CF</div>
+                  </div>
+                  <div class="owner-stat">
+                    <div class="owner-stat-v">Owner</div>
+                    <div class="owner-stat-k">Garden Of Dream</div>
+                  </div>
+                </div>
+
+                <a id="spotify-card" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="spotify-card" style="max-width:none;">
+                  <img id="spotify-art" src="" alt="Album Art" />
+                  <div class="sp-meta">
+                    <div id="spotify-badge-text" class="sp-label"><i class="fa-brands fa-spotify fa-ico" style="margin-right:4px;"></i><span data-i18n="spLabel">ĐANG NGHE SPOTIFY</span></div>
+                    <div id="spotify-title" class="sp-title">Track</div>
+                    <div id="spotify-artist" class="sp-artist">Artist</div>
+                    <div class="sp-bar"><div id="spotify-progress-fill" class="sp-bar-fill"></div></div>
+                    <span id="spotify-time-label" class="sp-time">0:00 / 0:00</span>
+                  </div>
                 </a>
-                <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                  <i class="fa-brands fa-github fa-ico"></i>
-                  <span>GitHub</span>
-                </a>
-                <a href="./shop.html" class="btn btn-secondary btn-sm">
-                  <i class="fa-solid fa-bag-shopping fa-ico"></i>
-                  <span>Haru Store</span>
-                </a>
+
+                <div class="about-actions" style="margin-top:auto;">
+                  <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-owner-adaptive btn-sm">
+                    <i class="fa-brands fa-discord fa-ico"></i>
+                    <span>Discord Profile</span>
+                  </a>
+                  <a href="https://github.com/Haruki070909" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                    <i class="fa-brands fa-github fa-ico"></i>
+                    <span>GitHub</span>
+                  </a>
+                  <a href="./shop.html" class="btn btn-secondary btn-sm">
+                    <i class="fa-solid fa-bag-shopping fa-ico"></i>
+                    <span>Haru Store</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -2992,6 +3216,11 @@
       if (u.avatar) {
         const ext = u.avatar.startsWith("a_") ? "gif" : "webp";
         document.getElementById("discord-avatar").src = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=256`;
+        const sampleUrl = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`;
+        if (sampleUrl !== lastOwnColorSrc) {
+          lastOwnColorSrc = sampleUrl;
+          syncAdaptiveTheme(sampleUrl, "own");
+        }
       }
       const deco = document.getElementById("discord-decoration");
       if (u.avatar_decoration_data && u.avatar_decoration_data.asset) {
@@ -3034,10 +3263,10 @@
       const other = (d.activities || []).find((a) => a.type !== 4 && a.name !== "Spotify");
       const custom = (d.activities || []).find((a) => a.type === 4 && a.state);
       if (custom) {
-        actPill.style.display = "inline-flex";
+        actPill.style.display = "flex";
         document.getElementById("activity-text").textContent = custom.state;
       } else if (other) {
-        actPill.style.display = "inline-flex";
+        actPill.style.display = "flex";
         document.getElementById("activity-text").textContent = (currentLang === "vi" ? "Đang chơi: " : "Playing: ") + other.name;
       } else {
         actPill.style.display = "none";
@@ -3045,6 +3274,130 @@
     }
 
     let lastGardenData = null;
+    let lastGodColorSrc = "";
+    let lastOwnColorSrc = "";
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return [h * 360, s, l];
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360 / 360;
+      let r, g, b;
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        const f = (t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1 / 6) return p + (q - p) * 6 * t;
+          if (t < 1 / 2) return q;
+          if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+          return p;
+        };
+        r = f(h + 1 / 3); g = f(h); b = f(h - 1 / 3);
+      }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
+    }
+
+    function normalizeVividRgb(r, g, b) {
+      let [h, s, l] = rgbToHsl(r, g, b);
+      s = Math.max(0.56, Math.min(0.92, s * 1.18));
+      l = Math.max(0.54, Math.min(0.70, l < 0.35 ? 0.58 : l));
+      return hslToRgb(h, s, l);
+    }
+
+    function extractTwoTonePalette(imgUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const c = document.createElement("canvas");
+            const sz = 36;
+            c.width = sz; c.height = sz;
+            const ctx = c.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, sz, sz);
+            const data = ctx.getImageData(0, 0, sz, sz).data;
+            const buckets = new Array(18).fill(0).map(() => ({ w: 0, r: 0, g: 0, b: 0 }));
+            let totalR = 0, totalG = 0, totalB = 0, totalN = 0;
+
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i + 3] < 140) continue;
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const [h, s, l] = rgbToHsl(r, g, b);
+              totalR += r; totalG += g; totalB += b; totalN++;
+              if (l < 0.10 || l > 0.92) continue;
+              const weight = (0.25 + s * 2.2) * (1 - Math.abs(l - 0.52));
+              const idx = Math.min(17, Math.floor(h / 20));
+              buckets[idx].w += weight;
+              buckets[idx].r += r * weight;
+              buckets[idx].g += g * weight;
+              buckets[idx].b += b * weight;
+            }
+
+            const ranked = buckets
+              .map((bk, idx) => ({ idx, ...bk }))
+              .filter((bk) => bk.w > 0.5)
+              .sort((a, b) => b.w - a.w);
+
+            if (!ranked.length) {
+              if (totalN > 0) {
+                const c1 = normalizeVividRgb(totalR / totalN, totalG / totalN, totalB / totalN);
+                const [h1, s1, l1] = rgbToHsl(...c1);
+                return resolve([c1, hslToRgb(h1 + 38, s1, l1)]);
+              }
+              return resolve(null);
+            }
+
+            const b1 = ranked[0];
+            const c1 = normalizeVividRgb(b1.r / b1.w, b1.g / b1.w, b1.b / b1.w);
+            const b2 = ranked.find((bk) => {
+              const diff = Math.abs(bk.idx - b1.idx);
+              return Math.min(diff, 18 - diff) >= 2 && bk.w > b1.w * 0.18;
+            });
+            let c2;
+            if (b2) {
+              c2 = normalizeVividRgb(b2.r / b2.w, b2.g / b2.w, b2.b / b2.w);
+            } else {
+              const [h1, s1, l1] = rgbToHsl(...c1);
+              c2 = hslToRgb(h1 + 42, Math.min(0.92, s1), Math.min(0.72, l1 + 0.04));
+            }
+            resolve([c1, c2]);
+          } catch (_) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = imgUrl;
+      });
+    }
+
+    async function syncAdaptiveTheme(imgUrl, prefix) {
+      const stage = document.getElementById("community-stage");
+      if (!stage || !imgUrl) return;
+      const palette = await extractTwoTonePalette(imgUrl);
+      if (!palette) return;
+      const [c1, c2] = palette;
+      stage.style.setProperty(`--${prefix}-c1`, `${c1[0]}, ${c1[1]}, ${c1[2]}`);
+      stage.style.setProperty(`--${prefix}-c2`, `${c2[0]}, ${c2[1]}, ${c2[2]}`);
+      const lum = (0.299 * c1[0] + 0.587 * c1[1] + 0.114 * c1[2]) / 255;
+      stage.style.setProperty(`--${prefix}-ink`, lum > 0.54 ? "#07090f" : "#ffffff");
+    }
 
     function fmtNum(n) {
       return Number(n || 0).toLocaleString("en-US");
@@ -3086,6 +3439,23 @@
           const nextSrc = `https://cdn.discordapp.com/banners/${g.id}/${g.banner}.${ext}?size=1024`;
           if (bImg.src !== nextSrc) bImg.src = nextSrc;
           bImg.style.display = "block";
+        }
+      }
+      if (g.id && g.icon) {
+        const iconExt = g.icon.startsWith("a_") ? "gif" : "webp";
+        const avImg = document.getElementById("god-avatar-img");
+        if (avImg) {
+          const nextAv = `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.${iconExt}?size=256`;
+          if (avImg.src !== nextAv) avImg.src = nextAv;
+        }
+      }
+      if (g.id && (g.icon || g.banner)) {
+        const colorSrc = g.icon
+          ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png?size=128`
+          : `https://cdn.discordapp.com/banners/${g.id}/${g.banner}.png?size=256`;
+        if (colorSrc !== lastGodColorSrc) {
+          lastGodColorSrc = colorSrc;
+          syncAdaptiveTheme(colorSrc, "god");
         }
       }
 
