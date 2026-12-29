@@ -317,20 +317,22 @@
       content: "";
       position: absolute;
       left: 25px;
-      top: 32px;
-      bottom: 32px;
+      top: 36px;
+      bottom: 36px;
       width: 2px;
-      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.55) 0%, rgba(var(--tl-rgb), 0.18) 65%, rgba(255, 255, 255, 0.06) 100%);
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.55) 0%, rgba(var(--tl-rgb), 0.2) 65%, rgba(255, 255, 255, 0.08) 100%);
       pointer-events: none;
     }
     .tl-item {
       position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: 52px 1fr;
       gap: 16px;
       padding: 20px 22px 20px 0;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(var(--tl-rgb), 0.05) 0%, rgba(12, 14, 20, 0.92) 48%);
+      background: linear-gradient(135deg, rgba(var(--tl-rgb), 0.06) 0%, rgba(12, 14, 20, 0.98) 48%), #0c0e14;
       border: 1px solid var(--line);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
       transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
@@ -341,14 +343,14 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px -20px rgba(var(--tl-rgb), 0.5);
     }
     .tl-badge-col {
-      display: flex; justify-content: center; padding-top: 2px; position: relative; z-index: 1;
+      display: flex; justify-content: center; padding-top: 2px; position: relative; z-index: 2;
     }
     .tl-num {
       width: 34px; height: 34px; border-radius: 11px;
       display: grid; place-items: center;
       font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800;
       color: #ffffff;
-      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.34) 0%, rgba(var(--tl-rgb), 0.14) 100%);
+      background: linear-gradient(180deg, rgba(var(--tl-rgb), 0.34) 0%, rgba(var(--tl-rgb), 0.14) 100%), #0c0e14;
       border: 1px solid rgba(var(--tl-rgb), 0.58);
       box-shadow: 0 0 18px -4px rgba(var(--tl-rgb), 0.65);
     }
