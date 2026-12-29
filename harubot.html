@@ -5,167 +5,340 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HaruBot — Music Studio, Level ACS &amp; Fishing RPG | Haru Ecosystem</title>
   <meta name="description" content="HaruBot: Bot giải trí Discord với nhạc 48kHz Opus, 14 Studio FX, Radio 24/7, Level &amp; Ascension Auto-Role và Fishing RPG hơn 40 loài cá." />
-  <meta name="theme-color" content="#080d18" />
+  <meta name="theme-color" content="#06070a" />
   <link rel="icon" type="image/webp" href="./haru-avatar.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     :root {
-      --bg: #080d18;
-      --surface: #0f1626;
-      --surface-2: #162035;
-      --line: rgba(148, 197, 255, 0.11);
-      --line-hi: rgba(125, 211, 252, 0.22);
-      --text: #f8fafc;
-      --text-2: #cbd5e1;
-      --muted: #8fa3bd;
-      --accent: #7dd3fc;
-      --aqua: #5eead4;
+      --bg: #06070a;
+      --surface: #0c0e14;
+      --surface-2: #12151f;
+      --surface-3: #181c29;
+      --recess: #080a0f;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-2: #b4bccd;
+      --muted: #768096;
+      --accent: #38bdf8;
+      --sky: #7dd3fc;
+      --aqua: #2dd4bf;
+      --violet: #a78bfa;
+      --gold: #f59e0b;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #24324a transparent; }
+    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #252a3a transparent; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
-      line-height: 1.62;
+      line-height: 1.64;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
     a { color: inherit; text-decoration: none; }
     button, input { font-family: inherit; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .ico { width: 15px; height: 15px; flex-shrink: 0; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .fa-ico { font-size: 0.9em; flex-shrink: 0; line-height: 1; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
 
     @media (hover: hover) and (pointer: fine) {
-      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23080d18%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
-      a, button, [role="button"], summary, label[for] { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
+      html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2306070a%22%20stroke-width%3D%221.45%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, auto; }
+      a, button, [role="button"], summary { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer; }
       input[type="text"], input[type="search"], textarea { cursor: text; }
     }
 
+    /* ==================== TOPBAR ==================== */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(8, 13, 24, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); object-fit: cover; }
-    .nav { display: flex; align-items: center; gap: 26px; font-size: 0.88rem; color: var(--text-2); }
-    .nav a:hover { color: var(--text); }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--surface); }
-    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; padding: 5px 9px; border-radius: 6px; }
-    .lang button.active { background: var(--surface-2); color: var(--text); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 9px; font-size: 0.86rem; font-weight: 600; border: 1px solid transparent; transition: all 0.16s ease; white-space: nowrap; }
-    .btn-accent { background: var(--accent); color: #05131f; }
-    .btn-accent:hover { background: #bae6fd; }
-    .btn-outline { background: rgba(255, 255, 255, 0.03); border-color: var(--line-hi); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-2); }
-    .btn-sm { padding: 8px 13px; font-size: 0.81rem; border-radius: 8px; }
-    .menu-btn { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); align-items: center; justify-content: center; }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 60px; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.96rem; letter-spacing: -0.025em; white-space: nowrap; justify-self: start; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(56, 189, 248, 0.45); object-fit: cover; }
+    .brand-tag {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.34); color: var(--sky);
+    }
+    .nav {
+      display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .nav a {
+      font-size: 0.82rem; color: var(--text-2); font-weight: 500; padding: 6px 14px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a.nav-active { background: #ffffff; color: #09090b; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; transition: all 0.14s ease; }
+    .lang button.active { background: #ffffff; color: #09090b; }
+    .menu-btn { display: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line-hi); background: var(--surface); color: var(--text); align-items: center; justify-content: center; }
 
-    .mobile-drawer { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 59; background: rgba(8, 13, 24, 0.98); border-bottom: 1px solid var(--line-hi); padding: 16px 24px 22px; backdrop-filter: blur(18px); }
+    .mobile-drawer { display: none; position: fixed; top: 60px; left: 0; right: 0; z-index: 59; background: rgba(6, 7, 10, 0.98); border-bottom: 1px solid var(--line-hi); padding: 14px 22px 20px; backdrop-filter: blur(18px); }
     .mobile-drawer.open { display: block; }
     .drawer-links { display: flex; flex-direction: column; gap: 4px; }
-    .drawer-links a { padding: 12px 14px; border-radius: 9px; font-size: 0.95rem; font-weight: 500; color: var(--text-2); }
-    .drawer-links a:hover { background: var(--surface-2); color: var(--text); }
+    .drawer-links a { padding: 11px 14px; border-radius: 10px; font-size: 0.94rem; font-weight: 500; color: var(--text-2); display: flex; align-items: center; gap: 10px; }
+    .drawer-links a:hover { background: var(--surface-2); color: #ffffff; }
 
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      position: relative; overflow: hidden; --bx: 50%; --by: 50%; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 41px; padding: 0 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(120px circle at var(--bx) var(--by), rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.04) 45%, transparent 72%);
+      opacity: 0; pointer-events: none; transition: opacity 0.18s ease; z-index: 0;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.985); }
+    .btn > * { position: relative; z-index: 1; }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ef 100%);
+      color: #09090b; border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 24px -10px rgba(255, 255, 255, 0.42);
+    }
+    .btn-primary:hover { background: #ffffff; box-shadow: 0 10px 28px -8px rgba(255, 255, 255, 0.5); }
+    .btn-accent {
+      background: linear-gradient(180deg, #5ccbfd 0%, #38bdf8 100%);
+      color: #041320; border-color: rgba(125, 211, 252, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 24px -10px rgba(56, 189, 248, 0.65);
+    }
+    .btn-accent:hover { background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%); }
+    .btn-secondary {
+      background: linear-gradient(180deg, #1b1e2a 0%, #12141d 100%);
+      border-color: rgba(255, 255, 255, 0.14); color: #f4f4f6;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 rgba(0, 0, 0, 0.55);
+    }
+    .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.28); color: #ffffff; }
+    .btn-sm { height: 34px; padding: 0 14px; font-size: 0.8rem; border-radius: 999px; }
+
+    /* ==================== HERO & INTERACTIVE STUDIO ==================== */
     .hero {
-      position: relative; padding: 74px 0 68px; border-bottom: 1px solid var(--line); overflow: hidden;
-      background: radial-gradient(ellipse 65% 60% at 75% 0%, rgba(125, 211, 252, 0.16), transparent 65%);
+      position: relative; padding: 64px 0 46px; overflow: hidden;
+      background:
+        radial-gradient(ellipse 56% 62% at 78% 18%, rgba(56, 189, 248, 0.17), transparent 64%),
+        radial-gradient(ellipse 42% 48% at 14% 12%, rgba(45, 212, 191, 0.09), transparent 62%);
     }
     .hero::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
-      background-size: 24px 24px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 85%);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 50px; align-items: center; }
-    .eyebrow { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28); font-family: var(--font-mono); font-size: 0.72rem; color: #7dd3fc; margin-bottom: 18px; }
-    h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; margin-bottom: 18px; }
-    .lead { color: var(--text-2); font-size: 1rem; max-width: 52ch; margin-bottom: 28px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 46px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--sky); margin-bottom: 18px;
+    }
+    .dot-live {
+      position: relative; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--aqua); box-shadow: 0 0 8px rgba(45, 212, 191, 0.9); flex-shrink: 0;
+    }
+    .dot-live::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      border: 1.5px solid var(--aqua); opacity: 0; animation: pulseRing 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    @keyframes pulseRing { 0% { transform: scale(0.75); opacity: 0.8; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+    h1 {
+      font-size: clamp(2.15rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em;
+      line-height: 1.1; text-wrap: balance; margin-bottom: 16px; color: #ffffff;
+    }
+    .lead { color: var(--text-2); font-size: 0.97rem; max-width: 50ch; margin-bottom: 26px; line-height: 1.66; }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .studio-mock { background: var(--surface); border: 1px solid var(--line-hi); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); }
-    .sm-head { display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.71rem; color: var(--muted); }
+    /* Interactive Studio Mockup */
+    .studio-mock {
+      background: linear-gradient(180deg, #101420 0%, #0a0c12 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 26px 60px -22px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(56, 189, 248, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .sm-head {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);
+    }
     .sm-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .np-card { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 15px; }
-    .np-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .np-title { font-size: 0.98rem; font-weight: 700; }
-    .np-sub { font-size: 0.76rem; color: var(--muted); }
-    .eq { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
-    .eq i { display: block; width: 3px; background: var(--aqua); border-radius: 2px; }
-    .eq i:nth-child(1){height:9px}.eq i:nth-child(2){height:19px}.eq i:nth-child(3){height:13px}.eq i:nth-child(4){height:22px}.eq i:nth-child(5){height:11px}
-    .bar { height: 5px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
-    .bar > div { height: 100%; width: 64%; background: linear-gradient(90deg, #38bdf8, #5eead4); border-radius: 999px; }
+    .np-card { background: var(--recess); border: 1px solid var(--line); border-radius: 13px; padding: 16px; }
+    .np-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .np-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .np-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .eq { display: flex; align-items: flex-end; gap: 3.5px; height: 24px; }
+    .eq i {
+      display: block; width: 3.5px; border-radius: 2px;
+      background: linear-gradient(180deg, #38bdf8, #2dd4bf);
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq i:nth-child(1) { height: 10px; animation-delay: 0s; }
+    .eq i:nth-child(2) { height: 22px; animation-delay: 0.18s; }
+    .eq i:nth-child(3) { height: 14px; animation-delay: 0.36s; }
+    .eq i:nth-child(4) { height: 24px; animation-delay: 0.12s; }
+    .eq i:nth-child(5) { height: 12px; animation-delay: 0.28s; }
+    @keyframes eqBounce { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    .bar { height: 5px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
+    .bar > div { height: 100%; width: 66%; background: linear-gradient(90deg, #38bdf8, #2dd4bf); border-radius: 999px; }
     .bar-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
-    .fx-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .fx-chip { font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--line); }
-    .fx-chip.on { background: rgba(125, 211, 252, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.38); }
-    .acs-mini { background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 14px 15px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .acs-mini-tag { font-family: var(--font-mono); font-size: 0.7rem; color: #7dd3fc; }
-    .acs-mini-name { font-size: 0.88rem; font-weight: 600; margin-top: 2px; }
-    .acs-mini-right { text-align: right; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-2); }
+    .fx-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .fx-chip {
+      font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 7px; background: var(--surface-2); color: var(--text-2);
+      border: 1px solid var(--line); transition: all 0.15s ease;
+    }
+    .fx-chip:hover { color: #ffffff; border-color: rgba(56, 189, 248, 0.45); }
+    .fx-chip.on { background: rgba(56, 189, 248, 0.16); color: var(--sky); border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 14px -4px rgba(56, 189, 248, 0.7); }
+    .fx-status { margin-top: 10px; font-family: var(--font-mono); font-size: 0.71rem; color: var(--aqua); }
 
-    .section { padding: 70px 0; border-bottom: 1px solid var(--line); }
+    .acs-mini {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(8, 10, 15, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 13px; padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .acs-mini-tag { font-family: var(--font-mono); font-size: 0.68rem; color: #fbbf24; font-weight: 700; letter-spacing: 0.05em; }
+    .acs-mini-name { font-size: 0.9rem; font-weight: 700; color: #ffffff; margin-top: 2px; }
+    .acs-mini-right { text-align: right; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); }
+
+    /* ==================== PIXEL-MATRIX QUICK STRIP ==================== */
+    .matrix-strip { padding: 8px 0 54px; border-bottom: 1px solid var(--line); }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .fx-matrix-card {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --fx-rgb: 56, 189, 248; isolation: isolate; contain: layout style;
+      border-radius: 16px; background: #0e1017; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 126px; padding: 18px 20px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .fx-matrix-card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: radial-gradient(250px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.96), rgba(var(--fx-rgb), 0.28) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+      opacity: 0; pointer-events: none; z-index: 4; transition: opacity 0.2s ease;
+    }
+    .fx-matrix-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(260px circle at var(--mx) var(--my), rgba(var(--fx-rgb), 0.16), transparent 70%);
+      opacity: 0; pointer-events: none; z-index: 0; transition: opacity 0.22s ease;
+    }
+    .fx-matrix-card:hover::before, .fx-matrix-card:hover::after,
+    .fx-matrix-card.is-fx-active::before, .fx-matrix-card.is-fx-active::after { opacity: 1; }
+    .fx-matrix-card:hover { transform: translateY(-2px); border-color: rgba(var(--fx-rgb), 0.54); box-shadow: 0 18px 38px -18px rgba(var(--fx-rgb), 0.42); }
+    .fx-matrix-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; border-radius: inherit; }
+    .matrix-wm { position: absolute; left: 14px; bottom: 6px; font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; line-height: 0.92; color: rgba(255, 255, 255, 0.028); pointer-events: none; user-select: none; z-index: 0; white-space: nowrap; transition: color 0.22s ease, transform 0.26s ease; }
+    .fx-matrix-card:hover .matrix-wm { color: rgba(var(--fx-rgb), 0.11); transform: translateX(4px); }
+    .matrix-arrow { position: absolute; top: 14px; right: 15px; font-size: 0.86rem; color: var(--muted); z-index: 3; transition: color 0.18s ease, transform 0.18s ease; }
+    .fx-matrix-card:hover .matrix-arrow { color: #ffffff; transform: translate(2px, -2px); }
+    .matrix-icon { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(8deg); font-size: 2.55rem; color: rgba(255, 255, 255, 0.2); z-index: 2; pointer-events: none; transition: color 0.22s ease, transform 0.24s ease, filter 0.22s ease; }
+    .fx-matrix-card:hover .matrix-icon { color: rgb(var(--fx-rgb)); transform: translateY(-54%) rotate(0deg) scale(1.18); filter: drop-shadow(0 0 22px rgba(var(--fx-rgb), 0.78)); }
+    .matrix-copy { position: relative; z-index: 3; max-width: 76%; }
+    .matrix-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .matrix-sub { font-size: 0.77rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-matrix-card:hover .matrix-sub { color: var(--text-2); }
+
+    /* ==================== SECTIONS ==================== */
+    .section { padding: 68px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 68px; }
     .section-head { margin-bottom: 28px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-    .section-head h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 6px; }
-    .section-head p { color: var(--text-2); font-size: 0.94rem; }
+    .kicker { font-family: var(--font-mono); font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; display: inline-flex; align-items: center; gap: 7px; }
+    .section-head h2 { font-size: clamp(1.55rem, 2.5vw, 2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px; }
+    .section-head p { color: var(--text-2); font-size: 0.92rem; }
 
+    /* Pillars */
     .pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 24px; display: flex; gap: 16px; }
-    .p-ico { width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.24); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
-    .pillar h3 { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; }
-    .pillar p { color: var(--text-2); font-size: 0.9rem; line-height: 1.6; }
+    .pillar {
+      position: relative; overflow: hidden; --mx: 50%; --my: 50%; --pc-rgb: 56, 189, 248;
+      background: linear-gradient(180deg, #0f121b 0%, #0a0c12 100%);
+      border: 1px solid var(--line); border-radius: 16px; padding: 26px; display: flex; gap: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.22s ease;
+    }
+    .pillar::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--pc-rgb), 0.14), transparent 65%);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .pillar:hover::before { opacity: 1; }
+    .pillar:hover { border-color: rgba(var(--pc-rgb), 0.44); transform: translateY(-2px); box-shadow: 0 18px 36px -22px rgba(var(--pc-rgb), 0.45); }
+    .pillar > * { position: relative; z-index: 1; }
+    .p-ico {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center;
+      background: rgba(var(--pc-rgb), 0.12); border: 1px solid rgba(var(--pc-rgb), 0.34);
+      color: rgb(var(--pc-rgb)); font-size: 1.05rem;
+    }
+    .pillar h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 7px; color: #ffffff; }
+    .pillar p { color: var(--text-2); font-size: 0.89rem; line-height: 1.64; }
 
-    .cmd-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .cmd-toolbar { display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px; background: var(--surface-2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
-    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
-    .cmd-tab { background: none; border: 0; color: var(--muted); font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 7px; transition: all 0.14s ease; }
-    .cmd-tab:hover { color: var(--text-2); }
-    .cmd-tab.active { background: var(--bg); color: var(--text); }
-    .cmd-search-wrap { position: relative; min-width: 220px; flex: 0 1 280px; }
-    .cmd-search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--muted); pointer-events: none; }
-    .cmd-search { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px 8px 34px; color: var(--text); font-size: 0.82rem; outline: none; }
-    .cmd-search:focus { border-color: rgba(125, 211, 252, 0.45); }
+    /* Command Explorer */
+    .cmd-box {
+      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 18px; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 22px 48px -24px rgba(0, 0, 0, 0.8);
+    }
+    .cmd-toolbar {
+      display: flex; justify-content: space-between; gap: 14px; padding: 14px 18px;
+      background: var(--surface-2); border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center;
+    }
+    .cmd-tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--recess); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+    .cmd-tab { background: none; border: 0; color: var(--muted); font-size: 0.79rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; transition: all 0.14s ease; }
+    .cmd-tab:hover { color: #ffffff; }
+    .cmd-tab.active { background: #ffffff; color: #09090b; font-weight: 700; }
+    .cmd-search-wrap { position: relative; min-width: 220px; flex: 0 1 300px; }
+    .cmd-search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--muted); pointer-events: none; }
+    .cmd-search {
+      width: 100%; height: 36px; background: var(--recess); border: 1px solid var(--line-hi);
+      border-radius: 10px; padding: 0 12px 0 34px; color: var(--text); font-size: 0.83rem; outline: none;
+    }
+    .cmd-search:focus { border-color: rgba(56, 189, 248, 0.6); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12); }
     .cmd-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; min-width: 560px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 580px; }
+    tbody tr { transition: background-color 0.14s ease; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
     td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
     tr:last-child td { border-bottom: 0; }
-    td.cmd { width: 205px; font-family: var(--font-mono); color: #7dd3fc; font-weight: 500; font-size: 0.82rem; white-space: nowrap; }
+    td.cmd { width: 205px; font-family: var(--font-mono); color: var(--sky); font-weight: 600; font-size: 0.83rem; white-space: nowrap; }
     td.desc { color: var(--text-2); }
     td.badge-col { width: 92px; text-align: right; }
-    .cmd-badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: rgba(125, 211, 252, 0.11); color: #7dd3fc; border: 1px solid rgba(125, 211, 252, 0.28); }
-    .cmd-badge.admin { background: rgba(229, 184, 75, 0.13); color: #f3cf72; border-color: rgba(229, 184, 75, 0.34); }
-    td.act { width: 92px; text-align: right; }
-    .copy-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); color: var(--text-2); border-radius: 7px; padding: 5px 10px; font-size: 0.74rem; font-weight: 600; }
-    .copy-btn:hover { border-color: var(--line-hi); color: var(--text); }
-    .copy-btn.done { border-color: rgba(94, 234, 212, 0.5); color: #5eead4; }
-    .count-pill { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); background: rgba(125, 211, 252, 0.1); border: 1px solid rgba(125, 211, 252, 0.28); padding: 4px 11px; border-radius: 999px; }
+    .cmd-badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .cmd-badge.admin { background: rgba(245, 158, 11, 0.13); color: #fbbf24; border-color: rgba(245, 158, 11, 0.36); }
+    td.act { width: 100px; text-align: right; }
+    .copy-btn { background: var(--surface-2); border: 1px solid var(--line-hi); color: var(--text-2); border-radius: 8px; padding: 5px 11px; font-size: 0.74rem; font-weight: 600; transition: all 0.14s ease; }
+    .copy-btn:hover { border-color: rgba(56, 189, 248, 0.55); color: #ffffff; }
+    .copy-btn.done { border-color: rgba(45, 212, 191, 0.55); color: #5eead4; }
+    .count-pill { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--sky); background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.3); padding: 5px 12px; border-radius: 999px; }
 
-    footer { padding: 34px 0 42px; font-size: 0.84rem; color: var(--muted); }
+    footer { padding: 34px 0 42px; font-size: 0.83rem; color: var(--muted); }
     .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .foot-links a:hover { color: var(--text); }
+    .foot-links a:hover { color: #ffffff; }
 
+    @media (max-width: 980px) { .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 900px) {
+      .topbar-inner { grid-template-columns: auto 1fr; }
       .hero-grid, .pillar-grid { grid-template-columns: 1fr; }
       .nav, .nav-dash-desktop { display: none; }
       .menu-btn { display: inline-flex; }
     }
     @media (max-width: 600px) {
       .container { padding: 0 18px; }
-      .hero { padding: 52px 0 46px; }
-      .section { padding: 52px 0; }
+      .hero { padding: 48px 0 38px; }
+      .section { padding: 48px 0; }
+      .matrix-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -175,23 +348,24 @@
       <a href="./index.html" class="brand">
         <img src="./haru-avatar.webp" alt="HaruBot" />
         <span>HaruBot</span>
+        <span class="brand-tag">v4 ULTRA</span>
       </a>
       <nav class="nav">
-        <a href="./index.html" data-i18n="navPortal">Portal</a>
-        <a href="#features" data-i18n="navFeatures">Tính năng</a>
-        <a href="#commands" data-i18n="navCommands">Lệnh</a>
-        <a href="./harumod.html">HaruMod</a>
-        <a href="./fishing.html">Fishing RPG</a>
+        <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
+        <a href="#features" class="nav-active"><i class="fa-solid fa-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
+        <a href="#commands"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
+        <a href="./harumod.html"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod</span></a>
+        <a href="./fishing.html"><i class="fa-solid fa-fish fa-ico"></i><span>Fishing RPG</span></a>
       </nav>
       <div class="topbar-right">
         <div class="lang">
           <button id="lang-vi" class="active" type="button" onclick="setLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setLang('en')">EN</button>
         </div>
-        <a href="./harubot-dashboard.html" class="btn btn-accent btn-sm nav-dash-desktop" data-i18n="btnOpenDash">Mở Dashboard</a>
+        <a href="./harubot-dashboard.html" class="btn btn-accent btn-sm nav-dash-desktop"><i class="fa-solid fa-sliders fa-ico"></i><span data-i18n="btnOpenDash">Dashboard</span></a>
         <button class="menu-btn" type="button" aria-label="Menu" onclick="toggleDrawer()">
-          <svg id="ico-bars" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <svg id="ico-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <i id="ico-bars" class="fa-solid fa-bars"></i>
+          <i id="ico-close" class="fa-solid fa-xmark" style="display:none;"></i>
         </button>
       </div>
     </div>
@@ -199,12 +373,12 @@
 
   <div id="mobile-drawer" class="mobile-drawer">
     <div class="drawer-links">
-      <a href="./index.html" data-i18n="navPortal">Portal</a>
-      <a href="#features" onclick="toggleDrawer()" data-i18n="navFeatures">Tính năng</a>
-      <a href="#commands" onclick="toggleDrawer()" data-i18n="navCommands">Lệnh</a>
-      <a href="./harubot-dashboard.html" data-i18n="btnOpenDash">Mở Dashboard</a>
-      <a href="./fishing.html">Fishing RPG</a>
-      <a href="./harumod.html">HaruMod</a>
+      <a href="./index.html"><i class="fa-solid fa-house fa-ico"></i><span data-i18n="navPortal">Portal</span></a>
+      <a href="#features" onclick="toggleDrawer()"><i class="fa-solid fa-sparkles fa-ico"></i><span data-i18n="navFeatures">Tính năng</span></a>
+      <a href="#commands" onclick="toggleDrawer()"><i class="fa-solid fa-terminal fa-ico"></i><span data-i18n="navCommands">Lệnh</span></a>
+      <a href="./harubot-dashboard.html"><i class="fa-solid fa-sliders fa-ico" style="color:var(--accent);"></i><span data-i18n="btnOpenDash">Mở Dashboard</span></a>
+      <a href="./fishing.html"><i class="fa-solid fa-fish fa-ico"></i><span>Fishing RPG</span></a>
+      <a href="./harumod.html"><i class="fa-solid fa-shield-halved fa-ico"></i><span>HaruMod</span></a>
     </div>
   </div>
 
@@ -212,19 +386,31 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow" data-i18n="heroEyebrow">Discord Bot · Giải trí &amp; Âm thanh</span>
+          <span class="eyebrow"><span class="dot-live"></span><span data-i18n="heroEyebrow">Discord Bot · Giải trí &amp; Âm thanh 48kHz</span></span>
           <h1 data-i18n="heroTitle">Nhạc 48kHz, Level ACS và Fishing RPG.</h1>
           <p class="lead" data-i18n="heroLead">Nghe nhạc mượt từ YouTube, SoundCloud và Spotify với 14 bộ lọc Studio FX, tự động gán role Level &amp; Ascension (1–20), chơi câu cá đồng bộ web và chỉnh mọi thứ trực tiếp trên Dashboard.</p>
           <div class="actions">
-            <a href="https://discord.com/oauth2/authorize?client_id=1559612562008572084&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn btn-accent" data-i18n="btnInvite">Thêm HaruBot</a>
-            <a href="./harubot-dashboard.html" class="btn btn-outline" data-i18n="btnWebDash">Mở Web Dashboard</a>
-            <a href="./fishing.html" class="btn btn-outline" data-i18n="btnFishing">Chơi Fishing RPG</a>
-            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="btnCommunity">Cộng đồng</a>
+            <a href="https://discord.com/oauth2/authorize?client_id=1559612562008572084&permissions=8&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="fa-brands fa-discord fa-ico"></i><span data-i18n="btnInvite">Thêm HaruBot</span>
+            </a>
+            <a href="./harubot-dashboard.html" class="btn btn-accent">
+              <i class="fa-solid fa-sliders fa-ico"></i><span data-i18n="btnWebDash">Mở Web Dashboard</span>
+            </a>
+            <a href="./fishing.html" class="btn btn-secondary">
+              <i class="fa-solid fa-fish fa-ico"></i><span data-i18n="btnFishing">Chơi Fishing RPG</span>
+            </a>
+            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i class="fa-solid fa-users fa-ico"></i><span data-i18n="btnCommunity">Cộng đồng</span>
+            </a>
           </div>
         </div>
 
+        <!-- Interactive Music Studio Preview -->
         <div class="studio-mock" aria-label="HaruBot Studio preview">
-          <div class="sm-head"><span>HARUBOT MUSIC STUDIO</span><span style="color:#5eead4;">48kHz OPUS</span></div>
+          <div class="sm-head">
+            <span><i class="fa-solid fa-wave-square fa-ico" style="color:var(--accent);margin-right:6px;"></i>HARUBOT MUSIC STUDIO</span>
+            <span style="color:var(--aqua);font-weight:700;">48kHz OPUS</span>
+          </div>
           <div class="sm-body">
             <div class="np-card">
               <div class="np-top">
@@ -233,18 +419,71 @@
               </div>
               <div class="bar"><div></div></div>
               <div class="bar-meta"><span>1:23</span><span>3:34</span></div>
-              <div class="fx-chips">
-                <span class="fx-chip on">Studio Hi-Fi</span>
-                <span class="fx-chip">Mega Bass</span>
-                <span class="fx-chip">8D Surround</span>
-                <span class="fx-chip">Lo-Fi</span>
+              <div class="fx-chips" id="fxDemoChips">
+                <button type="button" class="fx-chip on" data-fx="Studio Hi-Fi · +2dB Air · Crystal EQ">Studio Hi-Fi</button>
+                <button type="button" class="fx-chip" data-fx="Mega Bass · +8dB Sub 60Hz Boost">Mega Bass</button>
+                <button type="button" class="fx-chip" data-fx="8D Surround · Binaural Spatial Pan">8D Surround</button>
+                <button type="button" class="fx-chip" data-fx="Lo-Fi · Warm Tape + Soft Lowpass">Lo-Fi</button>
+                <button type="button" class="fx-chip" data-fx="Nightcore · 1.22x Tempo + Pitch">Nightcore</button>
               </div>
+              <div id="fxStatusLine" class="fx-status"><i class="fa-solid fa-sliders fa-ico" style="margin-right:6px;"></i>DSP: Studio Hi-Fi · +2dB Air · Crystal EQ</div>
             </div>
             <div class="acs-mini">
-              <div><div class="acs-mini-tag">ASCENSION REWARD</div><div class="acs-mini-name">ACS 09 · Valkyrie Hoàng Kim</div></div>
+              <div><div class="acs-mini-tag"><i class="fa-solid fa-crown fa-ico" style="margin-right:5px;"></i>ASCENSION REWARD</div><div class="acs-mini-name">ACS 09 · Valkyrie Hoàng Kim</div></div>
               <div class="acs-mini-right">+150,000 RC<br /><span style="color:#5eead4;">Auto-Role ON</span></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Card Pixel-Matrix Strip -->
+    <section class="matrix-strip" aria-label="HaruBot quick links">
+      <div class="container">
+        <div class="matrix-grid">
+          <a href="#features" class="fx-matrix-card" data-fx-rgb="56,189,248" data-fx-alt="125,211,252" style="--fx-rgb:56,189,248;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">MUSIC</span>
+            <i class="fa-solid fa-music matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Music Studio</div>
+              <div class="matrix-sub">48kHz · 14 Studio FX</div>
+            </div>
+          </a>
+
+          <a href="#commands" onclick="setCat('economy')" class="fx-matrix-card" data-fx-rgb="245,158,11" data-fx-alt="253,230,138" style="--fx-rgb:245,158,11;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">ACS</span>
+            <i class="fa-solid fa-crown matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Level &amp; ACS</div>
+              <div class="matrix-sub">Auto-Role 01–20</div>
+            </div>
+          </a>
+
+          <a href="./fishing.html" class="fx-matrix-card" data-fx-rgb="45,212,191" data-fx-alt="56,189,248" style="--fx-rgb:45,212,191;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">FISH</span>
+            <i class="fa-solid fa-fish matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Fishing RPG</div>
+              <div class="matrix-sub">40+ loài cá · 16-Bit Web</div>
+            </div>
+          </a>
+
+          <a href="./harubot-dashboard.html" class="fx-matrix-card" data-fx-rgb="167,139,250" data-fx-alt="56,189,248" style="--fx-rgb:167,139,250;">
+            <canvas class="fx-matrix-canvas" aria-hidden="true"></canvas>
+            <span class="matrix-wm" aria-hidden="true">DASH</span>
+            <i class="fa-solid fa-sliders matrix-icon" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square matrix-arrow" aria-hidden="true"></i>
+            <div class="matrix-copy">
+              <div class="matrix-title">Web Dashboard</div>
+              <div class="matrix-sub">Cấu hình trực tiếp 24/7</div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -253,25 +492,26 @@
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="kicker"><i class="fa-solid fa-layer-group fa-ico"></i><span data-i18n="featKicker">Kiến trúc tính năng</span></span>
             <h2 data-i18n="featTitle">Bốn trụ cột chính</h2>
             <p data-i18n="featDesc">Đồng bộ hai chiều giữa lệnh Discord và HaruBot Web Dashboard.</p>
           </div>
         </div>
         <div class="pillar-grid">
-          <div class="pillar">
-            <div class="p-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="pillar" style="--pc-rgb:56,189,248;">
+            <div class="p-ico"><i class="fa-solid fa-music"></i></div>
             <div><h3 data-i18n="f1t">Music Studio &amp; Radio 24/7</h3><p data-i18n="f1d">Phát nhạc YouTube, SoundCloud và Spotify 48kHz Opus với 14 bộ lọc Studio FX, lyrics đồng bộ và Radio Top 50 Việt Nam tự bù bài.</p></div>
           </div>
-          <div class="pillar">
-            <div class="p-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2 5.5L20 11l-6 2.5L12 19l-2-5.5L4 11l6-2.5z"/></svg></div>
+          <div class="pillar" style="--pc-rgb:245,158,11;">
+            <div class="p-ico"><i class="fa-solid fa-crown"></i></div>
             <div><h3 data-i18n="f2t">Level &amp; Ascension Roles (01–20)</h3><p data-i18n="f2d">Chỉ giữ 1 role Level cao nhất và 1 role ACS cao nhất; rời server vào lại vẫn giữ nguyên XP và tự động cấp lại đúng role.</p></div>
           </div>
-          <div class="pillar">
-            <div class="p-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="18" cy="13" r=".8" fill="currentColor"/></svg></div>
+          <div class="pillar" style="--pc-rgb:45,212,191;">
+            <div class="p-ico"><i class="fa-solid fa-fish"></i></div>
             <div><h3 data-i18n="f3t">Fishing RPG Pro &amp; RuCoin</h3><p data-i18n="f3d">Câu cá hơn 40 loài, đột biến thời tiết, thủy cung sinh lời thụ động, xưởng rèn cần câu, săn boss Leviathan và đồng bộ web 16-bit.</p></div>
           </div>
-          <div class="pillar">
-            <div class="p-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          <div class="pillar" style="--pc-rgb:167,139,250;">
+            <div class="p-ico"><i class="fa-solid fa-sliders"></i></div>
             <div><h3 data-i18n="f4t">Per-Server Web Dashboard</h3><p data-i18n="f4d">Đăng nhập Discord SSO, quét server trực tiếp và chỉnh kênh thông báo, MusicFX, nối từ VI/EN, AI và role thưởng ngay trên trình duyệt.</p></div>
           </div>
         </div>
@@ -282,6 +522,7 @@
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="kicker"><i class="fa-solid fa-terminal fa-ico"></i><span>COMMAND EXPLORER</span></span>
             <h2 data-i18n="cmdTitle">Danh sách lệnh đầy đủ</h2>
             <p data-i18n="cmdDesc">Hỗ trợ song song prefix <span class="mono">h!</span> và Slash Commands <span class="mono">/</span>.</p>
           </div>
@@ -298,7 +539,7 @@
               <button class="cmd-tab" type="button" data-cat="other" onclick="setCat('other')" data-i18n="catOther">Hệ thống</button>
             </div>
             <div class="cmd-search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <i class="fa-solid fa-magnifying-glass"></i>
               <input id="cmd-search" class="cmd-search" type="search" placeholder="Tìm tên lệnh hoặc mô tả..." oninput="renderCmds()" />
             </div>
           </div>
@@ -318,6 +559,7 @@
       <div class="foot-links">
         <a href="./harubot-terms.html" data-i18n="linkTos">Điều khoản</a>
         <a href="./harubot-privacy.html" data-i18n="linkPriv">Bảo mật</a>
+        <a href="./legal.html#harubot">Legal Center</a>
         <a href="./harubot-dashboard.html">Dashboard</a>
         <a href="./index.html" data-i18n="linkBack">Về Portal</a>
       </div>
@@ -363,12 +605,12 @@
 
     const DICT = {
       vi: {
-        navPortal: "Portal", navFeatures: "Tính năng", navCommands: "Lệnh", btnOpenDash: "Mở Dashboard",
-        heroEyebrow: "Discord Bot · Giải trí & Âm thanh",
+        navPortal: "Portal", navFeatures: "Tính năng", navCommands: "Lệnh", btnOpenDash: "Dashboard",
+        heroEyebrow: "Discord Bot · Giải trí & Âm thanh 48kHz",
         heroTitle: "Nhạc 48kHz, Level ACS và Fishing RPG.",
         heroLead: "Nghe nhạc mượt từ YouTube, SoundCloud và Spotify với 14 bộ lọc Studio FX, tự động gán role Level & Ascension (1–20), chơi câu cá đồng bộ web và chỉnh mọi thứ trực tiếp trên Dashboard.",
         btnInvite: "Thêm HaruBot", btnWebDash: "Mở Web Dashboard", btnFishing: "Chơi Fishing RPG", btnCommunity: "Cộng đồng",
-        featTitle: "Bốn trụ cột chính", featDesc: "Đồng bộ hai chiều giữa lệnh Discord và HaruBot Web Dashboard.",
+        featKicker: "Kiến trúc tính năng", featTitle: "Bốn trụ cột chính", featDesc: "Đồng bộ hai chiều giữa lệnh Discord và HaruBot Web Dashboard.",
         f1t: "Music Studio & Radio 24/7", f1d: "Phát nhạc YouTube, SoundCloud và Spotify 48kHz Opus với 14 bộ lọc Studio FX, lyrics đồng bộ và Radio Top 50 Việt Nam tự bù bài.",
         f2t: "Level & Ascension Roles (01–20)", f2d: "Chỉ giữ 1 role Level cao nhất và 1 role ACS cao nhất; rời server vào lại vẫn giữ nguyên XP và tự động cấp lại đúng role.",
         f3t: "Fishing RPG Pro & RuCoin", f3d: "Câu cá hơn 40 loài, đột biến thời tiết, thủy cung sinh lời thụ động, xưởng rèn cần câu, săn boss Leviathan và đồng bộ web 16-bit.",
@@ -379,12 +621,12 @@
         searchPh: "Tìm tên lệnh hoặc mô tả...", copy: "Sao chép", copied: "Đã chép", empty: "Không tìm thấy lệnh phù hợp."
       },
       en: {
-        navPortal: "Portal", navFeatures: "Features", navCommands: "Commands", btnOpenDash: "Open Dashboard",
-        heroEyebrow: "Discord Bot · Entertainment & Audio",
+        navPortal: "Portal", navFeatures: "Features", navCommands: "Commands", btnOpenDash: "Dashboard",
+        heroEyebrow: "Discord Bot · 48kHz Entertainment & Audio",
         heroTitle: "48kHz Audio, ACS Levels & Fishing RPG.",
         heroLead: "Stream from YouTube, SoundCloud, and Spotify with 14 Studio FX filters, automatic Level & Ascension (1–20) roles, web-synced Fishing RPG, and live Dashboard controls.",
         btnInvite: "Invite HaruBot", btnWebDash: "Open Web Dashboard", btnFishing: "Play Fishing RPG", btnCommunity: "Community",
-        featTitle: "Four core pillars", featDesc: "Two-way sync between Discord commands and the HaruBot Web Dashboard.",
+        featKicker: "Feature Architecture", featTitle: "Four core pillars", featDesc: "Two-way sync between Discord commands and the HaruBot Web Dashboard.",
         f1t: "Music Studio & 24/7 Radio", f1d: "48kHz Opus streaming from YouTube, SoundCloud, and Spotify with 14 Studio FX filters, synced lyrics, and 24/7 Top 50 VN Radio.",
         f2t: "Level & Ascension Roles (01–20)", f2d: "Keeps only the highest Level and highest ACS role; rejoining restores your XP and automatically re-assigns earned roles.",
         f3t: "Fishing RPG Pro & RuCoin", f3d: "40+ fish species, weather mutations, passive aquarium income, rod forging, Leviathan raids, and 16-bit web sync.",
@@ -402,8 +644,8 @@
     function toggleDrawer() {
       const d = document.getElementById("mobile-drawer");
       const open = d.classList.toggle("open");
-      document.getElementById("ico-bars").style.display = open ? "none" : "block";
-      document.getElementById("ico-close").style.display = open ? "block" : "none";
+      document.getElementById("ico-bars").style.display = open ? "none" : "inline-block";
+      document.getElementById("ico-close").style.display = open ? "inline-block" : "none";
     }
 
     function setLang(l) {
@@ -468,8 +710,112 @@
       }).join("");
     }
 
+    function initInteractiveFx() {
+      document.querySelectorAll("#fxDemoChips .fx-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#fxDemoChips .fx-chip").forEach((c) => c.classList.toggle("on", c === chip));
+          document.getElementById("fxStatusLine").innerHTML = `<i class="fa-solid fa-sliders fa-ico" style="margin-right:6px;"></i>DSP: ${chip.dataset.fx}`;
+        });
+      });
+
+      document.addEventListener("pointermove", (e) => {
+        const btn = e.target.closest?.(".btn");
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty("--bx", (e.clientX - r.left).toFixed(1) + "px");
+          btn.style.setProperty("--by", (e.clientY - r.top).toFixed(1) + "px");
+        }
+        const card = e.target.closest?.(".pillar");
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+          card.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".fx-matrix-card").forEach((card) => {
+        const canvas = card.querySelector(".fx-matrix-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const parseRgb = (s, fb) => {
+          const a = String(s || "").split(",").map((n) => parseInt(n.trim(), 10)).filter((n) => !Number.isNaN(n));
+          return a.length === 3 ? a : fb;
+        };
+        const primary = parseRgb(card.dataset.fxRgb, [56, 189, 248]);
+        const alt = parseRgb(card.dataset.fxAlt, [45, 212, 191]);
+        let w = 0, h = 0, dpr = 1, dots = [], hovering = false, op = 0, spread = 0, mx = 0, my = 0, raf = 0;
+
+        const build = () => {
+          const r = card.getBoundingClientRect();
+          w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dots = [];
+          for (let y = 4; y < h; y += 6) {
+            for (let x = 4; x < w; x += 6) {
+              const seed = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+              const rand = seed - Math.floor(seed);
+              if (rand < 0.16) continue;
+              dots.push({ x, y, phase: rand * Math.PI * 2, speed: 2.0 + rand * 3.6, size: rand > 0.84 ? 3.2 : 2.5, tone: rand > 0.84 ? 2 : (rand > 0.52 ? 1 : 0) });
+            }
+          }
+        };
+        const frame = (now) => {
+          if (document.hidden) { hovering = false; op = 0; spread = 0; raf = 0; ctx.clearRect(0, 0, w, h); card.classList.remove("is-fx-active"); return; }
+          const maxRad = Math.hypot(w, h) + 32;
+          if (hovering) {
+            op += (1 - op) * 0.22;
+            spread = Math.min(maxRad, spread + Math.max(4.5, (maxRad - spread) * 0.055));
+          } else {
+            op += (0 - op) * 0.16;
+            spread = Math.max(0, spread * 0.88);
+          }
+          ctx.clearRect(0, 0, w, h);
+          if (op < 0.01 && !hovering) { op = 0; spread = 0; raf = 0; card.classList.remove("is-fx-active"); return; }
+          const t = now * 0.001, rad = Math.max(w, h) * 0.85, feather = 48;
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            const dist = Math.hypot(d.x - mx, d.y - my);
+            if (dist > spread) continue;
+            const edgeDist = spread - dist;
+            const reveal = Math.min(1, edgeDist / feather);
+            const smoothReveal = reveal * reveal * (3 - 2 * reveal);
+            const ringBoost = edgeDist < 36 ? (1 - edgeDist / 36) * 0.58 : 0;
+            const prox = Math.max(0, 1 - dist / rad);
+            const wave = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+            const intensity = ((0.24 + prox * prox * 0.76) * (0.35 + wave * 0.65) + ringBoost) * smoothReveal * op;
+            if (intensity < 0.04) continue;
+            let r, g, b, a;
+            if (d.tone === 2 || ringBoost > 0.38) { r = 255; g = 255; b = 255; a = Math.min(0.96, intensity * 0.94); }
+            else if (d.tone === 1) { r = alt[0]; g = alt[1]; b = alt[2]; a = Math.min(0.92, intensity * 0.85); }
+            else { r = primary[0]; g = primary[1]; b = primary[2]; a = Math.min(0.95, intensity * 0.9); }
+            ctx.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+            ctx.fillRect(d.x, d.y, d.size, d.size);
+          }
+          raf = requestAnimationFrame(frame);
+        };
+        const start = () => { if (!raf) raf = requestAnimationFrame(frame); };
+        card.addEventListener("pointerenter", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+          if (Math.abs(r.width - w) > 2 || Math.abs(r.height - h) > 2 || !dots.length) build();
+          spread = 0; hovering = true; card.classList.add("is-fx-active"); start();
+        });
+        card.addEventListener("pointermove", (e) => {
+          const r = card.getBoundingClientRect();
+          mx = e.clientX - r.left; my = e.clientY - r.top;
+          card.style.setProperty("--mx", mx.toFixed(1) + "px"); card.style.setProperty("--my", my.toFixed(1) + "px");
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => { hovering = false; start(); });
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       setLang(localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || "vi");
+      initInteractiveFx();
     });
   </script>
 </body>
