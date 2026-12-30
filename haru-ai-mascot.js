@@ -480,8 +480,7 @@
       image-rendering: crisp-edges;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.26));
       transform-origin: bottom center;
-      animation: haruPixBreathe 2.8s ease-in-out infinite;
-      transition: filter 0.2s ease;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
     }
     .haru-pixel-actor.frame-0 { background-position: 0% 0%; }
     .haru-pixel-actor.frame-1 { background-position: 14.285714% 0%; }
@@ -492,22 +491,47 @@
     .haru-pixel-actor.frame-6 { background-position: 85.714286% 0%; }
     .haru-pixel-actor.frame-7 { background-position: 100% 0%; }
 
-    .haru-pixel-actor.anim-jump { animation: haruPixJump 0.52s cubic-bezier(0.22, 1, 0.36, 1) infinite !important; }
-    .haru-pixel-actor.anim-dance { animation: haruPixDance 0.72s ease-in-out infinite !important; }
-    .haru-pixel-actor.anim-twirl { animation: haruPixTwirl 0.9s cubic-bezier(0.34, 1.2, 0.64, 1) 1 !important; }
-    .haru-pixel-actor.anim-think { animation: haruPixThink 2.2s ease-in-out infinite !important; }
-    .haru-pixel-actor.anim-sit { animation: haruPixSit 3.4s ease-in-out infinite !important; }
-    .haru-pixel-actor.anim-sleep { animation: haruPixSleep 3.8s ease-in-out infinite !important; }
-    .haru-pixel-actor.anim-poke { animation: haruPixPoke 0.42s ease !important; }
+    /* Zero stiff rotate() wobbling — pure crisp sprite poses + gentle natural breath/step */
+    .haru-pixel-actor.anim-breathe { animation: haruPixBreathe 3.2s ease-in-out infinite; }
+    .haru-pixel-actor.anim-soft-lift { animation: haruSoftLift 0.7s ease-in-out 1; }
+    .haru-pixel-actor.anim-step { animation: haruStepBob 0.36s ease-in-out infinite; }
+    .haru-pixel-actor.anim-sleep { animation: haruPixSleep 3.8s ease-in-out infinite; }
+    .haru-pixel-actor.anim-blush { animation: haruSoftBlush 0.55s ease-in-out 1; }
 
-    @keyframes haruPixBreathe { 0%, 100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-2px) scale(1.008,1.012); } }
-    @keyframes haruPixJump { 0%,100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-4px) rotate(-2deg); } 70% { transform: translateY(-2px) rotate(2deg); } }
-    @keyframes haruPixDance { 0%,100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-3px) rotate(2.5deg); } }
-    @keyframes haruPixTwirl { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-2px) rotate(-3.5deg); } 70% { transform: translateY(-2px) rotate(3.5deg); } }
-    @keyframes haruPixThink { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg) translateY(-1px); } }
-    @keyframes haruPixSit { 0%,100% { transform: translateY(2px) scale(1,1); } 50% { transform: translateY(2.5px) scale(1.012,.992); } }
-    @keyframes haruPixSleep { 0%,100% { transform: translateY(3px) scale(1,1); } 50% { transform: translateY(2px) scale(1.02,.985); } }
-    @keyframes haruPixPoke { 0%,100% { transform: translateX(0) rotate(0deg); } 30% { transform: translateX(-2px) rotate(-3deg); } 70% { transform: translateX(2px) rotate(3deg); } }
+    @keyframes haruPixBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes haruSoftLift { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+    @keyframes haruStepBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes haruPixSleep { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(3px); } }
+    @keyframes haruSoftBlush { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.03, 0.98); } }
+
+    .haru-ai-launcher {
+      transition: transform 0.85s cubic-bezier(0.25, 0.9, 0.35, 1);
+    }
+
+    /* Ambient Glowing Cyan Butterfly Companion */
+    .haru-butterfly-pet {
+      position: absolute;
+      left: 6px;
+      top: 16px;
+      width: 14px;
+      height: 14px;
+      color: #5eead4;
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(56, 232, 212, 0.85));
+      transition: opacity 0.45s ease;
+    }
+    .haru-butterfly-pet.active {
+      opacity: 1;
+      animation: haruButterflyOrbit 3.4s ease-in-out infinite;
+    }
+    @keyframes haruButterflyOrbit {
+      0% { transform: translate(0px, 6px) scale(0.92); }
+      25% { transform: translate(22px, -8px) scale(1.06); }
+      50% { transform: translate(44px, 2px) scale(0.95); }
+      75% { transform: translate(20px, 12px) scale(1.05); }
+      100% { transform: translate(0px, 6px) scale(0.92); }
+    }
 
     .haru-fx-layer { position: absolute; inset: -14px -8px 20px -8px; pointer-events: none; overflow: visible; }
     .haru-fx-p {
@@ -883,7 +907,8 @@
       <button id="haruAiBubble" type="button" class="haru-ai-bubble">cần hỗ trợ gì nè?</button>
       <button id="haruAiLauncher" type="button" class="haru-ai-launcher" aria-label="Mở trò chuyện cùng Haru-chan">
         <div id="haruFxLayer" class="haru-fx-layer"></div>
-        <div id="haruPixelActor" class="haru-pixel-actor frame-0" role="img" aria-label="Haru-chan Pixel Chibi"></div>
+        <div id="haruButterflyPet" class="haru-butterfly-pet">${ICONS.butterfly}</div>
+        <div id="haruPixelActor" class="haru-pixel-actor frame-0 anim-breathe" role="img" aria-label="Haru-chan Pixel Chibi"></div>
       </button>
     </div>
   `;
@@ -893,6 +918,7 @@
   const launcher = document.getElementById("haruAiLauncher");
   const actor = document.getElementById("haruPixelActor");
   const fxLayer = document.getElementById("haruFxLayer");
+  const butterflyPet = document.getElementById("haruButterflyPet");
   const bubble = document.getElementById("haruAiBubble");
   const msgsEl = document.getElementById("haruAiMsgs");
   const form = document.getElementById("haruAiForm");
@@ -903,9 +929,7 @@
 
   let pokeCount = 0;
   let isHovering = false;
-  let currentRoutineTimer = null;
-  let danceInterval = null;
-  let sleepInterval = null;
+  let choreoTimers = [];
   let routineStep = 0;
   let lastInteractionAt = Date.now();
 
@@ -914,10 +938,20 @@
     actor.classList.add("frame-" + idx);
   }
 
-  function clearAnimClasses() {
-    actor.classList.remove("anim-jump", "anim-dance", "anim-twirl", "anim-think", "anim-sit", "anim-sleep", "anim-poke");
-    if (danceInterval) { clearInterval(danceInterval); danceInterval = null; }
-    if (sleepInterval) { clearInterval(sleepInterval); sleepInterval = null; }
+  function clearChoreo() {
+    choreoTimers.forEach((t) => clearTimeout(t));
+    choreoTimers = [];
+    actor.classList.remove("anim-soft-lift", "anim-step", "anim-sleep", "anim-blush");
+    actor.classList.add("anim-breathe");
+    actor.style.transform = "";
+    launcher.style.transform = "";
+    if (butterflyPet) butterflyPet.classList.remove("active");
+  }
+
+  function at(ms, fn) {
+    const id = setTimeout(fn, ms);
+    choreoTimers.push(id);
+    return id;
   }
 
   function spawnFx(symbol, dx = 8) {
@@ -935,62 +969,115 @@
     bubble.classList.remove("hidden");
   }
 
-  function triggerAnim(type, durationMs = 2000) {
-    clearAnimClasses();
-    void actor.offsetWidth;
+  // Real multi-frame choreographies (NO ugly CSS wobble!)
+  function triggerAnim(type, durationMs = 2600) {
+    clearChoreo();
     if (type === "jump") {
+      // Sweet happy smile -> tiny airy delight -> gentle smile
       setFrame(1);
-      actor.classList.add("anim-jump");
+      actor.classList.remove("anim-breathe");
+      actor.classList.add("anim-soft-lift");
       spawnFx("♡", 10);
+      at(750, () => { setFrame(2); spawnFx("✦", -8); });
+      at(1650, () => { setFrame(1); });
     } else if (type === "dance") {
-      let toggle = false;
-      setFrame(4);
-      actor.classList.add("anim-dance");
-      spawnFx("♪", -10);
-      danceInterval = setInterval(() => {
-        toggle = !toggle;
-        setFrame(toggle ? 1 : 4);
-        spawnFx(toggle ? "♡" : "♪", toggle ? 10 : -10);
-      }, 950);
-    } else if (type === "twirl") {
-      setFrame(1);
-      actor.classList.add("anim-twirl");
-      spawnFx("♡", 10);
-      setTimeout(() => {
-        clearAnimClasses();
+      // Graceful multi-frame dance steps (Frame 4 <-> Frame 2 <-> Frame 1) + drifting music notes
+      actor.classList.remove("anim-breathe");
+      if (butterflyPet) butterflyPet.classList.add("active");
+      setFrame(4); spawnFx("♪", -10);
+      at(850, () => { setFrame(2); spawnFx("♫", 10); });
+      at(1700, () => { setFrame(4); actor.style.transform = "scaleX(-1)"; spawnFx("♪", -8); });
+      at(2550, () => { actor.style.transform = ""; setFrame(1); spawnFx("♡", 10); });
+      at(3500, () => { setFrame(4); spawnFx("♫", 8); });
+    } else if (type === "stroll") {
+      // Dainty little walk left, look curiously, wave, then walk back!
+      actor.classList.remove("anim-breathe");
+      actor.classList.add("anim-step");
+      setFrame(0);
+      launcher.style.transform = "translateX(-28px)";
+      at(420, () => { setFrame(4); });
+      at(900, () => {
+        actor.classList.remove("anim-step");
+        setFrame(5);
+        spawnFx("?", 10);
+      });
+      at(2100, () => {
         setFrame(2);
-        spawnFx("✦", -8);
-      }, 1100);
+        spawnFx("♡", -8);
+      });
+      at(3000, () => {
+        actor.classList.add("anim-step");
+        actor.style.transform = "scaleX(-1)";
+        launcher.style.transform = "translateX(0px)";
+      });
+      at(3850, () => {
+        actor.classList.remove("anim-step");
+        actor.style.transform = "";
+        setFrame(1);
+        spawnFx("✦", 8);
+      });
+    } else if (type === "butterflyPlay") {
+      // Glowing cyan butterfly flutters in -> Haru looks curiously -> gently waves -> smiles happily!
+      if (butterflyPet) butterflyPet.classList.add("active");
+      setFrame(5);
+      at(1100, () => { setFrame(2); spawnFx("✦", 10); });
+      at(2200, () => { setFrame(1); spawnFx("♡", -8); });
+      at(3300, () => { setFrame(2); });
+    } else if (type === "twirl" || type === "shy") {
+      // Shy affectionate "nũng nịu" sequence: curious peek -> soft blush smile -> wave!
+      setFrame(5);
+      at(900, () => {
+        setFrame(1);
+        actor.classList.remove("anim-breathe");
+        actor.classList.add("anim-blush");
+        spawnFx("♡", 10);
+      });
+      at(1800, () => { spawnFx("♡", -8); setFrame(2); });
+      at(2800, () => { setFrame(1); });
     } else if (type === "think") {
       setFrame(5);
-      actor.classList.add("anim-think");
       spawnFx("?", 12);
+      at(1600, () => { setFrame(0); });
+      at(1850, () => { setFrame(5); });
     } else if (type === "sit") {
+      // Sit down neatly, blink softly while waiting
       setFrame(6);
-      actor.classList.add("anim-sit");
+      at(1900, () => { setFrame(7); });
+      at(2350, () => { setFrame(6); });
+      at(3600, () => { spawnFx("♡", 8); });
     } else if (type === "sleep") {
-      setFrame(7);
-      actor.classList.add("anim-sleep");
-      spawnFx("z", 8);
-      sleepInterval = setInterval(() => spawnFx(Math.random() > 0.5 ? "Z" : "z", 12), 1300);
+      // Smoothly sit -> nod off -> peaceful sleep with floating Zzz
+      setFrame(6);
+      at(950, () => {
+        setFrame(7);
+        actor.classList.remove("anim-breathe");
+        actor.classList.add("anim-sleep");
+        spawnFx("z", 8);
+      });
+      at(2300, () => spawnFx("Z", 12));
+      at(3700, () => spawnFx("z", 9));
+      at(5000, () => spawnFx("Z", 13));
     } else if (type === "poke") {
-      setFrame(1);
-      actor.classList.add("anim-poke");
+      setFrame(5);
+      actor.classList.remove("anim-breathe");
+      actor.classList.add("anim-blush");
       spawnFx("!", 10);
+      at(700, () => { setFrame(1); spawnFx("♡", -8); });
     } else if (type === "wave") {
       setFrame(2);
+      spawnFx("✦", 8);
+      at(1200, () => { setFrame(1); });
     } else {
       setFrame(0);
     }
 
     if (durationMs > 0) {
-      if (currentRoutineTimer) clearTimeout(currentRoutineTimer);
-      currentRoutineTimer = setTimeout(() => {
+      at(durationMs, () => {
         if (!isHovering && !panel.classList.contains("open")) {
-          clearAnimClasses();
+          clearChoreo();
           setFrame(0);
         }
-      }, durationMs);
+      });
     }
   }
 
@@ -1083,20 +1170,26 @@
       return;
     }
 
-    const actions = ["timeCare", "dance", "selfQA", "twirl", "curiousAsk", "sit", "hop", "sleep"];
+    const actions = ["butterflyPlay", "timeCare", "stroll", "selfQA", "shy", "dance", "curiousAsk", "sit", "sleep"];
     const act = actions[(routineStep - 1) % actions.length];
 
-    if (act === "timeCare") {
+    if (act === "butterflyPlay") {
+      triggerAnim("butterflyPlay", 4400);
+      setBubbleText(vi ? "Kìa có bé bướm xanh bay quanh Haru nè~ dễ thương quá ♡" : "Look, a tiny cyan butterfly is fluttering around Haru~ ♡");
+    } else if (act === "stroll") {
+      triggerAnim("stroll", 4400);
+      setBubbleText(vi ? "Đi dạo một vòng xem bạn đang lướt gì nè~" : "Taking a tiny stroll to see what you're browsing~");
+    } else if (act === "timeCare") {
       const tp = getTimeAwarePrompt(vi);
       triggerAnim(tp.anim, 5200);
       spawnFx(tp.fx, 10);
       bubbleActionQuery = tp.query;
       setBubbleText(tp.text);
     } else if (act === "dance") {
-      triggerAnim("dance", 4800);
+      triggerAnim("dance", 4400);
       setBubbleText(vi ? "Nghe nhạc êm dịu cùng Haru một xíu đi mà~ ♪" : "Swaying softly to chill music with Haru~ ♪");
-    } else if (act === "twirl") {
-      triggerAnim("twirl", 3600);
+    } else if (act === "shy") {
+      triggerAnim("shy", 3800);
       setBubbleText(vi ? "Nè~ ở lại nói chuyện với Haru thêm chút xíu đi mà ♡" : "Stay and chat with Haru a little longer please~ ♡");
     } else if (act === "curiousAsk") {
       const asks = vi
@@ -1182,20 +1275,21 @@
     isHovering = true;
     lastInteractionAt = Date.now();
     const wasSleeping = actor.classList.contains("frame-7") || actor.classList.contains("frame-6");
-    clearAnimClasses();
+    clearChoreo();
     if (wasSleeping) {
-      setFrame(3);
-      spawnFx("✦", 10);
-      setBubbleText(getLang() === "en" ? "Oh! I'm awake!" : "Á! Haru dậy rồi nè!");
-      setTimeout(() => { if (isHovering) setFrame(2); }, 500);
+      setFrame(1);
+      spawnFx("♡", 10);
+      setBubbleText(getLang() === "en" ? "Oh! I'm awake~" : "Á! Haru dậy rồi nè~");
+      at(550, () => { if (isHovering) setFrame(2); });
     } else {
       setFrame(2);
+      spawnFx("♡", 10);
     }
   });
   launcher.addEventListener("pointerleave", () => {
     isHovering = false;
     if (!panel.classList.contains("open")) {
-      clearAnimClasses();
+      clearChoreo();
       setFrame(0);
     }
   });
@@ -1320,10 +1414,10 @@
     if (willOpen) {
       syncCopy();
       if (!msgsEl.children.length) appendWelcomeMenu();
-      triggerAnim("jump", 1500);
+      triggerAnim("wave", 1600);
       setTimeout(() => input.focus(), 120);
     } else {
-      clearAnimClasses();
+      clearChoreo();
       setFrame(0);
     }
   }
