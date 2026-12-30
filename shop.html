@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="./haru-perf.js?v=1"></script>
   <style>
     :root {
       --bg: #06070a;
@@ -1696,6 +1697,28 @@
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
     .wallet-pill:hover { transform: translateY(-1px); border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.2); }
+    .cart-pill {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 11px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #bae6fd; text-decoration: none; font-size: 0.78rem; font-weight: 700;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .cart-pill:hover { transform: translateY(-1px); border-color: rgba(56, 189, 248, 0.65); color: #fff; }
+    .cart-badge {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: #ef4444; color: #fff; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tier-btn-row { display: flex; gap: 7px; width: 100%; }
+    .tier-cart-btn {
+      width: 44px; flex-shrink: 0; border-radius: 11px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #7dd3fc; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .tier-cart-btn:hover { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.65); color: #fff; }
     .wallet-pill-plus {
       display: inline-flex; align-items: center; justify-content: center;
       width: 17px; height: 17px; border-radius: 50%;
@@ -1792,6 +1815,13 @@
           <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
         </div>
+        <button type="button" class="fx-toggle-btn" data-fx-toggle onclick="toggleHaruLowFx()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span data-fx-label>FX: Bật</span>
+        </button>
+        <a href="./cart.html" class="cart-pill" title="Mở giỏ hàng Haru Store">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="topCartBadge" class="cart-badge">0</span>
+        </a>
         <button id="walletPillBtn" type="button" class="wallet-pill" onclick="openWalletModal()" title="Ví Haru — Nạp tiền &amp; Mua hàng nhanh">
           <i class="fa-solid fa-wallet"></i>
           <span id="walletPillBal">0đ</span>
@@ -1836,6 +1866,8 @@
       <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="mobServices">Dịch vụ HaruBot (27 gói)</span></button>
       <button type="button" onclick="closeMobileMenu();switchStoreTab('robux', true)"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></button>
       <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
+      <a href="./cart.html"><i class="fa-solid fa-cart-shopping fa-ico" style="color:#38bdf8;"></i><span id="mobileCartTxt">Giỏ hàng (0)</span></a>
+      <button type="button" onclick="closeMobileMenu();toggleHaruLowFx()"><i class="fa-solid fa-bolt fa-ico" style="color:#fbbf24;"></i><span>Bật / Tắt Chế độ máy yếu (FX)</span></button>
       <button type="button" onclick="closeMobileMenu();openWalletModal()"><i class="fa-solid fa-wallet fa-ico" style="color:#10b981;"></i><span id="mobileWalletTxt">Ví Haru: 0đ (+ Nạp)</span></button>
       <button type="button" id="mobileDiscordBtn" onclick="closeMobileMenu();haruDiscordLogin()"><i class="fa-brands fa-discord fa-ico" style="color:#818cf8;"></i><span id="mobileDiscordTxt">Đăng nhập Discord</span></button>
       <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream Support</span></a>
@@ -3923,10 +3955,15 @@
                   <span class="tier-price">${fmtVnd(it.price)}</span>
                   <span class="tier-dur">/ ${esc(dur)}</span>
                 </div>
-                <button type="button" class="tier-btn" onclick="event.stopPropagation();selectShowcaseTier(${it.id});openCheckout(${it.id})">
-                  <i class="fa-solid fa-bag-shopping"></i>
-                  <span>${isSel ? (vi ? "Mua ngay gói đang chọn" : "Buy Selected Plan") : (vi ? "Chọn & Mua ngay" : "Select & Buy")}</span>
-                </button>
+                <div class="tier-btn-row">
+                  <button type="button" class="tier-cart-btn" onclick="event.stopPropagation();addToCart(${it.id})" title="${vi ? 'Thêm vào giỏ hàng' : 'Add to cart'}">
+                    <i class="fa-solid fa-cart-plus"></i>
+                  </button>
+                  <button type="button" class="tier-btn" style="flex:1;" onclick="event.stopPropagation();selectShowcaseTier(${it.id});openCheckout(${it.id})">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>${isSel ? (vi ? "Mua ngay gói đang chọn" : "Buy Selected Plan") : (vi ? "Chọn & Mua ngay" : "Select & Buy")}</span>
+                  </button>
+                </div>
               </div>
             </article>
           `;
@@ -4053,6 +4090,9 @@
               <span class="pc-price">${fmtVnd(it.price)}</span>
             </div>
             <div class="pc-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="addToCart(${it.id})" title="Thêm vào giỏ hàng">
+                <i class="fa-solid fa-cart-plus fa-ico"></i>
+              </button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="selectCategory('${esc(it.category)}')">
                 <i class="fa-regular fa-file-lines fa-ico"></i><span>${esc(t("btnLearnMore"))}</span>
               </button>
@@ -4877,6 +4917,34 @@
     }
     function closeCheckoutModal() { stopOrderPoll(); document.getElementById("checkoutModal").classList.remove("open"); syncModalScrollLock(); }
 
+    /* ==================== SHOPPING CART (GIỎ HÀNG) ==================== */
+    const CART_STORAGE_KEY = "haru_store_cart_v1";
+    function loadStoreCart() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    function updateCartBadge() {
+      const cart = loadStoreCart();
+      const totalQty = cart.reduce((s, it) => s + Math.max(1, Number(it.qty || 1)), 0);
+      const b = document.getElementById("topCartBadge");
+      if (b) b.textContent = String(totalQty);
+      const m = document.getElementById("mobileCartTxt");
+      if (m) m.textContent = (state.lang === "vi" ? "Giỏ hàng (" : "Cart (") + totalQty + ")";
+    }
+    function addToCart(itemId) {
+      const it = state.items.find(x => Number(x.id) === Number(itemId));
+      if (!it) return;
+      const cart = loadStoreCart();
+      const existing = cart.find(x => Number(x.id) === Number(it.id));
+      if (existing) existing.qty = Math.max(1, Number(existing.qty || 1)) + 1;
+      else cart.push({ id: it.id, name: it.name, category: it.category, price: it.price, logo: it.logo, qty: 1 });
+      try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
+      updateCartBadge();
+      showToast(state.lang === "vi" ? `Đã thêm "${it.name}" vào giỏ hàng!` : `Added "${it.name}" to cart!`);
+    }
+
     /* ==================== HARU WALLET (VÍ TIỀN) ==================== */
     function getWalletStorageKey() {
       return haruDiscordUser && haruDiscordUser.id
@@ -4901,6 +4969,7 @@
     function saveWalletState(w) {
       try { localStorage.setItem(getWalletStorageKey(), JSON.stringify(w)); } catch (_) {}
       renderWalletUi();
+      updateCartBadge();
       updateCheckoutWalletBox();
     }
     function renderWalletUi() {
@@ -4943,6 +5012,7 @@
     }
     function openWalletModal(prefillAmount) {
       renderWalletUi();
+      updateCartBadge();
       const inp = document.getElementById("walletAmountInput");
       if (prefillAmount && Number(prefillAmount) >= 10000 && inp) {
         inp.value = Math.ceil(Number(prefillAmount) / 1000) * 1000;
@@ -5573,6 +5643,7 @@
         if (e.key === "Escape") { closeCheckoutModal(); closeRbxModal(); closeItemDetail(); closeWalletModal(); }
       });
       renderWalletUi();
+      updateCartBadge();
       window.addEventListener("resize", () => positionTopNavSlider(true));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => positionTopNavSlider(true));
 
