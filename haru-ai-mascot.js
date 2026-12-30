@@ -500,14 +500,14 @@
     .haru-pixel-actor.anim-sleep { animation: haruPixSleep 3.8s ease-in-out infinite !important; }
     .haru-pixel-actor.anim-poke { animation: haruPixPoke 0.42s ease !important; }
 
-    @keyframes haruPixBreathe { 0%, 100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-3px) scale(1.015,1.02); } }
-    @keyframes haruPixJump { 0%,100% { transform: translateY(0) scale(1,1); } 22% { transform: translateY(2px) scale(1.06,.92); } 55% { transform: translateY(-13px) scale(.97,1.04); } 85% { transform: translateY(1px) scale(1.03,.96); } }
-    @keyframes haruPixDance { 0%,100% { transform: translateY(0) rotate(-4deg); } 25% { transform: translateY(-6px) rotate(0); } 50% { transform: translateY(0) rotate(4deg); } 75% { transform: translateY(-6px) rotate(0); } }
-    @keyframes haruPixTwirl { 0% { transform: translateY(0) rotateY(0); } 45% { transform: translateY(-10px) rotateY(180deg); } 100% { transform: translateY(0) rotateY(360deg); } }
-    @keyframes haruPixThink { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-4deg) translateY(-2px); } }
-    @keyframes haruPixSit { 0%,100% { transform: translateY(2px) scale(1,1); } 50% { transform: translateY(3px) scale(1.02,.985); } }
-    @keyframes haruPixSleep { 0%,100% { transform: translateY(3px) scale(1,1); } 50% { transform: translateY(2px) scale(1.03,.975); } }
-    @keyframes haruPixPoke { 0%,100% { transform: translateX(0) scale(1,1); } 20% { transform: translateX(-4px) scale(1.07,.92); } 50% { transform: translateX(4px) scale(.95,1.04); } 80% { transform: translateX(-2px) scale(1.02,.98); } }
+    @keyframes haruPixBreathe { 0%, 100% { transform: translateY(0) scale(1,1); } 50% { transform: translateY(-2px) scale(1.008,1.012); } }
+    @keyframes haruPixJump { 0%,100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-4px) rotate(-2deg); } 70% { transform: translateY(-2px) rotate(2deg); } }
+    @keyframes haruPixDance { 0%,100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-3px) rotate(2.5deg); } }
+    @keyframes haruPixTwirl { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-2px) rotate(-3.5deg); } 70% { transform: translateY(-2px) rotate(3.5deg); } }
+    @keyframes haruPixThink { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-3deg) translateY(-1px); } }
+    @keyframes haruPixSit { 0%,100% { transform: translateY(2px) scale(1,1); } 50% { transform: translateY(2.5px) scale(1.012,.992); } }
+    @keyframes haruPixSleep { 0%,100% { transform: translateY(3px) scale(1,1); } 50% { transform: translateY(2px) scale(1.02,.985); } }
+    @keyframes haruPixPoke { 0%,100% { transform: translateX(0) rotate(0deg); } 30% { transform: translateX(-2px) rotate(-3deg); } 70% { transform: translateX(2px) rotate(3deg); } }
 
     .haru-fx-layer { position: absolute; inset: -14px -8px 20px -8px; pointer-events: none; overflow: visible; }
     .haru-fx-p {
@@ -939,9 +939,9 @@
     clearAnimClasses();
     void actor.offsetWidth;
     if (type === "jump") {
-      setFrame(3);
+      setFrame(1);
       actor.classList.add("anim-jump");
-      spawnFx("✦", 10);
+      spawnFx("♡", 10);
     } else if (type === "dance") {
       let toggle = false;
       setFrame(4);
@@ -949,18 +949,18 @@
       spawnFx("♪", -10);
       danceInterval = setInterval(() => {
         toggle = !toggle;
-        setFrame(toggle ? 3 : 4);
-        spawnFx(toggle ? "♫" : "♪", toggle ? 12 : -10);
-      }, 650);
+        setFrame(toggle ? 1 : 4);
+        spawnFx(toggle ? "♡" : "♪", toggle ? 10 : -10);
+      }, 950);
     } else if (type === "twirl") {
-      setFrame(4);
+      setFrame(1);
       actor.classList.add("anim-twirl");
-      spawnFx("✦", 10);
+      spawnFx("♡", 10);
       setTimeout(() => {
         clearAnimClasses();
         setFrame(2);
-        spawnFx("✧", -8);
-      }, 920);
+        spawnFx("✦", -8);
+      }, 1100);
     } else if (type === "think") {
       setFrame(5);
       actor.classList.add("anim-think");
@@ -1088,52 +1088,52 @@
 
     if (act === "timeCare") {
       const tp = getTimeAwarePrompt(vi);
-      triggerAnim(tp.anim, 4800);
+      triggerAnim(tp.anim, 5200);
       spawnFx(tp.fx, 10);
       bubbleActionQuery = tp.query;
       setBubbleText(tp.text);
     } else if (act === "dance") {
-      triggerAnim("dance", 4400);
-      setBubbleText(vi ? "La la la~ đang nhún nhảy theo nhạc 48kHz ♪" : "La la la~ vibing to 48kHz music ♪");
+      triggerAnim("dance", 4800);
+      setBubbleText(vi ? "Nghe nhạc êm dịu cùng Haru một xíu đi mà~ ♪" : "Swaying softly to chill music with Haru~ ♪");
     } else if (act === "twirl") {
-      triggerAnim("twirl", 3200);
-      setBubbleText(vi ? "Xoay một vòng nè~ nhìn Haru dễ thương hông?" : "Doing a little twirl~ cute right?");
+      triggerAnim("twirl", 3600);
+      setBubbleText(vi ? "Nè~ ở lại nói chuyện với Haru thêm chút xíu đi mà ♡" : "Stay and chat with Haru a little longer please~ ♡");
     } else if (act === "curiousAsk") {
       const asks = vi
         ? [
-            { t: "Ủa bạn đang dùng Windows hay MacBook vậy ta?", q: "Tải Rublox v4.8.4" },
-            { t: "Nè nè, muốn thử bói nhân phẩm hôm nay không?", q: "Bói nhân phẩm" },
-            { t: "Ê chơi một ván oẳn tù tì với Haru không nè?", q: "Oẳn tù tì" }
+            { t: "Hứ... nãy giờ không thèm bấm vào Haru luôn á~", q: "Chào Haru!" },
+            { t: "Nè nè, muốn thử bói nhân phẩm hôm nay cùng Haru không?", q: "Bói nhân phẩm" },
+            { t: "Chơi một ván oẳn tù tì với Haru cho vui đi mà~", q: "Oẳn tù tì" }
           ]
         : [
-            { t: "Hmm, are you on Windows or MacBook?", q: "Download Rublox v4.8.4" },
-            { t: "Psst, wanna roll your daily luck?", q: "Roll my luck" },
-            { t: "Hey, up for a quick Rock-Paper-Scissors?", q: "Play RPS" }
+            { t: "Hmph... you haven't talked to Haru for a while~", q: "Hi Haru!" },
+            { t: "Psst, wanna roll your daily luck with Haru?", q: "Roll my luck" },
+            { t: "Play a cozy round of Rock-Paper-Scissors with me~", q: "Play RPS" }
           ];
       const item = pick(asks);
-      triggerAnim("think", 4800);
+      triggerAnim("think", 5000);
       spawnFx("?", 12);
       bubbleActionQuery = item.q;
       setBubbleText(item.t);
     } else if (act === "selfQA") {
       const qa = pick(vi ? SELF_QA_VI : SELF_QA_EN);
-      triggerAnim("think", 2700);
+      triggerAnim("think", 2900);
       setBubbleText(qa.q);
       setTimeout(() => {
         if (isHovering || panel.classList.contains("open")) return;
-        triggerAnim("jump", 2800);
-        spawnFx("✦", 12);
+        triggerAnim("jump", 3000);
+        spawnFx("♡", 12);
         setBubbleText(qa.a);
-      }, 2750);
+      }, 2950);
     } else if (act === "hop") {
-      triggerAnim("jump", 2600);
-      setBubbleText(vi ? "cần hỗ trợ gì nè? Bấm Haru chơi chung đi!" : "need support ? Tap Haru to chat!");
+      triggerAnim("jump", 3000);
+      setBubbleText(vi ? "cần hỗ trợ gì cứ gọi Haru nha~ ♡" : "need anything? just call Haru~ ♡");
     } else if (act === "sit") {
-      triggerAnim("sit", 4600);
-      setBubbleText(vi ? "Ngồi nghỉ xíu nè~ có gì cứ hỏi Haru nha!" : "Taking a quick sit~ ask me anything!");
+      triggerAnim("sit", 5200);
+      setBubbleText(vi ? "Ngồi đây đợi bạn hoài luôn á... bấm Haru đi mà~" : "Sitting here waiting for you... tap Haru~");
     } else if (act === "sleep") {
-      triggerAnim("sleep", 5600);
-      setBubbleText(vi ? "Ngủ gật xíu... zZz... bấm gọi Haru nha~" : "Little power nap... zZz...");
+      triggerAnim("sleep", 6000);
+      setBubbleText(vi ? "Buồn ngủ quá... khò khò... gọi Haru dậy nha~" : "Getting sleepy... zZz... wake Haru up~");
     }
   }
 
