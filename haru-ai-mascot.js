@@ -425,30 +425,44 @@
 
     .haru-ai-dock {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       pointer-events: none;
     }
 
-    /* Clean Side Speech Bubble */
+    /* Clean Side Speech Bubble positioned at face/mouth height so it feels like she's speaking */
     .haru-ai-bubble {
       pointer-events: auto;
       position: relative;
+      margin-top: 22px;
       max-width: 245px;
       padding: 9px 14px;
-      border-radius: 14px 14px 3px 14px;
+      border-radius: 15px 15px 4px 15px;
       background: rgba(14, 17, 26, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(139, 216, 255, 0.3);
+      border: 1px solid rgba(139, 216, 255, 0.34);
       color: #f4f7fb;
       font-size: 0.79rem;
       font-weight: 600;
       line-height: 1.44;
       text-align: left;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), 0 0 18px rgba(56, 189, 248, 0.1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), 0 0 18px rgba(56, 189, 248, 0.12);
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.25s ease;
+    }
+    .haru-ai-bubble::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: 8px;
+      width: 9px;
+      height: 9px;
+      background: rgba(14, 17, 26, 0.96);
+      border-right: 1px solid rgba(139, 216, 255, 0.34);
+      border-bottom: 1px solid rgba(139, 216, 255, 0.34);
+      transform: rotate(-45deg);
+      pointer-events: none;
     }
     .haru-ai-bubble:hover { transform: translateY(-2px); border-color: rgba(56, 232, 212, 0.72); }
     .haru-ai-bubble.hidden { opacity: 0; pointer-events: none; transform: translateX(8px) scale(0.94); }
@@ -858,7 +872,7 @@
     @media (max-width: 560px) {
       .haru-ai-root { right: 8px; bottom: 8px; }
       .haru-pixel-actor { width: 84px; height: 116px; background-size: 800% 100%; }
-      .haru-ai-bubble { font-size: 0.74rem; max-width: 195px; padding: 7px 11px; }
+      .haru-ai-bubble { font-size: 0.74rem; max-width: 195px; padding: 7px 11px; margin-top: 14px; }
     }
   `;
   document.head.appendChild(style);
