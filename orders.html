@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070910" />
+  <title>Đơn hàng &amp; Tiến độ — Haru Store</title>
+  <meta name="description" content="Theo dõi tiến độ đơn hàng thời gian thực và bảng điều phối hoàn thành đơn cho Owner Haru Store." />
+  <link rel="icon" type="image/webp" href="./haru-avatar.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="./haru-perf.js?v=1"></script>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: #0e1017;
+      --card-2: #141722;
+      --recess: #090b10;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8491a8;
+      --emerald: #10b981;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --lav: #a78bfa;
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg);
+      display: flex; flex-direction: column;
+    }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 9, 15, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 0.98rem; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line-hi); }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+      color: var(--text-2); text-decoration: none; font-size: 0.79rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-btn:hover { border-color: var(--line-hi); color: #fff; }
+    .owner-pill {
+      display: none; align-items: center; gap: 6px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7; font-family: var(--mono); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .owner-pill.active { background: #10b981; color: #051610; border-color: #10b981; }
+
+    main { flex: 1; padding: 26px 0 60px; }
+    .mono { font-family: var(--mono); }
+
+    /* Mode Switch & Search Bar */
+    .top-controls {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-pills { display: inline-flex; gap: 6px; padding: 4px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+    .tab-pill {
+      border: 0; background: transparent; color: var(--muted);
+      font-family: var(--font); font-size: 0.8rem; font-weight: 700;
+      padding: 7px 14px; border-radius: 8px; cursor: pointer;
+    }
+    .tab-pill.active { background: #1b1f2e; color: #ffffff; }
+    .search-inline { display: flex; gap: 8px; align-items: center; }
+    .inp {
+      height: 38px; padding: 0 12px; border-radius: 10px;
+      background: var(--recess); border: 1px solid var(--line);
+      color: #fff; font-family: var(--font); font-size: 0.82rem; outline: none;
+    }
+    .inp:focus { border-color: rgba(255, 255, 255, 0.28); }
+    .textarea {
+      width: 100%; min-height: 78px; padding: 10px 12px; border-radius: 10px;
+      background: var(--recess); border: 1px solid var(--line);
+      color: #fff; font-family: var(--font); font-size: 0.82rem; outline: none; resize: vertical;
+    }
+    .textarea:focus { border-color: rgba(255, 255, 255, 0.28); }
+    .btn {
+      height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: #171b27; color: #fff; font-family: var(--font); font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--line-hi); background: #1f2435; }
+    .btn-emerald { background: #10b981; border-color: #10b981; color: #04150e; }
+    .btn-emerald:hover { background: #34d399; border-color: #34d399; }
+    .btn-lav { background: #a78bfa; border-color: #a78bfa; color: #0c091a; }
+    .btn-lav:hover { background: #c4b5fd; }
+
+    /* VIBESTORE-STYLE ORDER DETAIL CARDS */
+    .v-stack { display: flex; flex-direction: column; gap: 16px; }
+    .v-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .v-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .v-detail-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 15px; border-radius: 11px;
+      background: var(--recess); border: 1px solid var(--line);
+      font-family: var(--mono); font-size: 0.84rem; font-weight: 600; color: #ffffff;
+    }
+    .copy-ico {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 4px 6px; border-radius: 6px;
+    }
+    .copy-ico:hover { color: #fff; background: rgba(255,255,255,0.06); }
+
+    /* Progress Hero (Exact Vibestore Style) */
+    .prog-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-top: 14px; border-top: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+    .prog-status-big { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.025em; color: #ffffff; margin-bottom: 4px; }
+    .prog-status-sub { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .prog-iso-svg { width: 92px; height: 74px; flex-shrink: 0; opacity: 0.92; }
+
+    /* 4-Step Horizontal Stepper */
+    .stepper {
+      position: relative;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .step-node {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px;
+      z-index: 2;
+    }
+    .step-node:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 17px; left: calc(50% + 20px); right: calc(-50% + 20px);
+      height: 2px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.14);
+      z-index: 1;
+    }
+    .step-node.done:not(:last-child)::after {
+      border-top: 2px solid #10b981;
+    }
+    .step-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #141824; border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted); font-size: 0.78rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+    }
+    .step-node.done .step-circle {
+      background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #34d399;
+    }
+    .step-node.active .step-circle {
+      background: #151c24; border-color: #ffffff; color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+    }
+    .step-lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .step-node.done .step-lbl, .step-node.active .step-lbl { color: #ffffff; }
+    .step-time { font-family: var(--mono); font-size: 0.69rem; color: var(--muted); }
+    .step-node.active .step-time { color: #34d399; font-weight: 700; }
+
+    /* Wait Time & Expected SLA Bar */
+    .sla-box {
+      padding: 15px 17px; border-radius: 12px;
+      background: var(--recess); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .sla-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; }
+    .sla-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .sla-fill { height: 100%; border-radius: 999px; background: #f8fafc; transition: width 0.4s ease; }
+    .sla-fill.done { background: #10b981; }
+
+    /* Delivered Payload Box */
+    .delivered-box {
+      padding: 16px 18px; border-radius: 13px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Order List Table / Cards */
+    .order-list-grid { display: flex; flex-direction: column; gap: 10px; }
+    .order-row {
+      display: grid; grid-template-columns: 120px minmax(0, 1.4fr) 120px 130px auto; gap: 12px; align-items: center;
+      padding: 14px 16px; border-radius: 13px;
+      background: var(--card); border: 1px solid var(--line);
+      cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .order-row:hover { border-color: var(--line-hi); background: var(--card-2); }
+    .st-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.68rem; font-weight: 700; white-space: nowrap;
+    }
+    .st-pending { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .st-processing { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+    .st-completed { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .st-refunded { background: rgba(244, 63, 94, 0.14); color: #fda4af; }
+
+    /* Owner Fulfillment Editor Panel */
+    .owner-editor {
+      margin-top: 16px;
+      padding: 20px; border-radius: 16px;
+      background: #10141f; border: 1px solid rgba(16, 185, 129, 0.28);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .oe-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .oe-field { display: flex; flex-direction: column; gap: 5px; }
+    .oe-field label { font-size: 0.72rem; font-weight: 700; color: var(--text-2); }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      padding: 10px 16px; border-radius: 11px; background: #141824; border: 1px solid var(--line-hi);
+      color: #fff; font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none; z-index: 99;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 820px) {
+      .order-row { grid-template-columns: 1fr auto; }
+      .oe-grid { grid-template-columns: 1fr; }
+      .stepper { gap: 4px; }
+      .step-lbl { font-size: 0.7rem; }
+      .prog-iso-svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="./shop.html" class="brand">
+        <img src="./haru-avatar.webp" alt="Haru Store" />
+        <span>Haru Store · Đơn hàng</span>
+      </a>
+      <div class="top-right">
+        <button id="ownerModeBtn" type="button" class="owner-pill" onclick="toggleOwnerView()">
+          <i class="fa-solid fa-crown"></i><span>Owner Fulfillment</span>
+        </button>
+        <button type="button" class="fx-toggle-btn" style="width:36px;padding:0;justify-content:center;" data-fx-toggle onclick="toggleHaruLowFx()" title="Bật / Tắt hiệu ứng">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </button>
+        <a href="./shop.html" class="nav-btn"><i class="fa-solid fa-store"></i><span>Cửa hàng</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="top-controls">
+      <div class="tab-pills">
+        <button id="tabDetail" type="button" class="tab-pill active" onclick="showView('detail')"><i class="fa-solid fa-chart-line" style="margin-right:6px;"></i>Chi tiết &amp; Tiến độ</button>
+        <button id="tabList" type="button" class="tab-pill" onclick="showView('list')"><i class="fa-solid fa-list-check" style="margin-right:6px;"></i>Danh sách đơn (<span id="ordersCount">0</span>)</button>
+      </div>
+      <div class="search-inline">
+        <input id="codeLookupInp" class="inp mono" type="text" placeholder="Nhập mã đơn HARU..." style="width:190px;" />
+        <button type="button" class="btn" onclick="openByCodeInput()"><i class="fa-solid fa-magnifying-glass"></i><span>Xem đơn</span></button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: ORDER DETAIL + PROGRESS TRACKER + OWNER FULFILLMENT -->
+    <section id="viewDetail" class="v-stack"></section>
+
+    <!-- VIEW 2: ALL ORDERS LIST (CUSTOMER HISTORY + OWNER QUEUE) -->
+    <section id="viewList" style="display:none;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div class="tab-pills" id="statusFilterBar">
+          <button type="button" class="tab-pill active" data-st="ALL" onclick="setListFilter('ALL', this)">Tất cả</button>
+          <button type="button" class="tab-pill" data-st="pending" onclick="setListFilter('pending', this)">Chờ xử lý</button>
+          <button type="button" class="tab-pill" data-st="processing" onclick="setListFilter('processing', this)">Đang làm</button>
+          <button type="button" class="tab-pill" data-st="completed" onclick="setListFilter('completed', this)">Hoàn thành</button>
+        </div>
+        <button id="btnSyncRemoteOrders" type="button" class="btn" onclick="syncRemoteOrders()"><i class="fa-solid fa-rotate"></i><span>Đồng bộ đơn mới nhất</span></button>
+      </div>
+      <div id="ordersListWrap" class="order-list-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const OWNER_DISCORD_ID = "1028500296059596961";
+    const ORDERS_DB_KEY = "haru_orders_db_v1";
+    const RECENT_ORDERS_KEY = "haru_store_recent_orders_v1";
+    const RENDER_SHOP_BASE = "https://sepay-webhook-p0o1.onrender.com/api/harubot/shop";
+
+    let currentUser = null;
+    let isOwner = false;
+    let ownerMode = false;
+    let activeCode = "";
+    let listFilter = "ALL";
+    let editingDetails = false;
+
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function fmtVnd(n) { return Math.round(Number(n || 0)).toLocaleString("vi-VN") + "đ"; }
+    function fmtShortTime(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      return `${hh}:${mm} ${dd}/${mo}`;
+    }
+    function fmtWait(createdAt, completedAt) {
+      const start = Number(createdAt || Date.now());
+      const end = completedAt ? Number(completedAt) : Date.now();
+      const diffMin = Math.max(1, Math.floor((end - start) / 60000));
+      const days = Math.floor(diffMin / 1440);
+      const hrs = Math.floor((diffMin % 1440) / 60);
+      const mins = diffMin % 60;
+      if (days > 0) return `Đã chờ ${days} ngày ${hrs} giờ`;
+      if (hrs > 0) return `Đã chờ ${hrs} giờ ${mins} phút`;
+      return `Đã chờ ${mins} phút`;
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    window.showToast = showToast;
+    function copyText(txt) {
+      navigator.clipboard?.writeText(String(txt || "")).then(() => showToast("Đã sao chép!"));
+    }
+
+    function loadOrdersDb() {
+      let db = [];
+      try { db = JSON.parse(localStorage.getItem(ORDERS_DB_KEY) || "[]"); } catch (_) { db = []; }
+      if (!Array.isArray(db)) db = [];
+      // Also merge any recent orders from shop.html
+      try {
+        const rec = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || "[]");
+        if (Array.isArray(rec)) {
+          rec.forEach(r => {
+            if (!r || !r.order_code) return;
+            if (!db.some(x => x.order_code === r.order_code)) {
+              const now = Number(r.created_at || Date.now());
+              const st = String(r.status || "").toUpperCase() === "PAID" ? "processing" : "pending";
+              db.push({
+                order_code: r.order_code,
+                item_name: r.item_name || "Đơn hàng Haru Store",
+                category: r.category || "Haru Store",
+                amount_vnd: Number(r.amount_vnd || 0),
+                buyer: r.buyer || localStorage.getItem("haru_store_contact") || "Khách hàng Discord",
+                delivery_label: r.delivery_label || "thong_tin_nhan_hang",
+                delivery_value: r.delivery_input || r.buyer || localStorage.getItem("haru_store_contact") || "Liên hệ qua Discord",
+                note: r.note || "",
+                status: st,
+                status_note: st === "processing"
+                  ? "Đã xác nhận thanh toán; nhân viên Haru Store đang xử lý đơn cho bạn."
+                  : "Đơn hàng đang chờ kiểm tra thanh toán & xử lý.",
+                created_at: now,
+                checkout_at: st === "processing" ? now : null,
+                expected_at: now + 48 * 3600 * 1000,
+                completed_at: null,
+                delivered_payload: ""
+              });
+            }
+          });
+        }
+      } catch (_) {}
+      return db.sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0));
+    }
+
+    function saveOrdersDb(db) {
+      try { localStorage.setItem(ORDERS_DB_KEY, JSON.stringify(db)); } catch (_) {}
+      document.getElementById("ordersCount").textContent = String(db.length);
+    }
+
+    function getStatusMeta(st) {
+      if (st === "completed") return { label: "Hoàn thành", sub: "Đơn hàng đã được giao hoàn tất! Kiểm tra thông tin nhận hàng bên dưới.", cls: "st-completed", step: 4 };
+      if (st === "processing") return { label: "Đang xử lý", sub: "Thanh toán đã xác nhận; Owner Haruki đang tiến hành xử lý đơn cho bạn.", cls: "st-processing", step: 3 };
+      if (st === "refunded") return { label: "Đã hoàn tiền", sub: "Đơn hàng đã được hoàn tiền về Ví Haru / tài khoản ngân hàng.", cls: "st-refunded", step: 4 };
+      return { label: "Đang chờ (Pending)", sub: "Đơn hàng đang được kiểm tra; nhân viên Haru Store sẽ xử lý sớm nhất.", cls: "st-pending", step: 3 };
+    }
+
+    function showView(v) {
+      document.getElementById("tabDetail").classList.toggle("active", v === "detail");
+      document.getElementById("tabList").classList.toggle("active", v === "list");
+      document.getElementById("viewDetail").style.display = v === "detail" ? "flex" : "none";
+      document.getElementById("viewList").style.display = v === "list" ? "flex" : "none";
+      if (v === "list") renderOrdersList();
+      else renderOrderDetail();
+    }
+
+    function toggleOwnerView() {
+      if (!isOwner) return;
+      ownerMode = !ownerMode;
+      document.getElementById("ownerModeBtn").classList.toggle("active", ownerMode);
+      renderOrderDetail();
+      renderOrdersList();
+      showToast(ownerMode ? "Đã bật chế độ Owner Fulfillment trên Web!" : "Đã chuyển về giao diện xem của khách.");
+    }
+
+    function setListFilter(st, btn) {
+      listFilter = st;
+      document.querySelectorAll("#statusFilterBar .tab-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderOrdersList();
+    }
+
+    function selectOrder(code) {
+      activeCode = code;
+      editingDetails = false;
+      history.replaceState(null, "", "./orders.html?code=" + encodeURIComponent(code));
+      showView("detail");
+    }
+
+    function openByCodeInput() {
+      const code = document.getElementById("codeLookupInp").value.trim().toUpperCase();
+      if (!code) return;
+      const db = loadOrdersDb();
+      if (db.some(o => o.order_code.toUpperCase() === code)) {
+        selectOrder(code);
+        return;
+      }
+      fetchRemoteOrder(code);
+    }
+
+    async function fetchRemoteOrder(code) {
+      try {
+        const r = await fetch(`${RENDER_SHOP_BASE}/order/${encodeURIComponent(code)}`, { cache: "no-store" });
+        const d = await r.json().catch(() => null);
+        if (r.ok && d && d.ok) {
+          const db = loadOrdersDb();
+          const now = Date.now();
+          const st = String(d.status || "").toUpperCase() === "PAID" ? "processing" : "pending";
+          db.unshift({
+            order_code: d.order_code || code,
+            item_name: d.item_name || "Đơn hàng Haru Store",
+            category: d.category || "Haru Store",
+            amount_vnd: Number(d.amount_vnd || 0),
+            buyer: d.contact || "Discord Buyer",
+            delivery_label: "thong_tin_nhan_hang",
+            delivery_value: d.delivery_input || d.contact || "Liên hệ qua Discord",
+            note: d.note || "",
+            status: st,
+            status_note: st === "processing" ? "SePay đã xác nhận thanh toán; Owner đang xử lý." : "Đang chờ xác nhận thanh toán SePay.",
+            created_at: now,
+            checkout_at: st === "processing" ? now : null,
+            expected_at: now + 48 * 3600 * 1000,
+            completed_at: null,
+            delivered_payload: ""
+          });
+          saveOrdersDb(db);
+          selectOrder(d.order_code || code);
+          return;
+        }
+      } catch (_) {}
+      showToast("Không tìm thấy mã đơn " + code);
+    }
+
+    function saveCustomerDeliveryEdit(code) {
+      const val = document.getElementById("editDeliveryInp").value.trim();
+      if (!val) return;
+      const db = loadOrdersDb();
+      const ord = db.find(o => o.order_code === code);
+      if (!ord) return;
+      ord.delivery_value = val;
+      saveOrdersDb(db);
+      editingDetails = false;
+      renderOrderDetail();
+      showToast("Đã cập nhật thông tin nhận hàng!");
+    }
+
+    function ownerSaveOrder(code, forceComplete) {
+      if (!isOwner) return;
+      const db = loadOrdersDb();
+      const ord = db.find(o => o.order_code === code);
+      if (!ord) return;
+      const stSel = document.getElementById("oeStatus").value;
+      const newStatus = forceComplete ? "completed" : stSel;
+      const noteVal = document.getElementById("oeNote").value.trim();
+      const etaHrs = Number(document.getElementById("oeEtaHrs").value || 0);
+      const payloadVal = document.getElementById("oePayload").value.trim();
+
+      ord.status = newStatus;
+      if (noteVal) ord.status_note = noteVal;
+      if (etaHrs > 0) ord.expected_at = Date.now() + etaHrs * 3600 * 1000;
+      if (newStatus === "processing" && !ord.checkout_at) ord.checkout_at = Date.now();
+      if (newStatus === "completed") {
+        if (!ord.checkout_at) ord.checkout_at = ord.created_at;
+        ord.completed_at = Date.now();
+      }
+      ord.delivered_payload = payloadVal;
+      saveOrdersDb(db);
+
+      // Update recent orders status too
+      try {
+        const rec = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || "[]");
+        const idx = rec.findIndex(r => r.order_code === code);
+        if (idx >= 0) {
+          rec[idx].status = newStatus === "completed" ? "COMPLETED" : (newStatus === "processing" ? "PAID" : "PENDING");
+          localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(rec));
+        }
+      } catch (_) {}
+
+      renderOrderDetail();
+      renderOrdersList();
+      showToast(forceComplete ? `Đã HOÀN THÀNH đơn ${code} ngay trên Web!` : `Đã cập nhật trạng thái đơn ${code}!`);
+    }
+
+    function renderOrderDetail() {
+      const wrap = document.getElementById("viewDetail");
+      const db = loadOrdersDb();
+      document.getElementById("ordersCount").textContent = String(db.length);
+      if (!db.length) {
+        wrap.innerHTML = `
+          <div class="v-card" style="text-align:center;padding:44px 20px;">
+            <i class="fa-solid fa-box-open" style="font-size:2rem;color:var(--muted);margin-bottom:10px;"></i>
+            <h2 style="font-size:1.1rem;font-weight:800;margin-bottom:6px;">Chưa có đơn hàng nào</h2>
+            <p style="font-size:0.84rem;color:var(--muted);margin-bottom:16px;">Khi bạn đặt mua sản phẩm trên Haru Store, tiến độ 4 bước &amp; thông tin giao hàng sẽ hiện trực tiếp tại đây.</p>
+            <a href="./shop.html" class="btn btn-lav"><i class="fa-solid fa-store"></i><span>Đi tới Haru Store</span></a>
+          </div>
+        `;
+        return;
+      }
+
+      const ord = db.find(o => o.order_code === activeCode) || db[0];
+      activeCode = ord.order_code;
+      const meta = getStatusMeta(ord.status);
+      const isDone = ord.status === "completed";
+      const totalSpan = Math.max(60000, Number(ord.expected_at || (ord.created_at + 48 * 3600000)) - Number(ord.created_at || Date.now()));
+      const elapsed = Math.max(0, (ord.completed_at || Date.now()) - Number(ord.created_at || Date.now()));
+      const pct = isDone ? 100 : Math.min(92, Math.max(12, Math.round((elapsed / totalSpan) * 100)));
+
+      const ownerConsoleHtml = (isOwner && ownerMode) ? `
+        <div class="owner-editor">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="font-size:0.95rem;font-weight:800;color:#6ee7b7;"><i class="fa-solid fa-crown" style="margin-right:7px;"></i>Owner Fulfillment — Tùy chỉnh &amp; Hoàn thành đơn #${esc(ord.order_code)}</div>
+            <span class="mono" style="font-size:0.7rem;color:var(--muted);">Khách: ${esc(ord.buyer)}</span>
+          </div>
+          <div class="oe-grid">
+            <div class="oe-field">
+              <label>Trạng thái đơn hàng</label>
+              <select id="oeStatus" class="inp">
+                <option value="pending" ${ord.status === "pending" ? "selected" : ""}>Chờ xử lý (Pending)</option>
+                <option value="processing" ${ord.status === "processing" ? "selected" : ""}>Đang xử lý (Processing)</option>
+                <option value="completed" ${ord.status === "completed" ? "selected" : ""}>Hoàn thành (Completed)</option>
+                <option value="refunded" ${ord.status === "refunded" ? "selected" : ""}>Đã hoàn tiền (Refunded)</option>
+              </select>
+            </div>
+            <div class="oe-field">
+              <label>Cập nhật hạn giao dự kiến (SLA)</label>
+              <select id="oeEtaHrs" class="inp">
+                <option value="0">Giữ nguyên hạn cũ</option>
+                <option value="0.5">+30 phút nữa</option>
+                <option value="2">+2 giờ nữa</option>
+                <option value="12">+12 giờ nữa</option>
+                <option value="24">+24 giờ nữa</option>
+                <option value="48">+48 giờ nữa</option>
+              </select>
+            </div>
+            <div class="oe-field">
+              <label>Ghi chú tiến độ cho khách</label>
+              <input id="oeNote" class="inp" type="text" value="${esc(ord.status_note || "")}" placeholder="VD: Đang nạp Nitro, chờ 5 phút..." />
+            </div>
+          </div>
+          <div class="oe-field">
+            <label>Nội dung bàn giao cho khách (Key / Code CloudPhone / Tài khoản / Hướng dẫn)</label>
+            <textarea id="oePayload" class="textarea mono" placeholder="Dán mã Code SeaPhone/VSPhone/UGPhone hoặc Tài khoản:Mật khẩu bàn giao tại đây...">${esc(ord.delivered_payload || "")}</textarea>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald" onclick="ownerSaveOrder('${esc(ord.order_code)}', true)">
+              <i class="fa-solid fa-check-double"></i><span>Hoàn thành &amp; Giao đơn ngay trên Web</span>
+            </button>
+            <button type="button" class="btn" onclick="ownerSaveOrder('${esc(ord.order_code)}', false)">
+              <i class="fa-solid fa-floppy-disk"></i><span>Lưu thay đổi tiến độ</span>
+            </button>
+            <button type="button" class="btn" onclick="copyText('Đơn #${esc(ord.order_code)} (${esc(ord.item_name)}) đã hoàn thành! Xem tại: https://haruki070909.github.io/haruki-legal/orders.html?code=${esc(ord.order_code)}')">
+              <i class="fa-brands fa-discord"></i><span>Copy tin báo khách Discord</span>
+            </button>
+          </div>
+        </div>
+      ` : "";
+
+      wrap.innerHTML = `
+        <!-- CARD 1: DELIVERY DETAILS (VIBESTORE TOP CARD) -->
+        <div class="v-card">
+          <div class="v-card-head">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="mono" style="font-size:0.75rem;color:var(--muted);">#${esc(ord.order_code)}</span>
+                <span class="st-badge ${meta.cls}">${esc(meta.label)}</span>
+                <span class="mono" style="font-size:0.84rem;font-weight:800;color:#fff;">${fmtVnd(ord.amount_vnd)}</span>
+              </div>
+              <h1 style="font-size:1.05rem;font-weight:800;color:#fff;margin-top:6px;">${esc(ord.item_name)}</h1>
+            </div>
+            ${!isDone ? `<button type="button" class="btn" onclick="editingDetails=!editingDetails;renderOrderDetail()"><i class="fa-solid fa-pen"></i><span>${editingDetails ? "Hủy" : "Sửa thông tin"}</span></button>` : ""}
+          </div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-bottom:6px;font-family:var(--mono);">${esc(ord.delivery_label || "thong_tin_nhan_hang")}</div>
+          ${editingDetails
+            ? `<div style="display:flex;gap:8px;"><input id="editDeliveryInp" class="inp mono" style="flex:1;" value="${esc(ord.delivery_value)}" /><button type="button" class="btn btn-emerald" onclick="saveCustomerDeliveryEdit('${esc(ord.order_code)}')">Lưu</button></div>`
+            : `<div class="v-detail-box"><span style="word-break:break-all;">${esc(ord.delivery_value)}</span><button type="button" class="copy-ico" onclick="copyText('${esc(ord.delivery_value)}')" title="Sao chép"><i class="fa-regular fa-copy"></i></button></div>`
+          }
+        </div>
+
+        <!-- CARD 2: LIVE PROGRESS TRACKER (EXACT VIBESTORE PROGRESS CARD) -->
+        <div class="v-card">
+          <div style="font-size:0.86rem;font-weight:800;color:#fff;margin-bottom:14px;">Tiến độ đơn hàng (Progress)</div>
+          <div class="prog-top">
+            <div>
+              <div class="prog-status-big">${esc(meta.label)}</div>
+              <div class="prog-status-sub">${esc(ord.status_note || meta.sub)}</div>
+            </div>
+            <svg class="prog-iso-svg" viewBox="0 0 110 86" fill="none" aria-hidden="true">
+              <path d="M55 8L98 28L55 48L12 28L55 8Z" stroke="${isDone ? '#10b981' : '#34d399'}" stroke-width="2" fill="rgba(16,185,129,0.08)"/>
+              <circle cx="46" cy="28" r="2" fill="#34d399"/><circle cx="55" cy="28" r="2" fill="#34d399"/><circle cx="64" cy="28" r="2" fill="#34d399"/>
+              <path d="M98 42L55 62L12 42" stroke="rgba(255,255,255,0.55)" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M98 56L55 76L12 56" stroke="rgba(255,255,255,0.28)" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="stepper">
+            <div class="step-node done">
+              <span class="step-circle"><i class="fa-solid fa-check"></i></span>
+              <span class="step-lbl">Đặt hàng</span>
+              <span class="step-time">${fmtShortTime(ord.created_at)}</span>
+            </div>
+            <div class="step-node ${ord.checkout_at || isDone ? 'done' : 'active'}">
+              <span class="step-circle"><i class="fa-solid ${ord.checkout_at || isDone ? 'fa-check' : 'fa-qrcode'}"></i></span>
+              <span class="step-lbl">Thanh toán</span>
+              <span class="step-time">${ord.checkout_at ? fmtShortTime(ord.checkout_at) : (isDone ? fmtShortTime(ord.created_at) : 'Chờ QR')}</span>
+            </div>
+            <div class="step-node ${isDone ? 'done' : 'active'}">
+              <span class="step-circle"><i class="fa-solid ${isDone ? 'fa-check' : 'fa-layer-group'}"></i></span>
+              <span class="step-lbl">Đang xử lý</span>
+              <span class="step-time">${isDone ? 'Đã xong' : (ord.status === 'processing' ? 'Đang làm' : 'Pending')}</span>
+            </div>
+            <div class="step-node ${isDone ? 'done' : ''}">
+              <span class="step-circle"><i class="fa-regular ${isDone ? 'fa-circle-check' : 'fa-envelope'}"></i></span>
+              <span class="step-lbl">Hoàn thành</span>
+              <span class="step-time">${ord.completed_at ? fmtShortTime(ord.completed_at) : '—'}</span>
+            </div>
+          </div>
+
+          <div class="sla-box">
+            <div class="sla-row">
+              <strong style="color:#fff;">${isDone ? "Hoàn tất giao hàng" : fmtWait(ord.created_at, ord.completed_at)}</strong>
+              <span style="color:var(--muted);">${isDone ? ("Hoàn thành lúc " + fmtShortTime(ord.completed_at)) : ("Dự kiến trước " + fmtShortTime(ord.expected_at))}</span>
+            </div>
+            <div class="sla-track"><div class="sla-fill ${isDone ? 'done' : ''}" style="width:${pct}%;"></div></div>
+          </div>
+        </div>
+
+        ${ord.delivered_payload ? `
+          <div class="delivered-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <strong style="font-size:0.86rem;color:#6ee7b7;"><i class="fa-solid fa-gift" style="margin-right:6px;"></i>Thông tin sản phẩm / Key bàn giao</strong>
+              <button type="button" class="btn" style="height:30px;font-size:0.72rem;" onclick="copyText(${JSON.stringify(ord.delivered_payload)})"><i class="fa-regular fa-copy"></i><span>Sao chép</span></button>
+            </div>
+            <pre class="mono" style="font-size:0.8rem;color:#ffffff;white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,0.32);padding:12px;border-radius:10px;">${esc(ord.delivered_payload)}</pre>
+          </div>
+        ` : ""}
+
+        ${ownerConsoleHtml}
+      `;
+    }
+
+    function renderOrdersList() {
+      const wrap = document.getElementById("ordersListWrap");
+      const db = loadOrdersDb();
+      const filtered = listFilter === "ALL" ? db : db.filter(o => o.status === listFilter);
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="v-card" style="text-align:center;color:var(--muted);font-size:0.84rem;">Không có đơn hàng nào trong mục này.</div>`;
+        return;
+      }
+      wrap.innerHTML = filtered.map(o => {
+        const meta = getStatusMeta(o.status);
+        return `
+          <div class="order-row" onclick="selectOrder('${esc(o.order_code)}')">
+            <span class="mono" style="font-size:0.8rem;font-weight:800;color:#fff;">#${esc(o.order_code)}</span>
+            <div style="min-width:0;">
+              <div style="font-size:0.86rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(o.item_name)}</div>
+              <div class="mono" style="font-size:0.7rem;color:var(--muted);">${esc(o.buyer)} · ${fmtShortTime(o.created_at)}</div>
+            </div>
+            <span class="mono" style="font-size:0.84rem;font-weight:800;color:#fff;">${fmtVnd(o.amount_vnd)}</span>
+            <span class="st-badge ${meta.cls}">${esc(meta.label)}</span>
+            <span style="font-size:0.76rem;color:var(--sky);font-weight:700;">${isOwner && ownerMode ? "Xử lý →" : "Xem →"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function syncRemoteOrders() {
+      showToast("Đang đồng bộ danh sách đơn hàng...");
+      renderOrdersList();
+      renderOrderDetail();
+    }
+
+    async function init() {
+      const sp = new URLSearchParams(window.location.search);
+      activeCode = (sp.get("code") || "").trim().toUpperCase();
+      const tok = localStorage.getItem("discord_access_token") || "";
+      if (tok) {
+        try {
+          const r = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: "Bearer " + tok } });
+          if (r.ok) {
+            currentUser = await r.json();
+            if (String(currentUser.id) === OWNER_DISCORD_ID) {
+              isOwner = true;
+              ownerMode = true;
+              const btn = document.getElementById("ownerModeBtn");
+              btn.style.display = "inline-flex";
+              btn.classList.add("active");
+            }
+          }
+        } catch (_) {}
+      }
+      if (sp.get("view") === "list") showView("list");
+      else showView("detail");
+    }
+
+    init();
+  </script>
+</body>
+</html>
