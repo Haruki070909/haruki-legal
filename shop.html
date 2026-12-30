@@ -2103,6 +2103,9 @@
         <button type="button" class="fx-toggle-btn" style="width:36px;padding:0;justify-content:center;" data-fx-toggle onclick="toggleHaruLowFx()" title="Bật / Tắt hiệu ứng máy yếu">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
         </button>
+        <a href="./orders.html" class="fx-toggle-btn" style="text-decoration:none;width:36px;padding:0;justify-content:center;" title="Đơn hàng &amp; Tiến độ (Owner Fulfillment)">
+          <i class="fa-solid fa-receipt"></i>
+        </a>
         <a href="./cart.html" class="cart-pill" title="Mở giỏ hàng Haru Store">
           <i class="fa-solid fa-cart-shopping"></i>
           <span id="topCartBadge" class="cart-badge">0</span>
@@ -2155,6 +2158,7 @@
       <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="mobServices">Dịch vụ HaruBot (27 gói)</span></button>
       <button type="button" onclick="closeMobileMenu();switchStoreTab('robux', true)"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></button>
       <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
+      <a href="./orders.html"><i class="fa-solid fa-receipt fa-ico" style="color:#10b981;"></i><span>Đơn hàng &amp; Tiến độ</span></a>
       <a href="./cart.html"><i class="fa-solid fa-cart-shopping fa-ico" style="color:#38bdf8;"></i><span id="mobileCartTxt">Giỏ hàng (0)</span></a>
       <button type="button" onclick="closeMobileMenu();toggleHaruLowFx()"><i class="fa-solid fa-bolt fa-ico" style="color:#fbbf24;"></i><span>Bật / Tắt Chế độ máy yếu (FX)</span></button>
       <button type="button" onclick="closeMobileMenu();openWalletModal()"><i class="fa-solid fa-wallet fa-ico" style="color:#10b981;"></i><span id="mobileWalletTxt">Ví Haru: 0đ (+ Nạp)</span></button>
@@ -5852,7 +5856,10 @@
               <button type="button" class="copy-mini" onclick="copyRaw('${esc(url)}')"><i class="fa-solid fa-link"></i><span>Link</span></button>
             </div>
           </div>
-          <div style="font-size:0.7rem;color:var(--muted);">${vi ? "Lưu link & mật khẩu để xem lại hóa đơn, lịch sử giao hàng và đối chiếu bảo hành." : "Save this link & password to view your invoice, delivery log & warranty proof."}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid rgba(255,255,255,0.06);">
+            <span style="font-size:0.7rem;color:var(--muted);">${vi ? "Lưu link & mật khẩu để xem lại hóa đơn bảo hành." : "Save this link & password for your invoice."}</span>
+            <a href="./orders.html?code=${encodeURIComponent(order.order_code)}" style="font-size:0.75rem;font-weight:700;color:#6ee7b7;text-decoration:none;"><i class="fa-solid fa-chart-line" style="margin-right:5px;"></i>${vi ? "Theo dõi tiến độ 4 bước →" : "Track 4-Step Progress →"}</a>
+          </div>
         </div>
       `;
     }
@@ -5913,10 +5920,51 @@
       const list = loadRecentOrders().filter(x => x.order_code !== order.order_code);
       list.unshift({ order_code: order.order_code, item_name: order.item_name, amount_vnd: order.amount_vnd, status: order.status || "PENDING" });
       localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(list.slice(0, 4)));
+      try {
+        const db = JSON.parse(localStorage.getItem("haru_orders_db_v1") || "[]");
+        const arr = Array.isArray(db) ? db : [];
+        if (!arr.some(x => x.order_code === order.order_code)) {
+          const now = Date.now();
+          const paid = String(order.status || "").toUpperCase() === "PAID";
+          const buyer = getVerifiedDiscordContact() || (document.getElementById("inputContact")?.value || "").trim() || "Discord Buyer";
+          const deliv = (document.getElementById("inputDelivery")?.value || "").trim() || buyer;
+          const note = (document.getElementById("inputNote")?.value || "").trim();
+          arr.unshift({
+            order_code: order.order_code,
+            item_name: order.item_name || "Đơn hàng Haru Store",
+            category: order.category || (state.selectedItem && state.selectedItem.category) || "Haru Store",
+            amount_vnd: Number(order.amount_vnd || 0),
+            buyer,
+            delivery_label: (state.selectedItem && state.selectedItem.input_mode === "server_link") ? "link_server" : ((state.selectedItem && state.selectedItem.input_mode === "gmail_invite") ? "gmail_nhan_loi_moi" : "discord_nhan_hang"),
+            delivery_value: deliv,
+            note,
+            status: paid ? "processing" : "pending",
+            status_note: paid ? "Đã thanh toán thành công; Owner Haruki đang xử lý đơn hàng của bạn." : "Đơn hàng đang chờ xác nhận thanh toán & kiểm tra.",
+            created_at: now,
+            checkout_at: paid ? now : null,
+            expected_at: now + 48 * 3600 * 1000,
+            completed_at: null,
+            delivered_payload: ""
+          });
+          localStorage.setItem("haru_orders_db_v1", JSON.stringify(arr.slice(0, 50)));
+        }
+      } catch (_) {}
       renderRecentOrders();
     }
     function updateRecentOrderStatus(code, status) {
       localStorage.setItem(RECENT_ORDERS_KEY, JSON.stringify(loadRecentOrders().map(x => x.order_code === code ? { ...x, status } : x)));
+      try {
+        const arr = JSON.parse(localStorage.getItem("haru_orders_db_v1") || "[]");
+        if (Array.isArray(arr)) {
+          const ord = arr.find(x => x.order_code === code);
+          if (ord && String(status || "").toUpperCase() === "PAID" && ord.status === "pending") {
+            ord.status = "processing";
+            ord.checkout_at = Date.now();
+            ord.status_note = "SePay đã xác nhận thanh toán; Owner Haruki đang xử lý đơn hàng của bạn.";
+            localStorage.setItem("haru_orders_db_v1", JSON.stringify(arr));
+          }
+        }
+      } catch (_) {}
       renderRecentOrders();
     }
     function renderRecentOrders() {
