@@ -1686,6 +1686,56 @@
     }
     @media (max-width: 860px) { .legit-grid { grid-template-columns: 1fr; } }
 
+    /* Interactive Half-Star Review Composer (0.5 -> 5.0) */
+    .review-composer {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 15px;
+      background: #07090f;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .rc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .half-star-picker {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 6px 10px; border-radius: 12px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      user-select: none;
+    }
+    .hs-star {
+      position: relative;
+      width: 28px; height: 28px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.28rem; color: #fbbf24;
+      cursor: pointer;
+    }
+    .hs-star i { pointer-events: none; transition: transform 0.14s ease; }
+    .hs-star:hover i { transform: scale(1.12); }
+    .hs-half-l, .hs-half-r {
+      position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; cursor: pointer;
+    }
+    .hs-half-l { left: 0; }
+    .hs-half-r { right: 0; }
+    .hs-score-pill {
+      font-family: var(--font-mono); font-size: 0.86rem; font-weight: 800;
+      color: #fde68a; margin-left: 8px; min-width: 68px;
+    }
+    .rc-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+    @media (max-width: 760px) { .rc-inputs { grid-template-columns: 1fr; } }
+    .review-empty {
+      padding: 24px 16px; border-radius: 14px; text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      color: var(--muted); font-size: 0.82rem;
+    }
+    .review-verified-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #6ee7b7; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700;
+    }
+
     /* Haru Wallet Pill, Drawer & Checkout Pay-With-Wallet */
     .wallet-pill {
       display: inline-flex; align-items: center; gap: 7px;
@@ -3758,116 +3808,207 @@
       `;
     }
 
-    const LEGIT_VOUCHES = {
-      "Discord Nitro": [
-        { buyer: "minh***", item: "Nitro 1 Tháng [Log In]", speed: "12 phút", msg: "Lên Nitro chính chủ siêu nhanh, có 2 boost đầy đủ, admin hướng dẫn đổi pass rất kỹ!" },
-        { buyer: "khang***", item: "Nitro 2 Tháng + Mail", speed: "18 phút", msg: "Mua lần 2 rồi, gia hạn 100k cực hời, uy tín 10/10." },
-        { buyer: "linh***", item: "Nitro 1 Năm [Log In]", speed: "25 phút", msg: "Dùng ổn định mấy tháng nay chưa lỗi lần nào, có hóa đơn transcript rõ ràng." }
-      ],
-      "Boost Server": [
-        { buyer: "huy***", item: "14 Boost [Level 3]", speed: "9 phút", msg: "Server lên thẳng Level 3 có Vanity URL đẹp luôn, không bị tụt boost." },
-        { buyer: "nam***", item: "2 Boost [Level 1]", speed: "7 phút", msg: "Giao nhanh gọn lẹ, giá mềm hơn mua trực tiếp nhiều." },
-        { buyer: "thao***", item: "14 Boost [Level 3]", speed: "14 phút", msg: "Hỗ trợ tắt anti-raid xong vào boost cái vèo, uy tín!" }
-      ],
-      "Spotify": [
-        { buyer: "vy***", item: "Spotify 12 Tháng", speed: "10 phút", msg: "Nghe 320kbps mượt không quảng cáo, bảo hành chuẩn chỉ." },
-        { buyer: "duy***", item: "Spotify Chính Chủ VV", speed: "15 phút", msg: "Mời thẳng vào acc chính chủ giữ nguyên playlist của mình, quá xịn!" },
-        { buyer: "anh***", item: "Spotify 3 Tháng", speed: "8 phút", msg: "Thanh toán SePay QR 5 giây xác nhận liền, giao acc cực nhanh." }
-      ],
-      "Netflix": [
-        { buyer: "tuan***", item: "Netflix 4K 3 Tháng", speed: "11 phút", msg: "Xem 4K HDR trên TV nét căng, có Profile + mã PIN riêng tư không bị ai đụng." },
-        { buyer: "nhi***", item: "Netflix 4K 1 Tháng", speed: "6 phút", msg: "Vietsub chuẩn, ổn định không bị out giữa chừng." },
-        { buyer: "khoa***", item: "Netflix 4K 3 Tháng", speed: "14 phút", msg: "Mua xem phim cuối tuần siêu mượt, legit 100%." }
-      ],
-      "YouTube Premium": [
-        { buyer: "phuc***", item: "YT Premium 1 Tháng", speed: "8 phút", msg: "Nhận mail mời Family trong vài phút, tắt màn hình nghe YouTube Music đã luôn." },
-        { buyer: "my***", item: "YT Premium 1 Tháng", speed: "10 phút", msg: "Không còn quảng cáo trên TV nữa, gia hạn đều mỗi tháng ở đây." },
-        { buyer: "dat***", item: "YT Premium 1 Tháng", speed: "12 phút", msg: "Nhanh, rẻ, hướng dẫn rõ ràng." }
-      ],
-      "Canva Education": [
-        { buyer: "trang***", item: "Canva 12 Tháng", speed: "2 giờ", msg: "Mở full template Pro với xóa nền AI làm slide thuyết trình cực nhanh!" },
-        { buyer: "long***", item: "Canva Vĩnh Viễn", speed: "3 giờ", msg: "Giá rẻ hơn mua lẻ rất nhiều, xuất file không watermark nét căng." },
-        { buyer: "mai***", item: "Canva 3 Tháng", speed: "1 giờ", msg: "Shop giao đầy đủ hướng dẫn, hỗ trợ nhiệt tình." }
-      ],
-      "CapCut Pro": [
-        { buyer: "quang***", item: "CapCut Pro 6 Tháng", speed: "16 phút", msg: "Edit 4K 60FPS trên PC mượt không dính logo, mở full hiệu ứng VIP." },
-        { buyer: "han***", item: "CapCut Pro 1 Tháng", speed: "12 phút", msg: "Tạo phụ đề AI tự động cực tiện, bảo hành trọn gói." },
-        { buyer: "son***", item: "CapCut Pro 6 Tháng", speed: "20 phút", msg: "Legit 5 sao, dùng ổn định cả PC lẫn điện thoại." }
-      ],
-      "Locket Gold": [
-        { buyer: "ngoc***", item: "Locket Gold Vĩnh Viễn", speed: "10 phút", msg: "Làm theo đúng 4 bước Safari DNS là lên huy hiệu Gold liền luôn, siêu dễ!" },
-        { buyer: "bao***", item: "Locket Gold 1 Năm", speed: "8 phút", msg: "Có 30k mà lên Gold xịn xò, bảo hành 1 năm quá yên tâm." },
-        { buyer: "thu***", item: "Locket Gold Vĩnh Viễn", speed: "15 phút", msg: "Admin hỗ trợ cài từng bước trên iPhone cực có tâm." }
-      ],
-      "Tinder": [
-        { buyer: "loc***", item: "Tinder Platinum 6T", speed: "18 phút", msg: "Đăng nhập phát có full quyền lợi Platinum, nhắn tin trước khi Match xịn lắm." },
-        { buyer: "hieu***", item: "Tinder Gold 6T", speed: "14 phút", msg: "Passport với xem ai thích mình hoạt động mượt, uy tín." },
-        { buyer: "tri***", item: "Tinder Platinum 6T", speed: "22 phút", msg: "Giao nhanh bảo mật, có link transcript lưu hóa đơn đàng hoàng." }
-      ],
-      "Sea Phone": [
-        { buyer: "kiet***", item: "Sea Phone Starter 30N", speed: "6 phút", msg: "Server Việt Nam ping siêu thấp, treo Roblox 24/7 cả tuần không văng, rẻ hơn mua web gốc!" },
-        { buyer: "hoang***", item: "Sea Phone Pro 30N", speed: "8 phút", msg: "8GB RAM chạy mượt kinh khủng, nhập code phát ăn ngay." },
-        { buyer: "phat***", item: "Sea Phone Plus 7N", speed: "5 phút", msg: "Nạp ví Haru mua 1 chạm nhận code liền, có transcript lưu rõ ràng." }
-      ],
-      "VSPhone": [
-        { buyer: "duc***", item: "VSPhone KVIP 30N", speed: "7 phút", msg: "Rẻ hơn mua trực tiếp trên vsphone.com hơn 40k, chọn Android 13 có sẵn Root chạy tool siêu ngon." },
-        { buyer: "vu***", item: "VSPhone XVIP 30N", speed: "9 phút", msg: "8GB RAM 128GB bộ nhớ treo đa acc quá đã, bảo hành 1 đổi 1 yên tâm." },
-        { buyer: "toan***", item: "VSPhone VIP 30N", speed: "6 phút", msg: "Gia hạn thẳng vào máy cũ trong 1 phút, uy tín 5 sao!" }
-      ],
-      "UGPhone": [
-        { buyer: "binh***", item: "UGPhone GVIP 30N", speed: "7 phút", msg: "Node Singapore cực ổn định, treo game qua đêm không tụt FPS, giá mềm hơn web gốc." },
-        { buyer: "tien***", item: "UGPhone KVIP 30N", speed: "10 phút", msg: "Nhập code trên Web Client là có máy ngay, hỗ trợ nhiệt tình." },
-        { buyer: "quoc***", item: "UGPhone SVIP 7N", speed: "8 phút", msg: "16GB RAM 200GB ROM chạy nặng không xi nhê, shop giao siêu nhanh!" }
-      ]
-    };
+    /* ==================== REAL USER REVIEWS & HALF-STAR RATING (0.5 -> 5.0) ==================== */
+    const REAL_REVIEWS_KEY = "haru_real_reviews_v1";
+    let reviewDraftRating = 5.0;
+
+    function loadAllRealReviews() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(REAL_REVIEWS_KEY) || "{}");
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (_) { return {}; }
+    }
+    function saveAllRealReviews(obj) {
+      try { localStorage.setItem(REAL_REVIEWS_KEY, JSON.stringify(obj)); } catch (_) {}
+    }
+    function renderStarIconsHtml(score) {
+      const val = Math.max(0, Math.min(5, Number(score || 0)));
+      let html = "";
+      for (let i = 1; i <= 5; i++) {
+        if (val >= i) html += '<i class="fa-solid fa-star"></i>';
+        else if (val >= i - 0.5) html += '<i class="fa-solid fa-star-half-stroke"></i>';
+        else html += '<i class="fa-regular fa-star" style="opacity:0.4;"></i>';
+      }
+      return html;
+    }
+    function ratingLabelText(score, vi) {
+      if (score >= 5) return vi ? "Xuất sắc" : "Excellent";
+      if (score >= 4.5) return vi ? "Rất tuyệt vời" : "Awesome";
+      if (score >= 4) return vi ? "Rất tốt" : "Very Good";
+      if (score >= 3) return vi ? "Khá ổn" : "Good";
+      if (score >= 2) return vi ? "Tạm được" : "Fair";
+      return vi ? "Cần cải thiện" : "Needs work";
+    }
+    function paintHalfStarPicker(previewScore) {
+      const score = Number(previewScore != null ? previewScore : reviewDraftRating);
+      const wrap = document.getElementById("halfStarPicker");
+      if (!wrap) return;
+      wrap.querySelectorAll(".hs-star").forEach(el => {
+        const idx = Number(el.dataset.star);
+        const ico = el.querySelector("i");
+        if (!ico) return;
+        if (score >= idx) { ico.className = "fa-solid fa-star"; ico.style.opacity = "1"; }
+        else if (score >= idx - 0.5) { ico.className = "fa-solid fa-star-half-stroke"; ico.style.opacity = "1"; }
+        else { ico.className = "fa-regular fa-star"; ico.style.opacity = "0.35"; }
+      });
+      const pill = document.getElementById("hsScorePill");
+      if (pill) pill.textContent = `${score.toFixed(1)} / 5.0`;
+      const lbl = document.getElementById("hsRatingWord");
+      if (lbl) lbl.textContent = ratingLabelText(score, state.lang !== "en");
+    }
+    function setHalfStarRating(val) {
+      reviewDraftRating = Math.max(0.5, Math.min(5, Math.round(Number(val) * 2) / 2));
+      paintHalfStarPicker(reviewDraftRating);
+    }
+    function submitRealReview(cat) {
+      const vi = state.lang !== "en";
+      const msgEl = document.getElementById("rcMsgInput");
+      const nameEl = document.getElementById("rcNameInput");
+      const pkgEl = document.getElementById("rcPkgSelect");
+      const codeEl = document.getElementById("rcOrderCodeInput");
+      const msg = (msgEl && msgEl.value || "").trim();
+      const author = haruDiscordUser
+        ? `@${haruDiscordUser.username}`
+        : ((nameEl && nameEl.value || "").trim() || (vi ? "Khách ẩn danh" : "Guest"));
+      if (msg.length < 4) {
+        showToast(vi ? "Vui lòng nhập nội dung đánh giá (tối thiểu 4 ký tự)." : "Please write at least 4 characters.");
+        if (msgEl) msgEl.focus();
+        return;
+      }
+      const orderCode = (codeEl && codeEl.value || "").trim().toUpperCase();
+      let verifiedOrder = false;
+      if (orderCode) {
+        try {
+          const rec = JSON.parse(localStorage.getItem(RECENT_ORDERS_KEY) || "[]");
+          verifiedOrder = Array.isArray(rec) && rec.some(o => String(o.order_code || "").toUpperCase() === orderCode);
+        } catch (_) {}
+      }
+      const all = loadAllRealReviews();
+      if (!Array.isArray(all[cat])) all[cat] = [];
+      all[cat].unshift({
+        id: "rv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        author,
+        avatar: haruDiscordUser ? getDiscordAvatarUrl(haruDiscordUser) : "",
+        rating: reviewDraftRating,
+        item: (pkgEl && pkgEl.value) || cat,
+        orderCode: verifiedOrder ? orderCode : "",
+        verified: verifiedOrder || !!haruDiscordUser,
+        verifiedType: verifiedOrder ? "order" : (haruDiscordUser ? "discord" : "guest"),
+        msg,
+        ts: new Date().toLocaleString("vi-VN")
+      });
+      saveAllRealReviews(all);
+      reviewDraftRating = 5.0;
+      renderCatalog();
+      showToast(vi ? "Cảm ơn bạn đã gửi đánh giá thật cho Haru Store!" : "Thanks for submitting your genuine review!");
+    }
+    function deleteRealReview(cat, rvId) {
+      const all = loadAllRealReviews();
+      if (!Array.isArray(all[cat])) return;
+      all[cat] = all[cat].filter(r => r.id !== rvId);
+      saveAllRealReviews(all);
+      renderCatalog();
+      showToast(state.lang === "vi" ? "Đã xóa đánh giá của bạn." : "Removed your review.");
+    }
 
     function renderLegitSection(cat, list, vi) {
-      const vouches = LEGIT_VOUCHES[cat] || LEGIT_VOUCHES["Discord Nitro"];
-      const samplePayload = {
-        code: "HARU" + String(list[0].id || 10).padStart(2, "0") + "LG9",
-        cat,
-        item: list[0].name,
-        amount: list[0].price,
-        buyer: vouches[0].buyer + " (Verified Discord)",
-        warranty: "Bảo hành 1 đổi 1 · Nguồn chuẩn Haru Store",
-        status: "paid",
-        ts: "2026-12-30 22:14:08",
-        note: vouches[0].msg,
-        demo: true,
-        ph: ""
-      };
-      const sampleHash = btoa(unescape(encodeURIComponent(JSON.stringify(samplePayload)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const all = loadAllRealReviews();
+      const reviews = Array.isArray(all[cat]) ? all[cat] : [];
+      const count = reviews.length;
+      const avg = count ? (reviews.reduce((s, r) => s + Number(r.rating || 0), 0) / count) : 0;
+      const avgStr = count ? `${avg.toFixed(1)} / 5.0` : (vi ? "Chưa có điểm" : "No ratings yet");
+
+      const starsPickerHtml = [1, 2, 3, 4, 5].map(i => `
+        <span class="hs-star" data-star="${i}">
+          <span class="hs-half-l" onmouseenter="paintHalfStarPicker(${i - 0.5})" onclick="setHalfStarRating(${i - 0.5})" title="${(i - 0.5).toFixed(1)} / 5"></span>
+          <span class="hs-half-r" onmouseenter="paintHalfStarPicker(${i})" onclick="setHalfStarRating(${i})" title="${i.toFixed(1)} / 5"></span>
+          <i class="${reviewDraftRating >= i ? 'fa-solid fa-star' : (reviewDraftRating >= i - 0.5 ? 'fa-solid fa-star-half-stroke' : 'fa-regular fa-star')}"></i>
+        </span>
+      `).join("");
+
+      const cardsHtml = count
+        ? `<div class="legit-grid">
+            ${reviews.map(r => `
+              <div class="legit-card">
+                <div class="legit-card-top">
+                  <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                    ${r.avatar ? `<img src="${esc(r.avatar)}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;" />` : `<i class="fa-solid fa-user-circle" style="color:#94a3b8;font-size:1rem;"></i>`}
+                    <span class="legit-buyer" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.author)}</span>
+                    ${r.verifiedType === "order" ? `<span class="review-verified-badge"><i class="fa-solid fa-check"></i>${vi ? "Đã mua" : "Verified"}</span>` : (r.verifiedType === "discord" ? `<span class="review-verified-badge" style="color:#c7d2fe;border-color:rgba(129,140,248,0.4);background:rgba(88,101,242,0.16);"><i class="fa-brands fa-discord"></i>Discord</span>` : "")}
+                  </div>
+                  <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;">
+                    <span class="legit-stars" style="display:inline-flex;gap:1px;">${renderStarIconsHtml(r.rating)}</span>
+                    <span class="mono" style="font-size:0.72rem;font-weight:800;color:#fde68a;">${Number(r.rating).toFixed(1)}</span>
+                  </div>
+                </div>
+                <p class="legit-msg">"${esc(r.msg)}"</p>
+                <div class="legit-meta">
+                  <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.item)}</span>
+                  <div style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+                    <span>${esc(r.ts)}</span>
+                    <button type="button" onclick="deleteRealReview('${esc(cat)}','${esc(r.id)}')" style="border:0;background:transparent;color:#fda4af;cursor:pointer;font-size:0.68rem;" title="${vi ? 'Xóa đánh giá' : 'Delete review'}"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            `).join("")}
+          </div>`
+        : `<div class="review-empty">
+            <i class="fa-regular fa-star-half-stroke" style="font-size:1.4rem;color:#fbbf24;margin-bottom:6px;display:block;"></i>
+            ${vi ? `Chưa có đánh giá thật nào cho <strong>${esc(cat)}</strong>. Hãy chọn số sao (hỗ trợ nửa sao 0.5 → 5.0) và chia sẻ trải nghiệm thực tế của bạn ở khung trên!` : `No real reviews for <strong>${esc(cat)}</strong> yet. Pick a half-star rating (0.5 → 5.0) above and be the first to review!`}
+          </div>`;
+
       return `
         <div class="sc-legit-box">
           <div class="sc-legit-top">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <h3 style="font-size:1.05rem;font-weight:800;color:#ffffff;"><i class="fa-solid fa-circle-check" style="color:#10b981;margin-right:7px;"></i>${vi ? "Legit Check · Đánh giá đã xác minh cho " + cat : "Verified Legit Check · " + cat}</h3>
-              <span class="legit-pill"><i class="fa-solid fa-shield-halved"></i> 100% LEGIT · 5.0 ★</span>
+              <h3 style="font-size:1.05rem;font-weight:800;color:#ffffff;"><i class="fa-solid fa-circle-check" style="color:#10b981;margin-right:7px;"></i>${vi ? "Legit Check & Đánh giá thật · " + cat : "Real Legit Reviews · " + cat}</h3>
+              <span class="legit-pill">
+                <span style="color:#fbbf24;display:inline-flex;gap:1px;">${count ? renderStarIconsHtml(avg) : '<i class="fa-regular fa-star"></i>'}</span>
+                <span>${avgStr}${count ? ` · ${count} ${vi ? "đánh giá" : "reviews"}` : ""}</span>
+              </span>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="./transcript.html#${sampleHash}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <i class="fa-solid fa-file-invoice fa-ico"></i><span>${vi ? "Xem mẫu Hóa đơn Transcript" : "View Sample Transcript"}</span>
-              </a>
-              <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                <i class="fa-brands fa-discord fa-ico"></i><span>${vi ? "Xem thêm tại Garden Of Dream" : "More on Garden Of Dream"}</span>
-              </a>
-            </div>
+            <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <i class="fa-brands fa-discord fa-ico"></i><span>${vi ? "Kênh Legit trên Garden Of Dream" : "Legit Channel on Discord"}</span>
+            </a>
           </div>
-          <div class="legit-grid">
-            ${vouches.map(v => `
-              <div class="legit-card">
-                <div class="legit-card-top">
-                  <span class="legit-buyer"><i class="fa-brands fa-discord" style="color:#818cf8;margin-right:5px;"></i>${esc(v.buyer)}</span>
-                  <span class="legit-stars">★★★★★</span>
-                </div>
-                <p class="legit-msg">"${esc(v.msg)}"</p>
-                <div class="legit-meta">
-                  <span>${esc(v.item)}</span>
-                  <span style="color:#6ee7b7;"><i class="fa-solid fa-bolt" style="margin-right:3px;"></i>${esc(v.speed)}</span>
-                </div>
+
+          <div class="review-composer">
+            <div class="rc-top">
+              <div style="font-size:0.82rem;font-weight:700;color:#fff;">
+                <i class="fa-solid fa-pen-to-square" style="color:var(--accent);margin-right:6px;"></i>
+                ${vi ? "Đánh giá trải nghiệm của bạn (bấm nửa trái = .5 sao, nửa phải = nguyên sao)" : "Rate your experience (left half = .5 star, right half = full star)"}
               </div>
-            `).join("")}
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div id="halfStarPicker" class="half-star-picker" onmouseleave="paintHalfStarPicker()">
+                  ${starsPickerHtml}
+                  <span id="hsScorePill" class="hs-score-pill">${reviewDraftRating.toFixed(1)} / 5.0</span>
+                </div>
+                <span id="hsRatingWord" style="font-size:0.75rem;color:#6ee7b7;font-weight:700;">${ratingLabelText(reviewDraftRating, vi)}</span>
+              </div>
+            </div>
+
+            <div class="rc-inputs">
+              <input id="rcNameInput" class="recess-input" type="text" maxlength="40"
+                value="${haruDiscordUser ? esc("@" + haruDiscordUser.username) : ""}"
+                ${haruDiscordUser ? "readonly" : ""}
+                placeholder="${vi ? "Tên / Discord của bạn..." : "Your name / Discord..."}" />
+              <select id="rcPkgSelect" class="sort-select" style="width:100%;">
+                ${list.map(p => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("")}
+              </select>
+              <input id="rcOrderCodeInput" class="recess-input mono" type="text" maxlength="20"
+                placeholder="${vi ? "Mã đơn HARU... (tùy chọn xác thực)" : "Order code HARU... (optional)"}" />
+            </div>
+
+            <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+              <textarea id="rcMsgInput" class="recess-textarea" style="flex:1;min-height:62px;" maxlength="280"
+                placeholder="${vi ? "Chia sẻ đánh giá thật của bạn về tốc độ giao hàng, độ ổn định, bảo hành..." : "Share your genuine feedback on delivery speed, quality & warranty..."}"></textarea>
+              <button type="button" class="btn btn-primary" style="height:44px;flex-shrink:0;" onclick="submitRealReview('${esc(cat)}')">
+                <i class="fa-solid fa-paper-plane fa-ico"></i><span>${vi ? "Gửi đánh giá" : "Post Review"}</span>
+              </button>
+            </div>
           </div>
+
+          ${cardsHtml}
         </div>
       `;
     }
