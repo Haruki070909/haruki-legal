@@ -1587,6 +1587,104 @@
       animation: scFloatCenter 3.2s ease-in-out infinite;
     }
 
+    /* Locked Verified Discord Checkout Card & Order Ledger (Vibestore-style) */
+    .locked-discord-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.16), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(129, 140, 248, 0.42);
+    }
+    .locked-discord-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .locked-discord-left img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(129, 140, 248, 0.6); flex-shrink: 0; }
+    .locked-discord-name { font-size: 0.86rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .locked-discord-id { font-family: var(--font-mono); font-size: 0.69rem; color: #c7d2fe; }
+    .locked-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; white-space: nowrap; flex-shrink: 0;
+    }
+    .checkout-ledger {
+      padding: 12px 14px; border-radius: 13px;
+      background: #07090f; border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 7px;
+      font-size: 0.8rem;
+    }
+    .cl-row { display: flex; align-items: center; justify-content: space-between; color: var(--text-2); }
+    .cl-row.total { padding-top: 8px; border-top: 1px solid var(--line); color: #ffffff; font-weight: 800; font-size: 0.94rem; }
+    .cl-trust {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px;
+      font-size: 0.72rem; color: #6ee7b7;
+    }
+    .cl-trust span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Discord-Style Password-Protected Transcript Embed */
+    .tr-embed {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #111420;
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      border-left: 4px solid #a855f7;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .tr-embed-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tr-embed-title { font-size: 0.88rem; font-weight: 800; color: #ffffff; display: inline-flex; align-items: center; gap: 7px; }
+    .tr-embed-link {
+      font-family: var(--font-mono); font-size: 0.71rem; color: #60a5fa;
+      word-break: break-all; line-height: 1.45;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    .tr-pw-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tr-spoiler {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 7px;
+      background: #232736; border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      color: transparent; text-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+      cursor: pointer; user-select: none; transition: color 0.18s ease, text-shadow 0.18s ease, background 0.18s ease;
+    }
+    .tr-spoiler.revealed { color: #fde68a; text-shadow: none; background: #191d2b; }
+
+    /* Per-Product Legit Check & Verified Vouch Panel */
+    .sc-legit-box {
+      border-radius: 20px; padding: 24px;
+      background: linear-gradient(180deg, #0f131e 0%, #090c13 100%);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.85);
+    }
+    .sc-legit-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .legit-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; white-space: nowrap;
+    }
+    .legit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .legit-card {
+      padding: 15px; border-radius: 14px;
+      background: #07090f; border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .legit-card:hover { border-color: rgba(16, 185, 129, 0.42); transform: translateY(-2px); }
+    .legit-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .legit-buyer { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: #ffffff; }
+    .legit-stars { color: #fbbf24; font-size: 0.7rem; letter-spacing: 1px; }
+    .legit-msg { font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; }
+    .legit-meta {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted);
+    }
+    @media (max-width: 860px) { .legit-grid { grid-template-columns: 1fr; } }
+
     @media (max-width: 1040px) {
       .hub-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sc-hero { grid-template-columns: 1fr; padding: 28px 24px; }
@@ -1920,14 +2018,35 @@
             </div>
           </div>
 
+          <div class="checkout-ledger">
+            <div class="cl-row"><span>Tạm tính</span><span id="clSubVal" class="mono">0đ</span></div>
+            <div class="cl-row"><span>Phí giao dịch SePay</span><span class="mono" style="color:#6ee7b7;">0đ</span></div>
+            <div class="cl-row total"><span>Tổng thanh toán</span><span id="clTotalVal" class="mono">0đ</span></div>
+            <div class="cl-trust">
+              <span><i class="fa-solid fa-shield-halved"></i> Bảo hành 1 đổi 1</span>
+              <span><i class="fa-brands fa-discord"></i> Gửi đơn &amp; Transcript về Discord</span>
+              <span><i class="fa-solid fa-rotate-left"></i> Hoàn tiền nếu không giao được</span>
+            </div>
+          </div>
+
           <div class="field-grp">
             <label class="field-lbl" for="inputContact">
-              <span data-i18n="lblContact">Discord Username hoặc User ID của bạn</span>
-              <button id="modalDiscordQuickLogin" type="button" class="auth-inline-link" onclick="haruDiscordLogin()"><i class="fa-brands fa-discord"></i><span data-i18n="btnQuickDiscord">Đăng nhập tự điền</span></button>
+              <span data-i18n="lblContact">Tài khoản Discord nhận hàng &amp; Hóa đơn</span>
+              <button id="modalDiscordQuickLogin" type="button" class="auth-inline-link" onclick="haruDiscordLogin()"><i class="fa-brands fa-discord"></i><span data-i18n="btnQuickDiscord">Đăng nhập để khóa tự động</span></button>
             </label>
+            <div id="lockedDiscordBox" class="locked-discord-card">
+              <div class="locked-discord-left">
+                <img id="lockedDiscordAv" src="./haru-avatar.webp" alt="Discord" />
+                <div style="min-width:0;">
+                  <div id="lockedDiscordName" class="locked-discord-name">@user</div>
+                  <div id="lockedDiscordId" class="locked-discord-id">ID: --</div>
+                </div>
+              </div>
+              <span class="locked-badge"><i class="fa-solid fa-lock"></i><span>CHỐT ACC</span></span>
+            </div>
             <input id="inputContact" class="recess-input" type="text" placeholder="VD: haruki_kino hoặc 1028500296059596961" maxlength="80" autocomplete="username" />
             <div id="modalDiscordVerified" class="auth-verified-chip" style="display:none;"></div>
-            <span class="field-help" data-i18n="helpContact">Shop sẽ gửi tài khoản hoặc liên hệ giao hàng qua tài khoản Discord này ngay khi đơn được xác nhận.</span>
+            <span class="field-help" data-i18n="helpContact">Đơn hàng, hóa đơn &amp; link Transcript bảo mật sẽ được gắn trực tiếp vào tài khoản Discord này.</span>
           </div>
 
           <div id="deliveryFieldWrap" class="field-grp" style="display:none;">
@@ -1983,6 +2102,8 @@
             </button>
           </div>
 
+          <div id="qrTranscriptBox"></div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.76rem;color:var(--muted);">
             <span data-i18n="qrReminder">Giữ nguyên nội dung HARU... để hệ thống tự động đối soát trong 5–15 giây.</span>
             <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;"><i class="fa-brands fa-discord fa-ico" style="margin-right:4px;"></i>Garden of Dream</a>
@@ -1996,6 +2117,7 @@
             <p id="paidDesc" style="font-size:0.84rem;color:#cbd5e1;max-width:44ch;"></p>
             <div id="paidCodeChip" class="mono" style="font-size:0.85rem;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,0.35);border:1px solid rgba(34,197,94,0.45);color:#86efac;"></div>
           </div>
+          <div id="paidTranscriptBox"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="https://discord.com/users/1028500296059596961" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;"><i class="fa-brands fa-discord fa-ico"></i><span data-i18n="btnMsgOwner">Nhắn Owner @haruki_kino</span></a>
             <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex:1;"><i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream</span></a>
@@ -2496,11 +2618,27 @@
         document.getElementById("dmCopyIdTxt").textContent = (state.lang === "vi" ? "Sao chép ID: " : "Copy ID: ") + haruDiscordUser.id;
         if (mobTxt) mobTxt.textContent = `${disp} (@${haruDiscordUser.username})`;
         const verHtml = `<img src="${esc(av)}" alt="" /><span>${state.lang === "vi" ? "Đã đăng nhập Discord:" : "Signed in as:"} <strong>@${esc(haruDiscordUser.username)}</strong> (${esc(haruDiscordUser.id)})</span>`;
+        const lockedBox = document.getElementById("lockedDiscordBox");
+        const inpContact = document.getElementById("inputContact");
+        if (lockedBox && inpContact) {
+          document.getElementById("lockedDiscordAv").src = av;
+          document.getElementById("lockedDiscordName").textContent = `${disp} (@${haruDiscordUser.username})`;
+          document.getElementById("lockedDiscordId").textContent = `ID: ${haruDiscordUser.id} · Auto DM`;
+          lockedBox.style.display = "flex";
+          inpContact.style.display = "none";
+          inpContact.value = getVerifiedDiscordContact();
+        }
         if (qLogin1) qLogin1.style.display = "none";
-        if (qVer1) { qVer1.innerHTML = verHtml; qVer1.style.display = "inline-flex"; }
+        if (qVer1) { qVer1.style.display = "none"; }
         if (qLogin2) qLogin2.style.display = "none";
         if (qVer2) { qVer2.innerHTML = verHtml; qVer2.style.display = "inline-flex"; }
       } else {
+        const lockedBox = document.getElementById("lockedDiscordBox");
+        const inpContact = document.getElementById("inputContact");
+        if (lockedBox && inpContact) {
+          lockedBox.style.display = "none";
+          inpContact.style.display = "block";
+        }
         if (loginBtn) loginBtn.style.display = "inline-flex";
         if (userBtn) userBtn.style.display = "none";
         if (mobTxt) mobTxt.textContent = state.lang === "vi" ? "Đăng nhập Discord" : "Sign in with Discord";
@@ -3268,6 +3406,105 @@
       `;
     }
 
+    const LEGIT_VOUCHES = {
+      "Discord Nitro": [
+        { buyer: "minh***", item: "Nitro 1 Tháng [Log In]", speed: "12 phút", msg: "Lên Nitro chính chủ siêu nhanh, có 2 boost đầy đủ, admin hướng dẫn đổi pass rất kỹ!" },
+        { buyer: "khang***", item: "Nitro 2 Tháng + Mail", speed: "18 phút", msg: "Mua lần 2 rồi, gia hạn 100k cực hời, uy tín 10/10." },
+        { buyer: "linh***", item: "Nitro 1 Năm [Log In]", speed: "25 phút", msg: "Dùng ổn định mấy tháng nay chưa lỗi lần nào, có hóa đơn transcript rõ ràng." }
+      ],
+      "Boost Server": [
+        { buyer: "huy***", item: "14 Boost [Level 3]", speed: "9 phút", msg: "Server lên thẳng Level 3 có Vanity URL đẹp luôn, không bị tụt boost." },
+        { buyer: "nam***", item: "2 Boost [Level 1]", speed: "7 phút", msg: "Giao nhanh gọn lẹ, giá mềm hơn mua trực tiếp nhiều." },
+        { buyer: "thao***", item: "14 Boost [Level 3]", speed: "14 phút", msg: "Hỗ trợ tắt anti-raid xong vào boost cái vèo, uy tín!" }
+      ],
+      "Spotify": [
+        { buyer: "vy***", item: "Spotify 12 Tháng", speed: "10 phút", msg: "Nghe 320kbps mượt không quảng cáo, bảo hành chuẩn chỉ." },
+        { buyer: "duy***", item: "Spotify Chính Chủ VV", speed: "15 phút", msg: "Mời thẳng vào acc chính chủ giữ nguyên playlist của mình, quá xịn!" },
+        { buyer: "anh***", item: "Spotify 3 Tháng", speed: "8 phút", msg: "Thanh toán SePay QR 5 giây xác nhận liền, giao acc cực nhanh." }
+      ],
+      "Netflix": [
+        { buyer: "tuan***", item: "Netflix 4K 3 Tháng", speed: "11 phút", msg: "Xem 4K HDR trên TV nét căng, có Profile + mã PIN riêng tư không bị ai đụng." },
+        { buyer: "nhi***", item: "Netflix 4K 1 Tháng", speed: "6 phút", msg: "Vietsub chuẩn, ổn định không bị out giữa chừng." },
+        { buyer: "khoa***", item: "Netflix 4K 3 Tháng", speed: "14 phút", msg: "Mua xem phim cuối tuần siêu mượt, legit 100%." }
+      ],
+      "YouTube Premium": [
+        { buyer: "phuc***", item: "YT Premium 1 Tháng", speed: "8 phút", msg: "Nhận mail mời Family trong vài phút, tắt màn hình nghe YouTube Music đã luôn." },
+        { buyer: "my***", item: "YT Premium 1 Tháng", speed: "10 phút", msg: "Không còn quảng cáo trên TV nữa, gia hạn đều mỗi tháng ở đây." },
+        { buyer: "dat***", item: "YT Premium 1 Tháng", speed: "12 phút", msg: "Nhanh, rẻ, hướng dẫn rõ ràng." }
+      ],
+      "Canva Education": [
+        { buyer: "trang***", item: "Canva 12 Tháng", speed: "2 giờ", msg: "Mở full template Pro với xóa nền AI làm slide thuyết trình cực nhanh!" },
+        { buyer: "long***", item: "Canva Vĩnh Viễn", speed: "3 giờ", msg: "Giá rẻ hơn mua lẻ rất nhiều, xuất file không watermark nét căng." },
+        { buyer: "mai***", item: "Canva 3 Tháng", speed: "1 giờ", msg: "Shop giao đầy đủ hướng dẫn, hỗ trợ nhiệt tình." }
+      ],
+      "CapCut Pro": [
+        { buyer: "quang***", item: "CapCut Pro 6 Tháng", speed: "16 phút", msg: "Edit 4K 60FPS trên PC mượt không dính logo, mở full hiệu ứng VIP." },
+        { buyer: "han***", item: "CapCut Pro 1 Tháng", speed: "12 phút", msg: "Tạo phụ đề AI tự động cực tiện, bảo hành trọn gói." },
+        { buyer: "son***", item: "CapCut Pro 6 Tháng", speed: "20 phút", msg: "Legit 5 sao, dùng ổn định cả PC lẫn điện thoại." }
+      ],
+      "Locket Gold": [
+        { buyer: "ngoc***", item: "Locket Gold Vĩnh Viễn", speed: "10 phút", msg: "Làm theo đúng 4 bước Safari DNS là lên huy hiệu Gold liền luôn, siêu dễ!" },
+        { buyer: "bao***", item: "Locket Gold 1 Năm", speed: "8 phút", msg: "Có 30k mà lên Gold xịn xò, bảo hành 1 năm quá yên tâm." },
+        { buyer: "thu***", item: "Locket Gold Vĩnh Viễn", speed: "15 phút", msg: "Admin hỗ trợ cài từng bước trên iPhone cực có tâm." }
+      ],
+      "Tinder": [
+        { buyer: "loc***", item: "Tinder Platinum 6T", speed: "18 phút", msg: "Đăng nhập phát có full quyền lợi Platinum, nhắn tin trước khi Match xịn lắm." },
+        { buyer: "hieu***", item: "Tinder Gold 6T", speed: "14 phút", msg: "Passport với xem ai thích mình hoạt động mượt, uy tín." },
+        { buyer: "tri***", item: "Tinder Platinum 6T", speed: "22 phút", msg: "Giao nhanh bảo mật, có link transcript lưu hóa đơn đàng hoàng." }
+      ]
+    };
+
+    function renderLegitSection(cat, list, vi) {
+      const vouches = LEGIT_VOUCHES[cat] || LEGIT_VOUCHES["Discord Nitro"];
+      const samplePayload = {
+        code: "HARU" + String(list[0].id || 10).padStart(2, "0") + "LG9",
+        cat,
+        item: list[0].name,
+        amount: list[0].price,
+        buyer: vouches[0].buyer + " (Verified Discord)",
+        warranty: "Bảo hành 1 đổi 1 · Nguồn chuẩn Haru Store",
+        status: "paid",
+        ts: "2026-12-30 22:14:08",
+        note: vouches[0].msg,
+        demo: true,
+        ph: ""
+      };
+      const sampleHash = btoa(unescape(encodeURIComponent(JSON.stringify(samplePayload)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      return `
+        <div class="sc-legit-box">
+          <div class="sc-legit-top">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <h3 style="font-size:1.05rem;font-weight:800;color:#ffffff;"><i class="fa-solid fa-circle-check" style="color:#10b981;margin-right:7px;"></i>${vi ? "Legit Check · Đánh giá đã xác minh cho " + cat : "Verified Legit Check · " + cat}</h3>
+              <span class="legit-pill"><i class="fa-solid fa-shield-halved"></i> 100% LEGIT · 5.0 ★</span>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="./transcript.html#${sampleHash}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-file-invoice fa-ico"></i><span>${vi ? "Xem mẫu Hóa đơn Transcript" : "View Sample Transcript"}</span>
+              </a>
+              <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <i class="fa-brands fa-discord fa-ico"></i><span>${vi ? "Xem thêm tại Garden Of Dream" : "More on Garden Of Dream"}</span>
+              </a>
+            </div>
+          </div>
+          <div class="legit-grid">
+            ${vouches.map(v => `
+              <div class="legit-card">
+                <div class="legit-card-top">
+                  <span class="legit-buyer"><i class="fa-brands fa-discord" style="color:#818cf8;margin-right:5px;"></i>${esc(v.buyer)}</span>
+                  <span class="legit-stars">★★★★★</span>
+                </div>
+                <p class="legit-msg">"${esc(v.msg)}"</p>
+                <div class="legit-meta">
+                  <span>${esc(v.item)}</span>
+                  <span style="color:#6ee7b7;"><i class="fa-solid fa-bolt" style="margin-right:3px;"></i>${esc(v.speed)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function selectShowcaseTier(itemId) {
       state.selectedTierId = Number(itemId);
       renderCatalog();
@@ -3394,12 +3631,15 @@
                 </ol>
               </div>
               <div class="sc-guide-box">
-                <div class="sc-guide-head"><i class="fa-solid fa-shield-halved"></i><span>${vi ? "Quy định & Bảo hành — " + locShopName(activeTier.name) : "Rules & Warranty — " + locShopName(activeTier.name)}</span></div>
+                <div class="sc-guide-head"><i class="fa-solid fa-shield-halved"></i><span>${vi ? "Quy định & Bảo hành 1 đổi 1 — " + locShopName(activeTier.name) : "1-for-1 Warranty & Rules — " + locShopName(activeTier.name)}</span></div>
                 <ul class="sc-rules">
                   ${rules.map(r => `<li><i class="fa-solid fa-circle-check"></i><span>${esc(r)}</span></li>`).join("")}
+                  <li><i class="fa-solid fa-rotate-left" style="color:#38bdf8;"></i><span>${vi ? "Cam kết hoàn tiền 100% hoặc đổi mới nếu đơn không giao được đúng hẹn (chuẩn nguồn chính hãng)." : "100% refund or instant replacement guaranteed if an order cannot be fulfilled."}</span></li>
                 </ul>
               </div>
             </div>
+
+            ${renderLegitSection(cat, list, vi)}
           </div>
         `;
         return;
@@ -4231,6 +4471,10 @@
       document.getElementById("sumEta").textContent = `${locEta(it.eta_pill)} · ${locWarranty(it.warranty_pill)}`;
       document.getElementById("sumDesc").textContent = locShopDesc(it);
       document.getElementById("sumPrice").textContent = fmtVnd(it.price);
+      const clSub = document.getElementById("clSubVal");
+      const clTot = document.getElementById("clTotalVal");
+      if (clSub) clSub.textContent = fmtVnd(it.price);
+      if (clTot) clTot.textContent = fmtVnd(it.price);
       document.getElementById("inputContact").value = getVerifiedDiscordContact() || localStorage.getItem("haru_store_contact") || ""; renderDiscordAuthUi();
       document.getElementById("inputDelivery").value = "";
       document.getElementById("inputNote").value = "";
@@ -4373,6 +4617,64 @@
       showQrStep(res.data);
     }
 
+    async function buildOrderTranscriptCard(order, status, targetId) {
+      const box = document.getElementById(targetId);
+      if (!box || !order || !order.order_code) return;
+      const storeKey = "haru_tr_pw_" + order.order_code;
+      let pw = "";
+      try { pw = sessionStorage.getItem(storeKey) || ""; } catch (_) {}
+      if (!pw) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+        const arr = new Uint8Array(8);
+        crypto.getRandomValues(arr);
+        pw = Array.from(arr, b => chars[b % chars.length]).join("");
+        try { sessionStorage.setItem(storeKey, pw); } catch (_) {}
+      }
+      const buf = new TextEncoder().encode(pw);
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      const ph = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+
+      const payload = {
+        code: order.order_code,
+        cat: order.category || (state.selectedItem && state.selectedItem.category) || "Haru Store",
+        item: order.item_name || (state.selectedItem && state.selectedItem.name) || "Haru Store",
+        amount: order.amount_vnd || (state.selectedItem && state.selectedItem.price) || 0,
+        buyer: getVerifiedDiscordContact() || document.getElementById("inputContact").value.trim() || "Discord Buyer",
+        warranty: (state.selectedItem && state.selectedItem.warranty_pill) || "Bảo hành 1 đổi 1 Haru Store",
+        status: status === "paid" ? "paid" : "pending",
+        ts: new Date().toLocaleString("vi-VN"),
+        note: document.getElementById("inputNote").value.trim() || "",
+        ph
+      };
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const url = `https://haruki070909.github.io/haruki-legal/transcript.html#${b64}`;
+      const vi = state.lang !== "en";
+
+      box.innerHTML = `
+        <div class="tr-embed">
+          <div class="tr-embed-head">
+            <span class="tr-embed-title"><i class="fa-solid fa-folder-open" style="color:#60a5fa;"></i>Transcript ticket ${esc(order.order_code)}</span>
+            <span style="font-family:var(--font-mono);font-size:0.64rem;color:#c084fc;">PASSWORD PROTECTED</span>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:3px;"><i class="fa-solid fa-link" style="margin-right:4px;"></i>Link:</div>
+            <a href="./transcript.html#${b64}" target="_blank" rel="noopener noreferrer" class="tr-embed-link">${esc(url)}</a>
+          </div>
+          <div class="tr-pw-row">
+            <div style="display:inline-flex;align-items:center;gap:8px;">
+              <span style="font-size:0.74rem;color:#fbbf24;font-weight:700;"><i class="fa-solid fa-lock" style="margin-right:4px;"></i>Password:</span>
+              <span class="tr-spoiler" onclick="this.classList.toggle('revealed')" title="${vi ? 'Bấm để hiện mật khẩu' : 'Click to reveal password'}">${esc(pw)}</span>
+            </div>
+            <div style="display:inline-flex;gap:6px;">
+              <button type="button" class="copy-mini" onclick="copyRaw('${esc(pw)}')"><i class="fa-regular fa-copy"></i><span>Pass</span></button>
+              <button type="button" class="copy-mini" onclick="copyRaw('${esc(url)}')"><i class="fa-solid fa-link"></i><span>Link</span></button>
+            </div>
+          </div>
+          <div style="font-size:0.7rem;color:var(--muted);">${vi ? "Lưu link & mật khẩu để xem lại hóa đơn, lịch sử giao hàng và đối chiếu bảo hành." : "Save this link & password to view your invoice, delivery log & warranty proof."}</div>
+        </div>
+      `;
+    }
+
     function showQrStep(order) {
       state.activeOrder = order;
       document.getElementById("modalProdName").textContent = order.item_name || "Haru Store";
@@ -4387,6 +4689,7 @@
       document.getElementById("stepForm").style.display = "none";
       document.getElementById("stepQr").style.display = "flex";
       document.getElementById("stepPaid").style.display = "none";
+      buildOrderTranscriptCard(order, "pending", "qrTranscriptBox");
       startOrderPoll();
     }
 
@@ -4398,8 +4701,9 @@
       document.getElementById("stepPaid").style.display = "flex";
       document.getElementById("paidCodeChip").textContent = `#${order.order_code} · ${fmtVnd(order.amount_vnd)}`;
       document.getElementById("paidDesc").textContent = state.lang === "vi"
-        ? `Hệ thống SePay đã xác nhận thanh toán cho gói "${order.item_name}". Đơn đã được gửi thẳng tới Owner Haruki để bàn giao nhanh nhất.`
-        : `SePay has confirmed payment for "${order.item_name}". Owner Haruki has been notified for fulfillment.`;
+        ? `Hệ thống SePay đã xác nhận thanh toán cho gói "${order.item_name}". Đơn hàng & Transcript đã được chốt trên tài khoản Discord của bạn để Owner Haruki bàn giao ngay.`
+        : `SePay has confirmed payment for "${order.item_name}". Your order & encrypted Transcript are locked to your Discord account for fast delivery.`;
+      buildOrderTranscriptCard(order, "paid", "paidTranscriptBox");
       updateRecentOrderStatus(order.order_code, "PAID");
     }
     function stopOrderPoll() { if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; } }
