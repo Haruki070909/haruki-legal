@@ -874,13 +874,32 @@
       background: rgba(6, 8, 14, 0.82);
       border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.42);
       box-shadow: 0 10px 24px -8px rgba(var(--cat-rgb, 56,189,248), 0.48);
-      display: grid;
-      place-items: center;
-      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 9px;
+      flex-shrink: 0;
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hub-cat-card:hover .hub-cat-logo-wrap { transform: scale(1.08) rotate(-3deg); }
-    .hub-cat-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .hub-cat-logo-wrap img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .hub-sections-wrap { display: flex; flex-direction: column; gap: 30px; }
+    .hub-sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hub-sec-title {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;
+    }
+    .hub-sec-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.84rem;
+    }
+    .hub-sec-sub { font-size: 0.76rem; color: var(--muted); }
     .hub-cat-pill {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -2506,10 +2525,10 @@
         btnLogout: "Đăng xuất",
         btnQuickDiscord: "Đăng nhập tự điền",
         rbxRefBanner: "Kho Acc Robux Live & bảng tính VIA chỉ mang tính tham khảo trực tiếp — chọn gói bất kỳ để báo Admin kiểm tra kho thực tế qua Discord DM.",
-        syncLive: "SePay VietQR 24/7 · Robux Live & 27 gói",
-        warrantySub: "Bảo hành uy tín · Đồng bộ trực tiếp HaruBot",
-        heroTitle: "Haru Store — Robux & Dịch vụ tại một nơi.",
-        heroLead: "Kho Robux Live (Acc Stock & VIA) cùng toàn bộ 27 gói dịch vụ chính thức của HaruBot: Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube Premium, Canva, CapCut, Locket Gold và Tinder.",
+        syncLive: "SePay VietQR & Ví Haru 24/7 · CloudPhone & Dịch vụ",
+        warrantySub: "Bảo hành 1 đổi 1 · Đồng bộ Discord",
+        heroTitle: "Haru Store — Robux, CloudPhone & Dịch vụ tại một nơi.",
+        heroLead: "Kho Robux Live, CloudPhone chính hãng (Sea Phone, VSPhone, UGPhone, HR Rejoin) cùng đầy đủ dịch vụ Discord, Giải trí 4K & Ứng dụng sáng tạo. Hỗ trợ Ví Haru & Giỏ hàng 1 chạm.",
         lookupTitle: "Tra cứu đơn hàng",
         btnCheck: "Kiểm tra",
         mxDiscordSub: "7 gói · Log In & Boost Server",
@@ -2600,10 +2619,10 @@
         btnLogout: "Log out",
         btnQuickDiscord: "Sign in to autofill",
         rbxRefBanner: "Live Robux accounts & VIA estimator are view-only references — select any package so Admin verifies live stock via Discord DM.",
-        syncLive: "SePay VietQR 24/7 · Robux Live & 27 plans",
-        warrantySub: "Full warranty · Synced with HaruBot",
-        heroTitle: "Haru Store — Robux & Services in one place.",
-        heroLead: "Live Robux stock (Accounts & VIA) alongside all 27 official HaruBot packages: Discord Nitro, Server Boosts, Netflix 4K, Spotify, YouTube Premium, Canva, CapCut, Locket Gold, and Tinder.",
+        syncLive: "SePay VietQR & Haru Wallet 24/7 · CloudPhone & Services",
+        warrantySub: "1-for-1 Warranty · Synced with Discord",
+        heroTitle: "Haru Store — Robux, CloudPhone & Services in one place.",
+        heroLead: "Live Robux stock, official CloudPhones (Sea Phone, VSPhone, UGPhone, HR Rejoin), plus Discord, 4K Streaming & Creative Apps with Haru Wallet & Cart.",
         lookupTitle: "Track Your Order",
         btnCheck: "Check",
         mxDiscordSub: "7 plans · Log In & Server Boost",
@@ -3137,22 +3156,78 @@
       renderCatalog();
     }
 
+    const STORE_GROUPS = [
+      {
+        key: "cloudphone",
+        vi: "CloudPhone & Treo Game",
+        en: "CloudPhone & AFK Tools",
+        subVi: "Điện thoại đám mây chính hãng treo game 24/7 & Auto-Rejoin",
+        subEn: "Official 24/7 cloud Android phones & auto-rejoin tools",
+        ico: "fa-solid fa-cloud",
+        color: "#38bdf8",
+        bg: "rgba(56,189,248,0.15)",
+        cats: ["Sea Phone", "VSPhone", "UGPhone", "HR Rejoin"]
+      },
+      {
+        key: "discord",
+        vi: "Discord & Server",
+        en: "Discord & Server",
+        subVi: "Nâng cấp Nitro chính chủ & Boost Server lên Level 3",
+        subEn: "Direct Nitro upgrades & Level 3 Server Boosts",
+        ico: "fa-brands fa-discord",
+        color: "#818cf8",
+        bg: "rgba(129,140,248,0.16)",
+        cats: ["Discord Nitro", "Boost Server"]
+      },
+      {
+        key: "media",
+        vi: "Giải Trí 4K & Nhạc",
+        en: "4K Streaming & Music",
+        subVi: "Xem phim 4K HDR, nghe nhạc lossless & YouTube không quảng cáo",
+        subEn: "4K HDR movies, lossless music & ad-free YouTube",
+        ico: "fa-solid fa-film",
+        color: "#fb7185",
+        bg: "rgba(244,63,94,0.15)",
+        cats: ["Netflix", "Spotify", "YouTube Premium"]
+      },
+      {
+        key: "apps",
+        vi: "Sáng Tạo & Ứng Dụng",
+        en: "Creative & Lifestyle Apps",
+        subVi: "Thiết kế Canva Pro/Edu, Edit CapCut 4K, Locket Gold & Tinder",
+        subEn: "Canva Pro/Edu, CapCut 4K, Locket Gold & Tinder",
+        ico: "fa-solid fa-wand-magic-sparkles",
+        color: "#fbbf24",
+        bg: "rgba(245,158,11,0.15)",
+        cats: ["Canva Education", "CapCut Pro", "Locket Gold", "Tinder"]
+      }
+    ];
+
+    function getGroupKeyForCat(cat) {
+      const g = STORE_GROUPS.find(x => x.cats.includes(cat));
+      return g ? g.key : "cloudphone";
+    }
+
+    function selectStoreGroup(groupKey) {
+      state.group = groupKey || null;
+      state.category = "ALL";
+      state.selectedTierId = null;
+      renderCategories();
+      renderCatalog();
+    }
+
     function renderCategories() {
       const bar = document.getElementById("catBar");
-      const counts = new Map();
-      const logoForCat = new Map();
-      state.items.forEach(it => {
-        counts.set(it.category, (counts.get(it.category) || 0) + 1);
-        if (!logoForCat.has(it.category)) logoForCat.set(it.category, it.logo);
-      });
-      const cats = Array.from(counts.keys());
+      const vi = state.lang !== "en";
       const rbxCnt = state.rbxData ? state.rbxData.total_accounts : "Live";
-      let html = `<button type="button" class="cat-pill ${state.category === "ALL" && !state.group ? "active" : ""}" onclick="selectCategory('ALL')"><span>${esc(t("allCat"))}</span><span class="cat-n">${state.items.length}</span></button>`;
-      html += `<button type="button" class="cat-pill gold-pill" onclick="switchStoreTab('robux', false)"><img src="./robux-logo.png" alt="Robux" /><span>Robux Live</span><span class="cat-n">${esc(rbxCnt)}</span></button>`;
-      cats.forEach(c => {
-        const active = state.category === c && !state.group;
-        html += `<button type="button" class="cat-pill ${active ? "active" : ""}" onclick="selectCategory('${esc(c)}')"><img src="${esc(logoForCat.get(c))}" alt="" /><span>${esc(c)}</span><span class="cat-n">${counts.get(c)}</span></button>`;
+      let html = `<button type="button" class="cat-pill ${state.category === "ALL" && !state.group ? "active" : ""}" onclick="selectStoreGroup(null)"><i class="fa-solid fa-layer-group" style="font-size:0.78rem;"></i><span>${esc(t("allCat"))}</span><span class="cat-n">${state.items.length}</span></button>`;
+      STORE_GROUPS.forEach(g => {
+        const cnt = state.items.filter(it => getGroupKeyForCat(it.category) === g.key).length;
+        if (!cnt) return;
+        const active = state.group === g.key && state.category === "ALL";
+        html += `<button type="button" class="cat-pill ${active ? "active" : ""}" onclick="selectStoreGroup('${g.key}')"><i class="${g.ico}" style="color:${active ? '#06070a' : g.color};font-size:0.8rem;"></i><span>${esc(vi ? g.vi : g.en)}</span><span class="cat-n">${cnt}</span></button>`;
       });
+      html += `<button type="button" class="cat-pill gold-pill" onclick="switchStoreTab('robux', false)"><img src="./robux-logo.png" alt="Robux" /><span>Robux Live</span><span class="cat-n">${esc(rbxCnt)}</span></button>`;
       bar.innerHTML = html;
     }
 
@@ -4158,19 +4233,18 @@
         return;
       }
 
-      // MODE 2: ALL CATEGORIES (NO SEARCH) -> SHOW 9 GORGEOUS FLAGSHIP CATEGORY HUB CARDS!
+      // MODE 2: GROUPED HUB VIEW (ALL OR SPECIFIC PRODUCT GROUP, NO SEARCH)
       showcase.hidden = true;
       showcase.innerHTML = "";
       grid.hidden = false;
 
-      if (state.category === "ALL" && !state.group && !hasSearch) {
-        const grouped = new Map();
+      if (state.category === "ALL" && !hasSearch) {
+        const groupedByCat = new Map();
         state.items.forEach(it => {
-          if (!grouped.has(it.category)) grouped.set(it.category, []);
-          grouped.get(it.category).push(it);
+          if (!groupedByCat.has(it.category)) groupedByCat.set(it.category, []);
+          groupedByCat.get(it.category).push(it);
         });
-        grid.className = "hub-cat-grid";
-        grid.innerHTML = Array.from(grouped.entries()).map(([cat, items]) => {
+        const renderBrandCard = (cat, items) => {
           const metaRoot = CATEGORY_SHOWCASE_META[cat] || {};
           const meta = (vi ? metaRoot.vi : metaRoot.en) || metaRoot.vi || {};
           const rgb = metaRoot.rgb || items[0].rgb || "56,189,248";
@@ -4197,6 +4271,31 @@
                 <span class="hub-cat-enter"><span>${vi ? "Xem các gói" : "View Plans"}</span><i class="fa-solid fa-arrow-right"></i></span>
               </div>
             </article>
+          `;
+        };
+
+        const groupsToShow = state.group ? STORE_GROUPS.filter(g => g.key === state.group) : STORE_GROUPS;
+        grid.className = "hub-sections-wrap";
+        grid.innerHTML = groupsToShow.map(g => {
+          const catsInGroup = Array.from(groupedByCat.keys()).filter(c => getGroupKeyForCat(c) === g.key);
+          if (!catsInGroup.length) return "";
+          const totalInGroup = catsInGroup.reduce((s, c) => s + groupedByCat.get(c).length, 0);
+          return `
+            <div class="hub-group-section">
+              <div class="hub-sec-head">
+                <div class="hub-sec-title">
+                  <span class="hub-sec-ico" style="background:${g.bg};color:${g.color};"><i class="${g.ico}"></i></span>
+                  <div>
+                    <div>${esc(vi ? g.vi : g.en)}</div>
+                    <div class="hub-sec-sub">${esc(vi ? g.subVi : g.subEn)}</div>
+                  </div>
+                </div>
+                <span class="hub-cat-pill">${catsInGroup.length} ${vi ? "dịch vụ" : "brands"} · ${totalInGroup} ${vi ? "gói" : "plans"}</span>
+              </div>
+              <div class="hub-cat-grid">
+                ${catsInGroup.map(c => renderBrandCard(c, groupedByCat.get(c))).join("")}
+              </div>
+            </div>
           `;
         }).join("");
         return;
