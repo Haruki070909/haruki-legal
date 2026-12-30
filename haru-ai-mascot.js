@@ -11,8 +11,8 @@
 
   const isSubdir = /\/(rublox|haquiz)\//i.test(window.location.pathname);
   const ROOT = isSubdir ? "../" : "./";
-  const SHEET_URL = ROOT + "haru-chibi-8f-v2.png";
-  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=7";
+  const SHEET_URL = ROOT + "haru-chibi-8f-v3.png";
+  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=8";
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || "").toLowerCase();
@@ -471,7 +471,7 @@
     }
     .haru-pixel-actor {
       width: 104px;
-      height: 136px;
+      height: 144px;
       background-image: url('${SHEET_URL}');
       background-repeat: no-repeat;
       background-size: 800% 100%;
@@ -833,7 +833,7 @@
 
     @media (max-width: 560px) {
       .haru-ai-root { right: 8px; bottom: 8px; }
-      .haru-pixel-actor { width: 84px; height: 110px; background-size: 800% 100%; }
+      .haru-pixel-actor { width: 84px; height: 116px; background-size: 800% 100%; }
       .haru-ai-bubble { font-size: 0.74rem; max-width: 195px; padding: 7px 11px; }
     }
   `;
