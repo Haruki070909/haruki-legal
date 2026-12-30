@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="./haru-perf.js?v=1"></script>
   <style>
     :root {
       --bg: #070912;
@@ -360,6 +361,9 @@
       <span class="brand-tag">SSO</span>
     </a>
     <div class="top-right">
+      <button type="button" class="fx-toggle-btn" data-fx-toggle onclick="toggleHaruLowFx()">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span data-fx-label>FX: Bật</span>
+      </button>
       <div class="lang-sw" role="group" aria-label="Language">
         <button id="langVi" class="active" type="button" onclick="setLang('vi')">VI</button>
         <button id="langEn" type="button" onclick="setLang('en')">EN</button>
