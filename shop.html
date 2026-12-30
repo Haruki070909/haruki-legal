@@ -210,44 +210,42 @@
     .btn-secondary:hover { background: linear-gradient(180deg, #242838 0%, #171a25 100%); border-color: rgba(255, 255, 255, 0.26); color: #ffffff; }
     .btn-sm { height: 35px; padding: 0 13px; font-size: 0.79rem; border-radius: 9px; }
 
-    /* ==================== HERO & LOOKUP ==================== */
+    /* ==================== COMPACT HERO & LOOKUP ==================== */
     .store-hero {
       position: relative;
-      padding: 28px 0 22px; border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse 46% 72% at 82% 8%, rgba(245, 196, 81, 0.09) 0%, transparent 64%),
-        radial-gradient(ellipse 46% 66% at 14% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 62%);
+      padding: 18px 0 16px; border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse 50% 90% at 14% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 65%);
     }
     .store-hero-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 28px;
-      align-items: end;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: center;
     }
     .status-strip {
-      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-bottom: 13px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-2);
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 8px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted);
     }
     .status-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px;
-      background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.26);
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.24);
       color: #5eead4; font-weight: 600;
     }
-    .dot-live { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 8px rgba(45, 212, 191, 0.85); }
-    .dot-gold { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(245, 196, 81, 0.85); flex-shrink: 0; }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 8px rgba(45, 212, 191, 0.8); }
+    .dot-gold { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px rgba(245, 196, 81, 0.8); flex-shrink: 0; }
     .store-hero h1 {
-      font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em;
-      line-height: 1.12; color: #ffffff; margin-bottom: 11px; text-wrap: balance;
+      font-size: clamp(1.38rem, 2.3vw, 1.85rem); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.18; color: #ffffff; margin-bottom: 5px;
     }
-    .store-lead { font-size: 0.93rem; color: var(--text-2); max-width: 58ch; line-height: 1.62; }
+    .store-lead { font-size: 0.84rem; color: var(--muted); max-width: 60ch; line-height: 1.5; }
 
     .lookup-panel {
-      background: var(--surface); border: 1px solid var(--line-hi); border-radius: 16px;
-      padding: 17px 19px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px -18px rgba(0, 0, 0, 0.75);
+      background: rgba(12, 14, 21, 0.9); border: 1px solid var(--line); border-radius: 13px;
+      padding: 12px 14px;
     }
-    .lookup-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
-    .lookup-title { font-size: 0.84rem; font-weight: 700; color: #ffffff; display: inline-flex; align-items: center; gap: 7px; }
-    .lookup-hint { font-family: var(--font-mono); font-size: 0.69rem; color: var(--muted); }
+    .lookup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .lookup-title { font-size: 0.78rem; font-weight: 700; color: #e2e8f0; display: inline-flex; align-items: center; gap: 6px; }
+    .lookup-hint { font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); }
     .lookup-row { display: flex; gap: 8px; align-items: center; }
     .recess-input {
       width: 100%; height: 38px; padding: 0 13px; border-radius: 10px;
@@ -822,107 +820,108 @@
       .matrix-grid, .product-grid, .rbx-cards, .qr-grid { grid-template-columns: 1fr; }
       .qr-frame { max-width: 210px; margin: 0 auto; }
     }
-    /* ==================== FLAGSHIP CATEGORY SHOWCASE & TIER CARDS ==================== */
+    /* ==================== CLEAN MINIMAL CATEGORY HUB CARDS ==================== */
     .hub-cat-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+      gap: 14px;
     }
     .hub-cat-card {
       position: relative;
-      border-radius: 20px;
-      padding: 22px;
-      background:
-        radial-gradient(ellipse 85% 70% at 88% 0%, rgba(var(--cat-rgb, 56,189,248), 0.22), transparent 72%),
-        linear-gradient(180deg, #111521 0%, #090c13 100%);
-      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.22);
-      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 17px;
+      background: #0d1018;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
       overflow: hidden;
       text-align: left;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .hub-cat-card::before {
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent 5%, rgba(var(--cat-rgb, 56,189,248), 0.92) 50%, transparent 95%);
-      opacity: 0.7;
-      transition: opacity 0.25s ease;
+      background: linear-gradient(90deg, transparent, rgba(var(--cat-rgb, 56,189,248), 0.75), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
     .hub-cat-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(var(--cat-rgb, 56,189,248), 0.58);
-      box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.9), 0 0 40px -12px rgba(var(--cat-rgb, 56,189,248), 0.38);
+      transform: translateY(-3px);
+      background: #111521;
+      border-color: rgba(var(--cat-rgb, 56,189,248), 0.48);
     }
     .hub-cat-card:hover::before { opacity: 1; }
     .hub-cat-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 10px !important;
     }
     .hub-cat-logo-wrap {
-      width: 54px;
-      height: 54px;
-      border-radius: 15px;
-      background: rgba(6, 8, 14, 0.82);
-      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.42);
-      box-shadow: 0 10px 24px -8px rgba(var(--cat-rgb, 56,189,248), 0.48);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #070910;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 9px;
+      padding: 7px;
       flex-shrink: 0;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .hub-cat-card:hover .hub-cat-logo-wrap { transform: scale(1.08) rotate(-3deg); }
-    .hub-cat-logo-wrap img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; display: block; }
-    .hub-sections-wrap { display: flex; flex-direction: column; gap: 30px; }
+    .hub-cat-card:hover .hub-cat-logo-wrap { transform: scale(1.05); border-color: rgba(var(--cat-rgb, 56,189,248), 0.45); }
+    .hub-cat-logo-wrap img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; display: block; }
+    .hub-sections-wrap { display: flex; flex-direction: column; gap: 26px; }
     .hub-sec-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 14px; padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
     }
     .hub-sec-title {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 1.05rem; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 0.98rem; font-weight: 800; color: #f8fafc; letter-spacing: -0.01em;
     }
     .hub-sec-ico {
-      width: 30px; height: 30px; border-radius: 9px;
+      width: 26px; height: 26px; border-radius: 8px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
     }
-    .hub-sec-sub { font-size: 0.76rem; color: var(--muted); }
+    .hub-sec-sub { display: none; }
     .hub-cat-pill {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(var(--cat-rgb, 56,189,248), 0.14);
-      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.36);
-      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-2);
       white-space: nowrap;
     }
     .hub-cat-title {
-      font-size: 1.25rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: -0.025em;
-      margin-bottom: 5px;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
     }
     .hub-cat-sub {
-      font-size: 0.83rem;
-      color: var(--text-2);
-      line-height: 1.55;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
+    .hub-cat-tags { display: none !important; }
     .hub-cat-tags {
       display: flex;
       flex-wrap: wrap;
@@ -1876,16 +1875,11 @@
       </nav>
 
       <div class="topbar-right">
-        <a href="./index.html" class="nav-cta" title="Quay về Haru Ecosystem">
-          <i class="fa-solid fa-arrow-left fa-ico"></i>
-          <span data-i18n="navBackEco">Ecosystem</span>
+        <a href="./index.html" class="fx-toggle-btn" style="text-decoration:none;width:36px;padding:0;justify-content:center;" title="Quay về Haru Ecosystem">
+          <i class="fa-solid fa-house"></i>
         </a>
-        <div class="lang" role="group" aria-label="Language switch">
-          <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
-          <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
-        </div>
-        <button type="button" class="fx-toggle-btn" data-fx-toggle onclick="toggleHaruLowFx()">
-          <i class="fa-solid fa-wand-magic-sparkles"></i><span data-fx-label>FX: Bật</span>
+        <button type="button" class="fx-toggle-btn" style="width:36px;padding:0;justify-content:center;" data-fx-toggle onclick="toggleHaruLowFx()" title="Bật / Tắt hiệu ứng máy yếu">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
         </button>
         <a href="./cart.html" class="cart-pill" title="Mở giỏ hàng Haru Store">
           <i class="fa-solid fa-cart-shopping"></i>
@@ -1896,6 +1890,10 @@
           <span id="walletPillBal">0đ</span>
           <span class="wallet-pill-plus"><i class="fa-solid fa-plus"></i></span>
         </button>
+        <div class="lang" role="group" aria-label="Language switch">
+          <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
+          <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
+        </div>
         <div id="discordAuthWrap" class="discord-auth-wrap">
           <button id="discordLoginBtn" type="button" class="discord-login-btn" onclick="haruDiscordLogin()">
             <i class="fa-brands fa-discord fa-ico"></i>
