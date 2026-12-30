@@ -1,4 +1,4 @@
-const CACHE_NAME = "haru-ecosystem-v35";
+const CACHE_NAME = "haru-ecosystem-v36";
 const CORE_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -23,7 +23,7 @@ const CORE_SHELL_ASSETS = [
   "./pwa-app.js?v=6",
   "./haru-ai-mascot.js?v=1",
   "./haru-chibi-mascot.png",
-  "./haru-chibi-8f.png",
+  "./haru-chibi-8f-v2.png",
   "./haru-avatar.webp",
   "./harumod-avatar.png",
   "./icons/haru-app-icon-192.png",
