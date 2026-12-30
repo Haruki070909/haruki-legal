@@ -1922,6 +1922,92 @@
       font-size: 0.9rem; transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
     .tier-cart-btn:hover { background: rgba(56, 189, 248, 0.24); border-color: rgba(56, 189, 248, 0.65); color: #fff; }
+
+    /* Premium Grouped Tier Cards + Interactive Duration Switcher */
+    .sc-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      gap: 16px !important;
+    }
+    .tier-card {
+      position: relative;
+      border-radius: 20px !important;
+      padding: 20px !important;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 0%, rgba(var(--tier-rgb, 56,189,248), 0.18), transparent 70%),
+        #0c0f18 !important;
+      border: 1px solid rgba(var(--tier-rgb, 56,189,248), 0.26) !important;
+      box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .tier-card.is-selected, .tier-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(var(--tier-rgb, 56,189,248), 0.68) !important;
+      box-shadow: 0 24px 54px -22px rgba(0, 0, 0, 0.95), 0 0 34px -16px rgba(var(--tier-rgb, 56,189,248), 0.52) !important;
+    }
+    .tier-head-pro {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tier-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tier-mono-badge {
+      min-width: 34px; height: 34px; padding: 0 7px; border-radius: 10px;
+      background: rgba(var(--tier-rgb, 56,189,248), 0.18);
+      border: 1px solid rgba(var(--tier-rgb, 56,189,248), 0.45);
+      color: rgb(var(--tier-rgb, 56,189,248));
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tier-title-pro {
+      font-size: 1.12rem; font-weight: 800; color: #ffffff; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tier-spec-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      padding: 11px 8px; border-radius: 13px;
+      background: rgba(5, 7, 13, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tier-spec-item { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .tier-spec-item i { font-size: 0.76rem; color: rgb(var(--tier-rgb, 56,189,248)); margin-bottom: 2px; }
+    .tier-spec-item strong { font-family: var(--font-mono); font-size: 0.79rem; font-weight: 800; color: #ffffff; white-space: nowrap; }
+    .tier-spec-item span { font-size: 0.64rem; color: var(--muted); white-space: nowrap; }
+    .tier-dur-wrap { display: flex; flex-direction: column; gap: 7px; }
+    .tier-dur-lbl {
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .tier-dur-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tier-dur-pill {
+      padding: 6px 11px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e1; font-family: var(--font-mono); font-size: 0.73rem; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tier-dur-pill:hover { border-color: rgba(var(--tier-rgb, 56,189,248), 0.55); color: #ffffff; }
+    .tier-dur-pill.active {
+      background: rgba(var(--tier-rgb, 56,189,248), 0.22);
+      border-color: rgba(var(--tier-rgb, 56,189,248), 0.78);
+      color: #ffffff;
+      box-shadow: 0 0 14px -4px rgba(var(--tier-rgb, 56,189,248), 0.65);
+    }
+    .tier-perks-mini {
+      list-style: none; display: flex; flex-direction: column; gap: 5px;
+      font-size: 0.75rem; color: var(--text-2);
+    }
+    .tier-perks-mini li { display: flex; align-items: center; gap: 7px; }
+    .tier-perks-mini i { color: #34d399; font-size: 0.7rem; flex-shrink: 0; }
+    .tier-price-block {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .tier-price-main { font-family: var(--font-mono); font-size: 1.24rem; font-weight: 900; color: #ffffff; }
+    .tier-price-perday { font-family: var(--font-mono); font-size: 0.68rem; color: #6ee7b7; }
+    .tier-btn { white-space: nowrap !important; height: 40px !important; font-size: 0.82rem !important; }
     .wallet-pill-plus {
       display: inline-flex; align-items: center; justify-content: center;
       width: 17px; height: 17px; border-radius: 50%;
@@ -4225,6 +4311,12 @@
       state.selectedTierId = Number(itemId);
       renderCatalog();
     }
+    function selectTierVariant(selKey, itemId) {
+      if (!state.tierDurSelection) state.tierDurSelection = {};
+      state.tierDurSelection[selKey] = Number(itemId);
+      state.selectedTierId = Number(itemId);
+      renderCatalog();
+    }
 
     function renderCatalog() {
       const grid = document.getElementById("productGrid");
@@ -4259,50 +4351,107 @@
         const activeTier = list.find(x => x.id === state.selectedTierId) || list[0];
         const rules = locShopRules(activeTier);
 
-        const tiersHtml = list.map((it, idx) => {
+        const tierGroupMap = new Map();
+        const getPlanBaseName = (rawName) => {
+          let s = locShopName(rawName);
+          s = s.replace(new RegExp("^" + cat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), "").trim();
+          s = s.replace(/\s*\[[^\]]*(RAM|CPU|BHF|BH\s*1\s*Năm)[^\]]*\]/gi, "").trim();
+          s = s.replace(/\b(\d+\s*(ngày|tháng|năm|days?|months?|years?)|vĩnh\s*viễn|lifetime)\b/gi, "").replace(/\s*[-–·]\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+          return s || cat;
+        };
+        list.forEach(it => {
+          const base = getPlanBaseName(it.name);
+          if (!tierGroupMap.has(base)) tierGroupMap.set(base, []);
+          tierGroupMap.get(base).push(it);
+        });
+        if (!state.tierDurSelection) state.tierDurSelection = {};
+
+        const extractSpecs = (it) => {
+          const hay = (it.name + " " + it.description);
+          const cpuM = hay.match(/(\d+\s*CPU)/i);
+          const ramM = hay.match(/(\d+(?:[.,]\d+)?\s*GB\s*RAM)/i);
+          const romM = hay.match(/(\d+\s*GB\s*ROM)/i);
+          if (cpuM && ramM) {
+            return [
+              { ico: "fa-solid fa-microchip", v: cpuM[1].toUpperCase(), k: vi ? "Nhân CPU" : "Cores" },
+              { ico: "fa-solid fa-memory", v: ramM[1].replace(/\s*RAM/i, "").toUpperCase(), k: "RAM" },
+              { ico: "fa-solid fa-hard-drive", v: romM ? romM[1].replace(/\s*ROM/i, "").toUpperCase() : "Cloud", k: vi ? "Bộ nhớ" : "Storage" }
+            ];
+          }
+          const etaShort = (it.eta_pill || "").includes("5–15") ? "5–15p" : ((it.eta_pill || "").includes("24h") ? "≤ 24h" : "≤ 48h");
+          return [
+            { ico: "fa-regular fa-clock", v: etaShort, k: vi ? "Giao hàng" : "Delivery" },
+            { ico: "fa-solid fa-shield-halved", v: "1 đổi 1", k: vi ? "Bảo hành" : "Warranty" },
+            { ico: "fa-solid fa-qrcode", v: "SePay 24/7", k: vi ? "Tự động" : "Auto" }
+          ];
+        };
+
+        const calcPerDay = (it) => {
+          const n = String(it.name || "").toLowerCase();
+          if (n.includes("30 ngày") || n.includes("1 tháng")) return `≈ ${Math.round(it.price / 30).toLocaleString("vi-VN")}đ/${vi ? "ngày" : "day"}`;
+          if (n.includes("7 ngày")) return `≈ ${Math.round(it.price / 7).toLocaleString("vi-VN")}đ/${vi ? "ngày" : "day"}`;
+          if (n.includes("1 năm") || n.includes("12 tháng")) return `≈ ${Math.round(it.price / 12).toLocaleString("vi-VN")}đ/${vi ? "tháng" : "mo"}`;
+          if (n.includes("6 tháng")) return `≈ ${Math.round(it.price / 6).toLocaleString("vi-VN")}đ/${vi ? "tháng" : "mo"}`;
+          if (n.includes("3 tháng")) return `≈ ${Math.round(it.price / 3).toLocaleString("vi-VN")}đ/${vi ? "tháng" : "mo"}`;
+          return "";
+        };
+
+        const tiersHtml = Array.from(tierGroupMap.entries()).map(([baseName, variants], idx) => {
+          variants.sort((a, b) => a.price - b.price);
+          const selKey = `${cat}::${baseName}`;
+          const defaultVar = variants.find(v => /30 ngày|1 tháng/i.test(v.name)) || variants[variants.length - 1];
+          const chosenId = state.tierDurSelection[selKey] || defaultVar.id;
+          const it = variants.find(v => v.id === chosenId) || defaultVar;
           const tRgb = TIER_PALETTE[idx % TIER_PALETTE.length];
           const isSel = it.id === activeTier.id;
           const dur = parseDurationLabel(it.name, vi);
-          const deliv = parseDeliveryMode(it.input_mode, vi);
-          const badgeChar = String.fromCharCode(65 + (idx % 26));
-          const shortName = locShopName(it.name).replace(new RegExp("^" + cat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), "").trim() || locShopName(it.name);
+          const specs = extractSpecs(it);
+          const perDay = calcPerDay(it);
+          const mono = baseName.replace(/[^A-Za-z0-9]/g, "").slice(0, 4).toUpperCase() || String.fromCharCode(65 + idx);
+          const durPillsHtml = variants.map(v => {
+            const vd = parseDurationLabel(v.name, vi);
+            return `<button type="button" class="tier-dur-pill ${v.id === it.id ? "active" : ""}" onclick="event.stopPropagation();selectTierVariant('${esc(selKey)}', ${v.id})">${esc(vd)}</button>`;
+          }).join("");
 
           return `
             <article class="tier-card ${isSel ? "is-selected" : ""}" style="--tier-rgb:${tRgb};" onclick="selectShowcaseTier(${it.id})">
-              <div>
-                <div class="tier-head" style="margin-bottom:14px;">
-                  <span class="tier-badge-sq">${badgeChar}</span>
-                  <h4 class="tier-name">${esc(shortName)}</h4>
-                </div>
-                <div class="tier-spec-box" style="margin-bottom:14px;">
-                  <div>
-                    <i class="fa-regular fa-calendar tier-spec-ico"></i>
-                    <span class="tier-spec-v">${esc(dur)}</span>
-                    <span class="tier-spec-k">${vi ? "Thời hạn" : "Duration"}</span>
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <div class="tier-head-pro">
+                  <div class="tier-head-left">
+                    <span class="tier-mono-badge">${esc(mono)}</span>
+                    <h4 class="tier-title-pro">${esc(baseName)}</h4>
                   </div>
-                  <div>
-                    <i class="fa-regular fa-clock tier-spec-ico"></i>
-                    <span class="tier-spec-v">${esc(locEta(it.eta_pill).replace(/^(Dự kiến:\s*|Est\.\s*)/i, ""))}</span>
-                    <span class="tier-spec-k">${vi ? "Giao hàng" : "Delivery"}</span>
-                  </div>
-                  <div>
-                    <i class="fa-solid fa-shield-halved tier-spec-ico"></i>
-                    <span class="tier-spec-v">${vi ? "Full gói" : "Full term"}</span>
-                    <span class="tier-spec-k">${vi ? "Bảo hành" : "Warranty"}</span>
-                  </div>
+                  ${idx === 1 || (tierGroupMap.size === 1) ? `<span class="hub-cat-pill" style="color:rgb(var(--tier-rgb));border-color:rgba(var(--tier-rgb),0.45);">${vi ? "PHỔ BIẾN" : "POPULAR"}</span>` : ""}
                 </div>
-                <span class="tier-label-sm">${vi ? "Hình thức & Quyền lợi" : "Delivery & Perks"}</span>
-                <div class="tier-chips">
-                  <span class="tier-chip">${esc(deliv)}</span>
-                  <span class="tier-chip">${esc(locWarranty(it.warranty_pill))}</span>
-                  <span class="tier-chip">SePay QR 24/7</span>
+
+                <div class="tier-spec-strip">
+                  ${specs.map(sp => `
+                    <div class="tier-spec-item">
+                      <i class="${sp.ico}"></i>
+                      <strong>${esc(sp.v)}</strong>
+                      <span>${esc(sp.k)}</span>
+                    </div>
+                  `).join("")}
                 </div>
-                <p class="tier-desc">${esc(locShopDesc(it))}</p>
+
+                <div class="tier-dur-wrap">
+                  <span class="tier-dur-lbl">${variants.length > 1 ? (vi ? "Chọn thời hạn" : "Select duration") : (vi ? "Thời hạn gói" : "Plan duration")}</span>
+                  <div class="tier-dur-pills">${durPillsHtml}</div>
+                </div>
+
+                <ul class="tier-perks-mini">
+                  <li><i class="fa-solid fa-check"></i><span>${esc(parseDeliveryMode(it.input_mode, vi))} · ${esc(locWarranty(it.warranty_pill))}</span></li>
+                  <li><i class="fa-solid fa-check"></i><span>${vi ? "Hỗ trợ Ví Haru 1 chạm & Transcript bảo mật" : "Haru Wallet 1-click & Encrypted Transcript"}</span></li>
+                </ul>
               </div>
-              <div class="tier-foot">
-                <div class="tier-price-row">
-                  <span class="tier-price">${fmtVnd(it.price)}</span>
-                  <span class="tier-dur">/ ${esc(dur)}</span>
+
+              <div class="tier-foot" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="tier-price-block">
+                  <div>
+                    <span class="tier-price-main">${fmtVnd(it.price)}</span>
+                    <span class="tier-dur">/ ${esc(dur)}</span>
+                  </div>
+                  ${perDay ? `<span class="tier-price-perday">${esc(perDay)}</span>` : ""}
                 </div>
                 <div class="tier-btn-row">
                   <button type="button" class="tier-cart-btn" onclick="event.stopPropagation();addToCart(${it.id})" title="${vi ? 'Thêm vào giỏ hàng' : 'Add to cart'}">
@@ -4310,7 +4459,7 @@
                   </button>
                   <button type="button" class="tier-btn" style="flex:1;" onclick="event.stopPropagation();selectShowcaseTier(${it.id});openCheckout(${it.id})">
                     <i class="fa-solid fa-bag-shopping"></i>
-                    <span>${isSel ? (vi ? "Mua ngay gói đang chọn" : "Buy Selected Plan") : (vi ? "Chọn & Mua ngay" : "Select & Buy")}</span>
+                    <span>${vi ? "Mua ngay" : "Buy Now"}</span>
                   </button>
                 </div>
               </div>
