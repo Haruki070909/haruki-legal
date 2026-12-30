@@ -4,7 +4,7 @@
   "short_name": "Haru Fishing",
   "description": "16-Bit Pixel Fishing RPG synced 1-1 live with HaruBot on Discord — Cast, Tension Minigame, Forge, Aquarium, World Boss & Leaderboard.",
   "start_url": "./fishing.html?source=game_pwa",
-  "scope": "./",
+  "scope": "./fishing.html",
   "display": "standalone",
   "display_override": [
     "standalone",
