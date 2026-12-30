@@ -11,8 +11,8 @@
 
   const isSubdir = /\/(rublox|haquiz)\//i.test(window.location.pathname);
   const ROOT = isSubdir ? "../" : "./";
-  const SHEET_URL = ROOT + "haru-chibi-8f.png";
-  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=6";
+  const SHEET_URL = ROOT + "haru-chibi-8f-v2.png";
+  const SINGLE_URL = ROOT + "haru-chibi-mascot.png?v=7";
 
   function getLang() {
     const htmlLang = (document.documentElement.lang || "").toLowerCase();
