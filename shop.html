@@ -2757,16 +2757,8 @@
     }
 
     function haruDiscordLogin() {
-      const bytes = new Uint8Array(16);
-      crypto.getRandomValues(bytes);
-      const oauthState = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
       const retPath = state.activeTab === "robux" ? "./shop.html?tab=robux" : "./shop.html";
-      try {
-        sessionStorage.setItem("haru_oauth_return_to", retPath);
-        sessionStorage.setItem("haru_oauth_state", oauthState);
-      } catch (_) {}
-      const scope = encodeURIComponent("identify guilds");
-      window.location.href = `https://discord.com/oauth2/authorize?client_id=${HARU_DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(HARU_DISCORD_REDIRECT_URI)}&response_type=token&scope=${scope}&state=${encodeURIComponent(oauthState)}`;
+      window.location.href = "./login.html?return=" + encodeURIComponent(retPath);
     }
 
     function haruDiscordLogout() {
