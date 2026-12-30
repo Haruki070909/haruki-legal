@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0d17" />
+  <title>Đăng nhập — Haru Ecosystem SSO</title>
+  <meta name="description" content="Đăng nhập 1 chạm vào toàn bộ hệ sinh thái Haru Ecosystem: HaruMod Dashboard, HaruBot Dashboard, Haru Store & Ví Haru." />
+  <link rel="icon" type="image/webp" href="./haru-avatar.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #070912;
+      --card: rgba(14, 17, 29, 0.88);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8b98b2;
+      --sky: #7dd3fc;
+      --lav: #c084fc;
+      --pink: #f472b6;
+      --mint: #34d399;
+      --discord: #5865f2;
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(680px 420px at 16% 18%, rgba(192, 132, 252, 0.2), transparent 62%),
+        radial-gradient(620px 420px at 84% 22%, rgba(125, 211, 252, 0.16), transparent 62%),
+        radial-gradient(540px 380px at 50% 95%, rgba(244, 114, 182, 0.12), transparent 65%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating sparkles */
+    .sparkles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .sp {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(125,211,252,0.5) 60%, transparent 100%);
+      opacity: 0.45;
+      animation: floatSpark 7s ease-in-out infinite;
+    }
+    .sp:nth-child(1) { top: 14%; left: 12%; animation-delay: 0s; }
+    .sp:nth-child(2) { top: 28%; left: 88%; width: 8px; height: 8px; background: radial-gradient(circle, #fde68a, transparent); animation-delay: 1.2s; }
+    .sp:nth-child(3) { top: 72%; left: 9%; width: 7px; height: 7px; background: radial-gradient(circle, #f472b6, transparent); animation-delay: 2.4s; }
+    .sp:nth-child(4) { top: 82%; left: 84%; animation-delay: 3.1s; }
+    .sp:nth-child(5) { top: 48%; left: 5%; width: 5px; height: 5px; animation-delay: 4.3s; }
+    .sp:nth-child(6) { top: 12%; left: 64%; width: 5px; height: 5px; background: radial-gradient(circle, #c084fc, transparent); animation-delay: 2s; }
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.25; }
+      50% { transform: translateY(-18px) scale(1.3); opacity: 0.85; }
+    }
+
+    /* Top Header */
+    .topbar {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 11px; border: 1px solid rgba(125,211,252,0.45); object-fit: cover; }
+    .brand-tag {
+      font-family: var(--mono); font-size: 0.64rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(192,132,252,0.16); border: 1px solid rgba(192,132,252,0.38); color: #e9d5ff;
+    }
+    .top-right { display: flex; align-items: center; gap: 10px; }
+    .lang-sw {
+      display: inline-flex; padding: 3px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+    }
+    .lang-sw button {
+      border: 0; background: transparent; color: var(--muted);
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
+      padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-sw button.active { background: rgba(125,211,252,0.18); color: #fff; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      color: var(--text-2); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .back-link:hover { border-color: rgba(125,211,252,0.5); color: #fff; }
+
+    /* Main Split Auth Card */
+    .stage {
+      position: relative; z-index: 2;
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 16px 20px 40px;
+    }
+    .auth-card {
+      width: 100%; max-width: 960px;
+      display: grid; grid-template-columns: 1.02fr 1.08fr;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      box-shadow:
+        0 34px 90px -30px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(125, 211, 252, 0.08) inset,
+        0 0 70px -28px rgba(192, 132, 252, 0.28);
+      overflow: hidden;
+      backdrop-filter: blur(22px);
+    }
+
+    /* Left Cute Mascot Panel */
+    .left-panel {
+      position: relative;
+      padding: 34px 32px 32px;
+      background:
+        radial-gradient(320px 260px at 50% 34%, rgba(125, 211, 252, 0.26), transparent 68%),
+        radial-gradient(280px 240px at 22% 14%, rgba(192, 132, 252, 0.3), transparent 70%),
+        radial-gradient(260px 220px at 84% 88%, rgba(244, 114, 182, 0.16), transparent 70%),
+        linear-gradient(160deg, #16142e 0%, #0d1122 55%, #090b15 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .left-brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .left-brand-name {
+      font-size: 1.08rem; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #bae6fd, #e9d5ff, #fbcfe8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sso-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #6ee7b7; font-family: var(--mono); font-size: 0.66rem; font-weight: 700;
+    }
+    .sso-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+    /* Interactive Haru-chan Sprite Pedestal */
+    .mascot-stage {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px 0 6px;
+      min-height: 230px;
+    }
+    .mascot-bubble {
+      position: relative;
+      max-width: 280px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: rgba(12, 16, 30, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.42);
+      color: #f0f9ff;
+      font-size: 0.78rem; font-weight: 600; text-align: center; line-height: 1.45;
+      box-shadow: 0 12px 28px -12px rgba(56, 189, 248, 0.55);
+      margin-bottom: 10px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .mascot-bubble::after {
+      content: "";
+      position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%) rotate(45deg);
+      width: 10px; height: 10px;
+      background: rgba(12, 16, 30, 0.94);
+      border-right: 1px solid rgba(125, 211, 252, 0.42);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.42);
+    }
+    .mascot-sprite-wrap {
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mascot-sprite-wrap:hover { transform: translateY(-4px) scale(1.03); }
+    .mascot-sprite {
+      width: 118px; height: 164px;
+      background-image: url("./haru-chibi-8f-v4.png");
+      background-size: 800% 100%;
+      background-position: 0% 0%;
+      background-repeat: no-repeat;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 12px 18px rgba(56, 189, 248, 0.28));
+      animation: haruGentleBob 3.2s ease-in-out infinite;
+    }
+    @keyframes haruGentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .mascot-shadow {
+      width: 96px; height: 18px; margin-top: -10px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(125, 211, 252, 0.38) 0%, rgba(192, 132, 252, 0.16) 50%, transparent 75%);
+      filter: blur(3px);
+    }
+    .float-heart {
+      position: absolute; top: 12px; right: -16px;
+      font-size: 0.9rem; color: #f472b6;
+      opacity: 0; pointer-events: none;
+      animation: none;
+    }
+    .float-heart.pop { animation: heartPop 1.1s ease-out forwards; }
+    @keyframes heartPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.6); }
+      25% { opacity: 1; transform: translateY(-6px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-28px) scale(0.9); }
+    }
+
+    /* Left Perks List */
+    .left-title { font-size: 1.24rem; font-weight: 800; color: #ffffff; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .perk-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .perk-item {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.84rem; color: #dbeafe; line-height: 1.4;
+    }
+    .perk-ico {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(192, 132, 252, 0.16); border: 1px solid rgba(192, 132, 252, 0.34);
+      color: #d8b4fe; font-size: 0.86rem;
+    }
+    .perk-item:nth-child(2) .perk-ico { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.34); color: #7dd3fc; }
+    .perk-item:nth-child(3) .perk-ico { background: rgba(52, 211, 153, 0.16); border-color: rgba(52, 211, 153, 0.34); color: #6ee7b7; }
+
+    /* Right Panel */
+    .right-panel {
+      padding: 34px 36px 34px;
+      display: flex; flex-direction: column; justify-content: center; gap: 20px;
+      background: rgba(9, 11, 19, 0.72);
+    }
+    .tab-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+      padding: 4px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font-family: var(--font); font-size: 0.83rem; font-weight: 700;
+      padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.16), rgba(192, 132, 252, 0.16));
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .right-head h1 { font-size: 1.56rem; font-weight: 800; letter-spacing: -0.025em; color: #ffffff; margin-bottom: 6px; }
+    .right-head p { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+    /* Ecosystem Apps Sync Strip */
+    .eco-sync-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+    }
+    .eco-dest {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px; border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line);
+      color: var(--text-2); cursor: pointer; text-align: left;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .eco-dest:hover { border-color: rgba(125, 211, 252, 0.42); background: rgba(125, 211, 252, 0.06); transform: translateY(-1px); }
+    .eco-dest.selected {
+      border-color: rgba(192, 132, 252, 0.65);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.14), rgba(125, 211, 252, 0.08));
+      color: #ffffff;
+    }
+    .eco-dest-ico {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .eco-dest strong { display: block; font-size: 0.8rem; font-weight: 700; color: #fff; }
+    .eco-dest span { display: block; font-size: 0.68rem; color: var(--muted); }
+
+    /* Big Cute Discord SSO Button */
+    .discord-sso-btn {
+      position: relative; overflow: hidden;
+      width: 100%; height: 54px; border: 0; border-radius: 15px;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #a855f7 100%);
+      color: #ffffff; font-family: var(--font); font-size: 0.96rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 16px 36px -14px rgba(139, 92, 246, 0.85), 0 0 0 1px rgba(255,255,255,0.2) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .discord-sso-btn::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.26) 50%, transparent 75%);
+      transform: translateX(-120%); transition: transform 0.65s ease;
+    }
+    .discord-sso-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 20px 42px -14px rgba(168, 85, 247, 0.95); }
+    .discord-sso-btn:hover::before { transform: translateX(120%); }
+
+    .trust-row {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: center;
+      font-size: 0.72rem; color: var(--muted);
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 5px; }
+    .trust-row i { color: #34d399; }
+
+    /* Already Logged-In Passport Card */
+    .passport-card {
+      padding: 18px; border-radius: 18px;
+      background: linear-gradient(135deg, rgba(88, 101, 242, 0.16), rgba(52, 211, 153, 0.08));
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .passport-card img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #7dd3fc; flex-shrink: 0; }
+    .passport-name { font-size: 1.05rem; font-weight: 800; color: #ffffff; }
+    .passport-id { font-family: var(--mono); font-size: 0.72rem; color: #bae6fd; margin-top: 2px; }
+    .launch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .launch-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 13px; border-radius: 13px; text-decoration: none;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      color: #fff; font-size: 0.82rem; font-weight: 700;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .launch-btn:hover { border-color: rgba(125,211,252,0.55); background: rgba(125,211,252,0.08); transform: translateY(-2px); }
+    .logout-btn {
+      width: 100%; height: 42px; border-radius: 12px;
+      background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.34);
+      color: #fda4af; font-family: var(--font); font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.18s ease;
+    }
+    .logout-btn:hover { background: rgba(244, 63, 94, 0.2); }
+
+    @media (max-width: 820px) {
+      .auth-card { grid-template-columns: 1fr; max-width: 500px; }
+      .left-panel { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 26px 22px; }
+      .right-panel { padding: 26px 22px; }
+      .mascot-stage { min-height: 195px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true">
+    <span class="sp"></span><span class="sp"></span><span class="sp"></span>
+    <span class="sp"></span><span class="sp"></span><span class="sp"></span>
+  </div>
+
+  <header class="topbar">
+    <a href="./index.html" class="brand">
+      <img src="./haru-avatar.webp" alt="Haru Ecosystem" />
+      <span>Haru Ecosystem</span>
+      <span class="brand-tag">SSO</span>
+    </a>
+    <div class="top-right">
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button id="langVi" class="active" type="button" onclick="setLang('vi')">VI</button>
+        <button id="langEn" type="button" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="./index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span data-i18n="backHome">Trang chủ</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="auth-card">
+      <!-- LEFT: CUTE ANIMATED HARU-CHAN STAGE -->
+      <section class="left-panel">
+        <div class="left-brand">
+          <span class="left-brand-name">haru.ecosystem</span>
+          <span class="sso-pill"><span class="dot"></span><span>1-CLICK SSO</span></span>
+        </div>
+
+        <div class="mascot-stage">
+          <div id="haruBubble" class="mascot-bubble">Chào mừng cậu trở lại~ Đăng nhập 1 lần là mở khóa cả HaruMod, HaruBot &amp; Store luôn đó! 💙</div>
+          <div class="mascot-sprite-wrap" id="haruSpriteWrap" onclick="petHaru()" title="Bấm vào Haru-chan nè~">
+            <span id="haruHeart" class="float-heart"><i class="fa-solid fa-heart"></i></span>
+            <div id="haruSprite" class="mascot-sprite"></div>
+          </div>
+          <div class="mascot-shadow"></div>
+        </div>
+
+        <div>
+          <h2 class="left-title" data-i18n="leftTitle">Tài khoản Haru Ecosystem</h2>
+          <ul class="perk-list">
+            <li class="perk-item">
+              <span class="perk-ico"><i class="fa-solid fa-shield-halved"></i></span>
+              <span data-i18n="perk1">Tự động đồng bộ vào <strong>HaruMod Dashboard</strong> (Anti-Raid &amp; AutoMod)</span>
+            </li>
+            <li class="perk-item">
+              <span class="perk-ico"><i class="fa-solid fa-music"></i></span>
+              <span data-i18n="perk2">Mở khóa ngay <strong>HaruBot Dashboard</strong> (Nhạc 48kHz, Kinh tế &amp; Câu cá)</span>
+            </li>
+            <li class="perk-item">
+              <span class="perk-ico"><i class="fa-solid fa-wallet"></i></span>
+              <span data-i18n="perk3">Gắn thẳng <strong>Haru Store, Ví Haru &amp; Transcript</strong> theo Discord ID</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- RIGHT: UNIFIED SSO LOGIN OR VERIFIED PASSPORT -->
+      <section class="right-panel">
+        <!-- VIEW A: SIGN IN -->
+        <div id="viewGuest" style="display:flex;flex-direction:column;gap:20px;">
+          <div class="tab-bar" role="tablist">
+            <button id="tabLogin" type="button" class="tab-btn active" onclick="switchTab('login')" data-i18n="tabLogin">Đăng nhập SSO</button>
+            <button id="tabPerks" type="button" class="tab-btn" onclick="switchTab('perks')" data-i18n="tabPerks">Liên kết toàn bộ</button>
+          </div>
+
+          <div id="paneLogin" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="right-head">
+              <h1 data-i18n="welcomeTitle">Chào mừng trở lại ✨</h1>
+              <p data-i18n="welcomeSub">Chỉ cần đăng nhập <strong>1 lần duy nhất</strong> bằng Discord chính thức — phiên đăng nhập tự động đồng bộ xuyên suốt Haru Ecosystem, HaruMod, HaruBot &amp; Haru Store.</p>
+            </div>
+
+            <div>
+              <div style="font-size:0.74rem;font-weight:700;color:#cbd5e1;margin-bottom:9px;" data-i18n="destLabel">Chọn nơi mở ngay sau khi đăng nhập:</div>
+              <div class="eco-sync-grid" id="destGrid">
+                <button type="button" class="eco-dest selected" data-dest="./index.html" onclick="pickDest(this)">
+                  <span class="eco-dest-ico" style="color:#7dd3fc;"><i class="fa-solid fa-sparkles"></i><i class="fa-solid fa-house"></i></span>
+                  <div><strong>Haru Ecosystem</strong><span data-i18n="dEco">Trang chủ trung tâm</span></div>
+                </button>
+                <button type="button" class="eco-dest" data-dest="./dashboard.html" onclick="pickDest(this)">
+                  <span class="eco-dest-ico" style="color:#34d399;"><i class="fa-solid fa-shield-halved"></i></span>
+                  <div><strong>HaruMod</strong><span data-i18n="dMod">Quản trị máy chủ</span></div>
+                </button>
+                <button type="button" class="eco-dest" data-dest="./harubot-dashboard.html" onclick="pickDest(this)">
+                  <span class="eco-dest-ico" style="color:#c084fc;"><i class="fa-solid fa-sliders"></i></span>
+                  <div><strong>HaruBot</strong><span data-i18n="dBot">Nhạc &amp; Kinh tế</span></div>
+                </button>
+                <button type="button" class="eco-dest" data-dest="./shop.html" onclick="pickDest(this)">
+                  <span class="eco-dest-ico" style="color:#fbbf24;"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <div><strong>Haru Store</strong><span data-i18n="dShop">Ví Haru &amp; Đơn hàng</span></div>
+                </button>
+              </div>
+            </div>
+
+            <button id="btnDiscordSso" type="button" class="discord-sso-btn" onclick="startUnifiedSso()" onmouseenter="haruReact('excited')" onmouseleave="haruReact('idle')">
+              <i class="fa-brands fa-discord" style="font-size:1.25rem;"></i>
+              <span data-i18n="btnDiscordSso">Đăng nhập với Discord · 1 chạm</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="trust-row">
+              <span><i class="fa-solid fa-lock"></i><span data-i18n="t1">OAuth2 chính thức của Discord</span></span>
+              <span><i class="fa-solid fa-shield-halved"></i><span data-i18n="t2">Không lưu mật khẩu</span></span>
+              <span><i class="fa-solid fa-bolt"></i><span data-i18n="t3">Đồng bộ 100% HaruMod &amp; HaruBot</span></span>
+            </div>
+          </div>
+
+          <div id="panePerks" style="display:none;flex-direction:column;gap:14px;">
+            <div class="right-head">
+              <h1 data-i18n="syncTitle">1 Tài khoản · Toàn Hệ Sinh Thái</h1>
+              <p data-i18n="syncSub">Không cần tạo tài khoản rời rạc hay nhớ mật khẩu phức tạp. Discord OAuth2 chính thức giúp bảo mật tuyệt đối và đồng bộ tức thì:</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:0.83rem;color:#cbd5e1;line-height:1.55;">
+              <div style="padding:12px 14px;border-radius:13px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.25);">
+                <strong style="color:#6ee7b7;"><i class="fa-solid fa-shield-halved" style="margin-right:6px;"></i>HaruMod Dashboard</strong> — Tự động lấy danh sách server bạn có quyền quản trị, cấu hình Anti-Nuke, Anti-Raid, Welcome &amp; AutoMod.
+              </div>
+              <div style="padding:12px 14px;border-radius:13px;background:rgba(192,132,252,0.08);border:1px solid rgba(192,132,252,0.25);">
+                <strong style="color:#e9d5ff;"><i class="fa-solid fa-robot" style="margin-right:6px;"></i>HaruBot Dashboard</strong> — Đồng bộ hồ sơ người chơi, bảng điều khiển nhạc, câu cá &amp; kinh tế máy chủ.
+              </div>
+              <div style="padding:12px 14px;border-radius:13px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);">
+                <strong style="color:#fde68a;"><i class="fa-solid fa-wallet" style="margin-right:6px;"></i>Haru Store &amp; Ví Haru</strong> — Tự động khóa đơn vào đúng Discord ID, nạp Ví Haru &amp; nhận link Transcript hóa đơn bảo mật.
+              </div>
+            </div>
+            <button type="button" class="discord-sso-btn" onclick="startUnifiedSso()">
+              <i class="fa-brands fa-discord" style="font-size:1.25rem;"></i>
+              <span data-i18n="btnDiscordSso">Đăng nhập với Discord · 1 chạm</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW B: ALREADY SIGNED IN PASSPORT -->
+        <div id="viewSignedIn" style="display:none;flex-direction:column;gap:18px;">
+          <div class="right-head">
+            <h1 data-i18n="signedTitle">Đã kết nối Haru Ecosystem 💙</h1>
+            <p data-i18n="signedSub">Tài khoản Discord của bạn đã được đồng bộ sẵn trên toàn bộ HaruMod, HaruBot &amp; Haru Store. Chọn ứng dụng để vào ngay:</p>
+          </div>
+
+          <div class="passport-card">
+            <img id="ppAvatar" src="./haru-avatar.webp" alt="Avatar" />
+            <div style="min-width:0;flex:1;">
+              <div id="ppName" class="passport-name">Discord User</div>
+              <div id="ppId" class="passport-id">@user · ID: --</div>
+              <div id="ppWallet" style="font-family:var(--mono);font-size:0.72rem;color:#6ee7b7;margin-top:4px;">Ví Haru: 0đ</div>
+            </div>
+            <span class="sso-pill"><span class="dot"></span><span>SYNCED</span></span>
+          </div>
+
+          <div class="launch-grid">
+            <a href="./dashboard.html" class="launch-btn"><i class="fa-solid fa-shield-halved" style="color:#34d399;"></i><span>HaruMod Dashboard</span></a>
+            <a href="./harubot-dashboard.html" class="launch-btn"><i class="fa-solid fa-sliders" style="color:#c084fc;"></i><span>HaruBot Dashboard</span></a>
+            <a href="./shop.html" class="launch-btn"><i class="fa-solid fa-bag-shopping" style="color:#fbbf24;"></i><span>Haru Store &amp; Ví</span></a>
+            <a href="./index.html" class="launch-btn"><i class="fa-solid fa-house" style="color:#7dd3fc;"></i><span>Haru Ecosystem</span></a>
+          </div>
+
+          <button type="button" class="logout-btn" onclick="logoutEcosystem()">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span data-i18n="btnLogoutAll">Đăng xuất khỏi toàn bộ Ecosystem</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const DISCORD_CLIENT_ID = "1573727590538289283";
+    const DISCORD_REDIRECT_URI = "https://haruki070909.github.io/haruki-legal/dashboard.html";
+    let selectedDest = "./index.html";
+    let lang = localStorage.getItem("haru_lang") || "vi";
+
+    // Fix FA Free icon on first eco-dest (remove pro fa-sparkles)
+    document.querySelectorAll(".fa-sparkles").forEach(el => el.remove());
+
+    const I18N = {
+      vi: {
+        backHome: "Trang chủ",
+        leftTitle: "Tài khoản Haru Ecosystem",
+        perk1: "Tự động đồng bộ vào <strong>HaruMod Dashboard</strong> (Anti-Raid &amp; AutoMod)",
+        perk2: "Mở khóa ngay <strong>HaruBot Dashboard</strong> (Nhạc 48kHz, Kinh tế &amp; Câu cá)",
+        perk3: "Gắn thẳng <strong>Haru Store, Ví Haru &amp; Transcript</strong> theo Discord ID",
+        tabLogin: "Đăng nhập SSO",
+        tabPerks: "Liên kết toàn bộ",
+        welcomeTitle: "Chào mừng trở lại ✨",
+        welcomeSub: "Chỉ cần đăng nhập <strong>1 lần duy nhất</strong> bằng Discord chính thức — phiên đăng nhập tự động đồng bộ xuyên suốt Haru Ecosystem, HaruMod, HaruBot &amp; Haru Store.",
+        destLabel: "Chọn nơi mở ngay sau khi đăng nhập:",
+        dEco: "Trang chủ trung tâm",
+        dMod: "Quản trị máy chủ",
+        dBot: "Nhạc &amp; Kinh tế",
+        dShop: "Ví Haru &amp; Đơn hàng",
+        btnDiscordSso: "Đăng nhập với Discord · 1 chạm",
+        t1: "OAuth2 chính thức của Discord",
+        t2: "Không lưu mật khẩu",
+        t3: "Đồng bộ 100% HaruMod &amp; HaruBot",
+        syncTitle: "1 Tài khoản · Toàn Hệ Sinh Thái",
+        syncSub: "Không cần tạo tài khoản rời rạc hay nhớ mật khẩu phức tạp. Discord OAuth2 chính thức giúp bảo mật tuyệt đối và đồng bộ tức thì:",
+        signedTitle: "Đã kết nối Haru Ecosystem 💙",
+        signedSub: "Tài khoản Discord của bạn đã được đồng bộ sẵn trên toàn bộ HaruMod, HaruBot &amp; Haru Store. Chọn ứng dụng để vào ngay:",
+        btnLogoutAll: "Đăng xuất khỏi toàn bộ Ecosystem"
+      },
+      en: {
+        backHome: "Home",
+        leftTitle: "Haru Ecosystem Account",
+        perk1: "Auto-synced to <strong>HaruMod Dashboard</strong> (Anti-Raid &amp; AutoMod)",
+        perk2: "Instant access to <strong>HaruBot Dashboard</strong> (48kHz Music, Economy &amp; Fishing)",
+        perk3: "Locks <strong>Haru Store, Wallet &amp; Transcripts</strong> to your Discord ID",
+        tabLogin: "Discord SSO",
+        tabPerks: "Ecosystem Perks",
+        welcomeTitle: "Welcome back ✨",
+        welcomeSub: "Sign in <strong>once</strong> with official Discord OAuth2 — automatically unlocks Haru Ecosystem, HaruMod, HaruBot &amp; Haru Store.",
+        destLabel: "Choose where to go right after signing in:",
+        dEco: "Ecosystem Home",
+        dMod: "Server Security",
+        dBot: "Music &amp; Economy",
+        dShop: "Wallet &amp; Orders",
+        btnDiscordSso: "Continue with Discord · 1 Click",
+        t1: "Official Discord OAuth2",
+        t2: "No password stored",
+        t3: "100% synced with HaruMod &amp; HaruBot",
+        syncTitle: "One Account · Whole Ecosystem",
+        syncSub: "No extra passwords needed. Official Discord OAuth2 keeps your account secure and synced everywhere:",
+        signedTitle: "Connected to Haru Ecosystem 💙",
+        signedSub: "Your Discord account is synced across HaruMod, HaruBot &amp; Haru Store. Launch any app below:",
+        btnLogoutAll: "Sign out of Haru Ecosystem"
+      }
+    };
+
+    function setLang(l) {
+      lang = l === "en" ? "en" : "vi";
+      localStorage.setItem("haru_lang", lang);
+      document.getElementById("langVi").classList.toggle("active", lang === "vi");
+      document.getElementById("langEn").classList.toggle("active", lang === "en");
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+      });
+    }
+
+    function switchTab(t) {
+      const isLogin = t === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabPerks").classList.toggle("active", !isLogin);
+      document.getElementById("paneLogin").style.display = isLogin ? "flex" : "none";
+      document.getElementById("panePerks").style.display = isLogin ? "none" : "flex";
+      haruReact(isLogin ? "idle" : "think");
+    }
+
+    function pickDest(btn) {
+      selectedDest = btn.getAttribute("data-dest") || "./index.html";
+      document.querySelectorAll(".eco-dest").forEach(b => b.classList.toggle("selected", b === btn));
+      const label = btn.querySelector("strong").textContent;
+      setBubble(lang === "vi" ? `Oki~ đăng nhập xong mình đưa cậu thẳng vào ${label} nha! ✨` : `Got it~ taking you straight to ${label} after sign-in! ✨`);
+      setFrame(3);
+      setTimeout(() => setFrame(0), 1100);
+    }
+
+    // Haru-chan Sprite Animator (8 frames: 0 idle, 1 blink, 2 wave, 3 delight, 4 dance, 5 think, 6 sit, 7 sleep)
+    const spriteEl = document.getElementById("haruSprite");
+    const bubbleEl = document.getElementById("haruBubble");
+    let frameTimer = null;
+    function setFrame(idx) {
+      if (!spriteEl) return;
+      spriteEl.style.backgroundPosition = `${(idx / 7) * 100}% 0%`;
+    }
+    function setBubble(txt) {
+      if (!bubbleEl) return;
+      bubbleEl.style.opacity = "0";
+      setTimeout(() => { bubbleEl.textContent = txt; bubbleEl.style.opacity = "1"; }, 140);
+    }
+    const IDLE_LINES = {
+      vi: [
+        "Chào mừng cậu trở lại~ Đăng nhập 1 lần là mở khóa cả HaruMod, HaruBot & Store luôn đó! 💙",
+        "Không cần nhớ mật khẩu đâu, bấm Discord 1 chạm là xong liền nè~ ✨",
+        "Đăng nhập xong là Ví Haru, HaruMod với HaruBot tự đồng bộ hết luôn đó! 🦋",
+        "Bấm vào mình nếu cậu muốn nghe lời chúc may mắn nha~ 💙"
+      ],
+      en: [
+        "Welcome back~ One click unlocks HaruMod, HaruBot & Haru Store together! 💙",
+        "No passwords to remember — just tap Discord SSO and you're in! ✨",
+        "Your Haru Wallet, HaruMod & HaruBot stay 100% synced automatically! 🦋"
+      ]
+    };
+    let lineIdx = 0;
+    function startHaruIdle() {
+      if (frameTimer) clearInterval(frameTimer);
+      let tick = 0;
+      frameTimer = setInterval(() => {
+        tick++;
+        if (tick % 6 === 0) { setFrame(1); setTimeout(() => setFrame(0), 180); }
+        else if (tick % 11 === 0) { setFrame(2); setTimeout(() => setFrame(0), 750); }
+        if (tick % 16 === 0) {
+          const arr = IDLE_LINES[lang] || IDLE_LINES.vi;
+          lineIdx = (lineIdx + 1) % arr.length;
+          setBubble(arr[lineIdx]);
+        }
+      }, 650);
+    }
+    function haruReact(mood) {
+      if (mood === "excited") {
+        setFrame(3);
+        setBubble(lang === "vi" ? "Bấm đi nè~ kết nối Discord 1 chạm siêu nhanh luôn! ✨" : "Go ahead~ instant 1-click Discord sign-in! ✨");
+      } else if (mood === "think") {
+        setFrame(5);
+        setBubble(lang === "vi" ? "Tất cả HaruMod, HaruBot và Store đều chung 1 tài khoản hết đó~ 💙" : "HaruMod, HaruBot & Store all share one unified account~ 💙");
+      } else {
+        setFrame(0);
+      }
+    }
+    function petHaru() {
+      const heart = document.getElementById("haruHeart");
+      heart.classList.remove("pop");
+      void heart.offsetWidth;
+      heart.classList.add("pop");
+      setFrame(4);
+      setBubble(lang === "vi" ? "Hehe~ cảm ơn cậu đã xoa đầu mình! Chúc cậu một ngày thật vui vẻ nha 💙" : "Hehe~ thanks for the headpat! Wishing you an awesome day 💙");
+      setTimeout(() => setFrame(3), 700);
+      setTimeout(() => setFrame(0), 1600);
+    }
+
+    function startUnifiedSso() {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      const oauthState = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+      try {
+        sessionStorage.setItem("haru_oauth_return_to", selectedDest || "./index.html");
+        sessionStorage.setItem("haru_oauth_state", oauthState);
+      } catch (_) {}
+      const scope = encodeURIComponent("identify guilds");
+      window.location.href = `https://discord.com/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT_URI)}&response_type=token&scope=${scope}&state=${encodeURIComponent(oauthState)}`;
+    }
+
+    function logoutEcosystem() {
+      localStorage.removeItem("discord_access_token");
+      document.getElementById("viewSignedIn").style.display = "none";
+      document.getElementById("viewGuest").style.display = "flex";
+      setFrame(2);
+      setBubble(lang === "vi" ? "Đã đăng xuất an toàn khỏi toàn bộ Haru Ecosystem~ Hẹn gặp lại cậu nha! 💙" : "Signed out safely from Haru Ecosystem~ See you soon! 💙");
+    }
+
+    async function checkExistingSession() {
+      const tok = localStorage.getItem("discord_access_token") || "";
+      if (!tok) return;
+      try {
+        const r = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: "Bearer " + tok } });
+        if (!r.ok) {
+          if (r.status === 401) localStorage.removeItem("discord_access_token");
+          return;
+        }
+        const u = await r.json();
+        const av = u.avatar
+          ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith("a_") ? "gif" : "png"}?size=128`
+          : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`;
+        document.getElementById("ppAvatar").src = av;
+        document.getElementById("ppName").textContent = u.global_name || u.username;
+        document.getElementById("ppId").textContent = `@${u.username} · ID: ${u.id}`;
+        let bal = 0;
+        try {
+          const w = JSON.parse(localStorage.getItem("haru_wallet_v1_" + u.id) || "{}");
+          bal = Number(w.balance || 0);
+        } catch (_) {}
+        document.getElementById("ppWallet").textContent = (lang === "vi" ? "Ví Haru: " : "Haru Wallet: ") + bal.toLocaleString("vi-VN") + "đ";
+        document.getElementById("viewGuest").style.display = "none";
+        document.getElementById("viewSignedIn").style.display = "flex";
+        setFrame(3);
+        setBubble(lang === "vi" ? `Chào mừng ${u.global_name || u.username} quay lại~ Mọi thứ đã đồng bộ sẵn sàng hết rồi đó! 💙` : `Welcome back ${u.global_name || u.username}~ Everything is synced and ready! 💙`);
+      } catch (_) {}
+    }
+
+    (function init() {
+      setLang(lang);
+      const sp = new URLSearchParams(window.location.search);
+      const ret = sp.get("return");
+      if (ret && ret.startsWith("./")) {
+        selectedDest = ret;
+        const match = document.querySelector(`.eco-dest[data-dest="${CSS.escape(ret)}"]`);
+        if (match) {
+          document.querySelectorAll(".eco-dest").forEach(b => b.classList.toggle("selected", b === match));
+        }
+      }
+      startHaruIdle();
+      checkExistingSession();
+    })();
+  </script>
+</body>
+</html>
