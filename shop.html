@@ -794,6 +794,558 @@
       .matrix-grid, .product-grid, .rbx-cards, .qr-grid { grid-template-columns: 1fr; }
       .qr-frame { max-width: 210px; margin: 0 auto; }
     }
+    /* ==================== FLAGSHIP CATEGORY SHOWCASE & TIER CARDS ==================== */
+    .hub-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .hub-cat-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 22px;
+      background:
+        radial-gradient(ellipse 85% 70% at 88% 0%, rgba(var(--cat-rgb, 56,189,248), 0.22), transparent 72%),
+        linear-gradient(180deg, #111521 0%, #090c13 100%);
+      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.22);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .hub-cat-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, rgba(var(--cat-rgb, 56,189,248), 0.92) 50%, transparent 95%);
+      opacity: 0.7;
+      transition: opacity 0.25s ease;
+    }
+    .hub-cat-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(var(--cat-rgb, 56,189,248), 0.58);
+      box-shadow: 0 28px 64px -20px rgba(0, 0, 0, 0.9), 0 0 40px -12px rgba(var(--cat-rgb, 56,189,248), 0.38);
+    }
+    .hub-cat-card:hover::before { opacity: 1; }
+    .hub-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hub-cat-logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: rgba(6, 8, 14, 0.82);
+      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.42);
+      box-shadow: 0 10px 24px -8px rgba(var(--cat-rgb, 56,189,248), 0.48);
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hub-cat-card:hover .hub-cat-logo-wrap { transform: scale(1.08) rotate(-3deg); }
+    .hub-cat-logo-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+    .hub-cat-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(var(--cat-rgb, 56,189,248), 0.14);
+      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.36);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .hub-cat-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.025em;
+      margin-bottom: 5px;
+    }
+    .hub-cat-sub {
+      font-size: 0.83rem;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .hub-cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .hub-cat-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .hub-cat-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .hub-cat-from {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+    }
+    .hub-cat-price {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hub-cat-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(var(--cat-rgb, 56,189,248), 0.16);
+      border: 1px solid rgba(var(--cat-rgb, 56,189,248), 0.42);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .hub-cat-card:hover .hub-cat-enter {
+      background: rgb(var(--cat-rgb, 56,189,248));
+      color: #06080f;
+      transform: translateX(2px);
+    }
+
+    /* Full-Bleed SeaPhone-Style Category Showcase View */
+    .cat-showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      animation: catStageIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes catStageIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sc-crumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sc-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .sc-crumb button {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+    .sc-crumb button:hover { color: #ffffff; }
+    .sc-crumb .curr { color: #ffffff; font-weight: 700; }
+
+    /* Cinematic Brand Hero Banner */
+    .sc-hero {
+      position: relative;
+      border-radius: 26px;
+      padding: 40px 42px;
+      background:
+        radial-gradient(ellipse 64% 92% at 88% 52%, rgba(var(--sc-rgb, 56,189,248), 0.34), transparent 72%),
+        radial-gradient(ellipse 52% 72% at 15% 15%, rgba(var(--sc-rgb, 56,189,248), 0.14), transparent 68%),
+        linear-gradient(135deg, #0d1018 0%, #090b12 58%, #100c14 100%);
+      border: 1px solid rgba(var(--sc-rgb, 56,189,248), 0.3);
+      box-shadow: 0 34px 86px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .sc-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 75% 75% at 75% 50%, black 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 75% 50%, black 15%, transparent 80%);
+      pointer-events: none;
+    }
+    .sc-hero-copy { position: relative; z-index: 2; }
+    .sc-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(var(--sc-rgb, 56,189,248), 0.14);
+      border: 1px solid rgba(var(--sc-rgb, 56,189,248), 0.38);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .sc-hero-title {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 0 36px rgba(var(--sc-rgb, 56,189,248), 0.55);
+      margin-bottom: 14px;
+    }
+    .sc-hero-sub {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      line-height: 1.66;
+      max-width: 48ch;
+      margin-bottom: 24px;
+    }
+    .sc-hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sc-btn-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgb(var(--sc-rgb, 56,189,248));
+      color: var(--sc-ink, #06080f);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 30px -8px rgba(var(--sc-rgb, 56,189,248), 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.2s ease;
+    }
+    .sc-btn-brand:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 16px 36px -8px rgba(var(--sc-rgb, 56,189,248), 0.85); }
+    .sc-hero-from {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Floating 3D Interactive Visual Collage on Hero Right */
+    .sc-visual-stage {
+      position: relative;
+      z-index: 2;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sc-device-frame {
+      position: relative;
+      width: 196px;
+      height: 256px;
+      border-radius: 28px;
+      background: linear-gradient(165deg, #171c2b 0%, #090c14 100%);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8), 0 0 56px -12px rgba(var(--sc-rgb, 56,189,248), 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .sc-device-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(var(--sc-rgb, 56,189,248), 0.28), transparent 68%);
+      pointer-events: none;
+    }
+    .sc-device-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      border-radius: 20px;
+      filter: drop-shadow(0 12px 24px rgba(var(--sc-rgb, 56,189,248), 0.55));
+      animation: scFloatCenter 3.8s ease-in-out infinite;
+    }
+    .sc-device-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(var(--sc-rgb, 56,189,248), 0.2);
+      border: 1px solid rgba(var(--sc-rgb, 56,189,248), 0.45);
+    }
+    .sc-float-card {
+      position: absolute;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(12, 15, 24, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(var(--sc-rgb, 56,189,248), 0.36);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .sc-float-card i { color: rgb(var(--sc-rgb, 56,189,248)); font-size: 0.9rem; }
+    .sc-fc-1 { top: 18px; left: 4px; animation: scFloatA 4.2s ease-in-out infinite; }
+    .sc-fc-2 { top: 108px; right: 0px; animation: scFloatB 4.8s ease-in-out infinite; }
+    .sc-fc-3 { bottom: 20px; left: 16px; animation: scFloatA 5.1s ease-in-out infinite reverse; }
+    @keyframes scFloatCenter { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes scFloatA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes scFloatB { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(7px); } }
+
+    /* Multi-Tier Glowing Plan Cards (SeaPhone Style) */
+    .sc-section-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sc-tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+    }
+    .tier-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(var(--tier-rgb, 56,189,248), 0.24) 0%, rgba(var(--tier-rgb, 56,189,248), 0.05) 44%, #0a0c13 100%);
+      border: 1.5px solid rgba(var(--tier-rgb, 56,189,248), 0.34);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .tier-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(var(--tier-rgb, 56,189,248), 0.72);
+      box-shadow: 0 26px 60px -20px rgba(0, 0, 0, 0.9), 0 0 36px -10px rgba(var(--tier-rgb, 56,189,248), 0.42);
+    }
+    .tier-card.is-selected {
+      border-color: rgb(var(--tier-rgb, 56,189,248));
+      box-shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(var(--tier-rgb, 56,189,248), 0.6) inset, 0 0 42px -10px rgba(var(--tier-rgb, 56,189,248), 0.55);
+    }
+    .tier-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tier-badge-sq {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(var(--tier-rgb, 56,189,248), 0.22);
+      border: 1px solid rgba(var(--tier-rgb, 56,189,248), 0.55);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tier-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .tier-spec-box {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 13px;
+      background: rgba(6, 8, 14, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    .tier-spec-ico { color: rgb(var(--tier-rgb, 56,189,248)); font-size: 0.8rem; margin-bottom: 4px; display: block; }
+    .tier-spec-v { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: #ffffff; display: block; }
+    .tier-spec-k { font-size: 0.64rem; color: var(--muted); display: block; margin-top: 2px; }
+    .tier-label-sm {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgb(var(--tier-rgb, 56,189,248));
+      margin-bottom: 6px;
+      display: block;
+    }
+    .tier-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tier-chip {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(6, 8, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .tier-desc { font-size: 0.79rem; color: #cbd5e1; line-height: 1.54; }
+    .tier-foot {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tier-price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .tier-price { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 800; color: #ffffff; }
+    .tier-dur { font-size: 0.76rem; color: var(--muted); }
+    .tier-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid rgba(var(--tier-rgb, 56,189,248), 0.55);
+      background: rgba(6, 8, 14, 0.76);
+      color: #ffffff;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .tier-card:hover .tier-btn,
+    .tier-card.is-selected .tier-btn {
+      background: rgb(var(--tier-rgb, 56,189,248));
+      color: #06080f;
+      box-shadow: 0 10px 26px -8px rgba(var(--tier-rgb, 56,189,248), 0.72);
+    }
+
+    /* Full Step-by-Step Guide & Warranty Panel inside Showcase */
+    .sc-guide-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 18px;
+    }
+    .sc-guide-box {
+      border-radius: 20px;
+      padding: 24px;
+      background: linear-gradient(180deg, #0f131e 0%, #090c13 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px -28px rgba(0, 0, 0, 0.82);
+    }
+    .sc-guide-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .sc-guide-head i { color: rgb(var(--sc-rgb, 56,189,248)); }
+    .sc-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .sc-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(6, 8, 14, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.56;
+    }
+    .sc-step-num {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      background: rgba(var(--sc-rgb, 56,189,248), 0.18);
+      border: 1px solid rgba(var(--sc-rgb, 56,189,248), 0.45);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .sc-rules { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .sc-rules li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.56;
+    }
+    .sc-rules li i { color: #34d399; margin-top: 4px; flex-shrink: 0; }
+
+    @media (max-width: 1040px) {
+      .hub-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sc-hero { grid-template-columns: 1fr; padding: 28px 24px; }
+      .sc-visual-stage { height: 220px; }
+      .sc-guide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .hub-cat-grid { grid-template-columns: 1fr; }
+      .sc-float-card { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -931,6 +1483,7 @@
             </div>
             <div id="catBar" class="cat-bar" role="tablist" aria-label="Lọc theo danh mục"></div>
           </div>
+          <div id="categoryShowcase" hidden></div>
           <div id="productGrid" class="product-grid"></div>
         </div>
 
@@ -1930,17 +2483,314 @@
       bar.innerHTML = html;
     }
 
+    const TIER_PALETTE = [
+      "234,134,108", // Coral / Bronze (Starter)
+      "56,189,248",  // Sky Blue (Plus)
+      "245,176,65",  // Warm Gold (Pro)
+      "168,85,247",  // Royal Violet (Elite)
+      "52,211,153",  // Emerald (Ultimate)
+      "244,114,182"  // Rose (Owner)
+    ];
+
+    const CATEGORY_SHOWCASE_META = {
+      "Discord Nitro": {
+        rgb: "139,92,246", ink: "#ffffff",
+        vi: {
+          kicker: "Nâng cấp chính chủ · Full Nitro Boost",
+          headline: "Discord Nitro<br>Full Quyền Lợi 4K",
+          sub: "Stream 4K 60FPS, upload file 500MB, 2 Boost miễn phí, hồ sơ động & emoji toàn cầu. Nâng cấp trực tiếp vào tài khoản chính chủ, bảo hành trọn hạn.",
+          fc: [{ ico: "fa-solid fa-tv", txt: "Stream 4K 60FPS" }, { ico: "fa-solid fa-cloud-arrow-up", txt: "Upload 500MB" }, { ico: "fa-solid fa-shield-halved", txt: "Bảo hành trọn hạn" }],
+          tags: ["Log In + 2FA", "Chính chủ", "2 Boost đi kèm"],
+          steps: [
+            "Chọn gói Nitro phù hợp (Trial 3T, 1T, 2T có mail gia hạn hoặc 1 Năm siêu tiết kiệm).",
+            "Bấm thanh toán SePay VietQR 24/7 — hệ thống tự động xác nhận trong 5–15 giây.",
+            "Cung cấp Email, Mật khẩu Discord & 4–5 mã dự phòng (Backup Codes) để shop nâng cấp an toàn.",
+            "Kiểm tra Nitro đã lên trên tài khoản rồi đổi lại mật khẩu Discord để bảo mật tuyệt đối."
+          ]
+        },
+        en: {
+          kicker: "Direct Account Upgrade · Full Nitro Boost",
+          headline: "Discord Nitro<br>Full 4K Perks",
+          sub: "4K 60FPS streaming, 500MB uploads, 2 free Boosts, animated profiles & global emojis. Upgraded safely on your own account with full-term warranty.",
+          fc: [{ ico: "fa-solid fa-tv", txt: "4K 60FPS Stream" }, { ico: "fa-solid fa-cloud-arrow-up", txt: "500MB Upload" }, { ico: "fa-solid fa-shield-halved", txt: "Full Warranty" }],
+          tags: ["Log In + 2FA", "Own Account", "2 Boosts Included"],
+          steps: [
+            "Choose your preferred Nitro Boost tier below (3M Trial, 1M, 2M Renewable, or 1 Year).",
+            "Complete automated SePay VietQR checkout — verified automatically within 5–15 seconds.",
+            "Submit your Discord Email, Password & 4–5 Backup Codes for safe direct upgrade.",
+            "Verify Nitro is active on your profile, then change your Discord password immediately."
+          ]
+        }
+      },
+      "Boost Server": {
+        rgb: "244,114,182", ink: "#140610",
+        vi: {
+          kicker: "Nâng cấp Server · Level 1 đến Level 3",
+          headline: "Boost Server<br>Mở Khóa Vanity URL",
+          sub: "Nâng cấp máy chủ Discord lên Level 1 hoặc Level 3 siêu tốc: 100MB upload, âm thanh 384kbps, banner động & link mời tùy chỉnh. Không ảnh hưởng thành viên.",
+          fc: [{ ico: "fa-solid fa-rocket", txt: "Lên thẳng Level 3" }, { ico: "fa-solid fa-link", txt: "Vanity URL riêng" }, { ico: "fa-solid fa-volume-high", txt: "Audio 384kbps" }],
+          tags: ["Chỉ cần Link mời", "An toàn 100%", "Ổn định 30 ngày"],
+          steps: [
+            "Chọn gói 2 Boost (Level 1) hoặc 14 Boost (Level 3 — mở khóa Vanity URL & Banner động).",
+            "Thanh toán SePay VietQR tự động và dán Link mời vĩnh viễn của Server Discord.",
+            "Tạm tắt hoặc Whitelist bot Anti-Raid / Anti-Alt trong 5 phút để tài khoản Boost vào nâng cấp.",
+            "Giữ nguyên các tài khoản Boost trong server suốt thời hạn gói để được bảo hành 100%."
+          ]
+        },
+        en: {
+          kicker: "Server Upgrade · Level 1 to Level 3",
+          headline: "Boost Server<br>Unlock Vanity URL",
+          sub: "Upgrade your Discord server to Level 1 or Level 3 smoothly: 100MB uploads, 384kbps voice, animated banner & custom invite link.",
+          fc: [{ ico: "fa-solid fa-rocket", txt: "Instant Level 3" }, { ico: "fa-solid fa-link", txt: "Custom Vanity URL" }, { ico: "fa-solid fa-volume-high", txt: "384kbps Audio" }],
+          tags: ["Invite Link Only", "Zero Disruption", "30-Day Warranty"],
+          steps: [
+            "Pick 2 Boosts (Level 1) or 14 Boosts (Level 3 for Vanity URL & animated banner).",
+            "Complete SePay VietQR payment and provide your permanent Discord server invite link.",
+            "Temporarily disable or whitelist Anti-Raid / Anti-Alt bots while boosts are applied.",
+            "Keep the boost accounts inside your server for the full duration to maintain warranty."
+          ]
+        }
+      },
+      "Spotify": {
+        rgb: "29,185,84", ink: "#03160a",
+        vi: {
+          kicker: "Âm thanh Lossless 320kbps · Không quảng cáo",
+          headline: "Spotify Premium<br>Nghe Nhạc Mượt 24/7",
+          sub: "Nghe nhạc chất lượng cao 320kbps, tải nhạc offline, tua bài không giới hạn. Đầy đủ từ gói 1 Tháng đến Vĩnh Viễn (Cấp sẵn & Chính chủ giữ nguyên Playlist).",
+          fc: [{ ico: "fa-solid fa-headphones", txt: "Lossless 320kbps" }, { ico: "fa-solid fa-download", txt: "Tải nghe Offline" }, { ico: "fa-solid fa-ban", txt: "Không quảng cáo" }],
+          tags: ["Slot Family Share", "Cấp sẵn / Chính chủ", "Giao trong 24h"],
+          steps: [
+            "Chọn thời hạn phù hợp (1T, 3T, 6T, 12T, Vĩnh Viễn Cấp sẵn hoặc Chính chủ giữ nguyên Playlist).",
+            "Thanh toán SePay VietQR tự động 24/7 và điền Discord liên hệ (kèm Gmail nếu mua Chính chủ).",
+            "Nhận tài khoản cấp sẵn hoặc mở hộp thư Gmail chấp nhận lời mời vào nhóm Family Share.",
+            "Đăng nhập nghe nhạc 320kbps không quảng cáo — lưu ý không đổi mật khẩu hay rời nhóm Family."
+          ]
+        },
+        en: {
+          kicker: "320kbps High-Quality Audio · Ad-Free",
+          headline: "Spotify Premium<br>Uninterrupted Music",
+          sub: "Stream 320kbps audio, download offline playlists, unlimited skips. Available from 1 Month to Lifetime (Pre-made & Own Account keeping your playlists).",
+          fc: [{ ico: "fa-solid fa-headphones", txt: "320kbps Audio" }, { ico: "fa-solid fa-download", txt: "Offline Listening" }, { ico: "fa-solid fa-ban", txt: "Zero Ads" }],
+          tags: ["Family Share Slot", "Pre-made / Own Acc", "24h Delivery"],
+          steps: [
+            "Choose your duration (1M, 3M, 6M, 12M, Pre-made Lifetime, or Own-Account Lifetime).",
+            "Pay via SePay VietQR and enter your Discord contact (plus Gmail for Own Account).",
+            "Receive pre-made credentials or accept the Family Share invitation sent to your Gmail.",
+            "Enjoy ad-free 320kbps streaming — never change password or leave the Family group."
+          ]
+        }
+      },
+      "Netflix": {
+        rgb: "229,9,20", ink: "#ffffff",
+        vi: {
+          kicker: "Rạp phim 4K Ultra HD · Dolby Atmos",
+          headline: "Netflix Premium<br>Chuẩn Rạp 4K HDR",
+          sub: "Profile riêng tư có mã PIN cá nhân, hỗ trợ độ phân giải 4K Ultra HD + HDR, âm thanh vòm Dolby Atmos & phụ đề tiếng Việt chuẩn mọi thiết bị.",
+          fc: [{ ico: "fa-solid fa-film", txt: "4K Ultra HD + HDR" }, { ico: "fa-solid fa-lock", txt: "Profile + PIN riêng" }, { ico: "fa-solid fa-closed-captioning", txt: "Vietsub chuẩn" }],
+          tags: ["Profile Riêng Tư", "TV · PC · Mobile", "Bảo hành ổn định"],
+          steps: [
+            "Chọn gói Netflix Premium 4K UHD 1 Tháng hoặc 3 Tháng tiết kiệm hơn.",
+            "Hoàn tất thanh toán SePay VietQR và để lại Discord để nhận thông tin đăng nhập.",
+            "Đăng nhập đúng Profile riêng được cấp kèm mã PIN cá nhân trên TV, PC hoặc điện thoại.",
+            "Tuyệt đối không đổi mật khẩu, email hay xóa Profile khác để được bảo hành trọn gói."
+          ]
+        },
+        en: {
+          kicker: "4K Ultra HD Cinema · Dolby Atmos",
+          headline: "Netflix Premium<br>4K HDR Private Profile",
+          sub: "Private PIN-locked profile with 4K Ultra HD + HDR, Dolby Atmos surround sound, and Vietnamese/English subtitles across TV, PC, and Mobile.",
+          fc: [{ ico: "fa-solid fa-film", txt: "4K Ultra HD + HDR" }, { ico: "fa-solid fa-lock", txt: "Private PIN Profile" }, { ico: "fa-solid fa-tv", txt: "TV · PC · Mobile" }],
+          tags: ["Private Profile", "4K Dolby Atmos", "Full Warranty"],
+          steps: [
+            "Select 1-Month or 3-Month Netflix Premium 4K UHD.",
+            "Complete automated SePay VietQR payment and enter your Discord contact.",
+            "Sign in and select only your assigned PIN-protected profile.",
+            "Never change password, billing, or other profiles to keep full warranty coverage."
+          ]
+        }
+      },
+      "YouTube Premium": {
+        rgb: "239,68,68", ink: "#ffffff",
+        vi: {
+          kicker: "Chính chủ Gmail · Kèm YouTube Music",
+          headline: "YouTube Premium<br>Xem Video Không Quảng Cáo",
+          sub: "Tắt 100% quảng cáo trên điện thoại, TV & máy tính, phát nhạc trong nền khi tắt màn hình, tải video offline và tặng kèm YouTube Music Premium.",
+          fc: [{ ico: "fa-solid fa-play", txt: "0% Quảng cáo" }, { ico: "fa-solid fa-mobile-screen", txt: "Phát tắt màn hình" }, { ico: "fa-solid fa-music", txt: "Kèm YT Music" }],
+          tags: ["Mời Gmail Chính Chủ", "Giữ nguyên kênh", "TV · iOS · Android"],
+          steps: [
+            "Chọn gói YouTube Premium 1 Tháng [Slot Family Share] siêu tiết kiệm.",
+            "Thanh toán SePay VietQR và nhập đúng Gmail cá nhân (chưa từng vào nhóm Family khác).",
+            "Mở hộp thư Gmail (kiểm tra cả mục Spam/Quảng cáo) và bấm Chấp nhận lời mời Family.",
+            "Mở lại app YouTube là có ngay biểu tượng Premium trên mọi thiết bị dùng Gmail đó!"
+          ]
+        },
+        en: {
+          kicker: "Direct Gmail Invite · Includes YouTube Music",
+          headline: "YouTube Premium<br>Zero Ads Everywhere",
+          sub: "Ad-free videos on TV, mobile & desktop, background playback with screen off, offline downloads, plus YouTube Music Premium included.",
+          fc: [{ ico: "fa-solid fa-play", txt: "100% Ad-Free" }, { ico: "fa-solid fa-mobile-screen", txt: "Background Play" }, { ico: "fa-solid fa-music", txt: "YT Music Included" }],
+          tags: ["Own Gmail Invite", "Keep Subscriptions", "All Devices"],
+          steps: [
+            "Select the 1-Month YouTube Premium Family Share slot.",
+            "Pay via SePay VietQR and provide your personal Gmail (not in another Family group).",
+            "Open Gmail (including Spam/Promotions) and accept the Family Share invitation.",
+            "Restart YouTube to enjoy Premium ad-free across all your devices!"
+          ]
+        }
+      },
+      "Canva Education": {
+        rgb: "6,182,212", ink: "#04161a",
+        vi: {
+          kicker: "Thiết kế Pro/Edu · Xóa nền AI 1 chạm",
+          headline: "Canva Education<br>Mở Khóa Kho Pro AI",
+          sub: "Mở khóa hàng triệu template, font chữ, ảnh bản quyền, xóa nền AI thông minh và xuất file chất lượng cao không watermark trên cả PC & Mobile.",
+          fc: [{ ico: "fa-solid fa-wand-magic-sparkles", txt: "Xóa nền AI 1 chạm" }, { ico: "fa-solid fa-layer-group", txt: "Full Template Pro" }, { ico: "fa-solid fa-check-double", txt: "Không Watermark" }],
+          tags: ["PC & Mobile", "1T → Vĩnh Viễn", "Bảo hành uy tín"],
+          steps: [
+            "Chọn gói Canva Education theo nhu cầu (1T, 3T, 6T, 12T hoặc Vĩnh Viễn siêu tiết kiệm).",
+            "Thanh toán SePay VietQR tự động 24/7 và để lại tài khoản Discord nhận hàng.",
+            "Shop xử lý trong 1–2 ngày và gửi đầy đủ Tài khoản + Mật khẩu (kèm 2FA nếu có).",
+            "Đăng nhập trên web hoặc app Canva là dùng ngay trọn bộ công cụ thiết kế Pro/Edu!"
+          ]
+        },
+        en: {
+          kicker: "Pro/Edu Suite · 1-Click AI Background Remover",
+          headline: "Canva Education<br>Unlock Pro Design Tools",
+          sub: "Access millions of Pro templates, premium fonts, 1-click AI background removal, and watermark-free HD exports on PC & Mobile.",
+          fc: [{ ico: "fa-solid fa-wand-magic-sparkles", txt: "1-Click AI Remove" }, { ico: "fa-solid fa-layer-group", txt: "All Pro Templates" }, { ico: "fa-solid fa-check-double", txt: "No Watermark" }],
+          tags: ["PC & Mobile", "1M to Lifetime", "Full Warranty"],
+          steps: [
+            "Choose your Canva Education duration (1M, 3M, 6M, 12M, or Lifetime).",
+            "Complete SePay VietQR payment and enter your Discord contact.",
+            "Receive your verified credentials within 1–2 days via Discord.",
+            "Log in on PC or Mobile to unlock all Pro/Edu templates & AI tools!"
+          ]
+        }
+      },
+      "CapCut Pro": {
+        rgb: "56,189,248", ink: "#04131c",
+        vi: {
+          kicker: "Edit Video 4K 60FPS · Full Hiệu Ứng VIP",
+          headline: "CapCut Pro<br>Xuất Video 4K Đỉnh Cao",
+          sub: "Mở khóa toàn bộ hiệu ứng Pro, chuyển cảnh VIP, tự động tách nền AI, tạo phụ đề thông minh và xuất video 4K 60FPS sắc nét không dính logo.",
+          fc: [{ ico: "fa-solid fa-clapperboard", txt: "Xuất 4K 60FPS" }, { ico: "fa-solid fa-wand-magic-sparkles", txt: "Full Hiệu ứng VIP" }, { ico: "fa-solid fa-desktop", txt: "Dùng PC & Mobile" }],
+          tags: ["Bản quyền chính hãng", "Không Watermark", "Bảo hành trọn hạn"],
+          steps: [
+            "Chọn gói CapCut Pro 1 Tháng hoặc 6 Tháng siêu tiết kiệm cho creator.",
+            "Thanh toán tự động qua SePay VietQR và điền Discord để nhận thông tin tài khoản.",
+            "Đăng nhập trên CapCut PC hoặc ứng dụng điện thoại bằng tài khoản shop giao.",
+            "Không đổi email/mật khẩu để đảm bảo bảo hành xuyên suốt thời gian gói."
+          ]
+        },
+        en: {
+          kicker: "4K 60FPS Editing · Full VIP Effects",
+          headline: "CapCut Pro<br>Pro Video Editing",
+          sub: "Unlock every VIP transition, AI cutout, auto-captions, and crisp 4K 60FPS watermark-free video exports on PC & Mobile.",
+          fc: [{ ico: "fa-solid fa-clapperboard", txt: "4K 60FPS Export" }, { ico: "fa-solid fa-wand-magic-sparkles", txt: "All VIP Effects" }, { ico: "fa-solid fa-desktop", txt: "PC & Mobile" }],
+          tags: ["Genuine License", "No Watermark", "Full-Term Warranty"],
+          steps: [
+            "Select 1-Month or 6-Month CapCut Pro.",
+            "Pay via SePay VietQR and submit your Discord contact.",
+            "Sign in on CapCut PC or Mobile using the delivered credentials.",
+            "Do not change email/password or share login to keep full warranty."
+          ]
+        }
+      },
+      "Locket Gold": {
+        rgb: "245,184,46", ink: "#171002",
+        vi: {
+          kicker: "Dành cho iPhone · Kích hoạt Mã CDK + DNS",
+          headline: "Locket Gold<br>Đăng Ảnh & Video Không Giới Hạn",
+          sub: "Lên huy hiệu Locket Gold sang xịn trên iPhone: đăng video dài, mở khóa huy hiệu vàng, tùy biến icon app và bỏ quảng cáo. Kèm hướng dẫn cài Safari cực dễ.",
+          fc: [{ ico: "fa-solid fa-crown", txt: "Huy hiệu Gold xịn" }, { ico: "fa-brands fa-apple", txt: "Chuẩn iPhone iOS" }, { ico: "fa-solid fa-key", txt: "Mã CDK + DNS" }],
+          tags: ["Bảo hành 1 năm", "1 Năm / Vĩnh Viễn", "Hướng dẫn chi tiết"],
+          steps: [
+            "Chọn mã CDK Locket Gold 1 Năm (30k) hoặc Vĩnh Viễn (50k — đều bảo hành full 1 năm).",
+            "Thanh toán SePay VietQR để nhận mã CDK + link cài hồ sơ DNS chính thức.",
+            "Bắt buộc mở link bằng Safari → Tải Hồ Sơ DNS → Vào Cài đặt → Đã tải về hồ sơ → Cài đặt.",
+            "Vào Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → Bật chứng chỉ Locket rồi mở lại app!"
+          ]
+        },
+        en: {
+          kicker: "For iPhone iOS · CDK Code + DNS Setup",
+          headline: "Locket Gold<br>Unlimited Gold Perks",
+          sub: "Unlock the Locket Gold badge on iPhone: upload longer videos, custom app icons, and ad-free widgets with step-by-step Safari DNS instructions.",
+          fc: [{ ico: "fa-solid fa-crown", txt: "Gold Badge" }, { ico: "fa-brands fa-apple", txt: "iPhone iOS Ready" }, { ico: "fa-solid fa-key", txt: "CDK + DNS Guide" }],
+          tags: ["1-Year Warranty", "1Y / Lifetime", "Step-by-Step Guide"],
+          steps: [
+            "Pick 1-Year (30k) or Lifetime (50k) Locket Gold CDK (both include 1-year warranty).",
+            "Complete SePay VietQR checkout to receive your CDK & official DNS link.",
+            "Open the link strictly in Safari → Download Profile → Settings → Install Profile.",
+            "Enable Certificate Trust in Settings → General → About → Certificate Trust Settings, then restart Locket!"
+          ]
+        }
+      },
+      "Tinder": {
+        rgb: "254,60,114", ink: "#ffffff",
+        vi: {
+          kicker: "Tài khoản cấp sẵn 6 Tháng · Gold & Platinum",
+          headline: "Tinder Gold & Platinum<br>Tăng Tỉ Lệ Match Gấp Đôi",
+          sub: "Xem ngay ai đã thích bạn, bay Passport toàn cầu, Like không giới hạn, 5 Super Likes/tuần — bản Platinum mở thêm Nhắn tin trước khi Match & Ưu tiên hiển thị.",
+          fc: [{ ico: "fa-solid fa-heart", txt: "Xem ai thích bạn" }, { ico: "fa-solid fa-earth-asia", txt: "Passport toàn cầu" }, { ico: "fa-solid fa-bolt", txt: "Ưu tiên hiển thị" }],
+          tags: ["Cấp sẵn 6 Tháng", "Giao trong 24h", "Bảo hành uy tín"],
+          steps: [
+            "Chọn gói Tinder Gold 6 Tháng (350k) hoặc Tinder Platinum 6 Tháng (700k full quyền lợi).",
+            "Thanh toán SePay VietQR tự động và điền Discord để nhận thông tin tài khoản.",
+            "Đăng nhập trực tiếp bằng thông tin shop giao trong vòng 24h.",
+            "Lưu ý không đổi Email, SĐT, Mật khẩu và không đăng nhập quá nhiều thiết bị cùng lúc."
+          ]
+        },
+        en: {
+          kicker: "Pre-made 6-Month Accounts · Gold & Platinum",
+          headline: "Tinder Gold & Platinum<br>Priority Matching",
+          sub: "See who likes you, global Passport, unlimited Likes & 5 Super Likes/week — Platinum adds Message Before Matching & Prioritized Likes.",
+          fc: [{ ico: "fa-solid fa-heart", txt: "See Who Likes You" }, { ico: "fa-solid fa-earth-asia", txt: "Global Passport" }, { ico: "fa-solid fa-bolt", txt: "Priority Likes" }],
+          tags: ["Pre-made 6 Months", "24h Delivery", "Full Warranty"],
+          steps: [
+            "Choose Tinder Gold 6 Months or Tinder Platinum 6 Months.",
+            "Complete SePay VietQR payment and enter your Discord contact.",
+            "Receive pre-made login credentials directly via Discord within 24h.",
+            "Never change email, phone number, or password to keep full warranty."
+          ]
+        }
+      }
+    };
+
+    function parseDurationLabel(name, vi) {
+      const n = String(name || "").toLowerCase();
+      if (n.includes("vĩnh viễn") || n.includes("lifetime")) return vi ? "Vĩnh viễn" : "Lifetime";
+      if (n.includes("1 năm") || n.includes("12 tháng")) return vi ? "12 tháng" : "12 months";
+      if (n.includes("6 tháng")) return vi ? "6 tháng" : "6 months";
+      if (n.includes("3 tháng")) return vi ? "3 tháng" : "3 months";
+      if (n.includes("2 tháng")) return vi ? "2 tháng" : "2 months";
+      if (n.includes("1 tháng")) return vi ? "1 tháng" : "1 month";
+      return vi ? "Theo gói" : "Per plan";
+    }
+
+    function parseDeliveryMode(mode, vi) {
+      if (mode === "discord_login_2fa") return vi ? "Log In + 2FA" : "Direct Log In";
+      if (mode === "server_link") return vi ? "Link Server" : "Server Link";
+      if (mode === "gmail_invite") return vi ? "Mời Gmail" : "Gmail Invite";
+      return vi ? "Cấp sẵn / Mã" : "Pre-made / Code";
+    }
+
     function selectCategory(cat) {
       state.category = cat;
       state.group = null;
+      state.selectedTierId = null;
       renderCategories();
       renderCatalog();
+      if (cat !== "ALL") {
+        const sc = document.getElementById("categoryShowcase");
+        if (sc) sc.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function jumpToGroup(groupKey) {
       switchStoreTab("services", false);
       state.group = groupKey;
       state.category = "ALL";
+      state.selectedTierId = null;
       renderCategories();
       renderCatalog();
       document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1967,10 +2817,212 @@
       return list;
     }
 
+    function selectShowcaseTier(itemId) {
+      state.selectedTierId = Number(itemId);
+      renderCatalog();
+    }
+
     function renderCatalog() {
       const grid = document.getElementById("productGrid");
+      const showcase = document.getElementById("categoryShowcase");
       const list = getFilteredItems();
+      const vi = state.lang !== "en";
+      const hasSearch = state.query.trim().length > 0;
       document.getElementById("catalogCount").textContent = `${list.length} ${t("itemsWord")}`;
+
+      // MODE 1: SPECIFIC CATEGORY SELECTED (AND NO SEARCH QUERY) -> FULL-BLEED SEAPHONE-STYLE SHOWCASE!
+      if (state.category !== "ALL" && !state.group && !hasSearch && list.length) {
+        grid.innerHTML = "";
+        grid.hidden = true;
+        showcase.hidden = false;
+
+        const cat = state.category;
+        const metaRoot = CATEGORY_SHOWCASE_META[cat] || {};
+        const meta = (vi ? metaRoot.vi : metaRoot.en) || metaRoot.vi || {
+          kicker: cat,
+          headline: cat,
+          sub: list[0].description || "",
+          fc: [{ ico: "fa-solid fa-bolt", txt: "SePay QR 24/7" }, { ico: "fa-solid fa-shield-halved", txt: t("warrantySub") }, { ico: "fa-solid fa-check", txt: t("inStock") }],
+          steps: [
+            vi ? "Chọn gói dịch vụ phù hợp bên trên." : "Select a package above.",
+            vi ? "Thanh toán tự động qua SePay VietQR 24/7." : "Complete automated SePay VietQR checkout.",
+            vi ? "Nhận thông tin giao hàng & bảo hành trực tiếp qua Discord." : "Receive delivery & warranty via Discord."
+          ]
+        };
+        const scRgb = metaRoot.rgb || list[0].rgb || "56,189,248";
+        const scInk = metaRoot.ink || "#06080f";
+        const minPrice = Math.min(...list.map(x => x.price));
+        const activeTier = list.find(x => x.id === state.selectedTierId) || list[0];
+        const rules = locShopRules(activeTier);
+
+        const tiersHtml = list.map((it, idx) => {
+          const tRgb = TIER_PALETTE[idx % TIER_PALETTE.length];
+          const isSel = it.id === activeTier.id;
+          const dur = parseDurationLabel(it.name, vi);
+          const deliv = parseDeliveryMode(it.input_mode, vi);
+          const badgeChar = String.fromCharCode(65 + (idx % 26));
+          const shortName = locShopName(it.name).replace(new RegExp("^" + cat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*", "i"), "").trim() || locShopName(it.name);
+
+          return `
+            <article class="tier-card ${isSel ? "is-selected" : ""}" style="--tier-rgb:${tRgb};" onclick="selectShowcaseTier(${it.id})">
+              <div>
+                <div class="tier-head" style="margin-bottom:14px;">
+                  <span class="tier-badge-sq">${badgeChar}</span>
+                  <h4 class="tier-name">${esc(shortName)}</h4>
+                </div>
+                <div class="tier-spec-box" style="margin-bottom:14px;">
+                  <div>
+                    <i class="fa-regular fa-calendar tier-spec-ico"></i>
+                    <span class="tier-spec-v">${esc(dur)}</span>
+                    <span class="tier-spec-k">${vi ? "Thời hạn" : "Duration"}</span>
+                  </div>
+                  <div>
+                    <i class="fa-regular fa-clock tier-spec-ico"></i>
+                    <span class="tier-spec-v">${esc(locEta(it.eta_pill).replace(/^(Dự kiến:\s*|Est\.\s*)/i, ""))}</span>
+                    <span class="tier-spec-k">${vi ? "Giao hàng" : "Delivery"}</span>
+                  </div>
+                  <div>
+                    <i class="fa-solid fa-shield-halved tier-spec-ico"></i>
+                    <span class="tier-spec-v">${vi ? "Full gói" : "Full term"}</span>
+                    <span class="tier-spec-k">${vi ? "Bảo hành" : "Warranty"}</span>
+                  </div>
+                </div>
+                <span class="tier-label-sm">${vi ? "Hình thức & Quyền lợi" : "Delivery & Perks"}</span>
+                <div class="tier-chips">
+                  <span class="tier-chip">${esc(deliv)}</span>
+                  <span class="tier-chip">${esc(locWarranty(it.warranty_pill))}</span>
+                  <span class="tier-chip">SePay QR 24/7</span>
+                </div>
+                <p class="tier-desc">${esc(locShopDesc(it))}</p>
+              </div>
+              <div class="tier-foot">
+                <div class="tier-price-row">
+                  <span class="tier-price">${fmtVnd(it.price)}</span>
+                  <span class="tier-dur">/ ${esc(dur)}</span>
+                </div>
+                <button type="button" class="tier-btn" onclick="event.stopPropagation();selectShowcaseTier(${it.id});openCheckout(${it.id})">
+                  <i class="fa-solid fa-bag-shopping"></i>
+                  <span>${isSel ? (vi ? "Mua ngay gói đang chọn" : "Buy Selected Plan") : (vi ? "Chọn & Mua ngay" : "Select & Buy")}</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        showcase.innerHTML = `
+          <div class="cat-showcase" style="--sc-rgb:${scRgb};--sc-ink:${scInk};">
+            <div class="sc-crumb-row">
+              <div class="sc-crumb">
+                <button type="button" onclick="selectCategory('ALL')"><i class="fa-solid fa-store" style="margin-right:5px;"></i>Haru Store</button>
+                <span>›</span>
+                <button type="button" onclick="selectCategory('ALL')">${vi ? "Danh mục" : "Categories"}</button>
+                <span>›</span>
+                <span class="curr">${esc(cat)}</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectCategory('ALL')">
+                <i class="fa-solid fa-arrow-left fa-ico"></i>
+                <span>${vi ? "Quay lại tất cả chủ đề" : "All Categories"}</span>
+              </button>
+            </div>
+
+            <div class="sc-hero">
+              <div class="sc-hero-copy">
+                <div class="sc-hero-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i><span>${esc(meta.kicker)}</span></div>
+                <h2 class="sc-hero-title">${meta.headline}</h2>
+                <p class="sc-hero-sub">${esc(meta.sub)}</p>
+                <div class="sc-hero-cta">
+                  <button type="button" class="sc-btn-brand" onclick="document.getElementById('scTiersAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})">
+                    <span>${vi ? "Chọn gói " + cat : "Choose " + cat}</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                  </button>
+                  <span class="sc-hero-from">${vi ? "Từ " : "From "}${fmtVnd(minPrice)}</span>
+                </div>
+              </div>
+
+              <div class="sc-visual-stage" aria-hidden="true">
+                <div class="sc-device-frame">
+                  <img src="${esc(list[0].logo)}" alt="${esc(cat)}" class="sc-device-logo" />
+                  <span class="sc-device-tag">${list.length} ${vi ? "gói sẵn hàng" : "plans ready"}</span>
+                </div>
+                <div class="sc-float-card sc-fc-1"><i class="${meta.fc[0].ico}"></i><span>${esc(meta.fc[0].txt)}</span></div>
+                <div class="sc-float-card sc-fc-2"><i class="${meta.fc[1].ico}"></i><span>${esc(meta.fc[1].txt)}</span></div>
+                <div class="sc-float-card sc-fc-3"><i class="${meta.fc[2].ico}"></i><span>${esc(meta.fc[2].txt)}</span></div>
+              </div>
+            </div>
+
+            <div id="scTiersAnchor">
+              <div class="sc-section-title">
+                <span>${list.length} ${vi ? "gói " : ""}${esc(cat)}</span>
+                <span style="font-size:0.78rem;font-weight:500;color:var(--muted);">${vi ? "Bấm vào gói bất kỳ để xem lưu ý riêng hoặc mua ngay bằng SePay QR" : "Click any plan to inspect details or buy via SePay QR"}</span>
+              </div>
+              <div class="sc-tiers-grid">${tiersHtml}</div>
+            </div>
+
+            <div class="sc-guide-grid">
+              <div class="sc-guide-box">
+                <div class="sc-guide-head"><i class="fa-solid fa-list-check"></i><span>${vi ? "Hướng dẫn mua & kích hoạt " + cat : "How to Buy & Activate " + cat}</span></div>
+                <ol class="sc-steps">
+                  ${meta.steps.map((s, idx) => `<li><span class="sc-step-num">0${idx + 1}</span><span>${esc(s)}</span></li>`).join("")}
+                </ol>
+              </div>
+              <div class="sc-guide-box">
+                <div class="sc-guide-head"><i class="fa-solid fa-shield-halved"></i><span>${vi ? "Quy định & Bảo hành — " + locShopName(activeTier.name) : "Rules & Warranty — " + locShopName(activeTier.name)}</span></div>
+                <ul class="sc-rules">
+                  ${rules.map(r => `<li><i class="fa-solid fa-circle-check"></i><span>${esc(r)}</span></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // MODE 2: ALL CATEGORIES (NO SEARCH) -> SHOW 9 GORGEOUS FLAGSHIP CATEGORY HUB CARDS!
+      showcase.hidden = true;
+      showcase.innerHTML = "";
+      grid.hidden = false;
+
+      if (state.category === "ALL" && !state.group && !hasSearch) {
+        const grouped = new Map();
+        state.items.forEach(it => {
+          if (!grouped.has(it.category)) grouped.set(it.category, []);
+          grouped.get(it.category).push(it);
+        });
+        grid.className = "hub-cat-grid";
+        grid.innerHTML = Array.from(grouped.entries()).map(([cat, items]) => {
+          const metaRoot = CATEGORY_SHOWCASE_META[cat] || {};
+          const meta = (vi ? metaRoot.vi : metaRoot.en) || metaRoot.vi || {};
+          const rgb = metaRoot.rgb || items[0].rgb || "56,189,248";
+          const minPrice = Math.min(...items.map(x => x.price));
+          const tags = meta.tags || [items[0].warranty_pill, "SePay QR 24/7"];
+          return `
+            <article class="hub-cat-card" style="--cat-rgb:${rgb};" onclick="selectCategory('${esc(cat)}')">
+              <div>
+                <div class="hub-cat-top" style="margin-bottom:14px;">
+                  <div class="hub-cat-logo-wrap"><img src="${esc(items[0].logo)}" alt="${esc(cat)}" loading="lazy" /></div>
+                  <span class="hub-cat-pill">${items.length} ${vi ? "gói" : "plans"}</span>
+                </div>
+                <h3 class="hub-cat-title">${esc(cat)}</h3>
+                <p class="hub-cat-sub">${esc(meta.sub || locShopDesc(items[0]))}</p>
+                <div class="hub-cat-tags">
+                  ${tags.map(tg => `<span class="hub-cat-tag">${esc(tg)}</span>`).join("")}
+                </div>
+              </div>
+              <div class="hub-cat-foot">
+                <div>
+                  <span class="hub-cat-from">${vi ? "Giá chỉ từ" : "Starting from"}</span>
+                  <span class="hub-cat-price">${fmtVnd(minPrice)}</span>
+                </div>
+                <span class="hub-cat-enter"><span>${vi ? "Xem các gói" : "View Plans"}</span><i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </article>
+          `;
+        }).join("");
+        return;
+      }
+
+      // MODE 3: SEARCH OR GROUP FILTER -> FLAT PRODUCT CARDS
+      grid.className = "product-grid";
       if (!list.length) {
         grid.innerHTML = `<div class="empty-box"><i class="fa-solid fa-box-open" style="font-size:1.4rem;color:var(--muted);margin-bottom:8px;"></i><div>${esc(t("emptyMsg"))}</div></div>`;
         return;
@@ -1998,7 +3050,7 @@
               <span class="pc-price">${fmtVnd(it.price)}</span>
             </div>
             <div class="pc-actions">
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openItemDetail(${it.id})">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectCategory('${esc(it.category)}')">
                 <i class="fa-regular fa-file-lines fa-ico"></i><span>${esc(t("btnLearnMore"))}</span>
               </button>
               <button type="button" class="btn btn-primary btn-sm" onclick="openCheckout(${it.id})">
