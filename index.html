@@ -4105,15 +4105,7 @@
     }
 
     function ecoDiscordLogin() {
-      const bytes = new Uint8Array(16);
-      crypto.getRandomValues(bytes);
-      const oauthState = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
-      try {
-        sessionStorage.setItem("haru_oauth_return_to", "./index.html");
-        sessionStorage.setItem("haru_oauth_state", oauthState);
-      } catch (_) {}
-      const scope = encodeURIComponent("identify guilds");
-      window.location.href = `https://discord.com/oauth2/authorize?client_id=${ECO_DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(ECO_DISCORD_REDIRECT)}&response_type=token&scope=${scope}&state=${encodeURIComponent(oauthState)}`;
+      window.location.href = "./login.html?return=" + encodeURIComponent("./index.html");
     }
 
     function ecoDiscordLogout() {
