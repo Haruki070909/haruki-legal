@@ -4528,19 +4528,19 @@
           groupedByCat.get(it.category).push(it);
         });
         const SHOP_BANNER_BY_KEY = {
-          seaphone: "./shop_banners/seaphone.webp",
-          vsphone: "./shop_banners/vsphone.webp",
-          ugphone: "./shop_banners/ugphone.webp",
-          nitro: "./shop_banners/nitro.webp",
-          boost: "./shop_banners/boost.webp",
-          spotify: "./shop_banners/spotify.webp",
-          netflix: "./shop_banners/netflix.webp",
-          youtube: "./shop_banners/youtube.webp",
-          canva: "./shop_banners/canva.webp",
-          capcut: "./shop_banners/capcut.webp",
-          locket: "./shop_banners/locket.webp",
-          tinder: "./shop_banners/tinder.webp",
-          default: "./shop_banners/hrrejoin.webp"
+          seaphone: "./shop_banners/seaphone.webp?v=2",
+          vsphone: "./shop_banners/vsphone.webp?v=2",
+          ugphone: "./shop_banners/ugphone.webp?v=2",
+          nitro: "./shop_banners/nitro.webp?v=2",
+          boost: "./shop_banners/boost.webp?v=2",
+          spotify: "./shop_banners/spotify.webp?v=2",
+          netflix: "./shop_banners/netflix.webp?v=2",
+          youtube: "./shop_banners/youtube.webp?v=2",
+          canva: "./shop_banners/canva.webp?v=2",
+          capcut: "./shop_banners/capcut.webp?v=2",
+          locket: "./shop_banners/locket.webp?v=2",
+          tinder: "./shop_banners/tinder.webp?v=2",
+          default: "./shop_banners/hrrejoin.webp?v=2"
         };
         const PLATFORM_BY_CAT = {
           "Sea Phone": "Android, iOS, Web",
@@ -4564,8 +4564,8 @@
           const minPrice = Math.min(...items.map(x => x.price));
           const bKey = resolveBrandKey(cat, items[0].name, items[0].profile_key);
           const bannerSrc = cat.toLowerCase().includes("rejoin")
-            ? "./shop_banners/hrrejoin.webp"
-            : (SHOP_BANNER_BY_KEY[bKey] || "./shop_banners/hrrejoin.webp");
+            ? "./shop_banners/hrrejoin.webp?v=2"
+            : (SHOP_BANNER_BY_KEY[bKey] || "./shop_banners/hrrejoin.webp?v=2");
           const plat = PLATFORM_BY_CAT[cat] || (vi ? "Đa nền tảng" : "Multi-platform");
           const badgeTxt = cat.toUpperCase();
           return `
