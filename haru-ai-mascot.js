@@ -239,6 +239,52 @@
     if (/(doi|an gi|food|hungry|tra sua|com|pho)/.test(q)) {
       return { anim: "jump", fx: "✦", text: vi ? `Nhắc đồ ăn là Haru cũng thèm bánh kem dâu với trà sữa luôn á! ${you} nhớ đi ăn cho có sức nha.` : `Ooh Haru wants strawberry cake and boba too! Go grab a bite ${you}!` };
     }
+    if (/(sap di ngu|chuan bi ngu|di ngu lien|going to sleep|sleep soon)/.test(q)) {
+      return {
+        anim: "wave", fx: "✦",
+        text: vi
+          ? `Ngoan quá đi mất ${you}! Nhớ tắt màn hình sớm rồi ngủ thật ngon nha~ Mai dậy ghé chơi với Haru-chan tiếp nhé!`
+          : `Good job ${you}! Turn off the screen soon and get a super cozy sleep~ See you tomorrow!`,
+        quick: vi ? [{ ico: "smile", label: "Chúc Haru ngủ ngon" }] : [{ ico: "smile", label: "Good night Haru" }]
+      };
+    }
+    if (/(cay game|thuc khuya|chua ngu|choi xiu nua|staying up|grinding)/.test(q)) {
+      return {
+        anim: "think", fx: "?",
+        text: vi
+          ? `Hả?! Khuya rồi mà ${you} vẫn còn thức hả... Haru lo lắm đó nha! Cố chơi thêm 15 phút nữa thôi rồi nhớ uống ngụm nước với đi ngủ sớm nhé!`
+          : `Wait, still staying up this late ${you}?! Haru's worried about you! Wrap up soon, drink some water, and get some rest okay?`,
+        quick: vi ? [{ ico: "smile", label: "Sắp đi ngủ liền nè" }, { ico: "music", label: "Bật nhạc chill dễ ngủ" }] : [{ ico: "smile", label: "Going to sleep soon" }, { ico: "music", label: "Chill music" }]
+      };
+    }
+    if (/(may gio|gio roi|what time|an sang|an trua|an toi|bat nhac chill)/.test(q)) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const h = now.getHours();
+      if (/bat nhac chill/.test(q)) {
+        return {
+          anim: "dance", fx: "♪",
+          text: vi ? `Mở <strong>Harune Hi-Fi</strong> hoặc <strong>HaruBot</strong> bật chút nhạc nhẹ nhàng cho thư giãn nha ${you}~` : `Open <strong>Harune Hi-Fi</strong> for chill ad-free tracks ${you}~`,
+          actions: [{ ico: "music", label: "Harune Hi-Fi", href: "https://haruki070909.github.io/harune/", primary: true, ext: true }]
+        };
+      }
+      if (h >= 23 || h < 5) {
+        return {
+          anim: "think", fx: "?",
+          text: vi
+            ? `Bây giờ là <code>${hh}:${mm}</code> đêm rồi đó ${you}! Mấy giờ bạn mới chịu đi ngủ vậy hả?`
+            : `It's already <code>${hh}:${mm}</code> at night ${you}! What time are you actually going to sleep?`,
+          quick: vi ? [{ ico: "smile", label: "Sắp đi ngủ liền nè" }, { ico: "gamepad", label: "Đang cày game xíu nữa" }] : [{ ico: "smile", label: "Going to sleep soon" }, { ico: "gamepad", label: "Grinding a bit more" }]
+        };
+      }
+      return {
+        anim: "wave", fx: "✦",
+        text: vi
+          ? `Bây giờ là <code>${hh}:${mm}</code> nè ${you}! Nhớ ăn uống đầy đủ và nghỉ mắt chút nếu ngồi máy lâu nha~`
+          : `It's <code>${hh}:${mm}</code> right now ${you}! Remember to stay hydrated and rest your eyes~`
+      };
+    }
     if (/(ngu ngon|good night|di ngu|khuya|sleep)/.test(q)) {
       return { anim: "sleep", fx: "z", text: vi ? `Chúc ${you} ngủ thật ngon nhé~ Haru cũng đi khò khò đây.` : `Sweet dreams ${you}~ Haru's getting sleepy too.` };
     }
@@ -948,33 +994,127 @@
     }
   }
 
-  /* ==================== AUTONOMOUS LIVING SOUL ENGINE ==================== */
+  /* ==================== TIME-AWARE & CONTEXT-AWARE LIVING SOUL ENGINE ==================== */
+  let bubbleActionQuery = "";
+
+  function getTimeAwarePrompt(vi) {
+    const now = new Date();
+    const h = now.getHours();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+
+    if (h >= 23 || h < 5) {
+      return {
+        anim: "think",
+        fx: "?",
+        text: vi
+          ? `Ủa ${hh}:${mm} khuya rồi đó... mấy giờ bạn mới đi ngủ vậy?`
+          : `Wait, it's ${hh}:${mm} already... what time are you going to sleep?`,
+        query: vi ? "Mấy giờ rồi Haru?" : "What time is it?"
+      };
+    }
+    if (h >= 5 && h < 10) {
+      return {
+        anim: "wave",
+        fx: "✦",
+        text: vi
+          ? `Chào buổi sáng (${hh}:${mm})! Bạn ăn sáng chưa nè?`
+          : `Good morning (${hh}:${mm})! Have you had breakfast yet?`,
+        query: vi ? "Chào Haru!" : "Hi Haru!"
+      };
+    }
+    if (h >= 11 && h < 14) {
+      return {
+        anim: "think",
+        fx: "?",
+        text: vi
+          ? `Trưa rồi đó (${hh}:${mm})~ bạn ăn cơm trưa chưa vậy?`
+          : `Lunchtime (${hh}:${mm})~ did you eat yet?`,
+        query: vi ? "Đói bụng quá" : "I'm hungry"
+      };
+    }
+    if (h >= 18 && h < 23) {
+      return {
+        anim: "wave",
+        fx: "♪",
+        text: vi
+          ? `Tối rồi nè~ hôm nay của bạn có vui không? Kể Haru nghe đi!`
+          : `Evening vibes~ how was your day? Come chat with Haru!`,
+        query: vi ? "Chơi game với Haru" : "Play mini-games with Haru"
+      };
+    }
+    return {
+      anim: "think",
+      fx: "?",
+      text: vi
+        ? "Nè nè, bạn đang tìm app nào trong Haru Ecosystem vậy ta?"
+        : "Psst, which Haru Ecosystem app are you checking out?",
+      query: ""
+    };
+  }
+
   function runNextAutonomousLife() {
     if (isHovering || panel.classList.contains("open")) return;
     const vi = getLang() !== "en";
     const idleSec = (Date.now() - lastInteractionAt) / 1000;
+    const hour = new Date().getHours();
+    const isLateNight = hour >= 23 || hour < 5;
     routineStep++;
+    bubbleActionQuery = "";
 
-    if (idleSec > 55 && routineStep % 3 === 0) {
+    // Late-night priority: frequently look curious & ask when they're sleeping, or get sleepy!
+    if (isLateNight && routineStep % 3 === 1) {
+      const tp = getTimeAwarePrompt(vi);
+      triggerAnim("think", 5200);
+      spawnFx("?", 12);
+      bubbleActionQuery = tp.query;
+      setBubbleText(tp.text);
+      return;
+    }
+
+    if (idleSec > 50 && routineStep % 3 === 0) {
       triggerAnim("sleep", 6800);
       setBubbleText(vi ? "Khò khò... bấm gọi Haru dậy nha... zzz" : "Zzz... tap to wake Haru up...");
       return;
     }
-    if (idleSec > 32 && routineStep % 4 === 0) {
+    if (idleSec > 30 && routineStep % 4 === 0) {
       triggerAnim("sit", 5500);
       setBubbleText(vi ? "Chán quá... ngồi chống cằm đợi bạn nè~" : "So bored... sitting here waiting for you~");
       return;
     }
 
-    const actions = ["dance", "selfQA", "twirl", "selfQA", "sit", "hop", "sleep"];
+    const actions = ["timeCare", "dance", "selfQA", "twirl", "curiousAsk", "sit", "hop", "sleep"];
     const act = actions[(routineStep - 1) % actions.length];
 
-    if (act === "dance") {
+    if (act === "timeCare") {
+      const tp = getTimeAwarePrompt(vi);
+      triggerAnim(tp.anim, 4800);
+      spawnFx(tp.fx, 10);
+      bubbleActionQuery = tp.query;
+      setBubbleText(tp.text);
+    } else if (act === "dance") {
       triggerAnim("dance", 4400);
       setBubbleText(vi ? "La la la~ đang nhún nhảy theo nhạc 48kHz ♪" : "La la la~ vibing to 48kHz music ♪");
     } else if (act === "twirl") {
       triggerAnim("twirl", 3200);
       setBubbleText(vi ? "Xoay một vòng nè~ nhìn Haru dễ thương hông?" : "Doing a little twirl~ cute right?");
+    } else if (act === "curiousAsk") {
+      const asks = vi
+        ? [
+            { t: "Ủa bạn đang dùng Windows hay MacBook vậy ta?", q: "Tải Rublox v4.8.4" },
+            { t: "Nè nè, muốn thử bói nhân phẩm hôm nay không?", q: "Bói nhân phẩm" },
+            { t: "Ê chơi một ván oẳn tù tì với Haru không nè?", q: "Oẳn tù tì" }
+          ]
+        : [
+            { t: "Hmm, are you on Windows or MacBook?", q: "Download Rublox v4.8.4" },
+            { t: "Psst, wanna roll your daily luck?", q: "Roll my luck" },
+            { t: "Hey, up for a quick Rock-Paper-Scissors?", q: "Play RPS" }
+          ];
+      const item = pick(asks);
+      triggerAnim("think", 4800);
+      spawnFx("?", 12);
+      bubbleActionQuery = item.q;
+      setBubbleText(item.t);
     } else if (act === "selfQA") {
       const qa = pick(vi ? SELF_QA_VI : SELF_QA_EN);
       triggerAnim("think", 2700);
@@ -995,6 +1135,34 @@
       triggerAnim("sleep", 5600);
       setBubbleText(vi ? "Ngủ gật xíu... zZz... bấm gọi Haru nha~" : "Little power nap... zZz...");
     }
+  }
+
+  // React warmly when visitor returns to the tab!
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !panel.classList.contains("open")) {
+      const vi = getLang() !== "en";
+      triggerAnim("wave", 3000);
+      spawnFx("✦", 10);
+      setBubbleText(vi ? "Á bạn quay lại rồi nè! Haru đợi nãy giờ đó~" : "Welcome back! Haru was waiting for you~");
+    }
+  });
+
+  // React once when visitor scrolls to Garden Of Dream & Owner section (#about)
+  const aboutEl = document.getElementById("about");
+  if (aboutEl && "IntersectionObserver" in window) {
+    let aboutGreeted = false;
+    const obs = new IntersectionObserver((entries) => {
+      if (aboutGreeted || panel.classList.contains("open")) return;
+      if (entries[0] && entries[0].isIntersecting) {
+        aboutGreeted = true;
+        const vi = getLang() !== "en";
+        triggerAnim("jump", 3400);
+        spawnFx("✦", 10);
+        bubbleActionQuery = vi ? "Garden Of Dream & Hỗ trợ" : "Garden Of Dream Support";
+        setBubbleText(vi ? "Garden Of Dream với Owner Haruki đó! Màu tự đổi theo avatar xịn hông?" : "That's Garden Of Dream & Owner Haruki! Love the adaptive colors?");
+      }
+    }, { threshold: 0.35 });
+    obs.observe(aboutEl);
   }
 
   setInterval(() => {
@@ -1161,7 +1329,12 @@
   }
 
   launcher.addEventListener("click", () => togglePanel());
-  bubble.addEventListener("click", () => togglePanel(true));
+  bubble.addEventListener("click", () => {
+    const q = bubbleActionQuery;
+    bubbleActionQuery = "";
+    togglePanel(true);
+    if (q) setTimeout(() => sendUserMessage(q), 220);
+  });
   document.getElementById("haruAiCloseBtn").addEventListener("click", () => togglePanel(false));
   document.getElementById("haruAiClearBtn").addEventListener("click", () => {
     appendWelcomeMenu();
