@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="./haru-perf.js?v=1"></script>
   <style>
     :root {
       --bg: #06070a;
@@ -1979,6 +1980,9 @@
         <button id="btn-install-pwa" class="nav-install" type="button" onclick="if(window.haruInstallApp){window.haruInstallApp();}">
           <i class="fa-solid fa-download fa-ico"></i>
           <span data-i18n="btnInstall">Cài App</span>
+        </button>
+        <button type="button" class="fx-toggle-btn" data-fx-toggle onclick="toggleHaruLowFx()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span data-fx-label>FX: Bật</span>
         </button>
         <div class="lang" role="group" aria-label="Language switch">
           <button id="lang-vi" class="active" type="button" onclick="setPortalLang('vi')">VI</button>
