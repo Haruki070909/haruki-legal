@@ -1256,6 +1256,29 @@
       a, button, [role="button"], summary, label[for], .h-sel-trigger, .h-sel-opt, .btn, .nav-pill, .tab, .chip, .guild-card { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%202L20.5%2010.6Q12.1%2012.1%2010.6%2020.5Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%237dd3fc%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 2, pointer !important; }
       input[type="text"], input[type="search"], input[type="number"], input[type="email"], input[type="url"], textarea { cursor: text !important; }
     }
+    .hb-eco-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .hb-eco-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .hb-eco-card-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.92rem; font-weight: 700; color: #f1f5f9; margin-bottom: 6px;
+    }
+    .hb-eco-card-title svg { width: 17px; height: 17px; color: #38bdf8; flex-shrink: 0; }
+    .hb-eco-card-desc { font-size: 0.8rem; color: #94a3b8; line-height: 1.5; margin: 0; }
+    .hb-eco-status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 11px 14px; border-radius: 11px; margin-bottom: 14px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.22);
+      flex-wrap: wrap;
+    }
+    .hb-eco-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; display: inline-block; margin-right: 6px; }
+    .hb-eco-dot.on { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.6); }
+    .hb-eco-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    @media (max-width: 768px) { .hb-eco-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1404,6 +1427,7 @@
 
         <div class="sb-label" data-i18n="sbSys">Hệ thống</div>
         <button class="sb-item" data-tab="system" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49"/></svg></span><span data-i18n="tabSystem">Thông báo &amp; Status</span></button>
+        <button class="sb-item" data-tab="ecosystem" type="button"><span class="ico"><svg class="ico-svg " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><span>HaruEcosystem</span></button>
       </nav>
 
       <button class="btn btn-ghost btn-sm sb-back" id="back-to-hub-btn" type="button" data-i18n="backHub">Đổi server khác</button>
@@ -1868,6 +1892,73 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB: HARUECOSYSTEM (DIRECT VIBEHOST LINK) -->
+      <section class="tab-pane hidden" id="pane-ecosystem">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="ecoHubTitle">HaruEcosystem — Liên Kết Trực Tiếp HaruMod</h2>
+            <p data-i18n="ecoHubDesc">Nối thẳng HaruBot sang VibeHost Hub của HaruMod (không cần Render): mở ticket đơn Shop tức thì, đóng băng RuCoin chống scam và tự cấp DJ cho phòng TempVoice.</p>
+          </div>
+          <span class="badge badge-cyan">VibeHost Direct</span>
+        </div>
+
+        <div class="panel">
+          <div class="hb-eco-status-row">
+            <div style="font-size:0.84rem;font-weight:600;color:#e2e8f0;">
+              <span class="hb-eco-dot" id="hb-eco-dot"></span>
+              <span id="hb-eco-state-text" data-i18n="ecoHubUnchecked">Chưa kiểm tra kết nối tới HaruMod Hub</span>
+            </div>
+            <span class="badge mono" id="hb-eco-ping-pill">— ms</span>
+          </div>
+
+          <div class="field">
+            <label for="hb-eco-url" data-i18n="ecoHubUrlLbl">URL VibeHost Hub của HaruMod</label>
+            <input type="url" class="input" id="hb-eco-url" placeholder="http://hcm3.vibehost.vn:<PORT>" />
+            <div class="field-hint" data-i18n-html="ecoHubHint">Lấy đúng dòng <code>h!ecoset http://hcm3.vibehost.vn:&lt;PORT&gt;</code> trong Console của HaruMod sau khi Restart.</div>
+          </div>
+
+          <div class="hb-eco-actions">
+            <button class="btn btn-primary btn-sm" id="hb-eco-save-btn" type="button" data-i18n="ecoHubSaveBtn">Lưu &amp; Test Ping</button>
+            <button class="btn btn-secondary btn-sm" id="hb-eco-refresh-btn" type="button" data-i18n="ecoHubRefreshBtn">Kiểm tra lại</button>
+            <button class="btn btn-ghost btn-sm" id="hb-eco-copy-btn" type="button" data-i18n="ecoHubCopyBtn">Copy lệnh h!ecoset</button>
+          </div>
+        </div>
+
+        <div class="hb-eco-grid">
+          <div class="hb-eco-card">
+            <div class="hb-eco-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span data-i18n="ecoTicketTitle">Haru Store sang Ticket v2</span>
+            </div>
+            <p class="hb-eco-card-desc" data-i18n-html="ecoTicketDesc">Khi SePay xác nhận thanh toán thành công, HaruBot bắn sự kiện trực tiếp để HaruMod mở kênh riêng <code>order-&lt;mã&gt;</code> kèm Transcript HTML bảo hành.</p>
+          </div>
+
+          <div class="hb-eco-card">
+            <div class="hb-eco-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="ecoTrustTitle">Trust Score &amp; Đóng băng RuCoin</span>
+            </div>
+            <p class="hb-eco-card-desc" data-i18n-html="ecoTrustDesc">Thành viên đang bị Mute/Hardmute hoặc Điểm Uy Tín thấp bên HaruMod sẽ tự bị chặn <code>/gift</code>, <code>/blackjack</code>, <code>/coinflip</code>, <code>/taixiu</code>.</p>
+          </div>
+
+          <div class="hb-eco-card">
+            <div class="hb-eco-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <span data-i18n="ecoDjTitle">TempVoice Chủ Phòng = Music DJ</span>
+            </div>
+            <p class="hb-eco-card-desc" data-i18n="ecoDjDesc">Chủ phòng thoại tạm tạo bởi HaruMod được tự động cấp quyền DJ (skip, pause, MusicFX, stop) ngay trong phòng đó với độ trễ 0ms.</p>
+          </div>
+
+          <div class="hb-eco-card">
+            <div class="hb-eco-card-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span data-i18n="ecoPassTitle">Đồng bộ Hộ Chiếu Hợp Nhất</span>
+            </div>
+            <p class="hb-eco-card-desc" data-i18n-html="ecoPassDesc"><code>/stat user</code> hiện Điểm Uy Tín từ HaruMod, còn <code>h?passport</code> hiện đủ Level, Ascension, RuCoin, VIP và đơn Haru Store.</p>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -2033,6 +2124,22 @@
           gamTitle: "Mini-Games & Daily Top Chat",
           gamDesc: "Thiết lập kênh Nối từ, Vua Tiếng Việt và xem người giữ vương miện hôm nay.",
           wcTitle: "Kênh Nối từ & Vua Tiếng Việt",
+          ecoHubTitle: "HaruEcosystem — Liên Kết Trực Tiếp HaruMod",
+          ecoHubDesc: "Nối thẳng HaruBot sang VibeHost Hub của HaruMod (không cần Render): mở ticket đơn Shop tức thì, đóng băng RuCoin chống scam và tự cấp DJ cho phòng TempVoice.",
+          ecoHubUnchecked: "Chưa kiểm tra kết nối tới HaruMod Hub",
+          ecoHubUrlLbl: "URL VibeHost Hub của HaruMod",
+          ecoHubHint: "Lấy đúng dòng <code>h!ecoset http://hcm3.vibehost.vn:&lt;PORT&gt;</code> trong Console của HaruMod sau khi Restart.",
+          ecoHubSaveBtn: "Lưu & Test Ping",
+          ecoHubRefreshBtn: "Kiểm tra lại",
+          ecoHubCopyBtn: "Copy lệnh h!ecoset",
+          ecoTicketTitle: "Haru Store sang Ticket v2",
+          ecoTicketDesc: "Khi SePay xác nhận thanh toán thành công, HaruBot bắn sự kiện trực tiếp để HaruMod mở kênh riêng <code>order-&lt;mã&gt;</code> kèm Transcript HTML bảo hành.",
+          ecoTrustTitle: "Trust Score & Đóng băng RuCoin",
+          ecoTrustDesc: "Thành viên đang bị Mute/Hardmute hoặc Điểm Uy Tín thấp bên HaruMod sẽ tự bị chặn <code>/gift</code>, <code>/blackjack</code>, <code>/coinflip</code>, <code>/taixiu</code>.",
+          ecoDjTitle: "TempVoice Chủ Phòng = Music DJ",
+          ecoDjDesc: "Chủ phòng thoại tạm tạo bởi HaruMod được tự động cấp quyền DJ (skip, pause, MusicFX, stop) ngay trong phòng đó với độ trễ 0ms.",
+          ecoPassTitle: "Đồng bộ Hộ Chiếu Hợp Nhất",
+          ecoPassDesc: "<code>/stat user</code> hiện Điểm Uy Tín từ HaruMod, còn <code>h?passport</code> hiện đủ Level, Ascension, RuCoin, VIP và đơn Haru Store.",
           wcDesc: "Thành viên chỉ cần nhắn trực tiếp vào kênh đã chọn để bắt đầu ván chơi.",
           wcModeLabel: "Chế độ chơi",
           btnAddChannel: "Thêm kênh",
@@ -2167,10 +2274,26 @@
           gamTitle: "Mini-Games & Daily Top Chat",
           gamDesc: "Configure Wordchain & Vua Tiếng Việt channels and view today's top chatter.",
           wcTitle: "Wordchain & Vua Tiếng Việt Channels",
+          ecoHubTitle: "HaruEcosystem — Direct HaruMod Link",
+          ecoHubDesc: "Connect HaruBot directly to HaruMod's VibeHost Hub (no Render needed): open instant Shop order tickets, freeze RuCoin against scams, and auto-grant TempVoice DJ roles.",
+          ecoHubUnchecked: "Connection to HaruMod Hub not checked yet",
+          ecoHubUrlLbl: "HaruMod VibeHost Hub URL",
+          ecoHubHint: "Copy the exact line <code>h!ecoset http://hcm3.vibehost.vn:&lt;PORT&gt;</code> from HaruMod Console after restarting.",
+          ecoHubSaveBtn: "Save & Test Ping",
+          ecoHubRefreshBtn: "Check Again",
+          ecoHubCopyBtn: "Copy h!ecoset",
+          ecoTicketTitle: "Haru Store to Ticket v2",
+          ecoTicketDesc: "When SePay confirms payment, HaruBot sends a direct event so HaruMod opens a private <code>order-&lt;id&gt;</code> channel with an HTML warranty transcript.",
+          ecoTrustTitle: "Trust Score & RuCoin Freeze",
+          ecoTrustDesc: "Members muted/hardmuted or below the Trust Score threshold on HaruMod are automatically blocked from <code>/gift</code>, <code>/blackjack</code>, <code>/coinflip</code>, and <code>/taixiu</code>.",
+          ecoDjTitle: "TempVoice Owner = Music DJ",
+          ecoDjDesc: "Temporary voice channel owners created by HaruMod automatically receive DJ controls (skip, pause, MusicFX, stop) inside their room with 0ms latency.",
+          ecoPassTitle: "Unified Passport Sync",
+          ecoPassDesc: "<code>/stat user</code> displays HaruMod Trust Score, while <code>h?passport</code> shows Level, Ascension, RuCoin, VIP tier, and Haru Store orders.",
           wcDesc: "Members simply type directly in a configured channel to start playing.",
           wcModeLabel: "Game mode",
           btnAddChannel: "Add channel",
-          dailyTitle: "Daily Top Chatter (Top 1 nhiều chuyện)",
+          dailyTitle: "Daily Top Chatter",
           vcTitle: "Voice & Utilities",
           vcDesc: "Configure TTS message reading and 24/7 auto-reconnect AFK voice.",
           ttsDesc: "HaruBot reads messages aloud from the selected channel into voice.",
@@ -2374,7 +2497,7 @@
 
       /* ================= STATE ================= */
       const state = {
-        lang: localStorage.getItem("haru_lang") || "vi",
+        lang: (localStorage.getItem("haruki_lang") || localStorage.getItem("haruki_dash_lang") || localStorage.getItem("haru_lang") || "vi") === "en" ? "en" : "vi",
         token: localStorage.getItem("discord_access_token") || "",
         demoMode: false,
         botId: DEFAULT_BOT_ID,
@@ -2444,6 +2567,8 @@
 
       function setLanguage(lang) {
         state.lang = lang === "en" ? "en" : "vi";
+        localStorage.setItem("haruki_lang", state.lang);
+        localStorage.setItem("haruki_dash_lang", state.lang);
         localStorage.setItem("haru_lang", state.lang);
         applyI18n();
       }
@@ -2466,15 +2591,7 @@
       }
 
       function startOAuth() {
-        const bytes = new Uint8Array(16);
-        crypto.getRandomValues(bytes);
-        const oauthState = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-        try {
-          sessionStorage.setItem("haru_oauth_return_to", "./harubot-dashboard.html");
-          sessionStorage.setItem("haru_oauth_state", oauthState);
-        } catch (_) {}
-        const url = `https://discord.com/api/oauth2/authorize?client_id=${encodeURIComponent(CLIENT_ID)}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=identify%20guilds&state=${encodeURIComponent(oauthState)}`;
-        window.location.href = url;
+        window.location.href = "./login.html?return=" + encodeURIComponent("./harubot-dashboard.html");
       }
 
       function logout() {
@@ -3455,6 +3572,37 @@
         document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("hidden", p.id !== `pane-${tab}`));
         $("sidebar").classList.remove("open");
         $("sb-backdrop").classList.remove("open");
+        if (tab === "ecosystem" && typeof loadEcosystemStatus === "function") loadEcosystemStatus();
+      }
+
+      async function loadEcosystemStatus() {
+        const dot = $("hb-eco-dot");
+        const txt = $("hb-eco-state-text");
+        const pill = $("hb-eco-ping-pill");
+        const inp = $("hb-eco-url");
+        if (state.demoMode) {
+          if (inp && !inp.value) inp.value = "http://hcm3.vibehost.vn:25565";
+          if (dot) dot.classList.add("on");
+          if (txt) txt.textContent = "Chế độ Demo — HaruMod VibeHost Hub sẵn sàng";
+          if (pill) pill.textContent = "12 ms";
+          return;
+        }
+        try {
+          const res = await rpc("dash_ecosystem_status", { guild_id: state.guildId });
+          if (inp && res.hub_url) inp.value = res.hub_url;
+          if (res.ping_ok) {
+            if (dot) dot.classList.add("on");
+            if (txt) txt.textContent = `Đã kết nối: ${res.service || "HaruMod Hub"}`;
+            if (pill) pill.textContent = `${res.latency_ms} ms`;
+          } else {
+            if (dot) dot.classList.remove("on");
+            if (txt) txt.textContent = res.hub_url ? "Chưa phản hồi từ Hub đã lưu" : "Chưa đặt URL HaruMod VibeHost Hub";
+            if (pill) pill.textContent = res.latency_ms ? `${res.latency_ms} ms` : "OFF";
+          }
+        } catch (err) {
+          if (dot) dot.classList.remove("on");
+          if (txt) txt.textContent = "Chưa tải được trạng thái Hub: " + (err.message || err);
+        }
       }
 
       /* ================= EVENT WIRING ================= */
@@ -3499,6 +3647,47 @@
           renderOverviewLeaderboard();
         });
       });
+
+      if ($("hb-eco-save-btn")) {
+        $("hb-eco-save-btn").addEventListener("click", async () => {
+          const rawUrl = ($("hb-eco-url")?.value || "").trim();
+          if (state.demoMode) {
+            toast("Đã lưu mô phỏng URL Hub (Demo mode)", "ok");
+            loadEcosystemStatus();
+            return;
+          }
+          try {
+            const res = await rpc("dash_ecosystem_set_hub", { guild_id: state.guildId, hub_url: rawUrl });
+            if ($("hb-eco-url")) $("hb-eco-url").value = res.hub_url || "";
+            const dot = $("hb-eco-dot");
+            const txt = $("hb-eco-state-text");
+            const pill = $("hb-eco-ping-pill");
+            if (res.ping_ok) {
+              if (dot) dot.classList.add("on");
+              if (txt) txt.textContent = `Đã kết nối: ${res.service || "HaruMod Hub"}`;
+              if (pill) pill.textContent = `${res.latency_ms} ms`;
+              toast(`Kết nối HaruMod VibeHost Hub thành công (${res.latency_ms}ms)!`, "ok");
+            } else {
+              if (dot) dot.classList.remove("on");
+              if (txt) txt.textContent = res.hub_url ? "Đã lưu nhưng chưa ping được Hub" : "Đã gỡ liên kết Hub";
+              if (pill) pill.textContent = "OFF";
+              toast(res.hub_url ? "Đã lưu URL nhưng chưa ping được — kiểm tra cổng trên VibeHost." : "Đã tắt liên kết Hub.");
+            }
+          } catch (err) { toast(err.message, "error"); }
+        });
+      }
+      if ($("hb-eco-refresh-btn")) {
+        $("hb-eco-refresh-btn").addEventListener("click", () => loadEcosystemStatus());
+      }
+      if ($("hb-eco-copy-btn")) {
+        $("hb-eco-copy-btn").addEventListener("click", () => {
+          const raw = ($("hb-eco-url")?.value || "http://hcm3.vibehost.vn:<PORT>").trim();
+          const cmd = `h!ecoset ${raw}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cmd).then(() => toast(`Đã copy: ${cmd}`, "ok")).catch(() => {});
+          }
+        });
+      }
       document.querySelectorAll("[data-roletab]").forEach((b) => {
         b.addEventListener("click", () => {
           state.roleTab = b.dataset.roletab;
