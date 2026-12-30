@@ -1336,6 +1336,230 @@
     }
     .sc-rules li i { color: #34d399; margin-top: 4px; flex-shrink: 0; }
 
+    /* ==================== KINETIC BLUR-TO-CLEAR REVEAL & 9 BESPOKE HERO STYLES ==================== */
+    .sc-bw {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(9px);
+      transform: translateY(16px);
+      animation: scBlurRise 0.72s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation-delay: calc(0.08s + var(--i, 0) * 68ms);
+      margin-right: 0.22em;
+    }
+    .sc-pop {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(9px);
+      transform: scale(0.55);
+      animation: scBlurPop 0.78s cubic-bezier(0.3, 1.38, 0.4, 1) forwards;
+      animation-delay: calc(0.08s + var(--i, 0) * 68ms);
+    }
+    @keyframes scBlurRise {
+      to { opacity: 1; filter: blur(0px); transform: translateY(0); }
+    }
+    @keyframes scBlurPop {
+      to { opacity: 1; filter: blur(0px); transform: scale(1); }
+    }
+    .sc-shimmer {
+      background: linear-gradient(110deg, rgb(var(--sc-rgb)) 15%, #ffffff 48%, rgb(var(--sc-rgb)) 82%);
+      background-size: 240% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: scShimmerSweep 4.2s linear infinite;
+    }
+    @keyframes scShimmerSweep {
+      0% { background-position: 120% 0; }
+      100% { background-position: -120% 0; }
+    }
+    .sc-ping-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1.5px solid rgb(var(--sc-rgb));
+      color: rgb(var(--sc-rgb));
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      animation: scPingRing 2.5s ease-out infinite;
+    }
+    @keyframes scPingRing {
+      0% { box-shadow: 0 0 0 0 rgba(var(--sc-rgb), 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(var(--sc-rgb), 0); }
+      100% { box-shadow: 0 0 0 0 rgba(var(--sc-rgb), 0); }
+    }
+
+    /* Style 1: Centered Kinetic Typographic Stage (Discord Nitro / Locket Gold) */
+    .sc-hero.is-centered {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 44px 30px 40px;
+      background:
+        radial-gradient(ellipse 68% 72% at 50% 112%, rgba(var(--sc-rgb), 0.34), transparent 72%),
+        #090a0f;
+    }
+    .sc-hero.is-centered .sc-hero-copy { display: flex; flex-direction: column; align-items: center; }
+    .sc-hero.is-centered .sc-hero-title { font-style: normal; font-size: clamp(2rem, 4.2vw, 3.35rem); margin-bottom: 8px; }
+    .sc-hero-bigsub {
+      font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sc-pipe-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 24px;
+    }
+    .sc-pipe-sep { color: rgba(255, 255, 255, 0.25); }
+
+    /* Style 2: Spotify Live Equalizer + Spinning Vinyl */
+    .sc-eq-stage {
+      position: relative; z-index: 2;
+      background: rgba(6, 10, 8, 0.78);
+      border: 1px solid rgba(29, 185, 84, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.7);
+    }
+    .sc-vinyl-row { display: flex; align-items: center; gap: 16px; }
+    .sc-vinyl {
+      width: 74px; height: 74px; border-radius: 50%; flex-shrink: 0;
+      background: radial-gradient(circle, #1db954 0 18%, #0c1017 19% 40%, #192230 41% 43%, #0c1017 44% 100%);
+      border: 2px solid rgba(29, 185, 84, 0.6);
+      display: grid; place-items: center;
+      animation: scSpinSlow 8s linear infinite;
+      box-shadow: 0 0 28px rgba(29, 185, 84, 0.35);
+    }
+    .sc-vinyl img { width: 32px; height: 32px; border-radius: 50%; object-fit: contain; }
+    @keyframes scSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .sc-eq-bars {
+      display: flex; align-items: flex-end; gap: 5px; height: 64px;
+      padding: 8px 10px; border-radius: 12px;
+      background: rgba(29, 185, 84, 0.07);
+      border: 1px solid rgba(29, 185, 84, 0.18);
+    }
+    .sc-eq-bars span {
+      flex: 1; border-radius: 999px;
+      background: linear-gradient(180deg, #4ade80, #1db954);
+      animation: scEqBounce 1.1s ease-in-out infinite alternate;
+      animation-delay: calc(var(--b, 0) * -0.14s);
+    }
+    @keyframes scEqBounce { 0% { height: 18%; opacity: 0.55; } 100% { height: 94%; opacity: 1; } }
+
+    /* Style 3: Netflix 4K Cinema Letterbox Stage */
+    .sc-cinema-stage {
+      position: relative; z-index: 2;
+      border-radius: 20px; padding: 22px;
+      background: linear-gradient(145deg, rgba(229, 9, 20, 0.18), rgba(8, 8, 12, 0.92));
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.8);
+    }
+    .sc-cinema-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sc-cinema-pill {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 800;
+      padding: 4px 10px; border-radius: 7px;
+      background: rgba(229, 9, 20, 0.2); border: 1px solid rgba(229, 9, 20, 0.5); color: #fecaca;
+    }
+    .sc-pin-profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .sc-pin-card {
+      padding: 12px 8px; border-radius: 12px; text-align: center;
+      background: rgba(6, 7, 10, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sc-pin-card.active { border-color: rgba(229, 9, 20, 0.7); box-shadow: 0 0 20px rgba(229, 9, 20, 0.24); }
+    .sc-pin-av { width: 38px; height: 38px; border-radius: 10px; margin: 0 auto 7px; display: grid; place-items: center; font-weight: 800; color: #fff; }
+
+    /* Style 4: Boost Server Level-3 Gauge */
+    .sc-boost-stage {
+      position: relative; z-index: 2; border-radius: 20px; padding: 22px;
+      background: rgba(14, 10, 20, 0.86); border: 1px solid rgba(244, 114, 182, 0.38);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sc-boost-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+    .sc-boost-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, #f472b6, #c084fc, #38bdf8);
+      animation: scBoostPulse 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes scBoostPulse { from { filter: brightness(0.95); } to { filter: brightness(1.22); } }
+    .sc-boost-lvls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-family: var(--font-mono); font-size: 0.72rem; }
+    .sc-boost-lvl { padding: 8px; border-radius: 10px; background: rgba(244, 114, 182, 0.1); border: 1px solid rgba(244, 114, 182, 0.3); color: #fbcfe8; }
+
+    /* Style 5: CapCut 4K Video Editor Timeline */
+    .sc-nle-stage {
+      position: relative; z-index: 2; border-radius: 20px; padding: 18px;
+      background: rgba(7, 11, 18, 0.88); border: 1px solid rgba(56, 189, 248, 0.36);
+      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+    }
+    .sc-nle-track {
+      height: 30px; border-radius: 8px; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: #e2e8f0;
+    }
+    .sc-nle-playhead {
+      position: absolute; top: 14px; bottom: 14px; width: 2px;
+      background: #38bdf8; box-shadow: 0 0 12px #38bdf8;
+      animation: scPlayhead 4.2s ease-in-out infinite alternate;
+    }
+    @keyframes scPlayhead { 0% { left: 16%; } 100% { left: 84%; } }
+
+    /* Style 6: Canva Designer Artboard */
+    .sc-artboard-stage {
+      position: relative; z-index: 2; border-radius: 20px; padding: 22px;
+      background: rgba(6, 13, 18, 0.88); border: 1.5px dashed rgba(6, 182, 212, 0.5);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sc-swatches { display: flex; gap: 8px; }
+    .sc-swatches span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); }
+
+    /* Style 7: Tinder Neon Match Stack */
+    .sc-tinder-stage {
+      position: relative; z-index: 2; height: 230px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sc-swipe-card {
+      position: absolute; width: 175px; height: 205px; border-radius: 18px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(254, 60, 114, 0.45);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sc-swipe-card.c1 { background: linear-gradient(155deg, #27121b, #0c0910); transform: rotate(-10deg) translateX(-34px); }
+    .sc-swipe-card.c2 { background: linear-gradient(155deg, #321422, #110a13); transform: rotate(9deg) translateX(34px); }
+    .sc-swipe-card.c3 { background: linear-gradient(155deg, #421528, #140a14); transform: rotate(0deg); z-index: 2; }
+    .sc-hero:hover .sc-swipe-card.c1 { transform: rotate(-15deg) translateX(-48px); }
+    .sc-hero:hover .sc-swipe-card.c2 { transform: rotate(14deg) translateX(48px); }
+    .sc-hero:hover .sc-swipe-card.c3 { transform: translateY(-6px) scale(1.03); }
+
+    /* Style 8: YouTube Ad-Free Mini Player */
+    .sc-yt-stage {
+      position: relative; z-index: 2; border-radius: 20px; padding: 22px;
+      background: linear-gradient(155deg, rgba(239, 68, 68, 0.16), rgba(9, 10, 15, 0.92));
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .sc-yt-play {
+      width: 64px; height: 46px; border-radius: 14px; margin: 4px auto;
+      background: #ef4444; color: #fff; display: grid; place-items: center; font-size: 1.25rem;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.55);
+      animation: scFloatCenter 3.2s ease-in-out infinite;
+    }
+
     @media (max-width: 1040px) {
       .hub-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sc-hero { grid-template-columns: 1fr; padding: 28px 24px; }
@@ -2817,6 +3041,206 @@
       return list;
     }
 
+    function blurWords(str, startIdx = 1) {
+      return String(str || "").split(/\s+/).filter(Boolean).map((w, idx) =>
+        `<span class="sc-bw" style="--i:${startIdx + idx};">${esc(w)}</span>`
+      ).join("");
+    }
+
+    function renderBespokeHero(cat, meta, list, minPrice, vi) {
+      const k = resolveBrandKey(cat, list[0].name, list[0].profile_key);
+      const plainTitle = String(meta.headline || cat).replace(/<br\s*\/?>/gi, " ");
+      const words = plainTitle.split(/\s+/).filter(Boolean);
+      const titleHtml = words.map((w, i) => `<span class="sc-bw" style="--i:${i + 1};">${esc(w)}</span>`).join("");
+      const nextI = words.length + 1;
+      const ctaBtn = `
+        <div class="sc-hero-cta sc-bw" style="--i:${nextI + 3};margin-right:0;">
+          <button type="button" class="sc-btn-brand" onclick="document.getElementById('scTiersAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})">
+            <span>${vi ? "Chọn gói " + cat : "Choose " + cat}</span>
+            <i class="fa-solid fa-arrow-down"></i>
+          </button>
+          <span class="sc-hero-from">${vi ? "Từ " : "From "}${fmtVnd(minPrice)}</span>
+        </div>
+      `;
+
+      // STYLE 1: DISCORD NITRO — Centered Kinetic Blur-Reveal + Shimmer Pop (VSPhone-inspired!)
+      if (k === "nitro") {
+        const pipes = vi
+          ? ["Stream 4K 60FPS", "Upload 500MB", "2 Boost miễn phí", "Bảo hành trọn hạn"]
+          : ["4K 60FPS Stream", "500MB Uploads", "2 Free Boosts", "Full-Term Warranty"];
+        return `
+          <div class="sc-hero is-centered">
+            <div class="sc-hero-copy">
+              <div class="sc-bw" style="--i:0;margin-bottom:14px;display:inline-flex;align-items:center;gap:9px;margin-right:0;">
+                <span class="sc-ping-badge">4K</span>
+                <span class="sc-shimmer" style="font-weight:800;font-size:0.9rem;">${esc(meta.kicker)}</span>
+              </div>
+              <h2 class="sc-hero-title">${titleHtml}</h2>
+              <div class="sc-hero-bigsub">
+                <span class="sc-pop sc-shimmer" style="--i:${nextI};">4K 60FPS</span>
+                <span class="sc-bw" style="--i:${nextI + 1};color:#ffffff;margin-right:0;">${vi ? "Chính chủ" : "Direct"}</span>
+              </div>
+              <div class="sc-pipe-strip">
+                ${pipes.map((p, idx) => `<span class="sc-bw" style="--i:${nextI + 2 + idx * 0.5};margin-right:0;">${esc(p)}</span>${idx < pipes.length - 1 ? '<span class="sc-pipe-sep">|</span>' : ''}`).join("")}
+              </div>
+              ${ctaBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      // STYLE 2: LOCKET GOLD — Centered Royal Gold Shimmer + Pulsing Crown
+      if (k === "locket") {
+        const pipes = vi
+          ? ["Huy hiệu Locket Gold", "Đăng video không giới hạn", "Cài DNS Safari 2 phút", "Bảo hành 1 năm"]
+          : ["Gold Badge", "Unlimited Videos", "2-Min Safari DNS", "1-Year Warranty"];
+        return `
+          <div class="sc-hero is-centered">
+            <div class="sc-hero-copy">
+              <div class="sc-bw" style="--i:0;margin-bottom:14px;display:inline-flex;align-items:center;gap:9px;margin-right:0;">
+                <span class="sc-ping-badge">iOS</span>
+                <span class="sc-shimmer" style="font-weight:800;font-size:0.9rem;">${esc(meta.kicker)}</span>
+              </div>
+              <h2 class="sc-hero-title">${titleHtml}</h2>
+              <div class="sc-hero-bigsub">
+                <span class="sc-pop sc-shimmer" style="--i:${nextI};">GOLD VIP</span>
+                <span class="sc-bw" style="--i:${nextI + 1};color:#ffffff;margin-right:0;">${vi ? "iPhone CDK" : "iPhone CDK"}</span>
+              </div>
+              <div class="sc-pipe-strip">
+                ${pipes.map((p, idx) => `<span class="sc-bw" style="--i:${nextI + 2 + idx * 0.5};margin-right:0;">${esc(p)}</span>${idx < pipes.length - 1 ? '<span class="sc-pipe-sep">|</span>' : ''}`).join("")}
+              </div>
+              ${ctaBtn}
+            </div>
+          </div>
+        `;
+      }
+
+      // BESPOKE RIGHT VISUAL STAGE FOR EACH OTHER PRODUCT!
+      let rightStage = "";
+      if (k === "spotify") {
+        const bars = Array.from({ length: 16 }, (_, b) => `<span style="--b:${b};"></span>`).join("");
+        rightStage = `
+          <div class="sc-eq-stage">
+            <div class="sc-vinyl-row">
+              <div class="sc-vinyl"><img src="${esc(list[0].logo)}" alt="Spotify" /></div>
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.68rem;color:#4ade80;font-weight:700;">NOW PLAYING · 320KBPS</div>
+                <div style="font-size:1.02rem;font-weight:800;color:#fff;margin-top:2px;">Spotify Premium Family</div>
+                <div style="font-size:0.76rem;color:#94a3b8;margin-top:2px;">${vi ? "Lossless · Tải Offline · 0% Quảng cáo" : "Lossless · Offline · Ad-Free"}</div>
+              </div>
+            </div>
+            <div class="sc-eq-bars" aria-hidden="true">${bars}</div>
+          </div>
+        `;
+      } else if (k === "netflix") {
+        rightStage = `
+          <div class="sc-cinema-stage">
+            <div class="sc-cinema-badges">
+              <span class="sc-cinema-pill">4K ULTRA HD</span>
+              <span class="sc-cinema-pill">HDR10+</span>
+              <span class="sc-cinema-pill">DOLBY ATMOS</span>
+            </div>
+            <div class="sc-pin-profiles">
+              <div class="sc-pin-card active">
+                <div class="sc-pin-av" style="background:linear-gradient(135deg,#e50914,#991b1b);">P1</div>
+                <div style="font-size:0.74rem;font-weight:700;color:#fff;">${vi ? "Profile Riêng" : "Your Profile"}</div>
+                <div style="font-family:var(--font-mono);font-size:0.66rem;color:#fca5a5;">PIN ••••</div>
+              </div>
+              <div class="sc-pin-card">
+                <div class="sc-pin-av" style="background:#1e293b;"><i class="fa-solid fa-tv"></i></div>
+                <div style="font-size:0.74rem;font-weight:700;color:#cbd5e1;">Smart TV</div>
+                <div style="font-family:var(--font-mono);font-size:0.66rem;color:#64748b;">4K HDR</div>
+              </div>
+              <div class="sc-pin-card">
+                <div class="sc-pin-av" style="background:#1e293b;"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div style="font-size:0.74rem;font-weight:700;color:#cbd5e1;">Mobile / PC</div>
+                <div style="font-family:var(--font-mono);font-size:0.66rem;color:#64748b;">Vietsub</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (k === "boost") {
+        rightStage = `
+          <div class="sc-boost-stage">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-weight:800;color:#fff;"><i class="fa-solid fa-gem" style="color:#f472b6;margin-right:7px;"></i>Server Boost Progress</span>
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:#f9a8d4;font-weight:700;">14 / 14 BOOSTS</span>
+            </div>
+            <div class="sc-boost-track"><div class="sc-boost-fill"></div></div>
+            <div class="sc-boost-lvls">
+              <div class="sc-boost-lvl"><strong>LV 1</strong><br>2 Boosts</div>
+              <div class="sc-boost-lvl"><strong>LV 2</strong><br>7 Boosts</div>
+              <div class="sc-boost-lvl" style="border-color:#f472b6;background:rgba(244,114,182,0.22);color:#fff;"><strong>LV 3</strong><br>Vanity URL</div>
+            </div>
+          </div>
+        `;
+      } else if (k === "capcut") {
+        rightStage = `
+          <div class="sc-nle-stage">
+            <div class="sc-nle-playhead"></div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.68rem;color:#7dd3fc;">
+              <span>TIMELINE · 4K 60FPS</span><span>NO WATERMARK</span>
+            </div>
+            <div class="sc-nle-track" style="background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.4);"><span>V1 · 4K UHD Footage</span><span>60fps</span></div>
+            <div class="sc-nle-track" style="background:rgba(168,85,247,0.18);border:1px solid rgba(168,85,247,0.4);"><span>FX · VIP Glow &amp; Cutout AI</span><span>PRO</span></div>
+            <div class="sc-nle-track" style="background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.38);"><span>CC · Auto Captions</span><span>SYNC</span></div>
+          </div>
+        `;
+      } else if (k === "canva") {
+        rightStage = `
+          <div class="sc-artboard-stage">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-family:var(--font-mono);font-size:0.72rem;color:#22d3ee;font-weight:700;">ARTBOARD · PRO / EDU</span>
+              <span class="sc-ping-badge">AI</span>
+            </div>
+            <div style="font-size:1.05rem;font-weight:800;color:#fff;">${vi ? "Xóa nền AI 1 chạm · Full Font & Template" : "1-Click AI Cutout · Full Pro Templates"}</div>
+            <div class="sc-swatches">
+              <span style="background:#06b6d4;"></span><span style="background:#8b5cf6;"></span><span style="background:#f472b6;"></span><span style="background:#fbbf24;"></span><span style="background:#34d399;"></span>
+            </div>
+          </div>
+        `;
+      } else if (k === "tinder") {
+        rightStage = `
+          <div class="sc-tinder-stage">
+            <div class="sc-swipe-card c1"><span style="font-family:var(--font-mono);font-size:0.68rem;color:#fda4af;">PASSPORT</span><i class="fa-solid fa-earth-asia" style="font-size:1.8rem;color:#fb7185;"></i><span style="font-size:0.78rem;font-weight:700;color:#fff;">Global Match</span></div>
+            <div class="sc-swipe-card c2"><span style="font-family:var(--font-mono);font-size:0.68rem;color:#93c5fd;">SUPER LIKE</span><i class="fa-solid fa-star" style="font-size:1.8rem;color:#38bdf8;"></i><span style="font-size:0.78rem;font-weight:700;color:#fff;">5 / Week</span></div>
+            <div class="sc-swipe-card c3"><span style="font-family:var(--font-mono);font-size:0.68rem;color:#fde047;">GOLD &amp; PLATINUM</span><i class="fa-solid fa-heart" style="font-size:2.1rem;color:#fe3c72;"></i><span style="font-size:0.84rem;font-weight:800;color:#fff;">${vi ? "Ưu tiên Match x2" : "2x Priority Match"}</span></div>
+          </div>
+        `;
+      } else if (k === "youtube") {
+        rightStage = `
+          <div class="sc-yt-stage">
+            <div class="sc-yt-play"><i class="fa-solid fa-play"></i></div>
+            <div style="text-align:center;">
+              <div style="font-size:0.98rem;font-weight:800;color:#fff;">YouTube Premium + YT Music</div>
+              <div style="font-family:var(--font-mono);font-size:0.7rem;color:#fca5a5;margin-top:4px;">0% ADS · BACKGROUND PLAY · OFFLINE</div>
+            </div>
+          </div>
+        `;
+      } else {
+        rightStage = `
+          <div class="sc-visual-stage" aria-hidden="true">
+            <div class="sc-device-frame">
+              <img src="${esc(list[0].logo)}" alt="${esc(cat)}" class="sc-device-logo" />
+              <span class="sc-device-tag">${list.length} ${vi ? "gói sẵn hàng" : "plans ready"}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="sc-hero">
+          <div class="sc-hero-copy">
+            <div class="sc-hero-kicker sc-bw" style="--i:0;margin-right:0;"><i class="fa-solid fa-wand-magic-sparkles"></i><span>${esc(meta.kicker)}</span></div>
+            <h2 class="sc-hero-title">${titleHtml}</h2>
+            <p class="sc-hero-sub sc-bw" style="--i:${nextI + 1};margin-right:0;">${esc(meta.sub)}</p>
+            ${ctaBtn}
+          </div>
+          ${rightStage}
+        </div>
+      `;
+    }
+
     function selectShowcaseTier(itemId) {
       state.selectedTierId = Number(itemId);
       renderCatalog();
@@ -2925,30 +3349,7 @@
               </button>
             </div>
 
-            <div class="sc-hero">
-              <div class="sc-hero-copy">
-                <div class="sc-hero-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i><span>${esc(meta.kicker)}</span></div>
-                <h2 class="sc-hero-title">${meta.headline}</h2>
-                <p class="sc-hero-sub">${esc(meta.sub)}</p>
-                <div class="sc-hero-cta">
-                  <button type="button" class="sc-btn-brand" onclick="document.getElementById('scTiersAnchor')?.scrollIntoView({behavior:'smooth',block:'start'})">
-                    <span>${vi ? "Chọn gói " + cat : "Choose " + cat}</span>
-                    <i class="fa-solid fa-arrow-down"></i>
-                  </button>
-                  <span class="sc-hero-from">${vi ? "Từ " : "From "}${fmtVnd(minPrice)}</span>
-                </div>
-              </div>
-
-              <div class="sc-visual-stage" aria-hidden="true">
-                <div class="sc-device-frame">
-                  <img src="${esc(list[0].logo)}" alt="${esc(cat)}" class="sc-device-logo" />
-                  <span class="sc-device-tag">${list.length} ${vi ? "gói sẵn hàng" : "plans ready"}</span>
-                </div>
-                <div class="sc-float-card sc-fc-1"><i class="${meta.fc[0].ico}"></i><span>${esc(meta.fc[0].txt)}</span></div>
-                <div class="sc-float-card sc-fc-2"><i class="${meta.fc[1].ico}"></i><span>${esc(meta.fc[1].txt)}</span></div>
-                <div class="sc-float-card sc-fc-3"><i class="${meta.fc[2].ico}"></i><span>${esc(meta.fc[2].txt)}</span></div>
-              </div>
-            </div>
+            ${renderBespokeHero(cat, meta, list, minPrice, vi)}
 
             <div id="scTiersAnchor">
               <div class="sc-section-title">
