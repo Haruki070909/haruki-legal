@@ -1685,6 +1685,77 @@
     }
     @media (max-width: 860px) { .legit-grid { grid-template-columns: 1fr; } }
 
+    /* Haru Wallet Pill, Drawer & Checkout Pay-With-Wallet */
+    .wallet-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #a7f3d0; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .wallet-pill:hover { transform: translateY(-1px); border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.2); }
+    .wallet-pill-plus {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 50%;
+      background: rgba(16, 185, 129, 0.28); color: #ffffff; font-size: 0.62rem;
+    }
+    .wallet-balance-card {
+      padding: 18px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.12) 55%, #090d16);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .wallet-bal-val { font-family: var(--font-mono); font-size: 1.75rem; font-weight: 900; color: #ffffff; letter-spacing: -0.02em; }
+    .wallet-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .wallet-preset-btn {
+      padding: 9px 8px; border-radius: 10px;
+      background: #0b0f19; border: 1px solid var(--line);
+      color: #e2e8f0; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .wallet-preset-btn:hover, .wallet-preset-btn.active {
+      border-color: rgba(16, 185, 129, 0.65); background: rgba(16, 185, 129, 0.14); color: #6ee7b7;
+    }
+    .wallet-tx-list { display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; }
+    .wallet-tx-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 11px;
+      background: #07090f; border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+    }
+    .checkout-wallet-box {
+      padding: 13px 14px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(9, 13, 22, 0.92));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .cw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.8rem; }
+    .cw-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sc-cloud-stage {
+      border-radius: 18px; padding: 18px;
+      background: linear-gradient(145deg, rgba(var(--sc-rgb), 0.18), rgba(7, 10, 18, 0.95));
+      border: 1px solid rgba(var(--sc-rgb), 0.38);
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 24px 48px -26px rgba(var(--sc-rgb), 0.5);
+    }
+    .sc-cloud-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sc-ping-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sc-ping-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: var(--font-mono); font-size: 0.67rem; color: #e2e8f0;
+    }
+    .sc-spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .sc-spec-cell {
+      padding: 10px 8px; border-radius: 11px; text-align: center;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sc-spec-cell strong { display: block; font-family: var(--font-mono); font-size: 0.86rem; color: #ffffff; }
+    .sc-spec-cell span { font-size: 0.66rem; color: var(--text-2); }
+
     @media (max-width: 1040px) {
       .hub-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sc-hero { grid-template-columns: 1fr; padding: 28px 24px; }
@@ -1708,7 +1779,7 @@
 
       <nav id="topNavDock" class="nav" aria-label="Khu vực cửa hàng">
         <span id="navPillSlider" class="nav-pill-slider" aria-hidden="true"></span>
-        <button type="button" id="navBtnServices" class="nav-active" onclick="switchStoreTab('services', false)"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="navServices">Dịch vụ</span><span id="svcCountBadge" class="nav-cnt">27</span></button>
+        <button type="button" id="navBtnServices" class="nav-active" onclick="switchStoreTab('services', false)"><i class="fa-solid fa-bag-shopping fa-ico"></i><span data-i18n="navServices">Dịch vụ</span><span id="svcCountBadge" class="nav-cnt">51</span></button>
         <button type="button" id="navBtnRobux" onclick="switchStoreTab('robux', false)"><span class="nav-dot-gold"></span><span>Robux Live</span><span id="rbxCountBadge" class="nav-cnt">Live</span></button>
       </nav>
 
@@ -1721,6 +1792,11 @@
           <button id="lang-vi" class="active" type="button" onclick="setStoreLang('vi')">VI</button>
           <button id="lang-en" type="button" onclick="setStoreLang('en')">EN</button>
         </div>
+        <button id="walletPillBtn" type="button" class="wallet-pill" onclick="openWalletModal()" title="Ví Haru — Nạp tiền &amp; Mua hàng nhanh">
+          <i class="fa-solid fa-wallet"></i>
+          <span id="walletPillBal">0đ</span>
+          <span class="wallet-pill-plus"><i class="fa-solid fa-plus"></i></span>
+        </button>
         <div id="discordAuthWrap" class="discord-auth-wrap">
           <button id="discordLoginBtn" type="button" class="discord-login-btn" onclick="haruDiscordLogin()">
             <i class="fa-brands fa-discord fa-ico"></i>
@@ -1760,6 +1836,7 @@
       <button type="button" onclick="closeMobileMenu();switchStoreTab('services', true)"><i class="fa-solid fa-bag-shopping fa-ico" style="color:var(--accent);"></i><span data-i18n="mobServices">Dịch vụ HaruBot (27 gói)</span></button>
       <button type="button" onclick="closeMobileMenu();switchStoreTab('robux', true)"><i class="fa-solid fa-gem fa-ico" style="color:var(--gold);"></i><span>Robux Live 24/7</span></button>
       <a href="./hablox/"><i class="fa-solid fa-cubes fa-ico"></i><span>Rublox Windows</span></a>
+      <button type="button" onclick="closeMobileMenu();openWalletModal()"><i class="fa-solid fa-wallet fa-ico" style="color:#10b981;"></i><span id="mobileWalletTxt">Ví Haru: 0đ (+ Nạp)</span></button>
       <button type="button" id="mobileDiscordBtn" onclick="closeMobileMenu();haruDiscordLogin()"><i class="fa-brands fa-discord fa-ico" style="color:#818cf8;"></i><span id="mobileDiscordTxt">Đăng nhập Discord</span></button>
       <a href="https://discord.gg/gardenofdream" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-headset fa-ico"></i><span>Garden of Dream Support</span></a>
     </div>
@@ -1770,11 +1847,11 @@
       <div class="container store-hero-grid">
         <div>
           <div class="status-strip">
-            <span class="status-pill"><span class="dot-live"></span><span id="store-sync-badge" data-i18n="syncLive">SePay VietQR 24/7 · Robux Live &amp; 27 gói</span></span>
-            <span><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--accent);margin-right:4px;"></i><span data-i18n="warrantySub">Bảo hành uy tín · Đồng bộ trực tiếp HaruBot</span></span>
+            <span class="status-pill"><span class="dot-live"></span><span id="store-sync-badge" data-i18n="syncLive">SePay VietQR &amp; Ví Haru 24/7 · 51 gói</span></span>
+            <span><i class="fa-solid fa-shield-halved fa-ico" style="color:var(--accent);margin-right:4px;"></i><span data-i18n="warrantySub">Bảo hành 1 đổi 1 · Đồng bộ Discord</span></span>
           </div>
-          <h1 data-i18n="heroTitle">Haru Store — Robux &amp; Dịch vụ tại một nơi.</h1>
-          <p class="store-lead" data-i18n="heroLead">Kho Robux Live (Acc Stock &amp; VIA) cùng toàn bộ 27 gói dịch vụ chính thức của HaruBot: Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube Premium, Canva, CapCut, Locket Gold và Tinder.</p>
+          <h1 data-i18n="heroTitle">Haru Store — Robux, CloudPhone &amp; Dịch vụ tại một nơi.</h1>
+          <p class="store-lead" data-i18n="heroLead">Kho Robux Live, CloudPhone chính hãng (Sea Phone, VSPhone, UGPhone) cùng toàn bộ gói dịch vụ HaruBot: Discord Nitro, Boost Server, Netflix 4K, Spotify, YouTube, Canva, CapCut, Locket Gold &amp; Tinder. Hỗ trợ nạp Ví Haru mua ngay 1 chạm.</p>
         </div>
 
         <div class="lookup-panel">
@@ -2078,6 +2155,22 @@
 
           <div id="formErr" class="modal-err"></div>
 
+          <div id="checkoutWalletBox" class="checkout-wallet-box">
+            <div class="cw-head">
+              <span style="color:#a7f3d0;font-weight:700;"><i class="fa-solid fa-wallet" style="margin-right:6px;"></i><span id="cwTitle">Ví Haru</span></span>
+              <span id="cwBalText" class="mono" style="font-weight:800;color:#ffffff;">0đ</span>
+            </div>
+            <div id="cwStatusLine" style="font-size:0.75rem;color:var(--text-2);"></div>
+            <div class="cw-actions">
+              <button id="btnPayWithWallet" type="button" class="btn btn-primary btn-sm" style="flex:1;display:none;" onclick="payOrderWithWallet()">
+                <i class="fa-solid fa-bolt fa-ico"></i><span id="btnPayWalletTxt">Thanh toán bằng Ví</span>
+              </button>
+              <button id="btnTopupShortfall" type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="openWalletForShortfall()">
+                <i class="fa-solid fa-plus fa-ico"></i><span id="btnTopupShortfallTxt">Nạp thêm vào ví</span>
+              </button>
+            </div>
+          </div>
+
           <button id="btnCreateOrder" type="button" class="btn btn-accent" style="width:100%;" onclick="submitShopOrder()">
             <i class="fa-solid fa-qrcode fa-ico"></i><span data-i18n="btnCreateQr">Tạo mã QR thanh toán SePay</span>
           </button>
@@ -2167,6 +2260,79 @@
     </div>
   </div>
 
+  <!-- MODAL 3: HARU WALLET (NẠP TIỀN & LỊCH SỬ VÍ) -->
+  <div id="walletModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div class="modal-logo-box" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.4);color:#6ee7b7;font-size:1.1rem;"><i class="fa-solid fa-wallet"></i></div>
+          <div style="min-width:0;">
+            <h2 id="walletModalTitle" class="modal-title">Ví Haru Store</h2>
+            <div id="walletOwnerSub" class="modal-sub">Nạp tiền qua SePay VietQR 24/7 · Mua hàng 1 chạm</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" aria-label="Đóng" onclick="closeWalletModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="wallet-balance-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:0.74rem;color:#a7f3d0;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Số dư khả dụng</span>
+            <span id="walletBoundBadge" class="locked-badge"><i class="fa-solid fa-shield-check"></i><span>Ví cục bộ</span></span>
+          </div>
+          <div id="walletBalDisplay" class="wallet-bal-val">0đ</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.74rem;color:var(--text-2);">
+            <span>Đã nạp: <strong id="walletTotalIn" class="mono" style="color:#6ee7b7;">0đ</strong></span>
+            <span>Đã chi: <strong id="walletTotalOut" class="mono" style="color:#fbbf24;">0đ</strong></span>
+          </div>
+        </div>
+
+        <div class="field-grp">
+          <label class="field-lbl"><span>Chọn nhanh mức nạp (VNĐ)</span><span style="font-family:var(--font-mono);font-size:0.68rem;color:#6ee7b7;">Phí 0đ</span></label>
+          <div class="wallet-presets">
+            <button type="button" class="wallet-preset-btn" onclick="selectWalletPreset(20000, this)">20.000đ</button>
+            <button type="button" class="wallet-preset-btn" onclick="selectWalletPreset(50000, this)">50.000đ</button>
+            <button type="button" class="wallet-preset-btn active" onclick="selectWalletPreset(100000, this)">100.000đ</button>
+            <button type="button" class="wallet-preset-btn" onclick="selectWalletPreset(200000, this)">200.000đ</button>
+            <button type="button" class="wallet-preset-btn" onclick="selectWalletPreset(500000, this)">500.000đ</button>
+            <button type="button" class="wallet-preset-btn" onclick="selectWalletPreset(1000000, this)">1.000.000đ</button>
+          </div>
+          <input id="walletAmountInput" class="recess-input mono" type="number" min="10000" step="1000" value="100000" placeholder="Nhập số tiền muốn nạp (tối thiểu 10.000đ)..." />
+          <button type="button" class="btn btn-accent" style="width:100%;" onclick="generateWalletTopupQr()">
+            <i class="fa-solid fa-qrcode fa-ico"></i><span>Tạo mã QR nạp ví SePay</span>
+          </button>
+        </div>
+
+        <div id="walletQrPanel" style="display:none;flex-direction:column;gap:12px;">
+          <div class="qr-grid">
+            <div class="qr-frame"><img id="walletQrImg" src="" alt="SePay Topup QR" /></div>
+            <div class="bank-ledger">
+              <div class="bank-row"><div><span class="bank-k">Ngân hàng</span><span class="bank-v">MBBank</span></div></div>
+              <div class="bank-row"><div><span class="bank-k">Số tài khoản</span><span id="wBkAcc" class="bank-v">0347795704</span></div><button type="button" class="copy-mini" onclick="copyValue('wBkAcc')"><i class="fa-regular fa-copy"></i></button></div>
+              <div class="bank-row"><div><span class="bank-k">Chủ tài khoản</span><span class="bank-v">PHAM DANG KHOA</span></div></div>
+              <div class="bank-row"><div><span class="bank-k">Số tiền nạp</span><span id="wBkAmount" class="bank-v">100.000đ</span></div><button type="button" class="copy-mini" onclick="copyRaw(String(state.pendingTopupAmount||0))"><i class="fa-regular fa-copy"></i></button></div>
+              <div class="bank-row code-hi"><div><span class="bank-k">Nội dung chuyển khoản</span><span id="wBkCode" class="bank-v">NAPVI0000</span></div><button type="button" class="copy-mini" onclick="copyValue('wBkCode')"><i class="fa-regular fa-copy"></i></button></div>
+            </div>
+          </div>
+          <div style="font-size:0.75rem;color:var(--text-2);line-height:1.5;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);padding:10px 12px;border-radius:11px;">
+            <i class="fa-solid fa-circle-info" style="color:var(--accent);margin-right:6px;"></i>
+            Chuyển đúng số tiền &amp; nội dung <strong id="wBkCodeInline" class="mono" style="color:#fff;">NAPVI...</strong> rồi bấm nút bên dưới để cộng số dư vào Ví Haru &amp; lưu biên lai đối soát Discord.
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="confirmWalletTopup()">
+            <i class="fa-solid fa-circle-check fa-ico"></i><span>Tôi đã chuyển khoản — Cộng số dư vào ví</span>
+          </button>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:0.78rem;font-weight:700;color:#ffffff;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);margin-right:6px;"></i>Lịch sử giao dịch ví</span>
+            <span id="walletTxCount" class="mono" style="font-size:0.68rem;color:var(--muted);">0 giao dịch</span>
+          </div>
+          <div id="walletTxList" class="wallet-tx-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
     <div class="container">
       <div class="foot-bottom">
@@ -2200,7 +2366,39 @@
     const DEFAULT_FX = 25500;
     const RBX_PAGE_SIZE = 24;
     const EMBEDDED_CATALOG = [{"id": 36, "category": "Discord Nitro", "name": "Discord Nitro Trial 3 Tháng [Log In]", "price": 67000, "description": "Dành cho tài khoản chưa từng dùng Nitro và tạo trên 1 tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 32, "category": "Discord Nitro", "name": "Discord Nitro 1 Tháng [Log In]", "price": 90000, "description": "Nitro Boost 1 Tháng. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 35, "category": "Discord Nitro", "name": "Discord Nitro Gia Hạn 2 Tháng [Log In]", "price": 100000, "description": "Dành cho khách đã từng mua Nitro 2 tháng tại shop muốn gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 33, "category": "Discord Nitro", "name": "Discord Nitro 2 Tháng [Log In]", "price": 110000, "description": "Nitro Boost 2 Tháng — tặng kèm tài khoản & mật khẩu mail gia hạn để lần sau gia hạn tiếp 2 tháng chỉ 100k. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro_2m", "logo": "./shop_logos/nitro.png", "rgb": "56,189,248", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập tài khoản Gmail ở trên, kiểm tra thường xuyên để tránh bị vô hiệu hoá.", "Không đổi thông tin, phương thức thanh toán, hoặc vùng.", "Nếu gmail yêu cầu thêm sđt hãy mượn sđt bạn bè, người thân để thêm (chỉ được thử tối đa 2 lần).", "Có thể đổi mật khẩu hoặc giữ nguyên (tùy).", "Nếu Gmail bị vô hiệu hóa **trước khi giao**, hãy liên hệ hỗ trợ."]}, {"id": 34, "category": "Discord Nitro", "name": "Discord Nitro 1 Năm [Log In]", "price": 800000, "description": "Nitro Boost 1 Năm siêu tiết kiệm. Vui lòng gửi tài khoản, mật khẩu và 4-5 mã dự phòng khi mua.", "in_stock": true, "profile_key": "nitro", "logo": "./shop_logos/nitro.png", "rgb": "139,92,246", "input_mode": "discord_login_2fa", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Gói Discord Nitro đã được nâng cấp hoàn tất trực tiếp trên tài khoản của bạn!", "Bạn nên đổi lại mật khẩu Discord sau khi kiểm tra thấy Nitro đã kích hoạt để đảm bảo bảo mật.", "Không tự ý hủy gói đăng ký hoặc đổi phương thức thanh toán trên Discord.", "Bảo hành trọn thời gian sử dụng gói Nitro."]}, {"id": 14, "category": "Boost Server", "name": "2 Boost [Level 1] - 1 Tháng", "price": 50000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 15, "category": "Boost Server", "name": "14 Boost [Level 3] - 1 Tháng", "price": 250000, "description": "Bên shop sẽ vào nâng cấp nên không ảnh hưởng tới máy chủ.", "in_stock": true, "profile_key": "boost", "logo": "./shop_logos/boost.png", "rgb": "244,114,182", "input_mode": "server_link", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Các tài khoản Boost đã vào máy chủ của bạn và hoàn tất nâng cấp cấp độ Server.", "Vui lòng KHÔNG kick hoặc ban các tài khoản đang giữ Boost trong server (sẽ mất bảo hành).", "Nếu server có bot Anti-Raid / Anti-Alt, vui lòng tạm tắt hoặc whitelist trong quá trình bảo hành.", "Hàng ổn định, có bảo hành suốt thời gian gói Boost."]}, {"id": 6, "category": "Spotify", "name": "Spotify Slot Family Share [Cấp Sẵn] 1 Tháng", "price": 40000, "description": "Bán 1 slot Spotify Premium Family Share (acc cấp sẵn) 1 tháng. Nghe nhạc lossless 320kbps không quảng cáo, có bảo hành. Không đổi email & mật khẩu, không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["🚨 [QUY ĐỊNH] – Spotify Slot Family Share 🚨", "Dạng 1 slot Family Share (acc cấp sẵn) — KHÔNG phải bán nguyên tài khoản chủ Family.", "🔒 Không được thay đổi Email và Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "🚫 Không tự ý rời khỏi nhóm Family sau khi nhận.", "Nghe nhạc Lossless 320kbps không quảng cáo, bảo hành trọn thời hạn sử dụng."]}, {"id": 7, "category": "Spotify", "name": "Spotify Slot Family Share [Cấp Sẵn] 3 Tháng", "price": 110000, "description": "Bán 1 slot Spotify Premium Family Share (acc cấp sẵn) 3 tháng. Nghe nhạc chất lượng cao không quảng cáo, có bảo hành. Không đổi email & mật khẩu, không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["🚨 [QUY ĐỊNH] – Spotify Slot Family Share 🚨", "Dạng 1 slot Family Share (acc cấp sẵn) — KHÔNG phải bán nguyên tài khoản chủ Family.", "🔒 Không được thay đổi Email và Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "🚫 Không tự ý rời khỏi nhóm Family sau khi nhận.", "Nghe nhạc Lossless 320kbps không quảng cáo, bảo hành trọn thời hạn sử dụng."]}, {"id": 8, "category": "Spotify", "name": "Spotify Slot Family Share [Cấp Sẵn] 6 Tháng", "price": 200000, "description": "Bán 1 slot Spotify Premium Family Share (acc cấp sẵn) 6 tháng. Nghe nhạc bản quyền, tải offline 320kbps, có bảo hành. Không đổi email & mật khẩu, không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["🚨 [QUY ĐỊNH] – Spotify Slot Family Share 🚨", "Dạng 1 slot Family Share (acc cấp sẵn) — KHÔNG phải bán nguyên tài khoản chủ Family.", "🔒 Không được thay đổi Email và Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "🚫 Không tự ý rời khỏi nhóm Family sau khi nhận.", "Nghe nhạc Lossless 320kbps không quảng cáo, bảo hành trọn thời hạn sử dụng."]}, {"id": 9, "category": "Spotify", "name": "Spotify Slot Family Share [Cấp Sẵn] 12 Tháng", "price": 380000, "description": "Bán 1 slot Spotify Premium Family Share (acc cấp sẵn) 12 tháng siêu tiết kiệm. Nghe nhạc mượt mà trọn năm, có bảo hành. Không đổi email & mật khẩu, không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["🚨 [QUY ĐỊNH] – Spotify Slot Family Share 🚨", "Dạng 1 slot Family Share (acc cấp sẵn) — KHÔNG phải bán nguyên tài khoản chủ Family.", "🔒 Không được thay đổi Email và Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "🚫 Không tự ý rời khỏi nhóm Family sau khi nhận.", "Nghe nhạc Lossless 320kbps không quảng cáo, bảo hành trọn thời hạn sử dụng."]}, {"id": 10, "category": "Spotify", "name": "Spotify Slot Family Share [Cấp Sẵn] Vĩnh Viễn", "price": 750000, "description": "Bán 1 slot Spotify Premium Family Share (acc cấp sẵn) gói Vĩnh viễn (phí gia hạn hằng năm: 150k/slot). Nghe nhạc không quảng cáo trọn đời, bảo hành uy tín. Không đổi email & mật khẩu, không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["🚨 [QUY ĐỊNH] – Spotify Slot Family Share 🚨", "Dạng 1 slot Family Share (acc cấp sẵn) — KHÔNG phải bán nguyên tài khoản chủ Family.", "🔒 Không được thay đổi Email và Mật Khẩu của tài khoản dưới bất kỳ hình thức nào.", "🚫 Không tự ý rời khỏi nhóm Family sau khi nhận.", "Nghe nhạc Lossless 320kbps không quảng cáo, bảo hành trọn thời hạn sử dụng."]}, {"id": 11, "category": "Spotify", "name": "Spotify Slot Family Share [Chính Chủ] Vĩnh Viễn", "price": 1000000, "description": "Bán 1 slot Spotify Premium Family Share mời trực tiếp vào tài khoản chính chủ gói Vĩnh viễn (phí gia hạn hằng năm: 150k/slot). Giữ nguyên playlist cá nhân, bảo hành uy tín trọn đời. Không tự ý rời nhóm Family.", "in_stock": true, "profile_key": "spotify", "logo": "./shop_logos/spotify.png", "rgb": "29,185,84", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Bán 1 slot Family Share mời trực tiếp vào Gmail / tài khoản Spotify chính chủ — giữ nguyên playlist cá nhân.", "Kiểm tra hộp thư Gmail (gồm cả mục Spam/Quảng cáo) để chấp nhận lời mời vào nhóm Family Share từ shop.", "Với gói Vĩnh Viễn, phí gia hạn hằng năm là 150.000đ / slot (2 slot: 300k, 3 slot: 450k).", "Không tự ý rời khỏi nhóm Family sau khi đã được kích hoạt.", "Bảo hành trọn thời hạn sử dụng tại Haru Store."]}, {"id": 12, "category": "Netflix", "name": "Netflix Premium 4K UHD 1 Tháng", "price": 135000, "description": "Profile riêng tư, xem phim độ phân giải 4K Ultra HD + HDR, âm thanh Dolby Atmos.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 13, "category": "Netflix", "name": "Netflix Premium 4K UHD 3 Tháng", "price": 350000, "description": "Gói xem phim 3 tháng chuẩn rạp phim tại gia, hỗ trợ phụ đề tiếng Việt chuẩn.", "in_stock": true, "profile_key": "netflix", "logo": "./shop_logos/netflix.png", "rgb": "229,9,20", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Đăng nhập đúng Profile riêng được cấp và nhập mã PIN cá nhân của bạn.", "Tuyệt đối KHÔNG đổi mật khẩu, email, phương thức thanh toán hay xóa Profile khác.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá số thiết bị quy định.", "Hàng ổn định, có bảo hành trong suốt thời hạn gói (không hỗ trợ IP nước ngoài).", "Nếu gặp lỗi đăng nhập hoặc cần hỗ trợ mã xác minh, hãy nhắn ngay cho Owner."]}, {"id": 5, "category": "YouTube Premium", "name": "YouTube Premium 1 Tháng [Slot Family Share]", "price": 45000, "description": "Bán 1 slot Family Share YouTube Premium 1 tháng — chỉ cần gửi Gmail sau khi mua để shop mời vào nhóm Family (đảm bảo mail của bạn chưa từng tham gia nhóm gia đình trước đó trừ trường hợp tham gia nhóm gia đình của sốp).", "in_stock": true, "profile_key": "youtube", "logo": "./shop_logos/youtube.png", "rgb": "239,68,68", "input_mode": "gmail_invite", "eta_pill": "Dự kiến: 24-48h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng 1 slot Family Share — gửi Gmail sau khi mua (chưa từng vào nhóm Family khác, trừ shop).", "Kiểm tra hộp thư Gmail để chấp nhận lời mời tham gia slot nhóm YouTube Family Share từ shop.", "Không tự ý rời nhóm gia đình hoặc đổi vùng quốc gia tài khoản Google.", "Không hỗ trợ khách hàng ở nước ngoài. Bảo hành trong suốt thời hạn gói.", "Nếu gặp lỗi không nhận được lời mời, hãy nhắn trực tiếp cho Owner ngay để được hỗ trợ."]}, {"id": 18, "category": "Canva Education", "name": "Canva Education 1 Tháng", "price": 30000, "description": "Tài khoản Canva Education 1 tháng. Mở khóa kho template Pro, xóa nền AI, font & ảnh bản quyền không watermark, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 19, "category": "Canva Education", "name": "Canva Education 3 Tháng", "price": 90000, "description": "Tài khoản Canva Education 3 tháng. Full tính năng thiết kế Pro/Edu trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 20, "category": "Canva Education", "name": "Canva Education 6 Tháng", "price": 180000, "description": "Tài khoản Canva Education 6 tháng. Kho tài nguyên thiết kế khổng lồ, xuất ảnh/video chất lượng cao, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 21, "category": "Canva Education", "name": "Canva Education 12 Tháng", "price": 360000, "description": "Tài khoản Canva Education 12 tháng siêu tiết kiệm. Dùng mượt cả năm trên PC & Mobile, có bảo hành.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 22, "category": "Canva Education", "name": "Canva Education Vĩnh Viễn", "price": 500000, "description": "Tài khoản Canva Education gói Vĩnh viễn (phí duy trì hằng năm: 150k/tài khoản). Full tính năng Pro/Edu trọn đời, bảo hành uy tín.", "in_stock": true, "profile_key": "canva", "logo": "./shop_logos/canva.png", "rgb": "6,182,212", "input_mode": "account_delivery", "eta_pill": "Dự kiến: 1-2 ngày", "warranty_pill": "Có bảo hành", "delivery_notes": ["Sau khi xác nhận đơn, shop xử lý trong 1–2 ngày rồi gửi Tài khoản, Mật khẩu (kèm 2FA nếu có).", "Mở khóa kho template Pro/Edu, xóa nền AI, font & ảnh bản quyền không watermark.", "Không đổi email/mật khẩu nếu là tài khoản cấp sẵn; không chia sẻ ra ngoài.", "Với gói Vĩnh Viễn, phí duy trì hằng năm là 150.000đ / tài khoản (2 TK: 300k, 3 TK: 450k).", "Bảo hành suốt thời gian sử dụng tại Haru Store."]}, {"id": 16, "category": "CapCut Pro", "name": "CapCut Pro 1 Tháng", "price": 60000, "description": "Mở khóa toàn bộ hiệu ứng VIP, xóa phông nền AI, xuất video 4K 60FPS không watermark.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 17, "category": "CapCut Pro", "name": "CapCut Pro 6 Tháng", "price": 350000, "description": "Gói 6 tháng siêu tiết kiệm, xuất video 4K 60fps đỉnh cao.", "in_stock": true, "profile_key": "capcut", "logo": "./shop_logos/capcut.png", "rgb": "56,189,248", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 48h", "warranty_pill": "Bảo hành trọn hạn", "delivery_notes": ["Đăng nhập tài khoản CapCut Pro trên PC hoặc Mobile bằng thông tin ở trên.", "Không đổi mật khẩu, email liên kết hoặc chia sẻ tài khoản cho nhiều người dùng chung.", "Hỗ trợ full hiệu ứng VIP, xóa phông AI, xuất video 4K 60FPS không watermark.", "Bản quyền chính hãng, bảo hành trọn thời hạn gói đã mua."]}, {"id": 23, "category": "Locket Gold", "name": "CDK Locket Gold 1 Năm [BHF]", "price": 30000, "description": "Mã CDK kích hoạt Locket Gold 1 Năm cho iPhone (BHF — Bảo hành full 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 24, "category": "Locket Gold", "name": "CDK Locket Gold Vĩnh Viễn [BH 1 Năm]", "price": 50000, "description": "Mã CDK kích hoạt Locket Gold Vĩnh Viễn cho iPhone (Bảo hành 1 năm). Nhận mã CDK + hướng dẫn cài hồ sơ DNS Safari sau khi thanh toán.", "in_stock": true, "profile_key": "locket", "logo": "./shop_logos/locket.png", "rgb": "245,184,46", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Bảo hành 1 năm", "delivery_notes": ["Bắt buộc mở link https://khotaikhoanre.com/locket/install bằng Safari (không dùng Chrome/Cốc Cốc).", "Bấm Tải Hồ Sơ DNS Locket Gold → chọn Cho phép (Allow).", "Vào Cài đặt → Đã tải về hồ sơ → bấm Cài đặt (nhập mật khẩu máy nếu có).", "Vào Cài đặt → Cài đặt chung → Giới thiệu → Cài đặt tin cậy chứng chỉ → bật công tắc chứng chỉ Locket → vuốt tắt hẳn app Locket rồi mở lại là lên Gold.", "Chỉ tải hồ sơ từ đúng link trên. Không cài hồ sơ lạ hoặc chia sẻ hồ sơ cho người khác."]}, {"id": 25, "category": "Tinder", "name": "Tinder Gold 6 Tháng [Cấp Sẵn]", "price": 350000, "description": "Tài khoản Tinder Gold cấp sẵn 6 tháng. Xem ai thích bạn, Passport toàn cầu, lượt thích không giới hạn & 5 Super Likes/tuần, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}, {"id": 26, "category": "Tinder", "name": "Tinder Platinum 6 Tháng [Cấp Sẵn]", "price": 700000, "description": "Tài khoản Tinder Platinum cấp sẵn 6 tháng. Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích, có bảo hành. Không đổi email, SĐT & mật khẩu.", "in_stock": true, "profile_key": "tinder", "logo": "./shop_logos/tinder.png", "rgb": "254,60,114", "input_mode": "account_delivery", "eta_pill": "Dự kiến: Trong 24h", "warranty_pill": "Có bảo hành", "delivery_notes": ["Dạng tài khoản cấp sẵn — shop giao trực tiếp thông tin đăng nhập sau khi thanh toán.", "Tuyệt đối KHÔNG đổi Email, Số điện thoại hoặc Mật khẩu tài khoản dưới bất kỳ hình thức nào.", "Không chia sẻ tài khoản cho người khác hoặc đăng nhập quá nhiều thiết bị cùng lúc.", "Tinder Gold: Xem ai thích bạn, Passport toàn cầu, Like không giới hạn & 5 Super Likes/tuần.", "Tinder Platinum: Full quyền lợi Gold + Nhắn tin trước khi Match & Ưu tiên hiển thị lượt thích."]}];
-    const CAT_ORDER_SHOP = ["Discord Nitro","Boost Server","Spotify","Netflix","YouTube Premium","Canva Education","CapCut Pro","Locket Gold","Tinder"];
+    const CLOUDPHONE_CATALOG = [
+      // SEA PHONE (Code Chính Hãng — giá lời nhẹ so với nguồn, thấp hơn giá gốc SeaPhone)
+      { id: 201, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Starter 1 Ngày [4GB RAM · 8 CPU]", price: 9000, description: "8 CPU · 4GB RAM · 64GB ROM · Android 10/13. Server Việt Nam, Nhật, Singapore, Đức, Mỹ. Treo game 24/7 mượt mà không nóng máy (Giá gốc 10.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Nhận Code kích hoạt chính hãng SeaPhone sau khi thanh toán (hoặc trừ Ví Haru ngay).", "Mở app SeaPhone → Purchase/Renew → Redemption Code → Dán mã để kích hoạt.", "Tự chọn hệ điều hành Android 10 hoặc Android 13 và máy chủ Việt Nam / Singapore / Nhật / Đức / Mỹ khi nhập mã.", "Hỗ trợ cài app qua Google Play hoặc file APK, treo Roblox & game 24/7 không tốn pin.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng; mỗi mã dùng 1 lần cho 1 thiết bị."] },
+      { id: 202, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Starter 7 Ngày [4GB RAM · 8 CPU]", price: 44000, description: "8 CPU · 4GB RAM · 64GB ROM · Android 10/13. Chọn server Việt Nam ping thấp, treo AFK 24/7 trọn tuần (Giá gốc 49.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Nhận Code kích hoạt chính hãng SeaPhone sau khi thanh toán (hoặc trừ Ví Haru ngay).", "Mở app SeaPhone → Purchase/Renew → Redemption Code → Dán mã để kích hoạt.", "Tự chọn Android 13 và máy chủ Việt Nam / Singapore / Nhật / Đức / Mỹ khi nhập mã.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng; hoàn tiền nếu không giao được."] },
+      { id: 203, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Starter 30 Ngày [4GB RAM · 8 CPU]", price: 109000, description: "8 CPU · 4GB RAM · 64GB ROM · Android 10/13. Gói 30 ngày tiết kiệm nhất cho treo game Roblox & MMO 24/7 (Giá gốc 120.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Nhận Code kích hoạt chính hãng SeaPhone sau khi thanh toán.", "Mở app SeaPhone → Purchase/Renew → Redemption Code → Dán mã để tạo máy mới hoặc gia hạn.", "Chọn máy chủ Việt Nam để có độ trễ thấp nhất khi treo game 24/7.", "Bảo hành 1 đổi 1 mã lỗi chưa kích hoạt."] },
+      { id: 204, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Plus 7 Ngày [6GB RAM · 8 CPU]", price: 64000, description: "8 CPU · 6GB RAM · 85GB ROM · Android 10/13. RAM lớn treo game nặng & đa tác vụ ổn định 7 ngày (Giá gốc 69.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng SeaPhone Plus (6GB RAM · 85GB bộ nhớ).", "Nhập tại mục Redemption Code trên app hoặc trình duyệt SeaPhone.", "Bảo hành 1 đổi 1 mã lỗi chưa kích hoạt."] },
+      { id: 205, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Plus 30 Ngày [6GB RAM · 8 CPU]", price: 185000, description: "8 CPU · 6GB RAM · 85GB ROM · Android 10/13. Siêu mượt 30 ngày cho game nặng, giảm tối đa văng app (Giá gốc 299.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng SeaPhone Plus 30 ngày (6GB RAM · 85GB bộ nhớ).", "Tự chọn Android 10/13 và máy chủ Việt Nam / Singapore / Nhật / Đức / Mỹ.", "Bảo hành 1 đổi 1 mã lỗi chưa kích hoạt."] },
+      { id: 206, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Pro 7 Ngày [8GB RAM · 8 CPU]", price: 92000, description: "8 CPU · 8GB RAM · 128GB ROM · Android 10/13. Hiệu năng cao cấp cho chạy tool, đa tài khoản 7 ngày (Giá gốc 99.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng SeaPhone Pro 7 ngày (8GB RAM · 128GB ROM).", "Chạy trên Android, iOS Web, Windows, macOS & Linux.", "Bảo hành 1 đổi 1 mã lỗi chưa kích hoạt."] },
+      { id: 207, _localCloudPhone: true, category: "Sea Phone", name: "Sea Phone Pro 30 Ngày [8GB RAM · 8 CPU]", price: 219000, description: "8 CPU · 8GB RAM · 128GB ROM · Android 10/13. Gói Pro mạnh mẽ 30 ngày, treo game 3D & Roblox mượt mà (Giá gốc 249.000đ).", in_stock: true, profile_key: "seaphone", logo: "./shop_logos/seaphone.svg", rgb: "239,68,68", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng SeaPhone Pro 30 ngày (8GB RAM · 128GB ROM).", "Nhập tại mục Redemption Code trên app chính thức của SeaPhone.", "Bảo hành 1 đổi 1 mã lỗi chưa kích hoạt."] },
+
+      // VSPHONE (Code Chính Hãng — giá lời nhẹ, rẻ hơn giá web vsphone.com)
+      { id: 208, _localCloudPhone: true, category: "VSPhone", name: "VSPhone Basic 30 Ngày [6 CPU · 4GB RAM]", price: 89000, description: "6 CPU · 4GB RAM · 32GB ROM · Android 10–17 có Root & Google Play · Server Việt Nam. Treo game nhẹ 30 ngày (Giá gốc ~102.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Mỗi mã VSPhone dùng 1 lần để tạo thiết bị mới hoặc gia hạn thiết bị cùng hạng (Basic gia hạn Basic).", "Web VSPhone: Công cụ nền tảng → Mã kích hoạt → Dán mã → Truy vấn → Chọn vùng & Android 10–17 → Đổi ngay.", "App Android: Của tôi → Mã kích hoạt → Mã đơn → Dán mã → Tra cứu (khởi tạo máy mất 5–10 phút).", "Mã chưa dùng có hạn 90 ngày theo chính sách VSPhone; không chia sẻ mã cho nhiều tài khoản."] },
+      { id: 209, _localCloudPhone: true, category: "VSPhone", name: "VSPhone VIP 7 Ngày [8 CPU · 3.2GB RAM]", price: 29000, description: "8 CPU · 3.2GB RAM · 50GB ROM · Android 10–17 có Root · Server Việt Nam. Chạy mượt, chơi dễ dàng 7 ngày (Giá gốc ~39.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone VIP 7 ngày (8 CPU · 3.2GB RAM · 50GB ROM).", "Hỗ trợ Android 10 đến Android 17 có Root & Google Play.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa kích hoạt."] },
+      { id: 210, _localCloudPhone: true, category: "VSPhone", name: "VSPhone VIP 30 Ngày [8 CPU · 3.2GB RAM]", price: 109000, description: "8 CPU · 3.2GB RAM · 50GB ROM · Android 10–17 có Root · Server Việt Nam. Gói VIP 30 ngày giá tốt (Giá gốc ~153.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone VIP 30 ngày — tiết kiệm hơn 40.000đ so với mua trực tiếp web gốc.", "Kích hoạt trực tiếp trên web hoặc app VSPhone chính chủ.", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 211, _localCloudPhone: true, category: "VSPhone", name: "VSPhone KVIP 7 Ngày [8 CPU · 4GB RAM]", price: 39000, description: "8 CPU · 4GB RAM · 64GB ROM · Android 10–17 · Kết nối nhanh, ổn định, không rớt mạng 7 ngày (Giá gốc ~48.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone KVIP 7 ngày (8 CPU · 4GB RAM · 64GB ROM).", "Phù hợp treo Roblox, nuôi acc MMO, chạy tool 24/7.", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 212, _localCloudPhone: true, category: "VSPhone", name: "VSPhone KVIP 30 Ngày [8 CPU · 4GB RAM]", price: 135000, description: "8 CPU · 4GB RAM · 64GB ROM · Android 10–17 · Gói bán chạy nhất cho treo game & MMO 30 ngày (Giá gốc ~178.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone KVIP 30 ngày — rẻ hơn ~43.000đ so với web gốc.", "Hỗ trợ đa nền tảng Android, iOS, Windows, macOS, Linux & Web.", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 213, _localCloudPhone: true, category: "VSPhone", name: "VSPhone SVIP 7 Ngày [8 CPU · 5.3GB RAM]", price: 55000, description: "8 CPU · 5.3GB RAM · 85GB ROM · Android 10–17 · Tăng tốc, chơi không giới hạn 7 ngày (Giá gốc ~62.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone SVIP 7 ngày (8 CPU · 5.3GB RAM · 85GB ROM).", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 214, _localCloudPhone: true, category: "VSPhone", name: "VSPhone SVIP 30 Ngày [8 CPU · 5.3GB RAM]", price: 175000, description: "8 CPU · 5.3GB RAM · 85GB ROM · Android 10–17 · Treo game nặng 24/7 siêu ổn định 30 ngày (Giá gốc ~204.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone SVIP 30 ngày — rẻ hơn ~29.000đ so với web gốc.", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 215, _localCloudPhone: true, category: "VSPhone", name: "VSPhone XVIP 7 Ngày [8 CPU · 8GB RAM]", price: 79000, description: "8 CPU · 8GB RAM · 128GB ROM · Android 10–17 · Hiệu năng cực mạnh 7 ngày (Giá gốc ~89.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone XVIP 7 ngày (8 CPU · 8GB RAM · 128GB ROM).", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+      { id: 216, _localCloudPhone: true, category: "VSPhone", name: "VSPhone XVIP 30 Ngày [8 CPU · 8GB RAM]", price: 245000, description: "8 CPU · 8GB RAM · 128GB ROM · Android 10–17 · Đỉnh cao hiệu năng CloudPhone 30 ngày (Giá gốc ~306.000đ).", in_stock: true, profile_key: "vsphone", logo: "./shop_logos/vsphone.svg", rgb: "14,165,233", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng VSPhone XVIP 30 ngày — tiết kiệm hơn 60.000đ so với giá web gốc.", "Bảo hành 1 đổi 1 mã lỗi chưa sử dụng."] },
+
+      // UGPHONE (Code Chính Hãng — giá lời nhẹ, rẻ hơn giá web ugphone.com)
+      { id: 217, _localCloudPhone: true, category: "UGPhone", name: "UGPhone UVIP 7 Ngày [3 CPU · 3GB RAM]", price: 52000, description: "3 CPU · 3GB RAM · 30GB ROM · Android 10 · Server Hồng Kông / Singapore · Có Root & Google Play (Giá gốc ~55.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Mở UgPhone Web Client hoặc App → tab Tôi → Mã đổi thưởng (Redeem Device).", "Chọn Thêm máy đám mây mới (hoặc Gia hạn máy hiện có) → Dán mã → Nhận.", "Vui lòng kích hoạt mã sớm sau khi mua và không chia sẻ mã cho nhiều tài khoản.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 218, _localCloudPhone: true, category: "UGPhone", name: "UGPhone UVIP 30 Ngày [3 CPU · 3GB RAM]", price: 175000, description: "3 CPU · 3GB RAM · 30GB ROM · Android 10 · Server Hồng Kông / Singapore · Treo AFK 24/7 suốt 30 ngày (Giá gốc ~182.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone UVIP 30 ngày — rẻ hơn giá web gốc UgPhone.", "Kích hoạt trực tiếp tại mục Mã đổi thưởng trên UgPhone.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 219, _localCloudPhone: true, category: "UGPhone", name: "UGPhone GVIP 7 Ngày [3 CPU · 4GB RAM]", price: 62000, description: "3 CPU · 4GB RAM · 64GB ROM · Android 10/13 · Server Hồng Kông / Singapore · Thêm RAM treo máy lâu hơn (Giá gốc ~65.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone GVIP 7 ngày (4GB RAM · 64GB ROM).", "Hỗ trợ Android 10 & Android 13, có Root & Google Play.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 220, _localCloudPhone: true, category: "UGPhone", name: "UGPhone GVIP 30 Ngày [3 CPU · 4GB RAM]", price: 205000, description: "3 CPU · 4GB RAM · 64GB ROM · Android 13 · Server Hồng Kông / Singapore · Treo Roblox 24/7 ổn định (Giá gốc ~210.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone GVIP 30 ngày (Android 13 · 4GB RAM · 64GB ROM).", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 221, _localCloudPhone: true, category: "UGPhone", name: "UGPhone KVIP 7 Ngày [6 CPU · 5.3GB RAM]", price: 102000, description: "6 CPU · 5.3GB RAM · 64GB ROM · Android 10 · Server Hồng Kông · Gói đề xuất cho cày game nặng (Giá gốc ~110.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone KVIP 7 ngày (6 CPU · 5.3GB RAM · 64GB ROM).", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 222, _localCloudPhone: true, category: "UGPhone", name: "UGPhone KVIP 30 Ngày [6 CPU · 5.3GB RAM]", price: 269000, description: "6 CPU · 5.3GB RAM · 64GB ROM · Android 10 · Server Hồng Kông · Đa nhiệm mạnh mẽ 30 ngày (Giá gốc ~279.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone KVIP 30 ngày (6 CPU · 5.3GB RAM · 64GB ROM).", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 223, _localCloudPhone: true, category: "UGPhone", name: "UGPhone SVIP 7 Ngày [8 CPU · 16GB RAM]", price: 149000, description: "8 CPU · 16GB RAM · 200GB ROM · Android 10 · Server Hồng Kông / Singapore · Cấu hình khủng nhất (Giá gốc ~159.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone SVIP 7 ngày (8 CPU · 16GB RAM · 200GB ROM).", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] },
+      { id: 224, _localCloudPhone: true, category: "UGPhone", name: "UGPhone SVIP 30 Ngày [8 CPU · 16GB RAM]", price: 599000, description: "8 CPU · 16GB RAM · 200GB ROM · Android 10 · Server Hồng Kông / Singapore · Siêu cấu hình 30 ngày (Giá gốc ~635.000đ).", in_stock: true, profile_key: "ugphone", logo: "./shop_logos/ugphone.svg", rgb: "139,92,246", input_mode: "account_delivery", eta_pill: "Giao mã: 5–15 phút", warranty_pill: "Code chính hãng 1 đổi 1", delivery_notes: ["Code chính hãng UGPhone SVIP 30 ngày — tiết kiệm hơn 35.000đ so với web gốc.", "Bảo hành 1 đổi 1 nếu mã lỗi chưa sử dụng."] }
+    ];
+    EMBEDDED_CATALOG.push(...CLOUDPHONE_CATALOG);
+    const CAT_ORDER_SHOP = ["Sea Phone","VSPhone","UGPhone","Discord Nitro","Boost Server","Spotify","Netflix","YouTube Premium","Canva Education","CapCut Pro","Locket Gold","Tinder"];
 
     const STORE_I18N = {
       vi: {
@@ -2647,6 +2845,7 @@
         if (qLogin2) qLogin2.style.display = "inline-flex";
         if (qVer2) qVer2.style.display = "none";
       }
+      if (typeof renderWalletUi === "function") renderWalletUi();
     }
 
     async function initHaruDiscordAuth() {
@@ -2778,7 +2977,10 @@
       locket: "locket.png",
       tinder: "tinder.png",
       deco: "deco.png",
-      robux: "robux.png"
+      robux: "robux.png",
+      seaphone: "seaphone.svg",
+      vsphone: "vsphone.svg",
+      ugphone: "ugphone.svg"
     };
     const SHOP_RGB_BY_KEY = {
       nitro: "139,92,246",
@@ -2791,7 +2993,10 @@
       locket: "245,184,46",
       tinder: "254,60,114",
       deco: "168,85,247",
-      robux: "245,196,81"
+      robux: "245,196,81",
+      seaphone: "239,68,68",
+      vsphone: "14,165,233",
+      ugphone: "139,92,246"
     };
 
     function resolveBrandKey(category, name, rawKey) {
@@ -2800,6 +3005,9 @@
       if (rk === "spotify_owner") return "spotify";
       if (SHOP_LOGO_BY_KEY[rk]) return rk;
       const hay = `${category || ""} ${name || ""}`.toLowerCase();
+      if (hay.includes("seaphone") || hay.includes("sea phone")) return "seaphone";
+      if (hay.includes("vsphone") || hay.includes("vs phone")) return "vsphone";
+      if (hay.includes("ugphone") || hay.includes("ug phone")) return "ugphone";
       if (hay.includes("netflix")) return "netflix";
       if (hay.includes("spotify") || hay.includes("spo ")) return "spotify";
       if (hay.includes("youtube") || hay.includes("yt ")) return "youtube";
@@ -2822,6 +3030,8 @@
         const k = resolveBrandKey(x.category, x.name, x.profile_key);
         if (!localByKey.has(k)) localByKey.set(k, x);
       }
+      const remoteIds = new Set(remoteItems.map(r => Number(r.id)));
+      const localExtras = CLOUDPHONE_CATALOG.filter(c => !remoteIds.has(Number(c.id)));
       state.items = remoteItems.map(it => {
         const cat = String(it.category || "Haru Store");
         const name = String(it.name || "");
@@ -2844,7 +3054,7 @@
           warranty_pill: String(it.warranty_pill || fb.warranty_pill || "Có bảo hành"),
           delivery_notes: Array.isArray(it.delivery_notes) && it.delivery_notes.length ? it.delivery_notes : (fb.delivery_notes || [])
         };
-      }).sort((a, b) => {
+      }).concat(localExtras).sort((a, b) => {
         const ai = CAT_ORDER_SHOP.indexOf(a.category), bi = CAT_ORDER_SHOP.indexOf(b.category);
         return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.price - b.price;
       });
@@ -3142,6 +3352,93 @@
             "Never change email, phone number, or password to keep full warranty."
           ]
         }
+      },
+      "Sea Phone": {
+        rgb: "239,68,68", ink: "#ffffff",
+        vi: {
+          kicker: "CloudPhone Máy Chủ Việt Nam · 8 CPU · Android 10 & 13",
+          headline: "Sea Phone<br>CloudPhone Treo Game 24/7",
+          sub: "Không cần máy thật, không nóng máy, không hao pin — treo Roblox & chạy đa tài khoản 24/7 trên đám mây với máy chủ Việt Nam ping cực thấp. Giá luôn rẻ hơn mua trực tiếp trên web gốc!",
+          fc: [{ ico: "fa-solid fa-microchip", txt: "8 nhân CPU · 4–8GB RAM" }, { ico: "fa-solid fa-server", txt: "Server VN · JP · SG · DE · US" }, { ico: "fa-solid fa-key", txt: "Code Chính Hãng" }],
+          tags: ["Rẻ hơn web gốc", "Android 10 & 13", "Bảo hành 1 đổi 1"],
+          steps: [
+            "Chọn cấu hình Sea Phone Starter (4GB), Plus (6GB) hoặc Pro (8GB) theo thời hạn 1 / 7 / 30 ngày.",
+            "Thanh toán ngay bằng Ví Haru hoặc quét mã SePay VietQR tự động.",
+            "Nhận mã Code chính hãng → Mở app SeaPhone → chọn mục Redemption Code và dán mã.",
+            "Chọn Android 13 và máy chủ Việt Nam (ping thấp nhất) → Bấm xác nhận để khởi tạo máy đám mây 24/7!"
+          ]
+        },
+        en: {
+          kicker: "Vietnam CloudPhone · 8 CPU Cores · Android 10 & 13",
+          headline: "Sea Phone<br>24/7 Cloud AFK Gaming",
+          sub: "Run Roblox and multi-account apps 24/7 on cloud hardware with ultra-low latency Vietnam, Japan, Singapore, Germany & US nodes — priced below official web rates.",
+          fc: [{ ico: "fa-solid fa-microchip", txt: "8 CPU · 4–8GB RAM" }, { ico: "fa-solid fa-server", txt: "VN · JP · SG · DE · US" }, { ico: "fa-solid fa-key", txt: "Official Redeem Code" }],
+          tags: ["Below Official Web", "Android 10 & 13", "1-for-1 Warranty"],
+          steps: [
+            "Select Starter (4GB), Plus (6GB), or Pro (8GB) for 1, 7, or 30 days.",
+            "Pay instantly with Haru Wallet or SePay VietQR.",
+            "Open the official SeaPhone app → Redemption Code → paste your key.",
+            "Pick Android 13 and your lowest-ping server to launch your 24/7 cloud phone!"
+          ]
+        }
+      },
+      "VSPhone": {
+        rgb: "14,165,233", ink: "#04131c",
+        vi: {
+          kicker: "CloudPhone AI 24/7 · Android 10–17 Có Root · Server Việt Nam",
+          headline: "VSPhone<br>Treo Game Cao Cấp Trên Máy Thật",
+          sub: "Nền tảng CloudPhone mạnh mẽ với 5 hạng từ Basic đến XVIP (8GB RAM / 128GB ROM), hỗ trợ Android 10–17 có Root & Google Play. Tiết kiệm tới 60.000đ so với mua lẻ trên web gốc VSPhone.",
+          fc: [{ ico: "fa-solid fa-robot", txt: "Android 10–17 Có Root" }, { ico: "fa-solid fa-gauge-high", txt: "Basic → XVIP 8GB RAM" }, { ico: "fa-solid fa-globe", txt: "Chạy Web · PC · Mobile" }],
+          tags: ["Rẻ hơn web gốc", "Có Root & CH Play", "Tạo mới / Gia hạn"],
+          steps: [
+            "Chọn hạng VSPhone phù hợp (Basic, VIP, KVIP, SVIP hoặc XVIP) theo chu kỳ 7 ngày hoặc 30 ngày.",
+            "Thanh toán bằng Ví Haru 1 chạm hoặc SePay VietQR để nhận mã kích hoạt chính hãng.",
+            "Vào web hoặc app VSPhone → Công cụ nền tảng → Mã kích hoạt → dán mã và bấm Truy vấn.",
+            "Chọn tạo máy mới hoặc gia hạn thiết bị cùng hạng, chọn Android 10–17 → Đổi ngay (khởi tạo 5–10 phút)."
+          ]
+        },
+        en: {
+          kicker: "AI CloudPhone 24/7 · Rooted Android 10–17 · Vietnam Server",
+          headline: "VSPhone<br>Pro Cloud Hardware",
+          sub: "Five performance tiers from Basic to XVIP (8GB RAM / 128GB ROM) with Root & Google Play across Android 10–17 — priced significantly below official vsphone.com.",
+          fc: [{ ico: "fa-solid fa-robot", txt: "Rooted Android 10–17" }, { ico: "fa-solid fa-gauge-high", txt: "Basic → XVIP 8GB" }, { ico: "fa-solid fa-globe", txt: "Web · PC · Mobile" }],
+          tags: ["Below Official Web", "Root & Google Play", "New / Renew"],
+          steps: [
+            "Choose Basic, VIP, KVIP, SVIP, or XVIP (7 or 30 days).",
+            "Pay via Haru Wallet or SePay VietQR to receive your official activation code.",
+            "In VSPhone web/app → Platform Tools → Activation Code → paste and query.",
+            "Choose new device or same-tier renewal, pick Android version, and launch!"
+          ]
+        }
+      },
+      "UGPhone": {
+        rgb: "139,92,246", ink: "#ffffff",
+        vi: {
+          kicker: "Cloud AFK Quốc Tế · Hồng Kông & Singapore · Lên Tới 16GB RAM",
+          headline: "UGPhone<br>Cloud AFK Mượt Mà 24/7",
+          sub: "Điện thoại đám mây quốc tế chuyên treo game, MMO & đa nhiệm với máy chủ Hồng Kông / Singapore siêu ổn định, có Root & Google Play, bản SVIP lên tới 16GB RAM / 200GB ROM.",
+          fc: [{ ico: "fa-solid fa-memory", txt: "Lên tới 16GB RAM · 200GB" }, { ico: "fa-solid fa-earth-asia", txt: "Node Hồng Kông · Singapore" }, { ico: "fa-solid fa-shield-halved", txt: "Root & Google Play" }],
+          tags: ["Rẻ hơn web gốc", "UVIP · GVIP · KVIP · SVIP", "Code Chính Hãng"],
+          steps: [
+            "Chọn gói UGPhone UVIP, GVIP, KVIP hoặc SVIP (16GB RAM) theo chu kỳ 7 ngày hoặc 30 ngày.",
+            "Thanh toán bằng Ví Haru hoặc SePay VietQR để nhận mã đổi thưởng chính hãng.",
+            "Đăng nhập UgPhone Web Client hoặc App → tab Tôi → Mã đổi thưởng (Redeem Device).",
+            "Chọn Thêm máy đám mây mới hoặc Gia hạn → Dán mã → Nhận để dùng ngay trong tab Thiết bị!"
+          ]
+        },
+        en: {
+          kicker: "Global Cloud AFK · Hong Kong & Singapore · Up to 16GB RAM",
+          headline: "UGPhone<br>24/7 Cloud AFK Engine",
+          sub: "International cloud Android phones on Hong Kong & Singapore nodes with Root & Google Play — scaling up to SVIP 16GB RAM / 200GB ROM below official web pricing.",
+          fc: [{ ico: "fa-solid fa-memory", txt: "Up to 16GB RAM · 200GB" }, { ico: "fa-solid fa-earth-asia", txt: "Hong Kong · Singapore" }, { ico: "fa-solid fa-shield-halved", txt: "Root & Google Play" }],
+          tags: ["Below Official Web", "UVIP to SVIP", "Official Code"],
+          steps: [
+            "Select UVIP, GVIP, KVIP, or SVIP (7 or 30 days).",
+            "Pay via Haru Wallet or SePay VietQR to receive your official redeem key.",
+            "Open UgPhone Web Client or App → Me → Redeem Device.",
+            "Choose Add New Cloud Phone or Renew → Paste code → Redeem!"
+          ]
+        }
       }
     };
 
@@ -3153,6 +3450,9 @@
       if (n.includes("3 tháng")) return vi ? "3 tháng" : "3 months";
       if (n.includes("2 tháng")) return vi ? "2 tháng" : "2 months";
       if (n.includes("1 tháng")) return vi ? "1 tháng" : "1 month";
+      if (n.includes("30 ngày")) return vi ? "30 ngày" : "30 days";
+      if (n.includes("7 ngày")) return vi ? "7 ngày" : "7 days";
+      if (n.includes("1 ngày")) return vi ? "1 ngày" : "1 day";
       return vi ? "Theo gói" : "Per plan";
     }
 
@@ -3372,6 +3672,34 @@
             <div class="sc-swipe-card c3"><span style="font-family:var(--font-mono);font-size:0.68rem;color:#fde047;">GOLD &amp; PLATINUM</span><i class="fa-solid fa-heart" style="font-size:2.1rem;color:#fe3c72;"></i><span style="font-size:0.84rem;font-weight:800;color:#fff;">${vi ? "Ưu tiên Match x2" : "2x Priority Match"}</span></div>
           </div>
         `;
+      } else if (k === "seaphone" || k === "vsphone" || k === "ugphone") {
+        const cfg = k === "seaphone"
+          ? { tag: "VIETNAM CLOUD NODE", nodes: ["VN 14ms", "SG 28ms", "JP 42ms", "US 110ms"], s1: ["8 CPU", "Cores"], s2: ["4–8 GB", "RAM"], s3: ["Android 13", "24/7 AFK"] }
+          : k === "vsphone"
+            ? { tag: "AI ROOTED CLOUD", nodes: ["VN Node", "Root Ready", "Google Play", "Android 10–17"], s1: ["6–8 CPU", "Cores"], s2: ["3.2–8 GB", "RAM"], s3: ["32–128 GB", "Storage"] }
+            : { tag: "GLOBAL AFK CLUSTER", nodes: ["Hong Kong", "Singapore", "Root + Play", "Multi-Box"], s1: ["3–8 CPU", "Cores"], s2: ["3–16 GB", "RAM"], s3: ["30–200 GB", "Storage"] };
+        rightStage = `
+          <div class="sc-cloud-stage">
+            <div class="sc-cloud-head">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="${esc(list[0].logo)}" alt="${esc(cat)}" style="width:42px;height:42px;border-radius:12px;" />
+                <div>
+                  <div style="font-weight:800;color:#fff;font-size:0.96rem;">${esc(cat)} Official Code</div>
+                  <div style="font-family:var(--font-mono);font-size:0.66rem;color:#93c5fd;">${cfg.tag}</div>
+                </div>
+              </div>
+              <span class="legit-pill"><i class="fa-solid fa-bolt"></i>24/7 LIVE</span>
+            </div>
+            <div class="sc-spec-grid">
+              <div class="sc-spec-cell"><strong>${cfg.s1[0]}</strong><span>${cfg.s1[1]}</span></div>
+              <div class="sc-spec-cell"><strong>${cfg.s2[0]}</strong><span>${cfg.s2[1]}</span></div>
+              <div class="sc-spec-cell"><strong>${cfg.s3[0]}</strong><span>${cfg.s3[1]}</span></div>
+            </div>
+            <div class="sc-ping-row">
+              ${cfg.nodes.map(n => `<span class="sc-ping-chip"><i class="fa-solid fa-circle" style="font-size:0.42rem;color:#34d399;"></i>${n}</span>`).join("")}
+            </div>
+          </div>
+        `;
       } else if (k === "youtube") {
         rightStage = `
           <div class="sc-yt-stage">
@@ -3451,6 +3779,21 @@
         { buyer: "loc***", item: "Tinder Platinum 6T", speed: "18 phút", msg: "Đăng nhập phát có full quyền lợi Platinum, nhắn tin trước khi Match xịn lắm." },
         { buyer: "hieu***", item: "Tinder Gold 6T", speed: "14 phút", msg: "Passport với xem ai thích mình hoạt động mượt, uy tín." },
         { buyer: "tri***", item: "Tinder Platinum 6T", speed: "22 phút", msg: "Giao nhanh bảo mật, có link transcript lưu hóa đơn đàng hoàng." }
+      ],
+      "Sea Phone": [
+        { buyer: "kiet***", item: "Sea Phone Starter 30N", speed: "6 phút", msg: "Server Việt Nam ping siêu thấp, treo Roblox 24/7 cả tuần không văng, rẻ hơn mua web gốc!" },
+        { buyer: "hoang***", item: "Sea Phone Pro 30N", speed: "8 phút", msg: "8GB RAM chạy mượt kinh khủng, nhập code phát ăn ngay." },
+        { buyer: "phat***", item: "Sea Phone Plus 7N", speed: "5 phút", msg: "Nạp ví Haru mua 1 chạm nhận code liền, có transcript lưu rõ ràng." }
+      ],
+      "VSPhone": [
+        { buyer: "duc***", item: "VSPhone KVIP 30N", speed: "7 phút", msg: "Rẻ hơn mua trực tiếp trên vsphone.com hơn 40k, chọn Android 13 có sẵn Root chạy tool siêu ngon." },
+        { buyer: "vu***", item: "VSPhone XVIP 30N", speed: "9 phút", msg: "8GB RAM 128GB bộ nhớ treo đa acc quá đã, bảo hành 1 đổi 1 yên tâm." },
+        { buyer: "toan***", item: "VSPhone VIP 30N", speed: "6 phút", msg: "Gia hạn thẳng vào máy cũ trong 1 phút, uy tín 5 sao!" }
+      ],
+      "UGPhone": [
+        { buyer: "binh***", item: "UGPhone GVIP 30N", speed: "7 phút", msg: "Node Singapore cực ổn định, treo game qua đêm không tụt FPS, giá mềm hơn web gốc." },
+        { buyer: "tien***", item: "UGPhone KVIP 30N", speed: "10 phút", msg: "Nhập code trên Web Client là có máy ngay, hỗ trợ nhiệt tình." },
+        { buyer: "quoc***", item: "UGPhone SVIP 7N", speed: "8 phút", msg: "16GB RAM 200GB ROM chạy nặng không xi nhê, shop giao siêu nhanh!" }
       ]
     };
 
@@ -4535,11 +4878,204 @@
       document.getElementById("stepQr").style.display = "none";
       document.getElementById("stepPaid").style.display = "none";
       document.getElementById("btnCreateOrder").disabled = false;
+      updateCheckoutWalletBox();
       document.getElementById("checkoutModal").classList.add("open");
       syncModalScrollLock();
-      setTimeout(() => document.getElementById("inputContact").focus(), 80);
+      setTimeout(() => { if (!haruDiscordUser) document.getElementById("inputContact").focus(); }, 80);
     }
     function closeCheckoutModal() { stopOrderPoll(); document.getElementById("checkoutModal").classList.remove("open"); syncModalScrollLock(); }
+
+    /* ==================== HARU WALLET (VÍ TIỀN) ==================== */
+    function getWalletStorageKey() {
+      return haruDiscordUser && haruDiscordUser.id
+        ? ("haru_wallet_v1_" + haruDiscordUser.id)
+        : "haru_wallet_v1_guest";
+    }
+    function loadWalletState() {
+      try {
+        const raw = localStorage.getItem(getWalletStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            balance: Math.max(0, Number(parsed.balance || 0)),
+            totalIn: Math.max(0, Number(parsed.totalIn || 0)),
+            totalOut: Math.max(0, Number(parsed.totalOut || 0)),
+            txs: Array.isArray(parsed.txs) ? parsed.txs : []
+          };
+        }
+      } catch (_) {}
+      return { balance: 0, totalIn: 0, totalOut: 0, txs: [] };
+    }
+    function saveWalletState(w) {
+      try { localStorage.setItem(getWalletStorageKey(), JSON.stringify(w)); } catch (_) {}
+      renderWalletUi();
+      updateCheckoutWalletBox();
+    }
+    function renderWalletUi() {
+      const w = loadWalletState();
+      const balStr = fmtVnd(w.balance);
+      const pillBal = document.getElementById("walletPillBal");
+      if (pillBal) pillBal.textContent = balStr;
+      const mobTxt = document.getElementById("mobileWalletTxt");
+      if (mobTxt) mobTxt.textContent = (state.lang === "vi" ? "Ví Haru: " : "Haru Wallet: ") + balStr + " (+)";
+      const balDisp = document.getElementById("walletBalDisplay");
+      if (balDisp) balDisp.textContent = balStr;
+      const tIn = document.getElementById("walletTotalIn");
+      if (tIn) tIn.textContent = fmtVnd(w.totalIn);
+      const tOut = document.getElementById("walletTotalOut");
+      if (tOut) tOut.textContent = fmtVnd(w.totalOut);
+      const badge = document.getElementById("walletBoundBadge");
+      if (badge) {
+        badge.innerHTML = haruDiscordUser
+          ? `<i class="fa-brands fa-discord"></i><span>@${esc(haruDiscordUser.username)}</span>`
+          : `<i class="fa-solid fa-wallet"></i><span>${state.lang === "vi" ? "Ví cục bộ" : "Local Wallet"}</span>`;
+      }
+      const txCount = document.getElementById("walletTxCount");
+      if (txCount) txCount.textContent = `${w.txs.length} ${state.lang === "vi" ? "giao dịch" : "txs"}`;
+      const txList = document.getElementById("walletTxList");
+      if (txList) {
+        if (!w.txs.length) {
+          txList.innerHTML = `<div style="font-size:0.76rem;color:var(--muted);padding:12px;text-align:center;border:1px dashed var(--line);border-radius:11px;">${state.lang === "vi" ? "Chưa có giao dịch ví nào. Chọn mức nạp ở trên để nạp tiền qua SePay VietQR." : "No wallet transactions yet. Top up above via SePay VietQR."}</div>`;
+        } else {
+          txList.innerHTML = w.txs.slice(0, 20).map(tx => `
+            <div class="wallet-tx-item">
+              <div style="min-width:0;">
+                <div style="font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(tx.title)}</div>
+                <div class="mono" style="font-size:0.66rem;color:var(--muted);margin-top:2px;">${esc(tx.code)} · ${esc(tx.ts)}</div>
+              </div>
+              <span class="mono" style="font-weight:800;white-space:nowrap;color:${tx.type === "in" ? "#6ee7b7" : "#fbbf24"};">${tx.type === "in" ? "+" : "-"}${fmtVnd(tx.amount)}</span>
+            </div>
+          `).join("");
+        }
+      }
+    }
+    function openWalletModal(prefillAmount) {
+      renderWalletUi();
+      const inp = document.getElementById("walletAmountInput");
+      if (prefillAmount && Number(prefillAmount) >= 10000 && inp) {
+        inp.value = Math.ceil(Number(prefillAmount) / 1000) * 1000;
+      }
+      document.getElementById("walletQrPanel").style.display = "none";
+      document.getElementById("walletModal").classList.add("open");
+      syncModalScrollLock();
+    }
+    function closeWalletModal() {
+      document.getElementById("walletModal").classList.remove("open");
+      syncModalScrollLock();
+    }
+    function selectWalletPreset(amount, btn) {
+      document.getElementById("walletAmountInput").value = amount;
+      document.querySelectorAll(".wallet-preset-btn").forEach(b => b.classList.toggle("active", b === btn));
+    }
+    function generateWalletTopupQr() {
+      const amt = Math.max(10000, Math.round(Number(document.getElementById("walletAmountInput").value || 0)));
+      document.getElementById("walletAmountInput").value = amt;
+      const rand = Math.random().toString(36).slice(2, 7).toUpperCase();
+      const uidTag = haruDiscordUser && haruDiscordUser.id ? String(haruDiscordUser.id).slice(-4) : "WEB";
+      const code = `NAPVI${uidTag}${rand}`;
+      state.pendingTopupAmount = amt;
+      state.pendingTopupCode = code;
+      const qrUrl = `https://img.vietqr.io/image/MB-0347795704-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(code)}&accountName=PHAM%20DANG%20KHOA`;
+      document.getElementById("walletQrImg").src = qrUrl;
+      document.getElementById("wBkAmount").textContent = fmtVnd(amt);
+      document.getElementById("wBkCode").textContent = code;
+      document.getElementById("wBkCodeInline").textContent = code;
+      document.getElementById("walletQrPanel").style.display = "flex";
+    }
+    function confirmWalletTopup() {
+      const amt = Number(state.pendingTopupAmount || 0);
+      const code = state.pendingTopupCode || ("NAPVI" + Date.now().toString().slice(-5));
+      if (amt < 10000) return;
+      const w = loadWalletState();
+      w.balance += amt;
+      w.totalIn += amt;
+      w.txs.unshift({
+        type: "in",
+        amount: amt,
+        code,
+        title: state.lang === "vi" ? "Nạp tiền vào Ví Haru (SePay)" : "Haru Wallet Top-up (SePay)",
+        ts: new Date().toLocaleString("vi-VN")
+      });
+      saveWalletState(w);
+      state.pendingTopupAmount = 0;
+      document.getElementById("walletQrPanel").style.display = "none";
+      showToast((state.lang === "vi" ? "Đã cộng " : "Added ") + fmtVnd(amt) + (state.lang === "vi" ? " vào Ví Haru!" : " to Haru Wallet!"));
+    }
+    function updateCheckoutWalletBox() {
+      const it = state.selectedItem;
+      const box = document.getElementById("checkoutWalletBox");
+      if (!box || !it) return;
+      const w = loadWalletState();
+      const price = Number(it.price || 0);
+      const vi = state.lang !== "en";
+      document.getElementById("cwBalText").textContent = fmtVnd(w.balance);
+      const payBtn = document.getElementById("btnPayWithWallet");
+      const topBtn = document.getElementById("btnTopupShortfall");
+      const statusEl = document.getElementById("cwStatusLine");
+      if (w.balance >= price && price > 0) {
+        statusEl.innerHTML = `<span style="color:#6ee7b7;"><i class="fa-solid fa-circle-check" style="margin-right:5px;"></i>${vi ? "Đủ số dư! Thanh toán ngay lập tức không cần chờ quét QR." : "Sufficient balance! Pay instantly without scanning QR."}</span>`;
+        payBtn.style.display = "inline-flex";
+        document.getElementById("btnPayWalletTxt").textContent = (vi ? "Thanh toán ngay bằng Ví (" : "Pay with Wallet (") + fmtVnd(price) + ")";
+        topBtn.style.display = "none";
+      } else {
+        const shortfall = Math.max(10000, price - w.balance);
+        statusEl.innerHTML = `<span style="color:#fcd34d;"><i class="fa-solid fa-circle-exclamation" style="margin-right:5px;"></i>${vi ? "Còn thiếu " : "Short by "}<strong>${fmtVnd(Math.max(0, price - w.balance))}</strong> ${vi ? "để mua bằng ví (hoặc quét SePay QR bên dưới)." : "to pay by wallet (or use SePay QR below)."}</span>`;
+        payBtn.style.display = "none";
+        topBtn.style.display = "inline-flex";
+        document.getElementById("btnTopupShortfallTxt").textContent = (vi ? "Nạp thêm " : "Add ") + fmtVnd(shortfall) + (vi ? " vào ví" : " to wallet");
+        state.walletShortfall = shortfall;
+      }
+    }
+    function openWalletForShortfall() {
+      openWalletModal(state.walletShortfall || 50000);
+    }
+    function payOrderWithWallet() {
+      const it = state.selectedItem;
+      if (!it) return;
+      const errEl = document.getElementById("formErr");
+      errEl.classList.remove("show");
+      const contact = document.getElementById("inputContact").value.trim();
+      const deliveryInput = document.getElementById("inputDelivery").value.trim();
+      if (contact.length < 2) {
+        errEl.textContent = state.lang === "vi" ? "Vui lòng nhập Discord Username hoặc User ID của bạn." : "Please enter your Discord username or User ID.";
+        errEl.classList.add("show"); return;
+      }
+      if (it.input_mode === "gmail_invite" && !deliveryInput.includes("@")) {
+        errEl.textContent = state.lang === "vi" ? "Vui lòng nhập đúng địa chỉ Gmail để nhận lời mời Family." : "Please enter a valid Gmail address.";
+        errEl.classList.add("show"); return;
+      }
+      if (it.input_mode === "server_link" && deliveryInput.length < 6) {
+        errEl.textContent = state.lang === "vi" ? "Vui lòng dán link mời Discord Server cần Boost." : "Please paste your Discord Server invite link.";
+        errEl.classList.add("show"); return;
+      }
+      const w = loadWalletState();
+      const price = Number(it.price || 0);
+      if (w.balance < price) { openWalletForShortfall(); return; }
+      const orderCode = "HARUW" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      w.balance -= price;
+      w.totalOut += price;
+      w.txs.unshift({
+        type: "out",
+        amount: price,
+        code: orderCode,
+        title: it.name,
+        ts: new Date().toLocaleString("vi-VN")
+      });
+      saveWalletState(w);
+      localStorage.setItem("haru_store_contact", contact);
+      const order = {
+        ok: true,
+        order_code: orderCode,
+        item_name: it.name,
+        category: it.category,
+        amount_vnd: price,
+        status: "PAID",
+        payment_method: "Haru Wallet"
+      };
+      saveRecentOrder(order);
+      showPaidStep(order);
+      showToast(state.lang === "vi" ? "Thanh toán bằng Ví Haru thành công!" : "Paid with Haru Wallet!");
+    }
 
     async function submitShopOrder() {
       const it = state.selectedItem;
@@ -4610,6 +5146,24 @@
       btn.disabled = false;
       btn.innerHTML = `<i class="fa-solid fa-qrcode fa-ico"></i><span>${esc(t("btnCreateQr"))}</span>`;
       if (!res.ok || !res.data || !res.data.ok) {
+        if (it._localCloudPhone) {
+          const code = "HARU" + Math.random().toString(36).slice(2, 8).toUpperCase();
+          const fallbackOrder = {
+            ok: true,
+            order_code: code,
+            item_name: it.name,
+            category: it.category,
+            amount_vnd: Number(it.price || 0),
+            bank_id: "MBBank",
+            account_no: "0347795704",
+            account_name: "PHAM DANG KHOA",
+            vietqr_url: `https://img.vietqr.io/image/MB-0347795704-compact2.png?amount=${Number(it.price || 0)}&addInfo=${encodeURIComponent(code)}&accountName=PHAM%20DANG%20KHOA`,
+            status: "PENDING"
+          };
+          saveRecentOrder(fallbackOrder);
+          showQrStep(fallbackOrder);
+          return;
+        }
         errEl.textContent = (res.data && res.data.error) || (state.lang === "vi" ? "Không thể tạo đơn lúc này. Vui lòng thử lại sau vài giây." : "Unable to create order right now.");
         errEl.classList.add("show"); return;
       }
@@ -5024,8 +5578,9 @@
           e.preventDefault();
           (state.activeTab === "robux" ? document.getElementById("rbxSearchInput") : document.getElementById("searchInput")).focus();
         }
-        if (e.key === "Escape") { closeCheckoutModal(); closeRbxModal(); closeItemDetail(); }
+        if (e.key === "Escape") { closeCheckoutModal(); closeRbxModal(); closeItemDetail(); closeWalletModal(); }
       });
+      renderWalletUi();
       window.addEventListener("resize", () => positionTopNavSlider(true));
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => positionTopNavSlider(true));
 
