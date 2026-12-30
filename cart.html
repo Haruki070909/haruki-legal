@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070912" />
+  <title>Giỏ hàng — Haru Store</title>
+  <meta name="description" content="Giỏ hàng Haru Store — Quản lý sản phẩm, thanh toán nhanh bằng Ví Haru hoặc SePay VietQR 24/7 và nhận hóa đơn Transcript bảo mật." />
+  <link rel="icon" type="image/webp" href="./haru-avatar.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="./haru-perf.js?v=1"></script>
+  <style>
+    :root {
+      --bg: #070912;
+      --surface: #0e1220;
+      --surface-2: #14192c;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8b98b2;
+      --accent: #38bdf8;
+      --mint: #10b981;
+      --lav: #a855f7;
+      --rose: #f43f5e;
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(640px 380px at 14% 8%, rgba(56, 189, 248, 0.12), transparent 62%),
+        radial-gradient(560px 360px at 88% 12%, rgba(168, 85, 247, 0.12), transparent 62%),
+        var(--bg);
+      display: flex; flex-direction: column;
+    }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    /* Topbar */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 9, 18, 0.84);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: #fff; font-weight: 800; font-size: 1rem;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(56,189,248,0.4); }
+    .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 13px; border-radius: 10px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      color: var(--text-2); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .nav-btn:hover { border-color: rgba(56,189,248,0.5); color: #fff; }
+    .wallet-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #a7f3d0; font-family: var(--mono); font-size: 0.78rem; font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Main Cart Layout */
+    main { flex: 1; padding: 28px 0 64px; }
+    .page-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .page-head h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.025em; }
+    .page-head p { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    .cart-grid {
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr); gap: 22px; align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    /* Cart Item Row */
+    .cart-list { display: flex; flex-direction: column; gap: 12px; }
+    .cart-item {
+      display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+      padding: 14px; border-radius: 15px;
+      background: #080b14; border: 1px solid rgba(255,255,255,0.07);
+      transition: border-color 0.18s ease;
+    }
+    .cart-item:hover { border-color: rgba(56, 189, 248, 0.35); }
+    .ci-logo {
+      width: 56px; height: 56px; border-radius: 13px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ci-logo img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+    .ci-cat { font-family: var(--mono); font-size: 0.66rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ci-name { font-size: 0.92rem; font-weight: 700; color: #fff; margin: 2px 0 4px; }
+    .ci-unit { font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+    .ci-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .ci-sub { font-family: var(--mono); font-size: 0.98rem; font-weight: 800; color: #ffffff; }
+    .qty-box {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px; border-radius: 10px;
+      background: #121728; border: 1px solid var(--line);
+    }
+    .qty-btn {
+      width: 28px; height: 28px; border: 0; border-radius: 7px;
+      background: rgba(255,255,255,0.06); color: #fff; cursor: pointer;
+      font-weight: 800; font-size: 0.85rem;
+    }
+    .qty-btn:hover { background: rgba(56,189,248,0.22); }
+    .qty-val { min-width: 26px; text-align: center; font-family: var(--mono); font-size: 0.8rem; font-weight: 700; }
+    .rm-btn {
+      border: 0; background: transparent; color: #fda4af; font-size: 0.72rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; opacity: 0.8;
+    }
+    .rm-btn:hover { opacity: 1; text-decoration: underline; }
+
+    /* Empty State */
+    .empty-cart {
+      text-align: center; padding: 44px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .empty-ico {
+      width: 68px; height: 68px; border-radius: 20px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.3);
+      display: flex; align-items: center; justify-content: center; font-size: 1.7rem; color: var(--accent);
+    }
+
+    /* Checkout Summary Panel */
+    .summary-card { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; }
+    .ledger {
+      padding: 14px; border-radius: 14px; background: #080b14; border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem;
+    }
+    .l-row { display: flex; justify-content: space-between; color: var(--text-2); }
+    .l-row.total { padding-top: 10px; border-top: 1px solid var(--line); font-size: 1.06rem; font-weight: 800; color: #fff; }
+    .mono { font-family: var(--mono); }
+
+    .discord-box {
+      padding: 12px 14px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(88,101,242,0.15), rgba(56,189,248,0.08));
+      border: 1px solid rgba(129,140,248,0.4);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .discord-box img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(129,140,248,0.6); }
+    .inp {
+      width: 100%; height: 42px; padding: 0 13px; border-radius: 11px;
+      background: #080b14; border: 1px solid var(--line); color: #fff;
+      font-family: var(--font); font-size: 0.84rem; outline: none;
+    }
+    .inp:focus { border-color: var(--accent); }
+
+    .wallet-pay-box {
+      padding: 13px 14px; border-radius: 13px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(8,11,20,0.95));
+      border: 1px solid rgba(16,185,129,0.34);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .btn {
+      height: 44px; padding: 0 16px; border-radius: 12px; border: 0;
+      font-family: var(--font); font-size: 0.86rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-mint { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text-2); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* QR & Transcript Output */
+    .qr-panel {
+      display: none; flex-direction: column; gap: 12px;
+      padding: 16px; border-radius: 15px;
+      background: #080b14; border: 1px solid rgba(56,189,248,0.36);
+    }
+    .qr-img { width: 190px; max-width: 100%; border-radius: 12px; background: #fff; padding: 6px; margin: 0 auto; display: block; }
+    .tr-embed {
+      padding: 14px; border-radius: 12px; background: #111420;
+      border: 1px solid rgba(168,85,247,0.36); border-left: 4px solid #a855f7;
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.78rem;
+    }
+    .tr-spoiler {
+      display: inline-block; padding: 3px 9px; border-radius: 6px;
+      background: #232736; color: transparent; text-shadow: 0 0 8px rgba(255,255,255,0.55);
+      font-family: var(--mono); font-weight: 700; cursor: pointer;
+    }
+    .tr-spoiler.revealed { color: #fde68a; text-shadow: none; }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+      padding: 10px 16px; border-radius: 12px; background: #111827; border: 1px solid rgba(56,189,248,0.4);
+      color: #fff; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; z-index: 99;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 860px) {
+      .cart-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+      .cart-item { grid-template-columns: 48px minmax(0, 1fr); }
+      .ci-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a href="./shop.html" class="brand">
+        <img src="./haru-avatar.webp" alt="Haru Store" />
+        <span>Haru Store · Giỏ hàng</span>
+      </a>
+      <div class="top-right">
+        <button type="button" class="fx-toggle-btn" data-fx-toggle onclick="toggleHaruLowFx()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i><span data-fx-label>FX: Bật</span>
+        </button>
+        <a href="./shop.html" class="wallet-chip" title="Mở Ví Haru tại Store">
+          <i class="fa-solid fa-wallet"></i>
+          <span id="topWalletBal">0đ</span>
+        </a>
+        <a href="./shop.html" class="nav-btn"><i class="fa-solid fa-arrow-left"></i><span>Tiếp tục mua sắm</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1><i class="fa-solid fa-cart-shopping" style="color:var(--accent);margin-right:10px;"></i>Giỏ hàng của bạn</h1>
+        <p id="cartSubHead">Kiểm tra lại các gói đã chọn, thanh toán 1 lần bằng Ví Haru hoặc SePay VietQR 24/7.</p>
+      </div>
+      <button id="btnClearCart" type="button" class="nav-btn" style="color:#fda4af;" onclick="clearCart()">
+        <i class="fa-solid fa-trash-can"></i><span>Xóa tất cả</span>
+      </button>
+    </div>
+
+    <div class="cart-grid">
+      <section class="panel">
+        <div id="cartItemsWrap" class="cart-list"></div>
+      </section>
+
+      <aside class="panel summary-card">
+        <h2 style="font-size:1.05rem;font-weight:800;">Tóm tắt đơn hàng</h2>
+
+        <div id="discordAuthCard" class="discord-box" style="display:none;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img id="dcAv" src="./haru-avatar.webp" alt="Discord" />
+            <div style="min-width:0;">
+              <div id="dcName" style="font-size:0.84rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@user</div>
+              <div id="dcId" class="mono" style="font-size:0.68rem;color:#c7d2fe;">ID: -- · Đã khóa đơn</div>
+            </div>
+          </div>
+          <span class="mono" style="font-size:0.64rem;color:#6ee7b7;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.36);padding:3px 8px;border-radius:999px;">CHỐT ACC</span>
+        </div>
+
+        <div id="guestContactWrap" style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-2);">
+            <span>Discord nhận hàng &amp; Hóa đơn</span>
+            <a href="./login.html?return=./cart.html" style="color:var(--accent);font-weight:700;text-decoration:none;"><i class="fa-brands fa-discord" style="margin-right:4px;"></i>Đăng nhập</a>
+          </div>
+          <input id="cartContactInput" class="inp" type="text" placeholder="VD: haruki_kino hoặc Discord User ID..." />
+        </div>
+
+        <input id="cartNoteInput" class="inp" type="text" placeholder="Ghi chú thêm cho shop (Gmail, link server, giờ nhận)..." />
+
+        <div class="ledger">
+          <div class="l-row"><span>Tổng số lượng</span><span id="sumQty" class="mono">0 món</span></div>
+          <div class="l-row"><span>Tạm tính</span><span id="sumSub" class="mono">0đ</span></div>
+          <div class="l-row"><span>Phí giao dịch SePay</span><span class="mono" style="color:#6ee7b7;">0đ</span></div>
+          <div class="l-row total"><span>Tổng thanh toán</span><span id="sumTotal" class="mono">0đ</span></div>
+        </div>
+
+        <div class="wallet-pay-box">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;">
+            <span style="color:#a7f3d0;font-weight:700;"><i class="fa-solid fa-wallet" style="margin-right:6px;"></i>Ví Haru khả dụng</span>
+            <strong id="walletBalSummary" class="mono">0đ</strong>
+          </div>
+          <div id="walletHint" style="font-size:0.74rem;color:var(--text-2);"></div>
+          <button id="btnPayWalletCart" type="button" class="btn btn-mint" style="display:none;width:100%;" onclick="payCartWithWallet()">
+            <i class="fa-solid fa-bolt"></i><span>Thanh toán cả giỏ bằng Ví Haru</span>
+          </button>
+          <a id="btnTopupCart" href="./shop.html" class="btn btn-ghost" style="width:100%;">
+            <i class="fa-solid fa-plus"></i><span>Nạp thêm vào Ví Haru</span>
+          </a>
+        </div>
+
+        <button id="btnQrCart" type="button" class="btn btn-accent" style="width:100%;" onclick="checkoutCartQr()">
+          <i class="fa-solid fa-qrcode"></i><span>Tạo mã SePay VietQR cho cả giỏ</span>
+        </button>
+
+        <div id="cartQrPanel" class="qr-panel">
+          <div style="font-size:0.84rem;font-weight:800;color:#fff;text-align:center;" id="cartQrTitle">Quét mã SePay VietQR</div>
+          <img id="cartQrImg" class="qr-img" src="" alt="SePay QR" />
+          <div class="mono" style="font-size:0.75rem;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">
+            <div>Ngân hàng: <strong style="color:#fff;">MBBank · 0347795704</strong></div>
+            <div>Chủ TK: <strong style="color:#fff;">PHAM DANG KHOA</strong></div>
+            <div>Số tiền: <strong id="cartQrAmt" style="color:#6ee7b7;">0đ</strong></div>
+            <div>Nội dung: <strong id="cartQrCode" style="color:#fde68a;">HARU...</strong></div>
+          </div>
+          <div id="cartTranscriptBox"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const CART_KEY = "haru_store_cart_v1";
+    let discordUser = null;
+
+    function fmtVnd(n) { return Math.round(Number(n || 0)).toLocaleString("vi-VN") + "đ"; }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    window.showToast = showToast;
+
+    function loadCart() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    function saveCart(arr) {
+      localStorage.setItem(CART_KEY, JSON.stringify(arr));
+      renderCart();
+    }
+    function getWalletKey() {
+      return discordUser && discordUser.id ? ("haru_wallet_v1_" + discordUser.id) : "haru_wallet_v1_guest";
+    }
+    function loadWallet() {
+      try {
+        const w = JSON.parse(localStorage.getItem(getWalletKey()) || "{}");
+        return { balance: Math.max(0, Number(w.balance || 0)), totalIn: Number(w.totalIn || 0), totalOut: Number(w.totalOut || 0), txs: Array.isArray(w.txs) ? w.txs : [] };
+      } catch (_) { return { balance: 0, totalIn: 0, totalOut: 0, txs: [] }; }
+    }
+    function saveWallet(w) {
+      localStorage.setItem(getWalletKey(), JSON.stringify(w));
+      renderCart();
+    }
+
+    function changeQty(idx, delta) {
+      const cart = loadCart();
+      if (!cart[idx]) return;
+      cart[idx].qty = Math.max(1, (Number(cart[idx].qty) || 1) + delta);
+      saveCart(cart);
+    }
+    function removeItem(idx) {
+      const cart = loadCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      showToast("Đã xóa sản phẩm khỏi giỏ hàng.");
+    }
+    function clearCart() {
+      saveCart([]);
+      showToast("Đã làm trống giỏ hàng.");
+    }
+
+    function renderCart() {
+      const cart = loadCart();
+      const wrap = document.getElementById("cartItemsWrap");
+      const w = loadWallet();
+      document.getElementById("topWalletBal").textContent = fmtVnd(w.balance);
+      document.getElementById("walletBalSummary").textContent = fmtVnd(w.balance);
+
+      let totalQty = 0, totalPrice = 0;
+      cart.forEach(it => {
+        const q = Math.max(1, Number(it.qty || 1));
+        totalQty += q;
+        totalPrice += Number(it.price || 0) * q;
+      });
+
+      document.getElementById("sumQty").textContent = `${totalQty} món`;
+      document.getElementById("sumSub").textContent = fmtVnd(totalPrice);
+      document.getElementById("sumTotal").textContent = fmtVnd(totalPrice);
+      document.getElementById("btnClearCart").style.display = cart.length ? "inline-flex" : "none";
+      document.getElementById("btnQrCart").disabled = !cart.length;
+
+      const payBtn = document.getElementById("btnPayWalletCart");
+      const topBtn = document.getElementById("btnTopupCart");
+      const hint = document.getElementById("walletHint");
+
+      if (!cart.length) {
+        wrap.innerHTML = `
+          <div class="empty-cart">
+            <div class="empty-ico"><i class="fa-solid fa-cart-plus"></i></div>
+            <h3 style="font-size:1.1rem;font-weight:800;">Giỏ hàng của bạn đang trống</h3>
+            <p style="font-size:0.84rem;color:var(--muted);max-width:40ch;">Khám phá ngay Sea Phone, VSPhone, UGPhone, Discord Nitro, Spotify, Netflix 4K và thêm nhiều gói vào giỏ để thanh toán 1 lần cực tiện!</p>
+            <a href="./shop.html" class="btn btn-accent" style="margin-top:6px;"><i class="fa-solid fa-store"></i><span>Quay lại Haru Store</span></a>
+          </div>
+        `;
+        payBtn.style.display = "none";
+        topBtn.style.display = "inline-flex";
+        hint.textContent = "Thêm sản phẩm vào giỏ để thanh toán nhanh bằng Ví Haru.";
+        return;
+      }
+
+      wrap.innerHTML = cart.map((it, i) => {
+        const q = Math.max(1, Number(it.qty || 1));
+        const sub = Number(it.price || 0) * q;
+        return `
+          <div class="cart-item">
+            <div class="ci-logo"><img src="${esc(it.logo || './haru-avatar.webp')}" alt="${esc(it.name)}" /></div>
+            <div style="min-width:0;">
+              <div class="ci-cat">${esc(it.category || "Haru Store")}</div>
+              <div class="ci-name">${esc(it.name)}</div>
+              <div class="ci-unit">Đơn giá: ${fmtVnd(it.price)}</div>
+            </div>
+            <div class="ci-right">
+              <div class="ci-sub">${fmtVnd(sub)}</div>
+              <div class="qty-box">
+                <button type="button" class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
+                <span class="qty-val">${q}</span>
+                <button type="button" class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+              </div>
+              <button type="button" class="rm-btn" onclick="removeItem(${i})"><i class="fa-solid fa-xmark"></i>Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (w.balance >= totalPrice) {
+        payBtn.style.display = "inline-flex";
+        topBtn.style.display = "none";
+        hint.innerHTML = `<span style="color:#6ee7b7;"><i class="fa-solid fa-circle-check" style="margin-right:5px;"></i>Đủ số dư! Bấm nút bên dưới để thanh toán cả giỏ ngay lập tức.</span>`;
+      } else {
+        payBtn.style.display = "none";
+        topBtn.style.display = "inline-flex";
+        hint.innerHTML = `<span style="color:#fcd34d;">Thiếu <strong>${fmtVnd(totalPrice - w.balance)}</strong> để trả bằng Ví (hoặc quét SePay QR ngay bên dưới).</span>`;
+      }
+    }
+
+    async function buildCartTranscript(code, cart, total, status) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+      const arr = new Uint8Array(8);
+      crypto.getRandomValues(arr);
+      const pw = Array.from(arr, b => chars[b % chars.length]).join("");
+      const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw));
+      const ph = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+      const summary = cart.map(c => `${c.qty || 1}x ${c.name}`).join(" + ");
+      const buyer = discordUser ? `${discordUser.username} (${discordUser.id})` : (document.getElementById("cartContactInput").value.trim() || "Discord Buyer");
+      const payload = {
+        code, cat: "Giỏ hàng Haru Store", item: summary, amount: total, buyer,
+        warranty: "Bảo hành 1 đổi 1 · Hoàn tiền tự động",
+        status, ts: new Date().toLocaleString("vi-VN"),
+        note: document.getElementById("cartNoteInput").value.trim(), ph
+      };
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const url = `https://haruki070909.github.io/haruki-legal/transcript.html#${b64}`;
+      document.getElementById("cartTranscriptBox").innerHTML = `
+        <div class="tr-embed">
+          <div style="font-weight:800;color:#fff;"><i class="fa-solid fa-folder-open" style="color:#60a5fa;margin-right:6px;"></i>Transcript ticket ${esc(code)}</div>
+          <a href="./transcript.html#${b64}" target="_blank" rel="noopener noreferrer" class="mono" style="font-size:0.7rem;color:#60a5fa;word-break:break-all;">${esc(url)}</a>
+          <div><strong style="color:#fbbf24;">Password:</strong> <span class="tr-spoiler" onclick="this.classList.toggle('revealed')">${esc(pw)}</span> <span style="color:var(--muted);font-size:0.7rem;">(bấm để hiện)</span></div>
+        </div>
+      `;
+    }
+
+    function getCartBuyerContact() {
+      if (discordUser) return `${discordUser.username} (${discordUser.id})`;
+      return document.getElementById("cartContactInput").value.trim();
+    }
+
+    async function checkoutCartQr() {
+      const cart = loadCart();
+      if (!cart.length) return;
+      if (getCartBuyerContact().length < 2) {
+        showToast("Vui lòng đăng nhập Discord hoặc nhập Discord Username!");
+        document.getElementById("cartContactInput").focus();
+        return;
+      }
+      const total = cart.reduce((s, it) => s + Number(it.price || 0) * Math.max(1, Number(it.qty || 1)), 0);
+      const code = "HARUC" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      document.getElementById("cartQrTitle").textContent = "Quét mã SePay VietQR cho toàn bộ giỏ hàng";
+      document.getElementById("cartQrImg").style.display = "block";
+      document.getElementById("cartQrImg").src = `https://img.vietqr.io/image/MB-0347795704-compact2.png?amount=${total}&addInfo=${encodeURIComponent(code)}&accountName=PHAM%20DANG%20KHOA`;
+      document.getElementById("cartQrAmt").textContent = fmtVnd(total);
+      document.getElementById("cartQrCode").textContent = code;
+      document.getElementById("cartQrPanel").style.display = "flex";
+      await buildCartTranscript(code, cart, total, "pending");
+      showToast("Đã tạo mã QR SePay & Transcript cho toàn bộ giỏ hàng!");
+    }
+
+    async function payCartWithWallet() {
+      const cart = loadCart();
+      if (!cart.length) return;
+      if (getCartBuyerContact().length < 2) {
+        showToast("Vui lòng đăng nhập Discord hoặc nhập Discord Username!");
+        return;
+      }
+      const total = cart.reduce((s, it) => s + Number(it.price || 0) * Math.max(1, Number(it.qty || 1)), 0);
+      const w = loadWallet();
+      if (w.balance < total) { showToast("Số dư Ví Haru chưa đủ!"); return; }
+      const code = "HARUW" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      w.balance -= total;
+      w.totalOut += total;
+      w.txs.unshift({
+        type: "out", amount: total, code,
+        title: `Giỏ hàng (${cart.length} loại · ${cart.reduce((s, c) => s + (c.qty || 1), 0)} món)`,
+        ts: new Date().toLocaleString("vi-VN")
+      });
+      saveWallet(w);
+      document.getElementById("cartQrTitle").innerHTML = `<span style="color:#6ee7b7;"><i class="fa-solid fa-circle-check" style="margin-right:6px;"></i>Thanh toán cả giỏ bằng Ví Haru thành công!</span>`;
+      document.getElementById("cartQrImg").style.display = "none";
+      document.getElementById("cartQrAmt").textContent = fmtVnd(total);
+      document.getElementById("cartQrCode").textContent = code + " (PAID)";
+      document.getElementById("cartQrPanel").style.display = "flex";
+      await buildCartTranscript(code, cart, total, "paid");
+      saveCart([]);
+      showToast("Đã thanh toán cả giỏ bằng Ví Haru thành công!");
+    }
+
+    async function initDiscord() {
+      const tok = localStorage.getItem("discord_access_token") || "";
+      if (tok) {
+        try {
+          const r = await fetch("https://discord.com/api/users/@me", { headers: { Authorization: "Bearer " + tok } });
+          if (r.ok) {
+            discordUser = await r.json();
+            const av = discordUser.avatar
+              ? `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.${discordUser.avatar.startsWith("a_") ? "gif" : "png"}?size=128`
+              : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(discordUser.id) >> 22n) % 6n)}.png`;
+            document.getElementById("dcAv").src = av;
+            document.getElementById("dcName").textContent = `${discordUser.global_name || discordUser.username} (@${discordUser.username})`;
+            document.getElementById("dcId").textContent = `ID: ${discordUser.id} · Auto DM`;
+            document.getElementById("discordAuthCard").style.display = "flex";
+            document.getElementById("guestContactWrap").style.display = "none";
+          }
+        } catch (_) {}
+      } else {
+        const saved = localStorage.getItem("haru_store_contact") || "";
+        if (saved) document.getElementById("cartContactInput").value = saved;
+      }
+      renderCart();
+    }
+
+    initDiscord();
+  </script>
+</body>
+</html>
